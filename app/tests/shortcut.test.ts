@@ -50,8 +50,20 @@ describe("search and filter shortcuts (owner, 2026-11-25)", () => {
     expect(matchesShortcut(key("KeyG", { ctrlKey: true }), "Ctrl+KeyF")).toBe(false);
     expect(matchesShortcut(key("KeyF", { ctrlKey: true }), "")).toBe(false); // turned off
   });
-  it("Cmd on a Mac stands for Ctrl", () => {
-    expect(matchesShortcut({ ...key("KeyF"), metaKey: true }, "Ctrl+KeyF")).toBe(true);
+  it("Cmd on a Mac stands for Ctrl", async () => {
+    const { setPlatform } = await import("../src/i18n");
+    setPlatform("macos");
+    try {
+      expect(matchesShortcut({ ...key("KeyF"), metaKey: true }, "Ctrl+KeyF")).toBe(true);
+    } finally {
+      setPlatform("windows");
+    }
+  });
+  // review of 1.19.0 (2026-11-29): Win+Shift+F moved the cursor to the filter
+  it("the Windows key does not stand for Ctrl on Windows", async () => {
+    const { cmdAsCtrl } = await import("../src/shortcut");
+    expect(matchesShortcut(key("KeyF", { metaKey: true, shiftKey: true }), "Ctrl+Shift+KeyF")).toBe(false);
+    expect(fromKeyEvent(cmdAsCtrl(key("KeyF", { metaKey: true })))).toBeNull(); // nothing recorded for Win+F
   });
 });
 
@@ -107,4 +119,28 @@ it("gives a shortcut's keys one by one on Windows, for the settings to draw them
   } finally {
     setPlatform("windows");
   }
+});
+
+// review of 1.19.0 (2026-11-29): ⌘F as the global shortcut and the search's Ctrl+F (which Cmd+F fires too) were not
+// seen as the same keys, and the global shortcut took Cmd+F from the search with no « déjà utilisé »
+describe("two shortcuts on the same keys", () => {
+  it("on a Mac, Cmd recorded as « Super » clashes with a shortcut inside Dofight recorded with Ctrl", async () => {
+    const { shortcutsClash } = await import("../src/shortcut");
+    const { setPlatform } = await import("../src/i18n");
+    setPlatform("macos");
+    try {
+      expect(shortcutsClash("Super+KeyF", "Ctrl+KeyF")).toBe(true);
+      expect(shortcutsClash("Ctrl+Shift+KeyF", "Super+Shift+KeyF")).toBe(true);
+      expect(shortcutsClash("Super+KeyF", "Ctrl+Shift+KeyF")).toBe(false);
+      expect(shortcutsClash("Super+KeyF", "")).toBe(false);
+    } finally {
+      setPlatform("windows");
+    }
+  });
+  it("on Windows, the same string only", async () => {
+    const { shortcutsClash } = await import("../src/shortcut");
+    expect(shortcutsClash("Ctrl+KeyF", "Ctrl+KeyF")).toBe(true);
+    expect(shortcutsClash("Super+KeyF", "Ctrl+KeyF")).toBe(false);
+    expect(shortcutsClash("", "")).toBe(false);
+  });
 });

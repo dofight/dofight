@@ -36,7 +36,24 @@ export function matchesShortcut(e: KeyLike, keys: string): boolean {
 /** The key press with Cmd read as Ctrl (and no longer as Cmd). Its fields copied one by one: a KeyboardEvent's are
  * getters on its prototype, which `{ ...e }` leaves behind. */
 export function cmdAsCtrl(e: KeyLike): KeyLike {
+  // on a Mac only: elsewhere metaKey is the Windows key, which never stood for Ctrl (Win+Shift+F moved the cursor to
+  // the filter, review of 1.19.0, 2026-11-29)
+  if (getPlatform() !== "macos") return e;
   return { code: e.code, ctrlKey: e.ctrlKey || e.metaKey, altKey: e.altKey, shiftKey: e.shiftKey, metaKey: false };
+}
+
+/** Whether two shortcuts fire on the same keys. On a Mac a shortcut inside Dofight (search, filter) is recorded
+ * with Ctrl and fires on Cmd too, while the global one records Cmd as « Super »: ⌘F for the global shortcut and the
+ * search's Ctrl+F clash although their strings differ (review of 1.19.0, 2026-11-29). */
+export function shortcutsClash(a: string, b: string): boolean {
+  if (!a || !b) return false;
+  if (getPlatform() !== "macos") return a === b;
+  const fold = (s: string) => {
+    const parts = s.split("+");
+    const held = new Set(parts.slice(0, -1).map((p) => (p === "Super" ? "Ctrl" : p)));
+    return [...held].sort().join("+") + "+" + parts[parts.length - 1];
+  };
+  return fold(a) === fold(b);
 }
 
 const KEY_NAME = (code: string) =>

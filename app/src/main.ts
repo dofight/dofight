@@ -8,7 +8,7 @@ import { relaunch } from "@tauri-apps/plugin-process";
 import { autoUpdate, portableCheck, type DownloadEvent } from "./update";
 import { diag, diagOnChange, loggableSettings, withRead } from "./diag";
 import { applyTextSize, applyTheme, drawnScale, THEMES, themeById, themeName } from "./theme";
-import { cmdAsCtrl, fromKeyEvent, matchesShortcut, shortcutCaps, shortcutLabel } from "./shortcut";
+import { cmdAsCtrl, fromKeyEvent, matchesShortcut, shortcutCaps, shortcutLabel, shortcutsClash } from "./shortcut";
 import { initialState, step, type Action, type DirectorState } from "./screen/director";
 import { readFight, type BarState } from "./screen/fight";
 import { parseHeader } from "./screen/header";
@@ -1782,7 +1782,7 @@ document.addEventListener("keydown", async (e) => {
   }
   const keys = fromKeyEvent(key === "shortcut" ? e : cmdAsCtrl(e));
   if (!keys) return; // still waiting for a full combination
-  if (SHORTCUT_BUTTONS.some(([, other]) => other !== key && settings[other] === keys)) return done(t("settings.shortcutSame", { keys: shortcutLabel(keys, key !== "shortcut") }));
+  if (SHORTCUT_BUTTONS.some(([, other]) => other !== key && shortcutsClash(settings[other], keys))) return done(t("settings.shortcutSame", { keys: shortcutLabel(keys, key !== "shortcut") }));
   if (key !== "shortcut") {
     update({ [key]: keys });
     return done("");
