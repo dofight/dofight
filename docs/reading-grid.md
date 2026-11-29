@@ -195,6 +195,9 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
     stay in the infinitive (« rester à distance »).
   - No kill order anywhere, sheets included: it depends on the player's strategy and challenge.
   - States players know (Lourd, Pesanteur...) are named, not explained.
+  - A game state is called « état » with its exact name in the game (owner, 2026-11-29): « l'état Rage Feu », « un état
+    Rage d'un élément au hasard », never « une Rage » (it reads as a charge or a level, and Hell Mina also has her own
+    « Rage d'Hell Mina I, II… ») nor « un effet Rage » (an effect is any line of a spell).
   - Never a class or a class spell (owner, 2026-11-25): no effect belongs to one class, and any team must be able to
     follow the text. Say the effect instead: « un sort qui pousse », « qui attire », « qui téléporte », « qui porte »,
     « met en Pesanteur », « rend insoignable »… (examples, not a closed list).
