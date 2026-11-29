@@ -3,11 +3,11 @@ import { emit, listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { setLang, t } from "./i18n";
 import { takeSelection } from "./selection";
-import { barHead, measureBarWidth, overlayScrollbar, sheetBar, sheetHeight, startsSheetDrag } from "./render/sheetBar";
+import { barHead, foldedHeight, measureBarWidth, overlayScrollbar, sheetBar, sheetHeight, startsSheetDrag } from "./render/sheetBar";
 import { showToast } from "./render/toast";
 import { sheetCopied, sheetCopy } from "./render/accessSheet";
 import { KEY, loadSettings } from "./settings";
-import { applyTextSize, applyTheme, applyViewHeight, drawnScale, pagePx } from "./theme";
+import { applyTextSize, applyTheme, applyViewHeight, drawnScale, pagePx, stylePx } from "./theme";
 import { resizedByPlayer } from "./sides";
 import { scrollbarsWhileScrolling } from "./scrollbars";
 
@@ -128,8 +128,9 @@ async function toggleFold(): Promise<void> {
     // the bar, and the sheet's padding and border under it, in this window's logical pixels
     const card = box.firstElementChild as HTMLElement;
     const s = getComputedStyle(card);
-    const bottom = document.querySelector(".peek-bar")!.getBoundingClientRect().bottom + parseFloat(s.paddingBottom) + parseFloat(s.borderBottomWidth);
-    height = Math.ceil(bottom * drawnScale(document));
+    const zoom = Number(document.documentElement.style.getPropertyValue("--zoom")) || 1;
+    const bar = document.querySelector(".peek-bar")!.getBoundingClientRect().bottom;
+    height = foldedHeight(bar, drawnScale(document), parseFloat(s.paddingBottom) + parseFloat(s.borderBottomWidth), zoom);
   } else {
     box.classList.remove("folded");
     height = unfoldedHeight || 240;
@@ -185,7 +186,7 @@ void listen<{ token: number; html: string; pinned?: boolean; width?: number; fit
   // a pinned sheet is at least wide enough for its bar's title beside the grip and the ✕ (owner, 2026-11-27): laid
   // out at that width before its height is measured, and the panel widens the window to it, never narrows it
   const need = payload.pinned && card ? measureBarWidth(card) : 0;
-  if (card && need > card.getBoundingClientRect().width) box.style.width = `${need}px`;
+  if (card && need > card.getBoundingClientRect().width) box.style.width = `${stylePx(document, need)}px`;
   const minWidth = need ? Math.ceil(need * k) : undefined;
   const height = (card ? sheetHeight(card) : box.getBoundingClientRect().height) * k;
   const width = payload.width ? Math.ceil(box.getBoundingClientRect().width * k) : undefined;

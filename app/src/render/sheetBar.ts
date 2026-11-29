@@ -34,16 +34,26 @@ export function barWidthNeeded(sheetWidth: number, titleRoom: number, titleWidth
   return Math.ceil(sheetWidth + titleWidth - titleRoom);
 }
 
-/** barWidthNeeded, measured on a drawn sheet: its title's room in the bar and its whole width. */
+/** barWidthNeeded, measured on a drawn sheet: its title's room in the bar and its whole width, both as
+ * getBoundingClientRect gives them (scrollWidth leaves the text size's zoom out in WebView2, so the two did not
+ * match at 125 %; review of 1.19.0, 2026-11-29). In getBoundingClientRect's units. */
 export function measureBarWidth(card: HTMLElement): number {
   const head = card.querySelector<HTMLElement>(".peek-bar .bar-head");
   if (!head) return 0;
   const room = head.getBoundingClientRect().width;
   const flex = head.style.flex;
   head.style.flex = "none"; // its whole width, nothing cut
-  const whole = head.scrollWidth;
+  const whole = head.getBoundingClientRect().width;
   head.style.flex = flex;
   return barWidthNeeded(card.getBoundingClientRect().width, room, whole);
+}
+
+/** A detached sheet folded to its bar: its window's height, in its logical pixels. `barBottom` is measured
+ * (getBoundingClientRect, turned into the window's pixels by `scale`, drawnScale), the padding and border under
+ * the bar are CSS pixels, which the zoom multiplies: added as they were, they came out short at 125 % on Windows
+ * (review of 1.19.0, 2026-11-29). */
+export function foldedHeight(barBottom: number, scale: number, belowCss: number, zoom: number): number {
+  return Math.ceil(barBottom * scale + belowCss * zoom);
 }
 
 /** True when a press on `target` may move the sheet: on its bar, not on its ✕. */

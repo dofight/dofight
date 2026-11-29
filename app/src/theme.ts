@@ -115,6 +115,15 @@ export function drawnScale(doc: Document): number {
   return width > 0 ? (zoom * 100) / width : 1;
 }
 
+/** A getBoundingClientRect length as the CSS pixels a style takes under the text size's zoom (html{zoom} multiplies
+ * them again): the window's pixels (drawnScale) over the zoom. WebKit's lengths are already those; WebView2's include
+ * the zoom, so a pinned sheet widened to fit its bar's title was drawn 25 % wider than its window at 125 % and its
+ * right side cut off (review of 1.19.0, 2026-11-29). */
+export function stylePx(doc: Document, rectLength: number): number {
+  const zoom = Number(doc.documentElement.style.getPropertyValue("--zoom")) || 1;
+  return (rectLength * drawnScale(doc)) / zoom;
+}
+
 export function applyTheme(root: HTMLElement, id: string): void {
   for (const [k, v] of Object.entries(themeVars(id))) root.style.setProperty(k, v);
   root.dataset.theme = themeById(id).id;

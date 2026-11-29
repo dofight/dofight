@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { overlayScrollbar, sheetHeight } from "../src/render/sheetBar";
 import { sideHeight } from "../src/previewSide";
 import { drawnScale } from "../src/theme";
@@ -119,4 +119,48 @@ it("caps a sheet at its window's height in the zoomed page's pixels, whatever th
   root.style.setProperty("--zoom", "1.1");
   applyViewHeight(root, 408);
   expect(parseFloat(root.style.getPropertyValue("--view-h"))).toBeCloseTo(370.909, 3);
+});
+
+// review of 1.19.0 (2026-11-29): at 125 % on Windows a pinned sheet widened to fit its bar's title was drawn wider than
+// its window (the measured width, zoom included, set as CSS pixels the zoom multiplies again), and a folded sheet's
+// window was a few pixels short (its padding and border added unzoomed)
+describe("lengths under the text size's zoom, whichever engine", () => {
+  const engines = [
+    ["WebView2 (Windows), lengths with the zoom", 1.25],
+    ["WebKit (the Mac), lengths without it", 1],
+  ] as const;
+  for (const [name, counted] of engines) {
+    it(`a measured width becomes the CSS pixels a style takes: ${name}`, async () => {
+      const { stylePx } = await import("../src/theme");
+      const measure = HTMLElement.prototype.getBoundingClientRect;
+      const root = document.documentElement;
+      root.style.setProperty("--zoom", "1.25");
+      HTMLElement.prototype.getBoundingClientRect = function () { return { width: (parseFloat(this.style.width) || 0) * counted } as DOMRect; };
+      try {
+        // a sheet drawn 375 window pixels wide: 300 CSS pixels, which the zoom draws 375 wide again
+        expect(stylePx(document, 375 / 1.25 * counted)).toBeCloseTo(300);
+      } finally {
+        HTMLElement.prototype.getBoundingClientRect = measure;
+        root.style.removeProperty("--zoom");
+      }
+    });
+  }
+  it("a folded sheet's window: the bar's measured bottom, then the padding and border under it zoomed", async () => {
+    const { foldedHeight } = await import("../src/render/sheetBar");
+    // Windows at 125 %: the bar ends at 40 window pixels (drawnScale 1), 8 CSS pixels below it are 10 drawn
+    expect(foldedHeight(40, 1, 8, 1.25)).toBe(50);
+    // the Mac at 125 %: the bar's bottom is 32 unzoomed (drawnScale 1.25), the same 50
+    expect(foldedHeight(32, 1.25, 8, 1.25)).toBe(50);
+  });
+  it("the bar's title measured as the rest of the sheet is, not with scrollWidth", async () => {
+    const { measureBarWidth } = await import("../src/render/sheetBar");
+    const card = document.createElement("div");
+    card.innerHTML = '<div class="peek-bar"><span class="bar-head">Comment y aller : Antre du Korriandre</span></div>';
+    const head = card.querySelector<HTMLElement>(".bar-head")!;
+    // WebView2 at 125 %: the title wants 250 drawn (200 CSS, which scrollWidth would say), has 150 in a 300 sheet
+    Object.defineProperty(head, "scrollWidth", { value: 200 });
+    head.getBoundingClientRect = () => ({ width: head.style.flex ? 250 : 150 }) as DOMRect;
+    card.getBoundingClientRect = () => ({ width: 300 }) as DOMRect;
+    expect(measureBarWidth(card)).toBe(400);
+  });
 });
