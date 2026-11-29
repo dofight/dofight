@@ -105,8 +105,8 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
     the guide recommends.
   - New tags: `invisible`, `erodes`, `reduce_range`, `redirects`, `swaps_on_hit`. Up to 5 tags per monster.
   - Room-level tags (`roomTags`) for what applies to the whole room (waves, « Détection des Protecteurs »).
-  - Summons are described on the monster that summons them. The Kralamoure's 900 % resistances count as
-    `invulnerable`.
+  - Summons are described on the monster that summons them (replaced on 2026-11-29: they now have their own card,
+    see below). The Kralamoure's 900 % resistances count as `invulnerable`.
   - Guild expeditions are added (as their own entries), not ignored.
   - A monster whose spells all hit at melee range, without moving, summoning, healing, hindering or glyphs, is
     harmless (`"harmless": true`, no question to the user).
@@ -203,3 +203,15 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   no English: a new or changed summary gets its English in the same change. Game names (monsters, dungeons, zones,
   spells, states, characteristics) are the **official Ankama English** from the game client (`data/snapshot/en`, the game's own
   English texts), never guessed: with no official English, keep the French name.
+
+- 2026-11-29 (owner, summaries written from the game data alone, without a guide):
+  - The `detail` describes what the data shows; it gives no instruction. « Se déplacer » on the Korriandre was the
+    writer's own deduction, repeated what the badges said, and the sheet did not even tell whose turn the glyph
+    fires on.
+  - A **Conseil** badge only when the data leaves no doubt about the action (a spell that only works in melee for
+    `no_melee_end`). Without a guide, « when the guide recommends it » cannot be met: a tip would be a guess.
+  - Advice the writer deduces goes to the owner as a question, never into the summary.
+  - A summon is named (`summons · Larves`), not described: it has its own card. Only a summon that drives the
+    boss's mechanic is explained on the boss (the Korriandre's Sporakne: he stays invulnerable until it dies on a
+    glyph), as the 2026-11-08 ruling says. This replaces « summons are described on the monster that summons them »
+    (2026-11-07), written when summons had no card of their own.
