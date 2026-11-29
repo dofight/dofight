@@ -132,6 +132,23 @@ describe("renderMonster", () => {
     expect(card.querySelector(".sp.passive")).toBeNull();
   });
 
+  it("shows the passive spell once when the monster also lists it among its spells (review of 1.19.0, 2026-11-29)", () => {
+    // the Comte Harebourg's « Tic, Tac », the Cambrioleuse's « Doublage »: their start spell is in spellIds too
+    const tic = spell({ id: 7001, name: "Tic, Tac", rangeMin: 0, rangeMax: 0, effects: [
+      { text: "Tic, Tac", icon: 0, dispellable: false, target: "self", trigger: "Au début du tour" }] });
+    s.spells.set(tic.id, tic);
+    const comte = monster({ id: 8184, name: "Comte Harebourg", spellIds: [30921, 7001], startSpellId: 7001 });
+    const rows = [...dom(renderMonster(comte, s.spells, { tags }, ALL, everyIcon, true, VOCAB)).querySelectorAll(".spells .sp")];
+    expect(rows.map((r) => r.getAttribute("data-spell"))).toEqual(["7001", "30921"]);
+    expect(rows[0].classList.contains("passive")).toBe(true);
+    // a start spell with no row of its own (it says only the states) stays among the spells
+    const etat = spell({ id: 7002, name: "Lourdeur", rangeMin: 0, rangeMax: 0, effects: [{ text: "État Lourd", icon: 54, dispellable: false, target: "self" }] });
+    s.spells.set(etat.id, etat);
+    const lourd = monster({ id: 2, name: "Lourd", spellIds: [30921, 7002], startSpellId: 7002, states: [{ name: "Lourd", text: "", icon: "stateImmovable" }] });
+    const ids = [...dom(renderMonster(lourd, s.spells, { tags }, ALL, everyIcon, true, VOCAB)).querySelectorAll(".spells .sp")].map((r) => r.getAttribute("data-spell"));
+    expect(ids).toContain("7002");
+  });
+
   it("shows a folded monster's danger badges as icons on its line (at most 3, then a count)", () => {
     const vocab = { tags: { ...VOCAB.tags, big: { category: "danger" as const, label: "Gros dégâts", param: "optional" as const, icon: null },
       inv: { category: "danger" as const, label: "Invulnérable", param: "optional" as const, icon: null }, heal: { category: "danger" as const, label: "Soigne", param: "optional" as const, icon: null } } };

@@ -102,8 +102,10 @@ export function renderMonster(
   if (summary?.guide && /^https:\/\//.test(summary.guide)) {
     parts.push(`<a class="guide" href="${esc(summary.guide)}" target="_blank" rel="noopener">${t("room.guide")}${navIcon("external")}</a>`);
   }
-  const own = m.spellIds.map((id) => spells.get(id)).filter((s): s is Spell => !!s);
   const passive = passiveSpell(m, spells);
+  // the passive spell once: some monsters also list it among their spells (the Comte Harebourg's « Tic, Tac »,
+  // review of 1.19.0, 2026-11-29)
+  const own = m.spellIds.map((id) => spells.get(id)).filter((s): s is Spell => !!s && s !== passive);
   if (show.spells && (own.length || passive)) {
     // one row per spell, in reach.ts spellOrder's order (the damage, then the moves, then the rest, each the furthest
     // reaching first): its icon, its name, its badges (the damage elements first, SPELL_BADGES at most), its range in
