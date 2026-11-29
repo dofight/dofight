@@ -214,7 +214,9 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   - A **Conseil** badge only when the data leaves no doubt about the action (a spell that only works in melee for
     `no_melee_end`). Without a guide, « when the guide recommends it » cannot be met: a tip would be a guess.
   - Advice the writer deduces goes to the owner as a question, never into the summary.
-  - A summon is named (`summons · Larves`), not described: it has its own card. Only a summon that drives the
-    boss's mechanic is explained on the boss (the Korriandre's Sporakne: he stays invulnerable until it dies on a
-    glyph), as the 2026-11-08 ruling says. This replaces « summons are described on the monster that summons them »
+  - A summon is named on its summoner (`summons · Larves`), not described there: it is described on its own card.
+    When it is part of the mechanic, the summoner's card mentions it (the Korriandre's Sporakne: he stays
+    invulnerable until it dies on a glyph; the Wa Wabbit's Cawotte Woyale and its glyph). The summoner (the boss)
+    always carries the room's mechanic, in its badges and `detail` (owner, 2026-11-29), as the 2026-11-08 ruling
+    says. This replaces « summons are described on the monster that summons them »
     (2026-11-07), written when summons had no card of their own.
