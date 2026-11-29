@@ -60,7 +60,7 @@ mécanique), ses résistances et ses sorts.
    gênent pas.
 
 Lance Dofus : Dofight affiche les monstres de ta sous-zone et s'ouvre tout seul en combat. **Ctrl+Maj+D**
-(Control+Maj+D sur Mac) l'affiche ou le cache (raccourci modifiable dans les paramètres). Les mises à jour se font toutes seules.
+(⌃⇧D sur Mac) l'affiche ou le cache (raccourci modifiable dans les paramètres). Les mises à jour se font toutes seules.
 
 **Désinstaller :** Paramètres Windows → Applications → Applications installées → Dofight → Désinstaller. Sur Mac,
 glisse Dofight d'Applications à la Corbeille.
@@ -81,7 +81,7 @@ glisse Dofight d'Applications à la Corbeille.
 - **Recherche** d'un donjon, d'une sous-zone ou d'un monstre (Ctrl+F dans Dofight) ; pour un donjon, « Aller en
   [x,y] » copie la commande de voyage à coller dans le tchat.
 - **Filtrer les résultats** : tape un sort, un badge ou un effet (« pousse », « PA »…) pour ne garder que les
-  monstres concernés (Ctrl+Maj+F, Cmd+Maj+F sur Mac).
+  monstres concernés (Ctrl+Maj+F, ⌘⇧F sur Mac).
 - **Ouverture automatique** : il s'ouvre au début du combat et se ferme à la fin ; Ctrl+Maj+D l'affiche ou le cache.
 - **Réglages** : thèmes assortis à ceux de Dofus, taille du texte, opacité, interface en français ou en anglais ;
   un cadenas fige la position et la taille du panneau.
@@ -156,7 +156,7 @@ memory, files or network traffic.
    should cover that corner or the coordinates; other windows, Dofight included, don't get in the way.
 
 Start Dofus: Dofight shows your subarea's monsters and opens by itself in fights.
-**Ctrl+Shift+D** (Control+Shift+D on a Mac) shows or hides it (you can change it in the settings). Updates install themselves.
+**Ctrl+Shift+D** (⌃⇧D on a Mac) shows or hides it (you can change it in the settings). Updates install themselves.
 The interface is in French by default: switch to English in Paramètres → Langue.
 
 **Uninstall:** Windows Settings → Apps → Installed apps → Dofight → Uninstall. On a Mac, drag Dofight from
@@ -177,7 +177,7 @@ Applications to the Trash.
 - **Search** for a dungeon, a subarea or a monster (Ctrl+F in Dofight); for a dungeon, “Go to [x,y]” copies the
   travel command to paste in the chat.
 - **Filter the results**: type a spell, a badge or an effect (“push”, “AP”…) to keep only the monsters concerned
-  (Ctrl+Shift+F, Cmd+Shift+F on a Mac).
+  (Ctrl+Shift+F, ⌘⇧F on a Mac).
 - **Opens by itself**: it opens when a fight starts and closes when it ends; Ctrl+Shift+D shows or hides it.
 - **Settings**: themes matching Dofus's, text size, opacity, French or English interface; a padlock fixes the
   panel's position and size.
