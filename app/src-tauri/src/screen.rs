@@ -1237,7 +1237,7 @@ fn run(app: AppHandle, reference: Reference, songe: Songe, in_fight: InFight, re
                     let started = Instant::now();
                     let tick = match read_corner_piece(engine, px, *w, *h) {
                         Ok(lines) => {
-                            if let Some(say) = blank_corner_note(r.corner_blank, lines.len(), *w, *h, platform::capture_scale(), average_grey(px)) {
+                            if let Some(say) = blank_corner_note(r.corner_blank, lines.len(), *w, *h, platform::capture_scale(), || average_grey(px)) {
                                 diag::log("screen", &say);
                             }
                             r.corner_blank = lines.is_empty();
@@ -1377,10 +1377,11 @@ fn average_grey(px: &[u8]) -> u32 {
 
 /// What to write when the corner's reading turns empty or reads again, once each way (a player on a Mac with Dofus
 /// on a non-Retina second screen: the zone never changed and the log said nothing, the page logs a header only from
-/// lines read; Discord, 2026-11-28). None when nothing changed.
-fn blank_corner_note(was_blank: bool, lines: usize, w: u32, h: u32, scale: u32, grey: u32) -> Option<String> {
+/// lines read; Discord, 2026-11-28). None when nothing changed. `grey` is worked out only for the line it goes in, not
+/// on every reading (review of 1.19.0, 2026-11-29).
+fn blank_corner_note(was_blank: bool, lines: usize, w: u32, h: u32, scale: u32, grey: impl FnOnce() -> u32) -> Option<String> {
     match (was_blank, lines == 0) {
-        (false, true) => Some(format!("the corner read nothing: {w}×{h} px at {scale} px a point, average grey {grey}")),
+        (false, true) => Some(format!("the corner read nothing: {w}×{h} px at {scale} px a point, average grey {}", grey())),
         (true, false) => Some(format!("the corner reads again ({lines} lines)")),
         _ => None,
     }
@@ -1392,10 +1393,14 @@ mod tests {
 
     #[test]
     fn an_empty_corner_is_said_once_and_its_end_too() {
-        assert_eq!(blank_corner_note(false, 0, 600, 300, 1, 0).as_deref(), Some("the corner read nothing: 600×300 px at 1 px a point, average grey 0"));
-        assert_eq!(blank_corner_note(true, 0, 600, 300, 1, 0), None);
-        assert_eq!(blank_corner_note(true, 4, 600, 300, 1, 90).as_deref(), Some("the corner reads again (4 lines)"));
-        assert_eq!(blank_corner_note(false, 4, 600, 300, 1, 90), None);
+        assert_eq!(blank_corner_note(false, 0, 600, 300, 1, || 0).as_deref(), Some("the corner read nothing: 600×300 px at 1 px a point, average grey 0"));
+        assert_eq!(blank_corner_note(true, 0, 600, 300, 1, || 0), None);
+        assert_eq!(blank_corner_note(true, 4, 600, 300, 1, || 90).as_deref(), Some("the corner reads again (4 lines)"));
+        assert_eq!(blank_corner_note(false, 4, 600, 300, 1, || 90), None);
+        // the grey is not worked out for a reading that writes nothing, or the one that reads again
+        let never = || -> u32 { panic!("the grey was worked out for nothing") };
+        assert_eq!(blank_corner_note(false, 4, 600, 300, 1, never), None);
+        assert!(blank_corner_note(true, 4, 600, 300, 1, never).is_some());
         assert_eq!(average_grey(&[0, 0, 0, 255].repeat(70)), 0);
         assert_eq!(average_grey(&[255, 255, 255, 255].repeat(70)), 255);
     }
