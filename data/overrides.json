@@ -1,5 +1,5 @@
 {
-  "_note": "Every correction Dofight makes to the game's data, each with why and when (owner, 2026-11-27: all in one place, so one can be removed by deleting its entry and rebuilding the snapshot, `python -m private.tools.client_snapshot`). `--overrides` lists them. Routes and positions the game does not give are not corrections: data/travel-overrides.json. Fights Dofight lists as dungeons: data/extra-dungeons.json.",
+  "_note": "Every correction Dofight makes to the game's data, and the rules of a spell the client does not hold (`spells`), each with why and when (owner, 2026-11-27: all in one place, so one can be removed by deleting its entry and rebuilding the snapshot, `python -m private.tools.client_snapshot`). `--overrides` lists them. Routes and positions the game does not give are not corrections: data/travel-overrides.json. Fights Dofight lists as dungeons: data/extra-dungeons.json.",
   "dungeons": {
     "47": {
       "addMonsters": [
@@ -61,5 +61,11 @@
       1232
     ],
     "why": "event creatures; the monsters (Leprechaun, Bouftou and Tofu d'Halouine, Ballotin le Bouftou) are filed under an ordinary family and met in ordinary zones (owner, 2026-11-09)"
+  },
+  "spells": {
+    "1074": {
+      "maxAlive": 1,
+      "why": "Invocation du Disciple (Kimbo): only one Disciple du Kimbo on the map at a time; the client has no limit (no maxStack, no state, summonCost 1 like the Coquilles and Larves that come in numbers), so it is the server's or the AI's rule (owner, seen in the game, 2026-11-29)"
+    }
   }
 }
