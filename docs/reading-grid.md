@@ -236,10 +236,31 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
     of the player's turn).
   - The condition goes in the trigger: « quand le Yokaï Givrefoux est déplacé dans la diagonale du Tengu, celui-ci
     prend l'état Floutage », not « … s'il est sur une de ses diagonales ».
-  - A mechanic that exists only in the Dreams (Songes) says so: « en Songes, … ».
   - A téléfrag is two entities swapping places when one is teleported onto the other's cell. Say between whom it
     counts (the Comte Harebourg: only a téléfrag between him and another entity).
   - Confusions add up: a Confusion gained on a hit turns the one the player already has (90° + 90° undoes a 180°).
-  - A state given to the monsters of a room (the Dojo's Souffle du Wukin and Souffle du Wukang, the Tanukouï's
-    Jardin Zen) is the room's mechanic, carried by the boss, not an effect of one of its spells.
+  - What holds for every monster of a dungeon or a zone (the Dojo du Vent's Souffle du Wukin and Souffle du Wukang,
+    the Atelier du Tanukouï San's Jardin Zen, also met in Aerdala and Terrdala) is the dungeon's or the zone's
+    mechanic: its `strategy` or a room sheet, never the boss's card. The boss carries his own fight (the 2026-11-29
+    ruling), not what every monster of the place does (owner, 2026-11-30).
   - « Dans 1 tour » means from the next turn; « (1 tour) » means now, for one turn.
+  - Short sentences: the owner found the Founoroshi's « far too wordy ». One fact per sentence, no restating.
+  - Say what a state means when its name does not: « s'il n'y a pas de Coquille en vie », not « sans l'état Coquille
+    en vie »; a state given by another monster is « donné par », not « venu de ».
+  - Losing a state is said from the state: « l'état Invulnérable est retiré », not « il retire l'état
+    Invulnérable » (read as the monster acting).
+  - Something done on the monster's first turn is « au début du combat » (Draegnerys's first Dragoeufs).
+  - States that alternate from the first turn are said by turn parity: the Comte Harebourg's Alternance on odd turns,
+    Mi-temps on even turns (he starts the fight in Alternance).
+  - A counter goes up one step: « la Rage d'Hell Mina monte d'un cran (I, II… V) », said as a count, not « elle monte
+    d'un état ».
+  - A summon with 0 PM is not « immobile » when a spell gives it PM: the Kimbo's Disciple moves once the Kimbo has
+    been hit (it gains 1 PM). Read what its spells give before saying it never moves.
+  - A change of behaviour (its AI, the game's word « fuyard ») is said when the owner or a guide gives it: the data
+    does not hold it (the Disciple du Kimbo flees once the glyph is laid).
+  - « Partage les dommages » between several monsters is a pool: damage to any of them is shared with the others,
+    both ways (the Shihan and the Hanshi).
+  - No strength words on damage, heals or boosts (« fort », « faible », « un peu », « gros ») until there is a
+    reference to measure them against, in parameters and details (owner, 2026-11-30: a to-do). Whether the
+    `big_damage` badge stays meanwhile is still the owner's call.
+  - A Songes-only mechanic opens with « Uniquement en Songes : » (the zone gives it, the player is told so).
