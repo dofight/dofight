@@ -280,5 +280,7 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   - A reduction of the damage the monster or its allies take is said (the Craqueleur's Peau de Granite and Peau de
     Topaze).
   - A state the app already shows with its own state badge (Lourd) gets no badge of its own (the Kolosso).
-  - The detail says how to beat the monster (when to hit it, what to kill first, where to stand), not an anecdote; a
-    right advice left among the doubts goes up into the text (DPLN compared on five bosses).
+  - Advice deduced from the game data (when to hit it, what to kill first, where to stand) may be written, each one
+    listed apart as a deduction. Compared with the guide, a deduction it confirms is « validé »; one it does not
+    confirm stays « à vérifier », shown to the player as not sure (owner, 2026-11-30, replacing the 2026-11-29 rule
+    that kept deduced advice out of the summary).
