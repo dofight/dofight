@@ -220,3 +220,26 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
     always carries the room's mechanic, in its badges and `detail` (owner, 2026-11-29), as the 2026-11-08 ruling
     says. This replaces « summons are described on the monster that summons them »
     (2026-11-07), written when summons had no card of their own.
+
+- 2026-11-30 (owner, review of 18 summaries written from the game data alone):
+  - The game's words: « retire l'état Invulnérable », never « lève »; a summon that never moves nor acts (0 PA,
+    0 PM) is « statique », not « fixe ».
+  - A summon is said without the spell that makes it: « il invoque un Sporakne », not « Paixe invoque un Sporakne ».
+  - No double negative. A state whose name says what it prevents (the Founoroshi's « épargne ennemis ») is said by
+    what happens without it: « si tous les Feux de Bengale sont allumés à la fin de son tour, il tue toute l'équipe ».
+  - Pesanteur stops nearly every teleport: never write it. Say it only when a teleport works under Pesanteur.
+  - A spell cast only with a state, or only without it, says so first: « invulnérable, il peut lancer Jaquemart »,
+    « il n'invoque le Sporakne que tant qu'il est invulnérable ». « Il lance » is never written for a spell he only
+    may cast.
+  - A turn trigger says whose turn: an effect put on the players fires at the start or end of each player's turn
+    (the Korriandre's glyphs appear under each player as his turn starts; the Dragon Cochon's poison hits at the end
+    of the player's turn).
+  - The condition goes in the trigger: « quand le Yokaï Givrefoux est déplacé dans la diagonale du Tengu, celui-ci
+    prend l'état Floutage », not « … s'il est sur une de ses diagonales ».
+  - A mechanic that exists only in the Dreams (Songes) says so: « en Songes, … ».
+  - A téléfrag is two entities swapping places when one is teleported onto the other's cell. Say between whom it
+    counts (the Comte Harebourg: only a téléfrag between him and another entity).
+  - Confusions add up: a Confusion gained on a hit turns the one the player already has (90° + 90° undoes a 180°).
+  - A state given to the monsters of a room (the Dojo's Souffle du Wukin and Souffle du Wukang, the Tanukouï's
+    Jardin Zen) is the room's mechanic, carried by the boss, not an effect of one of its spells.
+  - « Dans 1 tour » means from the next turn; « (1 tour) » means now, for one turn.
