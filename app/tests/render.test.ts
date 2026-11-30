@@ -527,6 +527,16 @@ describe("boss summons", () => {
     expect(plain(summon.querySelector(".mkind")?.textContent)).toBe("Invocation");
     expect(summon.querySelector(".detail")?.textContent).toBe("Ses glyphes comptent.");
   });
+
+  it("a summon that is also one of the dungeon's monsters keeps its own card, not a second one under the boss", () => {
+    // owner, 2026-11-30: a boss's summon already listed in the dungeon is not shown twice
+    const snap = makeSnapshot();
+    const summary: RoomSummary = { dungeonId: 165, dungeon: "Autel de la Déchireuse", status: "draft", strategy: "", bossSummons: { "8037": [8040] }, monsters: {} };
+    const d = snap.dungeons.get(165)!;
+    const el = dom(renderRoom(d, d.monsterIds.map((id) => snap.monsters.get(id)!), summary, snap, ALL, noIcon, d.name, () => true));
+    expect([...el.querySelectorAll<HTMLElement>(".mob")].map((m) => m.dataset.monster)).toEqual(["8037", "8040"]);
+    expect(el.querySelector('.mob[data-monster="8040"]')!.classList.contains("summon")).toBe(false);
+  });
 });
 
 describe("a monster searched for (owner, 2026-11-22: « ogivol »)", () => {
