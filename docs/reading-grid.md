@@ -269,3 +269,16 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
     « À revérifier »): the Pichon Kloune's Klounerie, a reflect in an area around it (2 PO), where a reflect usually
     goes back to the attacker only.
   - A Songes-only mechanic opens with « Uniquement en Songes : » (the zone gives it, the player is told so).
+- 2026-11-30 (owner, review of 30 bosses written from the game data alone, evening):
+  - « Joueur » only when summons are left out. A line that takes summons too says « un allié » or « un personnage ou
+    une invocation »: an invocation killed by the Meulou's Étripage becomes a Mulou too.
+  - « Tous ses alliés » takes the monster in: the Meulou's Fureur gives him the Puissance when he is hit.
+  - A Songes-only state stays in the summary, said « Uniquement en Songes : … », so the player knows (the Roi Nidas).
+  - No bare numbers a player cannot use (« Kitos coûte 15 PA, plus que ses 10 PA »). A deduction that explains a
+    threat is kept and said as one: the Craqueleur Légendaire starts at 8 PA, gains 1 PA a turn and casts Pierre
+    Étourdissante at 12.
+  - A reduction of the damage the monster or its allies take is said (the Craqueleur's Peau de Granite and Peau de
+    Topaze).
+  - A state the app already shows with its own state badge (Lourd) gets no badge of its own (the Kolosso).
+  - The detail says how to beat the monster (when to hit it, what to kill first, where to stand), not an anecdote; a
+    right advice left among the doubts goes up into the text (DPLN compared on five bosses).
