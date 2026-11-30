@@ -13,10 +13,6 @@
      "param": "entité poussée contre lui"
     },
     {
-     "id": "big_damage",
-     "param": "CaC, plus fort à bas PV"
-    },
-    {
      "id": "removes",
      "param": "PM",
      "source": "spells"
@@ -48,10 +44,6 @@
   },
   "3383": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "en ligne, sans vue, 11 PO"
-    },
     {
      "id": "heals",
      "param": "soi-même",

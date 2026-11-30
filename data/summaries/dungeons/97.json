@@ -62,10 +62,6 @@
   "4458": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "sur les cibles Conducteur"
-    },
-    {
      "id": "state",
      "param": "Conducteur, retiré par un soin"
     }
@@ -96,10 +92,6 @@
   },
   "4456": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "CaC, plus fort à bas PV"
-    },
     {
      "id": "moves",
      "param": "échange de place, attire",

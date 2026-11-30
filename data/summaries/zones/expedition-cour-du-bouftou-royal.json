@@ -20,10 +20,6 @@
      "param": "soi-même, 100 % chaque tour"
     },
     {
-     "id": "big_damage",
-     "param": "si on le rend Insoignable"
-    },
-    {
      "id": "steals",
      "param": "PM",
      "source": "spells"

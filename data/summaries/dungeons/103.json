@@ -14,10 +14,6 @@
      "param": "le placer sur 3 glyphes de morts"
     },
     {
-     "id": "big_damage",
-     "param": "CaC, depuis n'importe quel allié"
-    },
-    {
      "id": "out_of_sight",
      "param": "pas en ligne avec un monstre"
     },
@@ -34,10 +30,6 @@
   },
   "4743": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "dommages de poussée cumulés"
-    },
     {
      "id": "moves",
      "param": "pousse, téléporte en diagonale"
@@ -103,10 +95,6 @@
     {
      "id": "removes",
      "param": "PA et PM à PO infinie"
-    },
-    {
-     "id": "big_damage",
-     "param": "CaC, le tour après être frappé"
     },
     {
      "id": "inflicts",

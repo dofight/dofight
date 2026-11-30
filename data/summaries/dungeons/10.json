@@ -10,10 +10,6 @@
   "257": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "attire en ligne puis frappe Eau"
-    },
-    {
      "id": "removes",
      "param": "PA",
      "source": "spells"

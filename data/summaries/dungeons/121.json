@@ -52,10 +52,6 @@
      "param": "tant qu'il n'est pas seul"
     },
     {
-     "id": "big_damage",
-     "param": "zone, via ses armes"
-    },
-    {
      "id": "erodes",
      "source": "spells"
     },
@@ -163,10 +159,6 @@
   },
   "5991": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "CaC, le plus fort des monstres"
-    },
     {
      "id": "steals",
      "param": "Vitalité et Dommages"

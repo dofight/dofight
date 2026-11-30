@@ -53,10 +53,6 @@
   "3843": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "en critique sous 50 % PV"
-    },
-    {
      "id": "moves",
      "param": "attire qui le frappe"
     }
@@ -65,10 +61,6 @@
   },
   "3842": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "zone, selon ses PV manquants"
-    },
     {
      "id": "dispel",
      "param": "bonus de Vitalité"

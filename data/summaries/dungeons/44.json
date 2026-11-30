@@ -22,10 +22,6 @@
      "param": "sauf tortue collée (-200 %)"
     },
     {
-     "id": "big_damage",
-     "param": "dans tous les éléments"
-    },
-    {
      "id": "moves_self",
      "param": "se téléporte",
      "source": "spells"
@@ -214,10 +210,6 @@
     {
      "id": "one_shot",
      "param": "Kackitu puis dégâts Terre/Neutre"
-    },
-    {
-     "id": "big_damage",
-     "param": "si soigné sous Peste Noire"
     },
     {
      "id": "heals",

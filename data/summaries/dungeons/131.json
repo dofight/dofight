@@ -13,10 +13,6 @@
      "param": "tuer les 2 Kitsounebi même tour"
     },
     {
-     "id": "big_damage",
-     "param": "si un seul Kitsounebi meurt"
-    },
-    {
      "id": "heals",
      "param": "ses alliés"
     },
@@ -76,10 +72,6 @@
   },
   "6391": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "si son tas d'or est tué"
-    },
     {
      "id": "removes",
      "param": "Vitalité"

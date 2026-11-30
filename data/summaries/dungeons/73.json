@@ -90,10 +90,6 @@
   "3538": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "5-12 PO quand il est boosté"
-    },
-    {
      "id": "removes",
      "param": "PO",
      "source": "spells"
@@ -111,10 +107,6 @@
   },
   "3535": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "selon PV manquants, toute map"
-    },
     {
      "id": "removes",
      "param": "PM",

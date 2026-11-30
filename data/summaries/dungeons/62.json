@@ -39,10 +39,6 @@
   "2937": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "en ligne, selon PV manquants"
-    },
-    {
      "id": "inflicts",
      "param": "Affaibli au CaC"
     },

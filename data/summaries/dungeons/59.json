@@ -13,10 +13,6 @@
      "param": "jusqu'à Sporakne sur un glyphe"
     },
     {
-     "id": "big_damage",
-     "param": "450 Air par coup reçu (Hairpay)"
-    },
-    {
      "id": "removes",
      "param": "Fuite",
      "source": "spells"

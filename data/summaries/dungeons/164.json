@@ -153,10 +153,6 @@
   "8042": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, sans ligne de vue"
-    },
-    {
      "id": "removes",
      "param": "PO et Critique"
     },

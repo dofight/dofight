@@ -39,10 +39,6 @@
   "5989": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "à partir du tour 4"
-    },
-    {
      "id": "erodes",
      "source": "spells"
     },

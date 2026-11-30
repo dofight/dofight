@@ -17,10 +17,6 @@
      "param": "soi-même, si frappé au CaC"
     },
     {
-     "id": "big_damage",
-     "param": "en ligne, plus fort à bas PV"
-    },
-    {
      "id": "swaps_on_hit",
      "param": "frappé à distance"
     },

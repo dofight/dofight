@@ -68,10 +68,6 @@
   "3941": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "cône au CaC, poison"
-    },
-    {
      "id": "buffs_allies",
      "param": "PM et Puissance, tous"
     }

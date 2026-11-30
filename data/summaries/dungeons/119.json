@@ -62,10 +62,6 @@
   "5994": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, se booste en volant"
-    },
-    {
      "id": "steals",
      "param": "PO et Intelligence"
     },
@@ -103,10 +99,6 @@
   },
   "5991": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "CaC, le plus fort des monstres"
-    },
     {
      "id": "steals",
      "param": "Vitalité et Dommages"

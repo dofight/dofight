@@ -44,10 +44,6 @@
   "6652": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "CaC"
-    },
-    {
      "id": "removes",
      "param": "PM",
      "source": "spells"

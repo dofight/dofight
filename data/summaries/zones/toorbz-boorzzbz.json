@@ -31,10 +31,6 @@
   "8050": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "zone, et fonce en ligne"
-    },
-    {
      "id": "out_of_sight",
      "param": "pas en ligne avec lui"
     },

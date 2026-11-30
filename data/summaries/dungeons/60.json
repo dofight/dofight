@@ -31,10 +31,6 @@
      "param": "coup d'une invocation : 1 tour"
     },
     {
-     "id": "big_damage",
-     "param": "cône depuis son CaC"
-    },
-    {
      "id": "heals",
      "param": "ses alliés"
     },

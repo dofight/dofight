@@ -84,10 +84,6 @@
   "6473": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, croît chaque tour"
-    },
-    {
      "id": "erodes",
      "source": "spells"
     }

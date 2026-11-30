@@ -89,10 +89,6 @@
   "6469": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "longue portée, 4 éléments"
-    },
-    {
      "id": "heals",
      "param": "ses alliés"
     },
@@ -130,10 +126,6 @@
   },
   "6467": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "CaC et courte portée"
-    },
     {
      "id": "removes",
      "param": "Soins reçus de moitié"

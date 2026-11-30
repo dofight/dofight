@@ -9,10 +9,6 @@
   "3298": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "50 % PV si Grozilla a tapé"
-    },
-    {
      "id": "lock",
      "param": "bloque son rush (2 PO mini)"
     },
@@ -32,10 +28,6 @@
   },
   "3295": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "50 % PV si Grasmera a tapé"
-    },
     {
      "id": "lock",
      "param": "bloque son attirance (2 PO mini)"

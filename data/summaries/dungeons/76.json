@@ -89,10 +89,6 @@
   "3654": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "plus fort à chaque lancer"
-    },
-    {
      "id": "state",
      "param": "Super saillant : PM, Puissance"
     }

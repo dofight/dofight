@@ -9,10 +9,6 @@
   "3296": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "50 % PV si touché par les deux"
-    },
-    {
      "id": "lock",
      "param": "bloque son rush"
     },
@@ -32,10 +28,6 @@
   },
   "3293": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "50 % PV si touché par les deux"
-    },
     {
      "id": "lock",
      "param": "bloque son attirance"

@@ -49,10 +49,6 @@
   "7857": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "jusqu'à 3 PO, très mobile"
-    },
-    {
      "id": "redirects",
      "param": "ses alliés proches",
      "source": "spells"
@@ -94,10 +90,6 @@
   },
   "7854": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "distance, zone"
-    },
     {
      "id": "erodes",
      "source": "spells"

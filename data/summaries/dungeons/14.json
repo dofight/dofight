@@ -9,10 +9,6 @@
   "478": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "CaC, très fort"
-    },
-    {
      "id": "no_melee_end"
     },
     {
@@ -41,10 +37,6 @@
   "487": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "Flammèche, explose au CaC"
-    },
-    {
      "id": "erodes"
     },
     {
@@ -56,10 +48,6 @@
   },
   "486": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "Flammèche, explose au CaC"
-    },
     {
      "id": "removes",
      "param": "Puissance, Tacle, Fuite"
@@ -73,10 +61,6 @@
   },
   "485": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "Flammèche, explose au CaC"
-    },
     {
      "id": "removes",
      "param": "PM"
@@ -95,10 +79,6 @@
   },
   "484": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "Flammèche, explose au CaC"
-    },
     {
      "id": "removes",
      "param": "PA en zone"

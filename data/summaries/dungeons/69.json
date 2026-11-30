@@ -42,10 +42,6 @@
   "3390": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "CaC, selon ses PV manquants"
-    },
-    {
      "id": "removes",
      "param": "Fuite",
      "source": "spells"
@@ -58,10 +54,6 @@
   },
   "3389": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "à 5 PO, s'il est tapé de loin"
-    },
     {
      "id": "removes",
      "param": "PA, PM",

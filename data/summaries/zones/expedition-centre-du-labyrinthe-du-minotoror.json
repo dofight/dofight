@@ -14,10 +14,6 @@
      "param": "le taper en ligne : -10 % Rés."
     },
     {
-     "id": "big_damage",
-     "param": "zone, s'il est tapé en ligne"
-    },
-    {
      "id": "removes",
      "param": "Résistances Poussée",
      "source": "spells"

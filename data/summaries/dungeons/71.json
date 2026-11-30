@@ -194,10 +194,6 @@
   "3410": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, selon PV manquants"
-    },
-    {
      "id": "steals",
      "param": "Intelligence",
      "source": "spells"

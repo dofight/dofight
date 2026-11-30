@@ -30,10 +30,6 @@
     "459": {
       "tags": [
         {
-          "id": "big_damage",
-          "param": "CaC, dès le tour 3"
-        },
-        {
           "id": "moves",
           "param": "attire, échange de place",
           "source": "spells"
@@ -148,10 +144,6 @@
     "550": {
       "tags": [
         {
-          "id": "big_damage",
-          "param": "CaC, plus fort chaque tour"
-        },
-        {
           "id": "removes",
           "param": "PA, Puissance",
           "source": "spells"
@@ -214,10 +206,6 @@
     },
     "555": {
       "tags": [
-        {
-          "id": "big_damage",
-          "param": "CaC"
-        },
         {
           "id": "reflect",
           "param": "à partir du tour 3"
@@ -300,10 +288,6 @@
     "2903": {
       "tags": [
         {
-          "id": "big_damage",
-          "param": "CaC, selon ses PV manquants"
-        },
-        {
           "id": "steals",
           "param": "1 PA à son CaC, début de tour"
         },
@@ -351,10 +335,6 @@
     },
     "2905": {
       "tags": [
-        {
-          "id": "big_damage",
-          "param": "CaC, en vol de vie"
-        },
         {
           "id": "removes",
           "param": "PM",
@@ -573,10 +553,6 @@
           "param": "Fonso Cacnoob finit à son CaC"
         },
         {
-          "id": "big_damage",
-          "param": "CaC, en vol de vie"
-        },
-        {
           "id": "removes",
           "param": "Puissance, Résistances par coup"
         },
@@ -657,10 +633,6 @@
           "param": "au CaC : le frapper à distance"
         },
         {
-          "id": "big_damage",
-          "param": "CaC"
-        },
-        {
           "id": "heals",
           "param": "ceux qui frappent sa cible"
         },
@@ -690,10 +662,6 @@
         {
           "id": "invulnerable",
           "param": "si poussé ou retrait PA/PM"
-        },
-        {
-          "id": "big_damage",
-          "param": "à 2 PO, sans ligne de vue"
         },
         {
           "id": "inflicts",
@@ -727,10 +695,6 @@
         {
           "id": "invulnerable",
           "param": "tenter de lui retirer des PM"
-        },
-        {
-          "id": "big_damage",
-          "param": "CaC, en ligne si vulnérable"
         },
         {
           "id": "inflicts",
@@ -975,10 +939,6 @@
     "3670": {
       "tags": [
         {
-          "id": "big_damage",
-          "param": "CaC, croît à chaque coup reçu"
-        },
-        {
           "id": "inflicts",
           "param": "Pesanteur",
           "source": "spells"
@@ -1064,10 +1024,6 @@
         {
           "id": "invulnerable",
           "param": "à distance : le frapper au CaC"
-        },
-        {
-          "id": "big_damage",
-          "param": "au CaC"
         },
         {
           "id": "inflicts",
@@ -1167,10 +1123,6 @@
           "param": "fuite ratée à son CaC"
         },
         {
-          "id": "big_damage",
-          "param": "à 3 PO, sans ligne de vue"
-        },
-        {
           "id": "removes",
           "param": "PM, Puissance, Fuite",
           "source": "spells"
@@ -1194,10 +1146,6 @@
     },
     "4014": {
       "tags": [
-        {
-          "id": "big_damage",
-          "param": "dommages de poussée"
-        },
         {
           "id": "swaps_on_hit"
         },
@@ -1225,10 +1173,6 @@
     },
     "4015": {
       "tags": [
-        {
-          "id": "big_damage",
-          "param": "CaC, sur Marque Ninja"
-        },
         {
           "id": "summons",
           "param": "un double par personnage"
@@ -1331,10 +1275,6 @@
         {
           "id": "inflicts",
           "param": "Pacifiste en vue de la Cocolune"
-        },
-        {
-          "id": "big_damage",
-          "param": "dommages de poussée"
         },
         {
           "id": "out_of_sight",
@@ -1675,10 +1615,6 @@
           "param": "en Folie 10"
         },
         {
-          "id": "big_damage",
-          "param": "distance, selon ses PM restants"
-        },
-        {
           "id": "inflicts",
           "param": "Pacifiste, Insoignable",
           "source": "spells"
@@ -1696,10 +1632,6 @@
         {
           "id": "invulnerable",
           "param": "après Télépunch : frappe au CaC"
-        },
-        {
-          "id": "big_damage",
-          "param": "CaC, 20 % PV si Draché"
         },
         {
           "id": "removes",
@@ -1851,10 +1783,6 @@
     },
     "4815": {
       "tags": [
-        {
-          "id": "big_damage",
-          "param": "s'attire sur le perso piégé"
-        },
         {
           "id": "glyphs",
           "param": "piège : -15 PM, Pesanteur"

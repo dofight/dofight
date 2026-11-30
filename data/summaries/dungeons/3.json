@@ -12,10 +12,6 @@
      "param": "sous Carapace d'Ailes"
     },
     {
-     "id": "big_damage",
-     "param": "CaC, doublés en critique"
-    },
-    {
      "id": "dispel",
      "param": "Carapace d'Ailes"
     },
@@ -88,10 +84,6 @@
   "824": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "en ligne jusqu'à 12 PO"
-    },
-    {
      "id": "out_of_sight",
      "param": "hors de sa ligne"
     },
@@ -122,10 +114,6 @@
   },
   "4580": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "en ligne jusqu'à 12 PO"
-    },
     {
      "id": "out_of_sight",
      "param": "hors de sa ligne"
@@ -171,10 +159,6 @@
   },
   "7829": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "distance"
-    },
     {
      "id": "dispels_you",
      "source": "spells"

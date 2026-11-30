@@ -40,10 +40,6 @@
   "7784": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, 2 fois par tour"
-    },
-    {
      "id": "steals",
      "param": "PM",
      "source": "spells"
@@ -65,10 +61,6 @@
   },
   "7783": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "distance, 2 fois par tour"
-    },
     {
      "id": "steals",
      "param": "PM",
@@ -92,10 +84,6 @@
   "7782": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, 2 fois par tour"
-    },
-    {
      "id": "steals",
      "param": "PM",
      "source": "spells"
@@ -117,10 +105,6 @@
   },
   "7781": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "distance, 2 fois par tour"
-    },
     {
      "id": "steals",
      "param": "PM",

@@ -14,10 +14,6 @@
   "3752": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "poison par PM si on le frappe"
-    },
-    {
      "id": "removes",
      "param": "PA (Poison Volatile, tour 6)"
     },
@@ -58,10 +54,6 @@
   "3738": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, sans ligne de vue"
-    },
-    {
      "id": "removes",
      "param": "PA, PM"
     },
@@ -90,10 +82,6 @@
   },
   "3736": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "CaC, selon ses PV manquants"
-    },
     {
      "id": "inflicts",
      "param": "Pesanteur",

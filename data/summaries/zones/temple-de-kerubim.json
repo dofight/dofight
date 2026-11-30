@@ -53,10 +53,6 @@
   "4284": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "dommages de poussée"
-    },
-    {
      "id": "inflicts",
      "param": "Pesanteur",
      "source": "spells"

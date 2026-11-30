@@ -38,10 +38,6 @@
   "4161": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, cumule l'Intelligence"
-    },
-    {
      "id": "dispels_you",
      "source": "spells"
     },

@@ -87,10 +87,6 @@
   "2876": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "plus il est blessé"
-    },
-    {
      "id": "removes",
      "param": "PM, Soins",
      "source": "spells"

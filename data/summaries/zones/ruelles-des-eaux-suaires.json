@@ -16,10 +16,6 @@
      "param": "à distance : le frapper au CaC"
     },
     {
-     "id": "big_damage",
-     "param": "au CaC"
-    },
-    {
      "id": "inflicts",
      "param": "Silencieux à 2 PO, début de tour"
     }

@@ -52,10 +52,6 @@
   "214": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "poison selon les PA utilisés"
-    },
-    {
      "id": "poison_ap",
      "param": "Terre",
      "source": "spells"

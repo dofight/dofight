@@ -13,10 +13,6 @@
      "param": "tant que des monstres vivent"
     },
     {
-     "id": "big_damage",
-     "param": "zone, via ses armes"
-    },
-    {
      "id": "erodes",
      "source": "spells"
     },

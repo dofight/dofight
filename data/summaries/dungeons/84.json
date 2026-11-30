@@ -84,10 +84,6 @@
   "3824": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "CaC"
-    },
-    {
      "id": "kill_condition",
      "param": "3 tours un perso à son contact"
     },
@@ -126,10 +122,6 @@
     {
      "id": "one_shot",
      "param": "tes invocations, au CaC"
-    },
-    {
-     "id": "big_damage",
-     "param": "à 3 PO, selon ses PM restants"
     },
     {
      "id": "erodes",

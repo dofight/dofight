@@ -13,10 +13,6 @@
   "232": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "CaC, en vol de vie"
-    },
-    {
      "id": "heals",
      "param": "soi-même sous 80 % PV"
     },

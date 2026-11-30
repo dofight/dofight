@@ -15,10 +15,6 @@
   "4967": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "zone, se téléporte à 3 PO"
-    },
-    {
      "id": "erodes",
      "param": "autour de sa téléportation"
     },
@@ -80,10 +76,6 @@
   },
   "4970": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "en ligne, s'il n'a pas bougé"
-    },
     {
      "id": "steals",
      "param": "Puissance"

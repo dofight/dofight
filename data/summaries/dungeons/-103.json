@@ -9,10 +9,6 @@
   "3297": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "50 % PV sur un Tyrannisé"
-    },
-    {
      "id": "lock",
      "param": "l'empêche de se ruer"
     },
@@ -32,10 +28,6 @@
   },
   "3294": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "50 % PV sur un Météoroïde"
-    },
     {
      "id": "lock",
      "param": "l'empêche d'attirer"

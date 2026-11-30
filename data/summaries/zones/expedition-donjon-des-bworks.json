@@ -20,10 +20,6 @@
   "7847": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "proche, monte avec Durakuir"
-    },
-    {
      "id": "heals",
      "param": "soi et ses alliés",
      "source": "spells"
@@ -47,10 +43,6 @@
   "7850": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "à distance, même caché"
-    },
-    {
      "id": "erodes",
      "source": "spells"
     },
@@ -61,10 +53,6 @@
   },
   "7849": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "zone"
-    },
     {
      "id": "summons",
      "param": "Tofu Maléfique",

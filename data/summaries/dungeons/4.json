@@ -71,10 +71,6 @@
   "121": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "CaC, poussé contre un obstacle"
-    },
-    {
      "id": "no_melee_end"
     },
     {

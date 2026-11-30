@@ -51,10 +51,6 @@
   "6477": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, plus il perd de PV"
-    },
-    {
      "id": "removes",
      "param": "PM",
      "source": "spells"
@@ -131,10 +127,6 @@
   },
   "6473": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "distance, croît chaque tour"
-    },
     {
      "id": "erodes",
      "source": "spells"

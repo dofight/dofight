@@ -10,10 +10,6 @@
   "7899": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "poison Air cumulable"
-    },
-    {
      "id": "erodes",
      "source": "spells"
     },
@@ -84,10 +80,6 @@
   },
   "7901": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "CaC"
-    },
     {
      "id": "removes",
      "param": "Fuite",

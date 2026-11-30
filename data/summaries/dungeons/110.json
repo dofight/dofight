@@ -19,10 +19,6 @@
      "param": "le déplacer après Nimpatience 3"
     },
     {
-     "id": "big_damage",
-     "param": "CaC, retire des Résistances"
-    },
-    {
      "id": "erodes",
      "source": "spells"
     },
@@ -75,10 +71,6 @@
   "5316": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "CaC"
-    },
-    {
      "id": "erodes",
      "source": "spells"
     },
@@ -94,10 +86,6 @@
   },
   "5315": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "en ligne, de 3 à 12 PO"
-    },
     {
      "id": "inflicts",
      "param": "Pacifiste",

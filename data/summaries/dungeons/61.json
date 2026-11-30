@@ -21,10 +21,6 @@
      "param": "le frapper au CaC (ce tour-là)"
     },
     {
-     "id": "big_damage",
-     "param": "CaC, selon ses PV manquants"
-    },
-    {
      "id": "buffs_allies",
      "param": "Tacle",
      "source": "spells"

@@ -45,10 +45,6 @@
     {
      "id": "heals",
      "param": "ses alliés"
-    },
-    {
-     "id": "big_damage",
-     "param": "distance"
     }
    ],
    "detail": "Ses sorts sont à PO modifiable : lui retirer de la PO réduit fortement son efficacité."
@@ -73,10 +69,6 @@
   },
   "8038": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "CaC, touche aussi le plus proche"
-    },
     {
      "id": "reflect",
      "param": "réaction en saison du Repos"

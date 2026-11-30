@@ -112,10 +112,6 @@
   "1077": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "Nervure, Terre à distance"
-    },
-    {
      "id": "buffs_allies",
      "param": "Puissance",
      "source": "spells"

@@ -14,10 +14,6 @@
      "param": "taper les Pichons, en zone"
     },
     {
-     "id": "big_damage",
-     "param": "à 2 PO sur un Dégraissé"
-    },
-    {
      "id": "heals",
      "param": "soi-même",
      "source": "spells"
@@ -40,10 +36,6 @@
   },
   "7877": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "fin de tour dans le glyphe rouge"
-    },
     {
      "id": "erodes",
      "param": "glyphe rouge"

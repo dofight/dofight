@@ -64,10 +64,6 @@
   "7830": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, en ligne"
-    },
-    {
      "id": "moves",
      "param": "attire puis repousse de 12"
     }
@@ -75,10 +71,6 @@
   },
   "7829": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "distance"
-    },
     {
      "id": "dispels_you",
      "source": "spells"

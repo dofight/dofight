@@ -23,10 +23,6 @@
      "param": "toutes les vagues éliminées"
     },
     {
-     "id": "big_damage",
-     "param": "en ligne avec l'Auroraire"
-    },
-    {
      "id": "dispels_you",
      "source": "spells"
     },

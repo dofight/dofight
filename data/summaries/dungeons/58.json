@@ -89,10 +89,6 @@
   "2889": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "CaC, touche aussi ses alliés"
-    },
-    {
      "id": "no_melee_end"
     },
     {
@@ -107,10 +103,6 @@
   },
   "2888": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "CaC, selon ses PV manquants"
-    },
     {
      "id": "moves_self",
      "param": "se téléporte"

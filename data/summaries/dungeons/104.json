@@ -35,10 +35,6 @@
   "4808": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, cible à 100 % PV"
-    },
-    {
      "id": "out_of_sight",
      "param": "si à 100 % PV"
     },

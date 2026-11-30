@@ -91,10 +91,6 @@
   "1182": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "distance, en croix"
-    },
-    {
      "id": "removes",
      "param": "PO",
      "source": "spells"

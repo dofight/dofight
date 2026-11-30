@@ -12,10 +12,6 @@
      "param": "Kackitu puis dégâts Terre/Neutre"
     },
     {
-     "id": "big_damage",
-     "param": "si soigné sous Peste Noire"
-    },
-    {
      "id": "heals",
      "param": "allié tapé Terre ou Neutre"
     },

@@ -88,10 +88,6 @@
      "param": "fuite ratée à son CaC"
     },
     {
-     "id": "big_damage",
-     "param": "à 3 PO, sans ligne de vue"
-    },
-    {
      "id": "removes",
      "param": "PM, Puissance, Fuite",
      "source": "spells"

@@ -23,10 +23,6 @@
      "param": "jusqu'à 6 de Rage"
     },
     {
-     "id": "big_damage",
-     "param": "dommages de poussée"
-    },
-    {
      "id": "erodes",
      "source": "spells"
     },

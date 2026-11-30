@@ -44,10 +44,6 @@
   "7794": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "CaC"
-    },
-    {
      "id": "removes",
      "param": "PA autour de soi",
      "source": "spells"

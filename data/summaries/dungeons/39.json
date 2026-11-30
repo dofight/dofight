@@ -62,10 +62,6 @@
      "param": "sans Tonneau Pirate collé à lui"
     },
     {
-     "id": "big_damage",
-     "param": "zone à distance, et au CaC"
-    },
-    {
      "id": "removes",
      "param": "Critique",
      "source": "spells"

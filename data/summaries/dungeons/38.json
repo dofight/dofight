@@ -13,10 +13,6 @@
      "param": "au CaC"
     },
     {
-     "id": "big_damage",
-     "param": "distance, à 8 PO ou plus"
-    },
-    {
      "id": "no_ap_mp_removal",
      "param": "chaque retrait lui donne 1 PM"
     },

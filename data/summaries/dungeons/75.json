@@ -50,10 +50,6 @@
   "3562": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "CaC"
-    },
-    {
      "id": "steals",
      "param": "Force",
      "source": "spells"
@@ -69,10 +65,6 @@
   },
   "3561": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "distance, selon ses PV"
-    },
     {
      "id": "heals",
      "param": "ses alliés"

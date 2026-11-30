@@ -50,10 +50,6 @@
   "4880": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "zone"
-    },
-    {
      "id": "heals",
      "param": "ses alliés près de sa cible"
     },
@@ -99,10 +95,6 @@
   },
   "4877": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "CaC, 3 fois par tour"
-    },
     {
      "id": "removes",
      "param": "Dommages finaux",

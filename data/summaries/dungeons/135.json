@@ -30,10 +30,6 @@
      "param": "toute l'équipe si 5 Bras"
     },
     {
-     "id": "big_damage",
-     "param": "CaC, Insoignable"
-    },
-    {
      "id": "heals",
      "param": "ceux qui frappent sa cible"
     },
@@ -99,10 +95,6 @@
   },
   "6652": {
    "tags": [
-    {
-     "id": "big_damage",
-     "param": "CaC"
-    },
     {
      "id": "removes",
      "param": "PM",

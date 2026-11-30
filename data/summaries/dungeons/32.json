@@ -15,10 +15,6 @@
   "2995": {
    "tags": [
     {
-     "id": "big_damage",
-     "param": "poussée, croît par monstre tué"
-    },
-    {
      "id": "removes",
      "param": "Puissance",
      "source": "spells"
