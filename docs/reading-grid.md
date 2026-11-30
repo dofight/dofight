@@ -261,6 +261,11 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   - « Partage les dommages » between several monsters is a pool: damage to any of them is shared with the others,
     both ways (the Shihan and the Hanshi).
   - No strength words on damage, heals or boosts (« fort », « faible », « un peu », « gros ») until there is a
-    reference to measure them against, in parameters and details (owner, 2026-11-30: a to-do). Whether the
-    `big_damage` badge stays meanwhile is still the owner's call.
+    reference to measure them against, in parameters and details (owner, 2026-11-30: a to-do). The `big_damage`
+    badge is not used for now (owner, 2026-11-30: « on retire pour le moment »).
+  - When the owner is unsure of a fact, the game data compared with the guide decides, and the guide wins over his
+    memory (owner, 2026-11-30, the Tanukouï San's heal before each threshold).
+  - A mechanic the data does not settle is written as read and marked to be checked again (private to-do,
+    « À revérifier »): the Pichon Kloune's Klounerie, a reflect in an area around it (2 PO), where a reflect usually
+    goes back to the attacker only.
   - A Songes-only mechanic opens with « Uniquement en Songes : » (the zone gives it, the player is told so).
