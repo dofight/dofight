@@ -3,81 +3,104 @@
  "dungeon": "Refuge sylvestre",
  "guide": "https://www.dofuspourlesnoobs.com/refuge-sylvestre.html",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "Chaque coup d'un monstre baisse la résistance de sa cible, et la sienne, dans son élément (3 tours, cumulable). Taper de préférence un monstre hors du partage du Grolours.",
  "roomTags": [
   {
    "id": "removes",
    "param": "Résistance de l'élément frappé"
   }
  ],
+ "status": "draft",
+ "strategy": "Chaque sort d'attaque des monstres met l'état Faiblesse de son élément : -20 % de résistance par cumul (3 au plus), 3 tours. Le Rakoopeur met Faiblesse prysmatique : -10 % dans tous les éléments par cumul, 2 tours.",
  "monsters": {
-  "7197": {
+  "7192": {
    "tags": [
     {
      "id": "removes",
-     "param": "10 % Rés. tous éléments"
+     "param": "Résistance Eau, 3 cumuls"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 1 case"
     },
     {
      "id": "buffs_allies",
-     "param": "bouclier à un allié"
+     "param": "PA"
+    }
+   ],
+   "detail": "Jet de salive met l'état Faiblesse eau. Cri d'alerte donne 3 PA pour 1 tour aux alliés en croix autour de la case visée."
+  },
+  "7193": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Résistance Air, 3 cumuls"
+    },
+    {
+     "id": "moves",
+     "param": "pousse de 1 case"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM"
+    }
+   ],
+   "detail": "Rafale de plumes met l'état Faiblesse air. Atterrissage donne 2 PM pour 1 tour à lui et à ses alliés autour de lui."
+  },
+  "7194": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Résistance Terre, 3 cumuls"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte au CaC d'un allié"
+     "param": "avance de 4 cases"
     }
-   ]
+   ],
+   "detail": "Ses sorts mettent l'état Faiblesse terre. Plaquage le fait avancer de 4 cases en ligne, puis il frappe les ennemis en croix de 1 case."
+  },
+  "7195": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Résistance Neutre, 3 cumuls"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "partage des dommages"
+    }
+   ],
+   "detail": "Impact écrasant met l'état Faiblesse neutre. Empressement : pendant 2 tours, ses alliés en croix autour de la case visée partagent les dommages que subit l'un d'eux."
   },
   "7196": {
    "tags": [
     {
      "id": "removes",
-     "param": "Soins reçus"
+     "param": "Résistance Feu, 3 cumuls"
+    },
+    {
+     "id": "inflicts",
+     "param": "soins reçus x50 %"
     }
-   ]
+   ],
+   "detail": "Ses sorts mettent l'état Faiblesse feu. Croc brûlant divise par 2 les soins que reçoit sa cible pendant 1 tour. Lacération lui donne 10 % de Critique pour 2 tours."
   },
-  "7195": {
+  "7197": {
    "tags": [
     {
-     "id": "state",
-     "param": "partage les dégâts d'alliés"
-    }
-   ]
-  },
-  "7194": {
-   "tags": [
+     "id": "removes",
+     "param": "toutes les résistances, 3 cumuls"
+    },
     {
      "id": "moves_self",
-     "param": "s'attire sur sa cible"
-    }
-   ]
-  },
-  "7193": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "PM"
+     "param": "se téléporte en ligne"
     },
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "7192": {
-   "tags": [
-    {
      "id": "buffs_allies",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "param": "bouclier"
     }
-   ]
+   ],
+   "detail": "Ses sorts mettent l'état Faiblesse prysmatique : -10 % de résistance dans tous les éléments par cumul, jusqu'à 3 cumuls, pendant 2 tours. Camaraderie le téléporte en ligne et donne un bouclier à l'allié visé."
   }
  }
 }

@@ -4,87 +4,208 @@
  "guide": "https://www.dofuspourlesnoobs.com/clos-des-blops.html",
  "guideUpdated": "12/11/2024",
  "status": "draft",
- "strategy": "Ne pas finir son tour dans les glyphes blancs du Blop. Le Blopignon tape fort à distance.",
+ "strategy": "Le Gloutoblop tue au contact personnage ou monstre, sauf Blops Royaux et autres Gloutoblops. Les Blops posent des glyphes retirant des PM. Ils invoquent des Biblops, qui soignent et donnent de l'Agilité à leurs alliés.",
  "monsters": {
-  "1187": {
+  "1184": {
    "tags": [
     {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
      "id": "summons",
-     "param": "un blop du donjon, au hasard"
+     "param": "Blops au hasard, Gloutoblop"
     },
     {
      "id": "buffs_allies",
-     "param": "Résistance Terre"
+     "param": "100 % Résistance Air"
     }
-   ]
-  },
-  "1186": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "un blop du donjon, au hasard"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Résistance Eau"
-    }
-   ]
+   ],
+   "detail": "Tous les 3 tours, il peut invoquer un monstre au hasard : Blop, Biblop, Blopignon, Tronkoblop ou Gloutoblop. Blotection donne 100 % Résistance Air à un allié (3 tours), cumulable et désenvoûtable."
   },
   "1185": {
    "tags": [
     {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
      "id": "summons",
-     "param": "un blop du donjon, au hasard"
+     "param": "Blops au hasard, Gloutoblop"
     },
     {
      "id": "buffs_allies",
-     "param": "Résistance Feu"
+     "param": "100 % Résistance Feu"
     }
-   ]
+   ],
+   "detail": "Tous les 3 tours, il peut invoquer un monstre au hasard : Blop, Biblop, Blopignon, Tronkoblop ou Gloutoblop. Blotection donne 100 % Résistance Feu à un allié (3 tours), cumulable et désenvoûtable."
   },
-  "1184": {
+  "1186": {
    "tags": [
     {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
      "id": "summons",
-     "param": "un blop du donjon, au hasard"
+     "param": "Blops au hasard, Gloutoblop"
     },
     {
      "id": "buffs_allies",
-     "param": "Résistance Air"
+     "param": "100 % Résistance Eau"
     }
-   ]
+   ],
+   "detail": "Tous les 3 tours, il peut invoquer un monstre au hasard : Blop, Biblop, Blopignon, Tronkoblop ou Gloutoblop. Blotection donne 100 % Résistance Eau à un allié (3 tours), cumulable et désenvoûtable."
   },
-  "1183": {
+  "1187": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Blops au hasard, Gloutoblop"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "100 % Résistance Terre"
+    }
+   ],
+   "detail": "Tous les 3 tours, il peut invoquer un monstre au hasard : Blop, Biblop, Blopignon, Tronkoblop ou Gloutoblop. Blotection donne 100 % Résistance Terre à un allié (3 tours), cumulable et désenvoûtable."
+  },
+  "273": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "dommages Air et -1 PM"
+    },
+    {
+     "id": "summons",
+     "param": "Biblop Coco, Blop Coco"
+    },
+    {
+     "id": "invisible",
+     "param": "2 tours"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Blyphe retire 1 PM (1 tour) et pose un glyphe (2 tours, cumulable) : un ennemi qui finit son tour dessus subit des dommages Air et perd 1 PM. Cache Biblop le rend invisible (2 tours)."
+  },
+  "274": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "dommages Eau et -1 PM"
+    },
+    {
+     "id": "summons",
+     "param": "Biblop Indigo, Blop Indigo"
+    },
+    {
+     "id": "invisible",
+     "param": "2 tours"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Blyphe retire 1 PM (1 tour) et pose un glyphe (2 tours, cumulable) : un ennemi qui finit son tour dessus subit des dommages Eau et perd 1 PM. Cache Biblop le rend invisible (2 tours)."
+  },
+  "275": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "dommages Feu et -1 PM"
+    },
+    {
+     "id": "summons",
+     "param": "Biblop Griotte, Blop Griotte"
+    },
+    {
+     "id": "invisible",
+     "param": "2 tours"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Blyphe retire 1 PM (1 tour) et pose un glyphe (2 tours, cumulable) : un ennemi qui finit son tour dessus subit des dommages Feu et perd 1 PM. Cache Biblop le rend invisible (2 tours)."
+  },
+  "276": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "dommages Terre et -1 PM"
+    },
+    {
+     "id": "summons",
+     "param": "Biblop Reinette, Blop Reinette"
+    },
+    {
+     "id": "invisible",
+     "param": "2 tours"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Blyphe retire 1 PM (1 tour) et pose un glyphe (2 tours, cumulable) : un ennemi qui finit son tour dessus subit des dommages Terre et perd 1 PM. Cache Biblop le rend invisible (2 tours)."
+  },
+  "278": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
+     "param": "ses alliés"
     },
     {
      "id": "buffs_allies",
-     "param": "PM, Esquive PM",
-     "source": "spells"
+     "param": "Agilité, cumulable"
+    }
+   ],
+   "detail": "Biblopiment soigne un allié au contact et lui donne 10 Agilité (5 tours), cumulable une fois par tour."
+  },
+  "277": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Agilité, cumulable"
+    }
+   ],
+   "detail": "Biblopiment soigne un allié au contact et lui donne 10 Agilité (5 tours), cumulable une fois par tour."
+  },
+  "279": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Agilité, cumulable"
+    }
+   ],
+   "detail": "Biblopiment soigne un allié au contact et lui donne 10 Agilité (5 tours), cumulable une fois par tour."
+  },
+  "280": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Agilité, cumulable"
+    }
+   ],
+   "detail": "Biblopiment soigne un allié au contact et lui donne 10 Agilité (5 tours), cumulable une fois par tour."
+  },
+  "1181": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "au CaC, Gloutage"
+    },
+    {
+     "id": "steals",
+     "param": "PM et Vitalité, cumulable"
+    }
+   ],
+   "detail": "Gloutage tue au contact personnage ou monstre, sauf les Blops Royaux et les autres Gloutoblops. Chaque cible tuée lui donne 2 PM et 200 Vitalité (4 tours), cumulables. Ne pas finir son tour à portée de ses PM : au contact, Gloutage tue.",
+   "deductions": [
+    {
+     "text": "Ne pas finir son tour à portée de ses PM : au contact, Gloutage tue.",
+     "status": "validé"
     }
    ]
   },
@@ -92,114 +213,37 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "poison_mp",
-     "param": "Terre",
-     "source": "spells"
-    }
-   ]
-  },
-  "1181": {
-   "tags": [
-    {
-     "id": "one_shot",
-     "param": "au CaC, alliés compris"
-    },
-    {
-     "id": "steals",
-     "param": "PM, Vitalité",
-     "source": "spells"
+     "param": "PO et PM"
     }
    ],
-   "detail": "Ne peut pas tuer les Blops Royaux ni les autres Gloutoblops. Chaque entité mangée lui donne des PM et de la vitalité."
-  },
-  "276": {
-   "tags": [
+   "detail": "Bloprojection : chaque ennemi à 2 cases ou moins de lui subit des dommages Terre pour chaque PM utilisé à son tour suivant. Après Bloprojection, se déplacer le moins possible. Blopiction retire 4 PO (3 tours). Bloblo vole 1 PM au contact.",
+   "deductions": [
     {
-     "id": "glyphs",
-     "param": "retire 1 PM, tape en fin de tour"
-    },
-    {
-     "id": "summons",
-     "param": "Biblop Reinette",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "rend ses invocations invisibles"
-    },
-    {
-     "id": "flees"
+     "text": "Après Bloprojection, se déplacer le moins possible.",
+     "status": "validé"
     }
    ]
   },
-  "275": {
+  "1183": {
    "tags": [
     {
-     "id": "glyphs",
-     "param": "retire 1 PM, tape en fin de tour"
-    },
-    {
-     "id": "summons",
-     "param": "Biblop Griotte",
-     "source": "spells"
+     "id": "heals",
+     "param": "soi et ses alliés autour de soi"
     },
     {
      "id": "buffs_allies",
-     "param": "rend ses invocations invisibles"
-    },
-    {
-     "id": "flees"
+     "param": "PM et Esquive PM, cumulable"
     }
-   ]
-  },
-  "274": {
-   "tags": [
-    {
-     "id": "glyphs",
-     "param": "retire 1 PM, tape en fin de tour"
-    },
-    {
-     "id": "summons",
-     "param": "Biblop Indigo",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "rend ses invocations invisibles"
-    },
-    {
-     "id": "flees"
-    }
-   ]
-  },
-  "273": {
-   "tags": [
-    {
-     "id": "glyphs",
-     "param": "retire 1 PM, tape en fin de tour"
-    },
-    {
-     "id": "summons",
-     "param": "Biblop Coco",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "rend ses invocations invisibles"
-    },
-    {
-     "id": "flees"
-    }
-   ]
+   ],
+   "detail": "Blopzone donne 1 PM (1 tour, cumulable, désenvoûtable) à lui et à ses alliés à 3 cases ou moins. Blopium dévoile les invisibles à 3 cases ou moins de lui."
   }
+ },
+ "bossSummons": {
+  "1184": [
+   277,
+   278,
+   279,
+   280
+  ]
  }
 }

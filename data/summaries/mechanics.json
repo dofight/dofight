@@ -499,5 +499,37 @@
    "L'état Apocalypse reste même si Grozilla meurt."
   ],
   "status": "draft"
+ },
+ "gen-25-1027": {
+  "title": "Coraillement Magistral",
+  "gist": "Un bonus de PA lui permet de lancer Frappe de Corail Magistrale, qui tue un personnage à son contact.",
+  "points": [
+   "Coraillement Magistral, tous les 5 tours : 12 PA et 400 Puissance pendant 4 tours, désenvoûtables.",
+   "Le tour du bonus, il garde ses PM pour s'approcher avant de frapper.",
+   "À la fin de ce tour, il perd 3 PM : il ne se déplace plus à ses tours suivants, tant que dure le bonus.",
+   "Frappe de Corail Magistrale coûte 16 PA, plus que ses 8 PA : il ne peut la lancer qu'avec ce bonus.",
+   "Elle tue un personnage à son contact, sans ligne de vue.",
+   "Le désenvoûter ou lui retirer des PA l'empêche de la lancer : sous 16 PA, pas de Frappe.",
+   "Ensuite, immobile, il ne tue qu'un personnage à son contact : ne pas rester à son contact.",
+   "Les Crustorails lui donnent des Résistances, les Palmifleurs le soignent."
+  ],
+  "status": "draft"
+ },
+ "gen-18-669": {
+  "title": "PA et peaux du Craqueleur Légendaire",
+  "gist": "Il gagne des PA jusqu'à Pierre Étourdissante et réduit les dommages que ses alliés et lui subissent.",
+  "points": [
+   "Il commence à 8 PA. Coeur de Craqueleur : pendant 5 tours, il gagne 1 PA au début de son tour, chacun pour 5 tours, désenvoûtable.",
+   "À 12 PA, il peut lancer Pierre Étourdissante : dommages Feu sur toute la carte, et ses ennemis perdent tous leurs PA pour un tour.",
+   "Le désenvoûter ou lui retirer des PA retarde Pierre Étourdissante : elle coûte 12 PA et il en gagne 1 par tour.",
+   "Peau de Granite (5 tours) : chaque dommage Terre ou Neutre subi par lui ou un allié à 2 cases leur donne un cumul de -8 dommages reçus (environ 36).",
+   "Seuls les dommages Terre ou Neutre font monter Peau de Granite : les dommages Feu, Eau ou Air ne la cumulent pas.",
+   "Peau de Silex : 50 % de résistance à tous les éléments pour un tour, à lui et ses alliés à 2 cases, désenvoûtable.",
+   "Peau de Topaze, sur un allié : quand cet allié subit des dommages, ses dommages reçus baissent de 1000 (environ 4500) pendant 3 tours, désenvoûtable.",
+   "Désenvoûter l'allié sous Peau de Topaze : sinon chaque coup qu'il subit perd environ 4500 dommages pendant 3 tours.",
+   "Il invoque au hasard un Craqueboule, un Craqueleur ou un Craqueleur des Plaines.",
+   "La Frappe Sismique des Craqueleurs des Plaines et de Kirboule l'Érodé le soigne aussi au début de son tour."
+  ],
+  "status": "draft"
  }
 }

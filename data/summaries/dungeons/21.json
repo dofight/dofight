@@ -4,33 +4,35 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-forgerons.html",
  "guideUpdated": "12/11/2024",
  "status": "draft",
- "strategy": "Les monstres tapent surtout au CaC : rester à distance.",
+ "strategy": "Le Forgeron Sombre repousse de 5 cases. Le Mineur Sombre retire 2 PA à tous les personnages autour de lui. Le Boulanger Sombre et le Bandit du clan des Roublards retirent 1 PM à distance.",
  "monsters": {
   "252": {
    "tags": [
     {
      "id": "team_damage",
-     "param": "plus il perd de PV, plus il tape"
+     "param": "Tchaiste, selon ses PV perdus"
     },
     {
-     "id": "steals",
-     "param": "PA au CaC"
+     "id": "one_shot",
+     "param": "Tchaiste, une fois très entamé"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages, chaque tour"
+     "param": "30 Dommages (1 tour)"
+    },
+    {
+     "id": "steals",
+     "param": "4 PA"
     },
     {
      "id": "flees"
     }
    ],
-   "detail": "Ne le taper qu'au moment de le tuer en un tour, juste après son tour : moins il a de PV, plus il tape toute l'équipe. Tchaiste ne touche qu'à 4 PO ou plus : finir à 3 PO ou moins, le bloquer entre 2 invocations."
-  },
-  "119": {
-   "tags": [
+   "detail": "Une fois par tour, Tchaiste inflige des dommages Terre égaux à la moitié des PV perdus par le Coffre à toute l'équipe, sauf à moins de 4 cases de lui, et donne 30 Dommages pour 1 tour à ses alliés. Avidité vole 4 PA et des PV.",
+   "deductions": [
     {
-     "id": "moves",
-     "param": "repousse de 5 cases"
+     "text": "Tchaiste, une fois très entamé",
+     "status": "à vérifier"
     }
    ]
   },
@@ -38,8 +40,32 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PA autour de soi",
-     "source": "spells"
+     "param": "2 PA autour de soi"
+    }
+   ],
+   "detail": "Gaucherie de Masse retire 2 PA pendant 3 tours à tous les personnages dans un grand cercle autour de lui. Rage lui donne des Dommages pendant 3 tours, désenvoûtables. Coup de Pioche peut toucher ses alliés."
+  },
+  "119": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 5 cases"
+    }
+   ],
+   "detail": "Embrochement repousse de 5 cases et peut viser ses alliés. Protection Magique réduit les dommages qu'il subit et lui donne de l'Esquive PM pendant 2 tours ; les deux sont désenvoûtables."
+  },
+  "153": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM à distance"
+    }
+   ],
+   "detail": "Lancer de Pain retire 1 PM à distance et peut viser ses alliés. Éventration frappe fort au corps à corps (71 à 90) : rester hors du corps à corps évite ses plus gros dommages.",
+   "deductions": [
+    {
+     "text": "rester hors du corps à corps évite ses plus gros dommages",
+     "status": "validé"
     }
    ]
   },
@@ -47,19 +73,10 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "param": "PM à distance"
     }
-   ]
-  },
-  "153": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "Lancer de Hachette retire 1 PM en ligne, à distance."
   }
  }
 }

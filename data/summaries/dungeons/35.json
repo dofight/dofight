@@ -4,64 +4,32 @@
  "guide": "https://www.dofuspourlesnoobs.com/laboratoire-de-brumen-tinctorias.html",
  "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "",
+ "strategy": "Frapper le Kolérat blesse, empoisonne et raccourcit les effets des personnages à son contact. Le Crowneille donne des PM et de la Portée à ses alliés proches ; ces bonus sont désenvoûtables.",
  "monsters": {
   "3100": {
    "tags": [
     {
-     "id": "heals",
-     "param": "monstres au CaC du perso soigné"
+     "id": "removes",
+     "param": "PA ou PM à tous si soigné"
     },
     {
      "id": "removes",
-     "param": "PM, Résistance",
-     "source": "spells"
+     "param": "résistances en zone"
+    },
+    {
+     "id": "removes",
+     "param": "PM au CaC"
     }
    ],
-   "detail": "Vole de la vie."
-  },
-  "3096": {
-   "tags": [
+   "detail": "Chaque soin reçu par Nelween retire 1 PA (1 tour) à tous les personnages, ou 1 PM selon le tirage du début du combat. Son Soin Diffus vole de la vie, donc la soigne. La désenvoûter minimise les effets aléatoires des personnages 1 tour.",
+   "deductions": [
     {
-     "id": "buffs_allies",
-     "param": "PM, PO",
-     "source": "spells"
+     "text": "Son Soin Diffus vole de la vie, donc la soigne.",
+     "status": "validé"
     },
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "301": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "300": {
-   "tags": [
-    {
-     "id": "inflicts",
-     "param": "Affaibli",
-     "source": "spells"
-    }
-   ]
-  },
-  "299": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
+     "text": "ou 1 PM selon le tirage du début du combat.",
+     "status": "à vérifier"
     }
    ]
   },
@@ -69,7 +37,58 @@
    "tags": [
     {
      "id": "removes",
-     "param": "les 4 caractéristiques"
+     "param": "caractéristiques en zone"
+    }
+   ]
+  },
+  "299": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA au CaC"
+    },
+    {
+     "id": "dispels_you",
+     "param": "un personnage ou un monstre"
+    }
+   ]
+  },
+  "300": {
+   "tags": [
+    {
+     "id": "dispels_you",
+     "param": "à son contact si frappé"
+    },
+    {
+     "id": "inflicts",
+     "param": "Affaibli au CaC"
+    }
+   ],
+   "detail": "Chaque coup reçu blesse et empoisonne les personnages à son contact (poison de 3 tours, cumulable). Le coup réduit aussi de 4 tours la durée de leurs effets. Rester loin de lui quand on le frappe évite tout cela.",
+   "deductions": [
+    {
+     "text": "Rester loin de lui quand on le frappe évite tout cela.",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "301": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    }
+   ]
+  },
+  "3096": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "PM et Portée, désenvoûtable"
+    },
+    {
+     "id": "moves_self",
+     "param": "recule de 2 cases"
     }
    ]
   }

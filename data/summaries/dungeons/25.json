@@ -4,108 +4,50 @@
  "guide": "https://www.dofuspourlesnoobs.com/grotte-hesque.html",
  "guideUpdated": "12/11/2024",
  "status": "draft",
- "strategy": "Les Palmifleurs retirent 100 % de résistances : désenvoûter la cible.",
+ "strategy": "Les Palmifleurs retirent 100 % de Résistance 2 tours, les Crustorails donnent Résistances et Dommages. Sous Coraillement Magistral, le Corailleur Magistral tue au contact : le désenvoûter ou ne pas rester à son contact.",
  "monsters": {
   "1027": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "au CaC, sous Coraillement"
-    },
-    {
-     "id": "removes",
-     "param": "Agilité",
-     "source": "spells"
+     "param": "au CaC une fois boosté en PA"
     }
    ],
-   "detail": "Inoffensif à distance. Coraillement Magistral : +12 PA mais 0 PM pendant 4 tours (relance 5 tours). Beaucoup de PV, peu de résistances."
+   "detail": "Coraillement Magistral lui donne 12 PA et 400 Puissance pendant 4 tours, désenvoûtables, puis lui retire ses PM. Avec ces PA, il peut lancer Frappe de Corail Magistrale, qui tue un personnage à son contact.",
+   "mechanics": [
+    "gen-25-1027"
+   ],
+   "deductions": [
+    {
+     "text": "Le tour du bonus, il garde ses PM pour s'approcher avant de frapper.",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Le désenvoûter ou lui retirer des PA l'empêche de la lancer : sous 16 PA, pas de Frappe.",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Ensuite, immobile, il ne tue qu'un personnage à son contact : ne pas rester à son contact.",
+     "status": "validé"
+    },
+    {
+     "text": "le désenvoûter ou ne pas rester à son contact",
+     "status": "à vérifier"
+    }
+   ]
   },
   "1022": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM, Résistance Eau",
-     "source": "spells"
-    }
-   ]
-  },
-  "1067": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "100 % Résistances, 2 tours"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "id": "team_damage",
+     "param": "Frappe de Corail"
     }
    ],
-   "detail": "Désenvoûter : Décapsulation."
-  },
-  "1066": {
-   "tags": [
+   "detail": "Frappe de Corail vole de la vie et retire 1 PM à tous ses ennemis à 6 cases autour de lui, tous les 6 tours. Lancer de Corail retire aussi 1 PM, à distance. Coraillement retire au contact 10 % de Résistance Eau (3 tours), cumulable.",
+   "deductions": [
     {
-     "id": "removes",
-     "param": "100 % Résistances, 2 tours"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    }
-   ],
-   "detail": "Désenvoûter : Décapsulation."
-  },
-  "1065": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "100 % Résistances, 2 tours"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    }
-   ],
-   "detail": "Désenvoûter : Décapsulation."
-  },
-  "1064": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "100 % Résistances, 2 tours"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    }
-   ],
-   "detail": "Désenvoûter : Décapsulation."
-  },
-  "1063": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Dommages, Résistance Air"
-    }
-   ]
-  },
-  "1062": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Dommages, Résistance Feu"
-    }
-   ]
-  },
-  "1061": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Dommages, Résistance Terre"
+     "text": "Frappe de Corail",
+     "status": "validé"
     }
    ]
   },
@@ -113,7 +55,95 @@
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "Dommages, Résistance Eau"
+     "param": "Résistance Eau et Dommages"
+    }
+   ],
+   "detail": "Protection de Corail donne 20 % de Résistance Eau à lui et ses alliés à 5 cases, pendant 3 tours. Chaque Pince de Corail donne des Dommages à ses alliés pendant 5 tours. Ces bonus se cumulent et sont désenvoûtables."
+  },
+  "1061": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Résistance Terre et Dommages"
+    }
+   ],
+   "detail": "Protection de Corail donne 20 % de Résistance Terre à lui et ses alliés à 5 cases, pendant 3 tours. Chaque Pince de Corail donne des Dommages à ses alliés pendant 5 tours. Ces bonus se cumulent et sont désenvoûtables."
+  },
+  "1062": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Résistance Feu et Dommages"
+    }
+   ],
+   "detail": "Protection de Corail donne 20 % de Résistance Feu à lui et ses alliés à 5 cases, pendant 3 tours. Chaque Pince de Corail donne des Dommages à ses alliés pendant 5 tours. Ces bonus se cumulent et sont désenvoûtables."
+  },
+  "1063": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Résistance Air et Dommages"
+    }
+   ],
+   "detail": "Protection de Corail donne 20 % de Résistance Air à lui et ses alliés à 5 cases, pendant 3 tours. Chaque Pince de Corail donne des Dommages à ses alliés pendant 5 tours. Ces bonus se cumulent et sont désenvoûtables."
+  },
+  "1064": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "100 % Résistance, 2 tours"
+    }
+   ],
+   "detail": "Décapsulation retire 100 % de Résistance dans tous les éléments à un personnage, à distance, pendant 2 tours ; plusieurs Palmifleurs la cumulent. Fleur des îles vole de la vie en Eau et soigne ses alliés, autour de la case visée.",
+   "deductions": [
+    {
+     "text": "plusieurs Palmifleurs la cumulent",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "1065": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "100 % Résistance, 2 tours"
+    }
+   ],
+   "detail": "Décapsulation retire 100 % de Résistance dans tous les éléments à un personnage, à distance, pendant 2 tours ; plusieurs Palmifleurs la cumulent. Fleur des îles vole de la vie en Terre et soigne ses alliés, autour de la case visée.",
+   "deductions": [
+    {
+     "text": "plusieurs Palmifleurs la cumulent",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "1066": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "100 % Résistance, 2 tours"
+    }
+   ],
+   "detail": "Décapsulation retire 100 % de Résistance dans tous les éléments à un personnage, à distance, pendant 2 tours ; plusieurs Palmifleurs la cumulent. Fleur des îles vole de la vie en Feu et soigne ses alliés, autour de la case visée.",
+   "deductions": [
+    {
+     "text": "plusieurs Palmifleurs la cumulent",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "1067": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "100 % Résistance, 2 tours"
+    }
+   ],
+   "detail": "Décapsulation retire 100 % de Résistance dans tous les éléments à un personnage, à distance, pendant 2 tours ; plusieurs Palmifleurs la cumulent. Fleur des îles vole de la vie en Air et soigne ses alliés, autour de la case visée.",
+   "deductions": [
+    {
+     "text": "plusieurs Palmifleurs la cumulent",
+     "status": "à vérifier"
     }
    ]
   }

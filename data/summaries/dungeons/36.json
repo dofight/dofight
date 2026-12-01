@@ -3,101 +3,26 @@
  "dungeon": "Donjon de Nowel",
  "guide": "https://www.dofuspourlesnoobs.com/donjon-de-nowel.html",
  "guideUpdated": "28/11/2022",
- "status": "draft",
- "strategy": "",
  "roomTags": [],
+ "status": "draft",
+ "strategy": "Le Kitsou nakwatus, le Black tiwabbitus et le Kwakus commencent en état Gelé, passent en état Dégel sous 50 % PV : leurs sorts changent. Gelé, le Kwakus pousse ; Dégel, le Black tiwabbitus téléporte ou échange de place.",
  "monsters": {
   "1179": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Critique, Fuite",
-     "source": "spells"
-    },
-    {
      "id": "summons",
-     "param": "un Kipik par tour, 5 au plus"
+     "param": "Kipik"
     },
-    {
-     "id": "state",
-     "param": "0 PM, ne bouge pas"
-    }
-   ]
-  },
-  "901": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Intelligence",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    },
-    {
-     "id": "phase",
-     "param": "à 50 % PV, sorts plus forts"
-    }
-   ],
-   "detail": "Gelé au début : sous 50 % PV il passe en Dégel et change de sorts (gros coup Feu, boost puissance de tous)."
-  },
-  "899": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PM, PO",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place"
-    },
-    {
-     "id": "phase",
-     "param": "à 50 % PV, sorts plus forts"
-    }
-   ]
-  },
-  "896": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM et Puissance, tous"
-    },
-    {
-     "id": "phase",
-     "param": "à 50 % PV, sorts plus forts"
-    }
-   ],
-   "detail": "Gelé, il donne 2 PM à tous ses alliés, Sapik compris, tous les 3 tours. Sous 50 % PV (Dégel), il tape à 11 PO sans ligne de vue."
-  },
-  "868": {
-   "tags": [
     {
      "id": "removes",
-     "param": "PO autour de soi",
-     "source": "spells"
-    },
+     "param": "Fuite autour de soi, cumulable"
+    }
+   ],
+   "detail": "Le Sapik n'a aucun PM : il ne se déplace pas. Il invoque un Kipik par tour. Câlin Kipik frappe autour de lui et retire de la Fuite, cumulable. Le Kitsou nakwatus en état Dégel peut le soigner.",
+   "deductions": [
     {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "text": "Le Sapik n'a aucun PM : il ne se déplace pas.",
+     "status": "validé"
     }
    ]
   },
@@ -105,10 +30,74 @@
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "Critique",
-     "source": "spells"
+     "param": "Critique, cumulable 5 fois"
     }
-   ]
+   ],
+   "detail": "Savapiké donne du Critique au Kipik et à ses alliés autour de lui (3 cases), cumulable 5 fois. Ce bonus est désenvoûtable."
+  },
+  "868": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Tombée de Neige le téléporte sur la case visée et frappe en croix autour de lui. Débarbouillage frappe autour de lui (2 cases) et retire de la Portée."
+  },
+  "896": {
+   "tags": [
+    {
+     "id": "phase",
+     "param": "état Dégel sous 50 % PV"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM et Puissance, état Gelé"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés, état Dégel"
+    }
+   ],
+   "detail": "En état Gelé, il donne 2 PM à tous ses alliés, puis 100 Puissance au tour suivant ; les deux sont désenvoûtables. En état Dégel, Kitsouqueue frappe en ligne et soigne ses alliés touchés de 10 % de leurs PV max."
+  },
+  "899": {
+   "tags": [
+    {
+     "id": "phase",
+     "param": "état Dégel sous 50 % PV"
+    },
+    {
+     "id": "moves",
+     "param": "téléporte ou échange, état Dégel"
+    },
+    {
+     "id": "steals",
+     "param": "PM en état Gelé, Portée en Dégel"
+    }
+   ],
+   "detail": "En état Gelé, il vole 1 PM à distance et érode au corps à corps. En état Dégel, Twansposition téléporte ou échange de place avec sa cible. Enewgie tewestwe vole de la Portée."
+  },
+  "901": {
+   "tags": [
+    {
+     "id": "phase",
+     "param": "état Dégel sous 50 % PV"
+    },
+    {
+     "id": "moves",
+     "param": "pousse, état Gelé"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Puissance cumulable, état Dégel"
+    },
+    {
+     "id": "steals",
+     "param": "Intelligence, état Gelé"
+    }
+   ],
+   "detail": "En état Gelé, Kwakoukus pousse de 3 cases, en ligne, et Wakpotus vole 50 Intelligence, cumulable 2 fois. En état Dégel, Kwakiboost donne de la Puissance désenvoûtable à tous ses alliés, 2 tours par lancer, cumulable sans limite."
   }
  }
 }
