@@ -327,3 +327,9 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
     the data gives (« sous 50 % de ses PV ») or nothing (the Coffre des Forgerons' Tchaiste, already settled: it hits
     very hard, not a one-shot).
   - A zone is given with its size: « en croix de 1 case autour de lui », not « en croix » (the Buffalourd's Plaquage).
+- 2026-12-01 (owner, after the third batch): when the sources disagree, the spell's own description wins, then the
+  guide, then our reading of the data (« description du sort > DPLN > data »). The data's values are right; what goes
+  wrong is how a line is read (who is hit, which side, under what condition). One exception: on who gets what, a line
+  whose target is unambiguous (a monster named, the monster itself) wins over a description nothing else supports, as
+  Klime's glyph showed. A description of a few words, or one that only names a monster, says nothing. These
+  disagreements are settled without the owner; only what no source settles goes to the owner.
