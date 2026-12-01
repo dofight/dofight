@@ -104,12 +104,13 @@ def validate(summary: dict, vocab: dict, snapshot: dict, mechanics: dict | None 
                 errors.append(f"{where}: monster {mid}: tag state « {tag['param']} » is on the states line already: drop it")
     # a deduction is shown with a « ? » on the sentence that writes it (owner, 2026-11-30): its text must be in the card
     for mid, entry in (summary.get("monsters") or {}).items():
+        sheets = [(mechanics or {}).get(k) or {} for k in entry.get("mechanics") or []]
         written = " ".join([entry.get("detail") or ""] + [t.get("param") or "" for t in entry.get("tags") or []]
-                           + [summary.get("strategy") or ""])
+                           + [summary.get("strategy") or ""] + [p for sh in sheets for p in sh.get("points") or []])
         for d in entry.get("deductions") or []:
             if d.get("status") not in ("validé", "à vérifier"):
                 errors.append(f"{where}: monster {mid}: deduction status must be « validé » or « à vérifier »")
-            if (d.get("text") or "").strip().rstrip(".") not in written:
+            if (d.get("text") or "").strip().rstrip(".").lower() not in written.lower():
                 errors.append(f"{where}: monster {mid}: deduction « {d.get('text')} » is not written in the card")
     for mid, entry in (summary.get("monsters") or {}).items():
         if len(entry.get("detail") or "") > limits["detailMaxChars"]:

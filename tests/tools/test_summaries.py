@@ -264,3 +264,9 @@ def test_a_deduction_must_be_written_in_its_card():
                                      "deductions": [{"text": "Le taper au CaC", "status": "sûr"}]}, "101": {"tags": []}})
     errors = validate(lost, VOCAB, SNAPSHOT)
     assert any("not written in the card" in e for e in errors) and any("status" in e for e in errors)
+
+
+def test_a_deduction_may_be_written_in_the_monsters_mechanic_sheet():
+    entry = {"tags": [], "mechanics": ["m"], "deductions": [{"text": "Ses poussées font plus mal", "status": "à vérifier"}]}
+    sheet = {"m": {"title": "T", "gist": "G", "points": ["Chaque mort : ses poussées font plus mal."], "status": "draft"}}
+    assert validate(summary(monsters={"147": entry, "101": {"tags": []}}), VOCAB, SNAPSHOT, sheet) == []
