@@ -4,38 +4,42 @@
  "guide": "https://www.dofuspourlesnoobs.com/grozilla-et-grasmera.html",
  "guideUpdated": "21/07/2023",
  "status": "draft",
- "strategy": "Les Krokilles Juvéniles se soutiennent : l'Insipide donne à chaque famille un bonus sur toute la carte (Puissance, Tacle, Soins, Retrait PA, Fuite). L'Humide vole et retire des PA.",
+ "strategy": "La Krokille Juvénile Sèche repousse de 4 cases. L'Insipide booste toutes les Krokilles, sur toute la carte. L'Humide vole des PA ; son glyphe retire 3 PA à l'ennemi qui commence son tour dessus.",
  "monsters": {
   "3295": {
    "tags": [
     {
-     "id": "buffs_allies",
-     "param": "Apocalypse à Grasmera si loin"
+     "id": "one_shot",
+     "param": "Grasmera Somnambule à 4+ cases"
     },
     {
      "id": "inflicts",
-     "param": "Tour annulé si Météoroïde"
+     "param": "Tyrannisé (tout le combat)"
     },
     {
      "id": "inflicts",
-     "param": "Tyrannisé (au CaC)"
+     "param": "Tour annulé si état Météoroïde"
     },
     {
      "id": "moves",
-     "param": "attire de 4 cases en ligne"
+     "param": "attire de 4 cases"
     },
     {
      "id": "buffs_allies",
      "param": "invocations : Vitalité, Dommages"
     }
    ],
-   "detail": "Sur une cible dans l'état Météoroïde, donné par Grasmera, Tyrannisation ajoute des dommages égaux à 50 % des PV de la cible, et Gravité lui fait passer son tour. Dès le tour 5, Atomes Crochus peut donner l'état Apocalypse à Grasmera.",
+   "detail": "Sur un personnage en état Météoroïde (donné par Grasmera Somnambule), Tyrannisation ajoute des dommages de 50 % de ses PV. Au tour 5, puis tous les 5 tours, Atomes Crochus peut donner l'état Apocalypse à Grasmera Somnambule.",
    "mechanics": [
     "gen--102-3295"
    ],
    "deductions": [
     {
-     "text": "Garder Grasmera à moins de 4 cases de Grozilla quand Réaction en Chaîne se déclenche : sinon elle prend l'état Apocalypse et peut tuer toute l'équipe.",
+     "text": "Grasmera Somnambule à 4+ cases",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Garder Grasmera Somnambule à moins de 4 cases de Grozilla Somnambule au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe.",
      "status": "à vérifier"
     }
    ]
@@ -44,32 +48,32 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "toute l'équipe si Apocalypse"
+     "param": "toute l'équipe, état Apocalypse"
     },
     {
      "id": "inflicts",
-     "param": "Tour annulé si Tyrannisé"
+     "param": "Météoroïde (tout le combat)"
     },
     {
      "id": "inflicts",
-     "param": "Météoroïde"
+     "param": "Tour annulé si état Tyrannisé"
     },
     {
      "id": "summons",
-     "param": "Krokilles Juvéniles"
+     "param": "Krokilles au hasard"
     },
     {
      "id": "moves_self",
-     "param": "avance de 4 cases en ligne"
+     "param": "avance de 4 cases"
     }
    ],
-   "detail": "Sur une cible dans l'état Tyrannisé, donné par Grozilla, Météore ajoute des dommages égaux à 50 % des PV de la cible, et Magnétisme lui fait passer son tour. Avec l'état Apocalypse, donné par Grozilla, elle peut tuer toute l'équipe.",
+   "detail": "Sur un personnage en état Tyrannisé (donné par Grozilla Somnambule), Météore ajoute des dommages de 50 % de ses PV. Dans l'état Apocalypse (Atomes Crochus), elle peut lancer Apocalypse, qui tue tous ses ennemis sur toute la carte.",
    "mechanics": [
     "gen--102-3298"
    ],
    "deductions": [
     {
-     "text": "Garder Grasmera à moins de 4 cases de Grozilla quand Réaction en Chaîne se déclenche : sinon elle prend l'état Apocalypse et peut tuer toute l'équipe.",
+     "text": "Garder Grasmera Somnambule à moins de 4 cases de Grozilla Somnambule au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe.",
      "status": "à vérifier"
     }
    ]
@@ -78,24 +82,24 @@
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "chaque Krokille et les boss"
+     "param": "les Krokilles, toute la carte"
     },
     {
      "id": "dispels_you",
-     "param": "sa cible si dommages au CaC"
+     "param": "sa cible, si dommages au CaC"
     }
    ],
-   "detail": "Esprit de Meute donne sur toute la carte un bonus selon la famille : Puissance aux Insipides, à Grozilla et à Grasmera, Tacle aux Boueuses, Soins aux Incandescentes, Retrait PA aux Humides, Fuite aux Sèches."
+   "detail": "Esprit de Meute booste chaque Krokille selon son type, sur toute la carte : Puissance, Tacle, Soins, Retrait PA ou Fuite. Les boosts se cumulent et sont désenvoûtables."
   },
   "3146": {
    "tags": [
     {
-     "id": "moves_self",
-     "param": "se téléporte"
+     "id": "buffs_allies",
+     "param": "Dommages, autour de soi"
     },
     {
-     "id": "buffs_allies",
-     "param": "Dommages autour de soi"
+     "id": "moves_self",
+     "param": "se téléporte"
     }
    ]
   },
@@ -107,47 +111,37 @@
     },
     {
      "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "removes",
-     "param": "Soins, se cumule"
+     "param": "soi et ses alliés"
     }
-   ]
+   ],
+   "detail": "Curée : pendant 2 tours, qui frappe le personnage ciblé se soigne de 100 % des dommages faits."
   },
   "3148": {
    "tags": [
     {
-     "id": "steals",
-     "param": "PA, jusqu'à 4 par cible"
-    },
-    {
      "id": "glyphs",
-     "param": "-3 PA en début de tour dessus"
+     "param": "-3 PA ennemis, +2 PA alliés"
     },
     {
-     "id": "removes",
-     "param": "Esquive PA si frappé"
+     "id": "steals",
+     "param": "PA"
     }
-   ],
-   "detail": "Hydrophilie retire de l'Esquive PA à sa cible chaque fois qu'elle subit des dommages d'un autre élément que l'Eau, et cela se cumule. Sur son glyphe, ses alliés gagnent des PA."
+   ]
   },
   "3149": {
    "tags": [
     {
      "id": "moves",
      "param": "repousse de 4 cases"
-    },
-    {
-     "id": "removes",
-     "param": "Dommages, se cumule"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Fuite si taclé"
     }
    ],
-   "detail": "Souffle Percutant repousse sa cible de 4 cases, au CaC ; la Krokille gagne des Dommages Poussée pour 1 tour."
+   "detail": "Souffle Percutant lui donne aussi des Dommages Poussée : le personnage repoussé contre un obstacle subit des dommages.",
+   "deductions": [
+    {
+     "text": "le personnage repoussé contre un obstacle subit des dommages",
+     "status": "à vérifier"
+    }
+   ]
   }
  }
 }

@@ -4,29 +4,8 @@
  "guide": "https://www.dofuspourlesnoobs.com/cache-de-kankreblath.html",
  "guideUpdated": "04/11/2024",
  "status": "draft",
- "strategy": "Le Pyrasite donne 2 PM et de la Puissance à tous ses alliés, sur toute la carte, pour 1 tour. Ce bonus se désenvoûte. Le Céglumen attire et pose un glyphe qui retire des PM à qui commence son tour dessus.",
+ "strategy": "Le Céglumen attire en ligne ; son glyphe retire 2 PM à qui y commence son tour. Le Mirgrillon repousse. Le Pyrasite donne 2 PM et 50 Puissance à ses alliés, sur toute la carte (désenvoûtable).",
  "monsters": {
-  "3945": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "un monstre du donjon au hasard"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte, au hasard"
-    },
-    {
-     "id": "invisible",
-     "param": "1 tour, au hasard"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi"
-    }
-   ],
-   "detail": "Dès le tour 2, puis tous les 3 tours, il peut lancer Sfvc%$*$R ? : au hasard, il se téléporte (1 fois sur 3), devient invisible 1 tour (1 fois sur 3) ou invoque un monstre du donjon. Kankroulahoup le soigne, lui et ses alliés autour de lui."
-  },
   "3940": {
    "tags": []
   },
@@ -37,28 +16,29 @@
      "param": "PM et Puissance, toute la carte"
     }
    ],
-   "detail": "Souffle brûlant inflige aussi des dommages Feu aux personnages touchés, au début de chacun de leurs tours, pendant 2 tours. Il peut le cumuler 2 fois."
+   "detail": "Cri de l'insecte ardent donne 2 PM et 50 Puissance pour 1 tour à ses alliés (désenvoûtable). Souffle brûlant inflige encore des dégâts Feu à ceux qu'il touche, au début de leur tour, pendant 2 tours. Il se cumule 2 fois."
   },
   "3942": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA au CaC"
-    },
-    {
      "id": "moves",
-     "param": "repousse de 1 case"
+     "param": "repousse d'une case"
     }
-   ]
+   ],
+   "detail": "Coup de boutonclier repousse d'une case et retire 2 PA pour 1 tour."
   },
   "3943": {
    "tags": [
     {
      "id": "summons",
      "param": "Poupoussière"
+    },
+    {
+     "id": "no_summon",
+     "param": "leur fait plus de dégâts"
     }
    ],
-   "detail": "Frappe circulaire inflige plus de dommages aux invocations des joueurs qu'aux personnages. Il invoque une Poupoussière dès le tour 2, puis tous les 3 tours."
+   "detail": "Frappe circulaire touche autour de lui et fait plus de dégâts aux invocations des joueurs. Il invoque une Poupoussière dès le tour 2, au plus une fois tous les 3 tours."
   },
   "3939": {
    "tags": [
@@ -66,20 +46,48 @@
      "id": "removes",
      "param": "PO autour de soi"
     }
-   ]
+   ],
+   "detail": "Nuage de Poupoussière retire 1 PO pour 1 tour à ses ennemis autour d'elle."
   },
   "3944": {
    "tags": [
     {
      "id": "glyphs",
-     "param": "-2 PM et -10 Fuite"
+     "param": "-2 PM et -10 Fuite, dégâts Terre"
     },
     {
      "id": "moves",
-     "param": "attire"
+     "param": "attire de 3 cases, en ligne"
     }
    ],
-   "detail": "Son glyphe agit sur un personnage qui commence son tour dessus : dommages Terre, -2 PM et -10 Fuite pour 1 tour. Attrape coton-tige attire de 3 cases et retire de l'Esquive PM. Ce retrait se cumule."
+   "detail": "Badigeonnage de cérumen pose un glyphe pour 2 tours : qui y commence son tour perd 2 PM et 10 Fuite, et subit des dégâts Terre. Attrape coton-tige attire de 3 cases. Il peut t'attirer dans son glyphe, posé à 2 PO de lui.",
+   "deductions": [
+    {
+     "text": "Il peut t'attirer dans son glyphe, posé à 2 PO de lui.",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "3945": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "un monstre du donjon au hasard"
+    },
+    {
+     "id": "invisible",
+     "param": "1 tour, au hasard"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte, au hasard"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés autour"
+    }
+   ],
+   "detail": "Dès le tour 2, au plus une fois tous les 3 tours, Sfvc%$*$R ? fait une chose au hasard : il se téléporte (33 %), devient invisible 1 tour (33 %) ou invoque un Cafarcher, un Pyrasite, un Mirgrillon, un Sakarien ou un Céglumen (6,7 % chacun)."
   }
  },
  "bossSummons": {

@@ -452,20 +452,6 @@
   "guide": "https://www.dofuspourlesnoobs.com/arche-dotomaiuml.html",
   "status": "draft"
  },
- "gen-45-798": {
-  "title": "Croissance",
-  "gist": "Le Scarafeuille Immature change de sorts et de caractéristiques à son 3e tour, pour tout le combat.",
-  "points": [
-   "Au début de son 1er tour, il prend l'état Scarafeuille Immature pour 2 tours.",
-   "Immature : Scarasoin soigne un allié de 7 % des PV max ; Scarapoison inflige des dommages Terre au début du tour de sa cible, 2 tours.",
-   "Immature, à son 2e tour : Scarenvol donne 2 PM à tous ses alliés pour 1 tour.",
-   "À son 3e tour, l'état est retiré : il gagne 1 PA, 1 PM et 20 % de Vitalité pour tout le combat.",
-   "Ses résistances deviennent Neutre 25 %, Feu 0 %, Eau 0 %, Air -50 % ; Terre reste à 100 %.",
-   "Adulte : Scarimmo retire 10 PM pour 1 tour, Scarinvi le rend invisible avec ses alliés proches, Scarinvoc invoque une Flammèche Terre.",
-   "Le tuer avant son 3e tour : adulte, il retire tous les PM et se rend invisible avec ses alliés proches."
-  ],
-  "status": "draft"
- },
  "gen-25-1027": {
   "title": "Coraillement Magistral",
   "gist": "Un bonus de PA lui permet de lancer Frappe de Corail Magistrale, qui tue un personnage à son contact.",
@@ -478,37 +464,6 @@
    "Le désenvoûter ou lui retirer des PA l'empêche de la lancer : sous 16 PA, pas de Frappe.",
    "Ensuite, immobile, il ne tue qu'un personnage à son contact : ne pas rester à son contact.",
    "Les Crustorails lui donnent des Résistances, les Palmifleurs le soignent."
-  ],
-  "status": "draft"
- },
- "gen-18-669": {
-  "title": "PA et peaux du Craqueleur Légendaire",
-  "gist": "Il gagne des PA jusqu'à Pierre Étourdissante et réduit les dommages que ses alliés et lui subissent.",
-  "points": [
-   "Il commence à 8 PA. Coeur de Craqueleur : pendant 5 tours, il gagne 1 PA au début de son tour, chacun pour 5 tours, désenvoûtable.",
-   "À 12 PA, il peut lancer Pierre Étourdissante : dommages Feu sur toute la carte, et ses ennemis perdent tous leurs PA pour un tour.",
-   "Le désenvoûter ou lui retirer des PA retarde Pierre Étourdissante : elle coûte 12 PA et il en gagne 1 par tour.",
-   "Peau de Granite (5 tours) : chaque dommage Terre ou Neutre subi par lui ou un allié à 2 cases leur donne un cumul de -8 dommages reçus (environ 36).",
-   "Seuls les dommages Terre ou Neutre font monter Peau de Granite : les dommages Feu, Eau ou Air ne la cumulent pas.",
-   "Peau de Silex : 50 % de résistance à tous les éléments pour un tour, à lui et ses alliés à 2 cases, désenvoûtable.",
-   "Peau de Topaze, sur un allié : quand cet allié subit des dommages, ses dommages reçus baissent de 1000 (environ 4500) pendant 3 tours, désenvoûtable.",
-   "Désenvoûter l'allié sous Peau de Topaze : sinon chaque coup qu'il subit perd environ 4500 dommages pendant 3 tours.",
-   "Il invoque au hasard un Craqueboule, un Craqueleur ou un Craqueleur des Plaines.",
-   "La Frappe Sismique des Craqueleurs des Plaines et de Kirboule l'Érodé le soigne aussi au début de son tour."
-  ],
-  "status": "draft"
- },
- "gen-113-5653": {
-  "title": "Fondu Déchaîné",
-  "gist": "Chaque monstre qui meurt laisse sur sa case un glyphe qui donne Puissance et PA à qui s'y trouve.",
-  "points": [
-   "Au début du combat, tous les monstres reçoivent Fondu Déchaîné : leur mort pose un glyphe sur leur case.",
-   "Qui se trouve sur le glyphe gagne 300 Puissance, 3 PA et l'état Chocomatose pendant 2 tours.",
-   "Au plus tous les 3 tours, il peut invoquer un Twakeuf, qui reçoit aussi Fondu Déchaîné.",
-   "Un seul glyphe Fondu Déchaîné à la fois : il ne se cumule pas.",
-   "Tuer un monstre loin des autres : sinon le glyphe de sa case peut donner 300 Puissance et 3 PA à un monstre.",
-   "Dès le tour 4, au plus tous les 2 tours, Éclat frappe les personnages à 2 cases ou moins de lui et les repousse de 2 cases.",
-   "Chocolave retire 20 % de Résistance Terre pour 1 tour : ses sorts Terre (Cacaobstwuant, Éclat) frappent alors plus fort."
   ],
   "status": "draft"
  },
@@ -558,35 +513,62 @@
   ],
   "status": "draft"
  },
+ "gen-18-669": {
+  "title": "Pierre Étourdissante et peaux",
+  "gist": "Il accumule des PA jusqu'à pouvoir lancer Pierre Étourdissante, et protège ses alliés avec trois sorts de peau.",
+  "points": [
+   "Coeur de Craqueleur : 1 PA de plus au début de chacun de ses tours, pendant 5 tours (désenvoûtable).",
+   "À 12 PA, il peut lancer Pierre Étourdissante : dommages Feu et perte de tous les PA (1 tour) pour toute l'équipe, sur toute la carte.",
+   "Le désenvoûter retire les PA de Coeur de Craqueleur et retarde Pierre Étourdissante.",
+   "Peau de Granite : si lui ou un allié à 2 cases ou moins subit des dommages Terre ou Neutre, lui et ses alliés à 2 cases subissent moins de dommages (5 tours).",
+   "Peau de Silex : lui et ses alliés à 2 cases ou moins gagnent 50 % de résistance à tous les éléments (1 tour).",
+   "Peau de Topaze : une fois frappé, l'allié ciblé voit les dommages qu'il reçoit réduits d'environ 4500 (niveau 70) pendant 3 tours.",
+   "Les trois peaux sont désenvoûtables.",
+   "Tous les 3 tours, il peut invoquer au hasard un Craqueboule, un Craqueleur ou un Craqueleur des Plaines.",
+   "Frappe du Craqueleur Légendaire touche tout le monde dans un cercle de 2 cases autour de sa cible, ses alliés compris."
+  ],
+  "status": "draft"
+ },
+ "gen-45-798": {
+  "title": "Croissance du Scarafeuille Immature",
+  "gist": "Le Scarafeuille Immature change de sorts et de caractéristiques 2 tours après son premier tour.",
+  "points": [
+   "Au début de son premier tour, il prend l'état Scarafeuille Immature pour 2 tours.",
+   "Avec l'état Scarafeuille Immature : il soigne 7 % des PV max (lui-même ou un allié, dont le Scarabosse Doré), empoisonne en Terre et donne 2 PM à ses alliés.",
+   "2 tours plus tard, l'état est retiré : +1 PA, +1 PM, +20 % Vitalité, +35 % Résistance Neutre, +10 % Feu et Eau, -40 % Air.",
+   "Adulte, sans l'état : il frappe en croix, retire 10 PM pour 1 tour, se rend invisible avec ses alliés proches et invoque une Flammèche Terre."
+  ],
+  "status": "draft"
+ },
  "gen--102-3295": {
   "title": "Tyrannisé, Météoroïde et Apocalypse",
-  "gist": "Chaque boss ajoute des dommages sur une cible dans l'état laissé par l'autre ; Grozilla peut donner l'état Apocalypse à Grasmera, qui peut tuer toute l'équipe.",
+  "gist": "Frappé par un boss dans l'état donné par l'autre, un personnage subit en plus des dommages de 50 % de ses PV ; Atomes Crochus peut donner Apocalypse à Grasmera.",
   "points": [
-   "Tyrannisation (Grozilla, au CaC) met l'état Tyrannisé ; la cible perd l'état Météoroïde.",
-   "Météore (Grasmera, 1 à 4 PO) met l'état Météoroïde ; la cible perd l'état Tyrannisé.",
-   "Sur une cible dans l'état laissé par l'autre boss, chacun de ces deux sorts ajoute des dommages égaux à 50 % des PV de la cible.",
-   "Gravité (Grozilla) attire de 4 cases en ligne ; une cible dans l'état Météoroïde passe aussi son tour.",
-   "Magnétisme (Grasmera, en ligne) : elle avance de 4 cases ; une cible dans l'état Tyrannisé passe aussi son tour.",
-   "Grozilla peut lancer Atomes Crochus dès le tour 5, puis au plus tous les 5 tours : les deux boss prennent l'état Masse Critique pour 1 tour.",
-   "Au tour suivant, Réaction en Chaîne donne l'état Apocalypse à Grasmera si elle est à 4 cases ou plus de Grozilla.",
-   "L'état Apocalypse dure tout le combat. Avec cet état, Grasmera peut lancer Apocalypse, qui tue tous ses ennemis sur toute la carte.",
-   "Garder Grasmera à moins de 4 cases de Grozilla quand Réaction en Chaîne se déclenche : sinon elle prend l'état Apocalypse et peut tuer toute l'équipe."
+   "Tyrannisation (Grozilla Somnambule, au CaC) met l'état Tyrannisé (tout le combat) autour de la case visée et retire l'état Météoroïde.",
+   "Météore (Grasmera Somnambule, 1 à 4 PO) met l'état Météoroïde (tout le combat) sur sa cible et retire l'état Tyrannisé.",
+   "Un personnage en état Météoroïde touché par Tyrannisation, ou en état Tyrannisé touché par Météore, subit en plus des dommages de 50 % de ses PV.",
+   "Gravité (Grozilla Somnambule) attire de 4 cases ; sur un personnage en état Météoroïde, elle annule son tour.",
+   "Magnétisme (Grasmera Somnambule) : Grasmera Somnambule avance de 4 cases ; sur un personnage en état Tyrannisé, il annule son tour.",
+   "Au tour 5, puis tous les 5 tours, Grozilla Somnambule lance Atomes Crochus : l'état Masse Critique (1 tour) sur Grozilla Somnambule et Grasmera Somnambule.",
+   "Au tour suivant, Réaction en Chaîne met l'état Apocalypse sur Grasmera Somnambule si elle est à 4 cases ou plus de Grozilla Somnambule.",
+   "Dans l'état Apocalypse, Grasmera Somnambule peut lancer Apocalypse : tous ses ennemis sont tués, sur toute la carte.",
+   "Garder Grasmera Somnambule à moins de 4 cases de Grozilla Somnambule au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe."
   ],
   "status": "draft"
  },
  "gen--102-3298": {
   "title": "Tyrannisé, Météoroïde et Apocalypse",
-  "gist": "Chaque boss ajoute des dommages sur une cible dans l'état laissé par l'autre ; Grozilla peut donner l'état Apocalypse à Grasmera, qui peut tuer toute l'équipe.",
+  "gist": "Frappé par un boss dans l'état donné par l'autre, un personnage subit en plus des dommages de 50 % de ses PV ; Atomes Crochus peut donner Apocalypse à Grasmera.",
   "points": [
-   "Tyrannisation (Grozilla, au CaC) met l'état Tyrannisé ; la cible perd l'état Météoroïde.",
-   "Météore (Grasmera, 1 à 4 PO) met l'état Météoroïde ; la cible perd l'état Tyrannisé.",
-   "Sur une cible dans l'état laissé par l'autre boss, chacun de ces deux sorts ajoute des dommages égaux à 50 % des PV de la cible.",
-   "Gravité (Grozilla) attire de 4 cases en ligne ; une cible dans l'état Météoroïde passe aussi son tour.",
-   "Magnétisme (Grasmera, en ligne) : elle avance de 4 cases ; une cible dans l'état Tyrannisé passe aussi son tour.",
-   "Grozilla peut lancer Atomes Crochus dès le tour 5, puis au plus tous les 5 tours : les deux boss prennent l'état Masse Critique pour 1 tour.",
-   "Au tour suivant, Réaction en Chaîne donne l'état Apocalypse à Grasmera si elle est à 4 cases ou plus de Grozilla.",
-   "L'état Apocalypse dure tout le combat. Avec cet état, Grasmera peut lancer Apocalypse, qui tue tous ses ennemis sur toute la carte.",
-   "Garder Grasmera à moins de 4 cases de Grozilla quand Réaction en Chaîne se déclenche : sinon elle prend l'état Apocalypse et peut tuer toute l'équipe."
+   "Tyrannisation (Grozilla Somnambule, au CaC) met l'état Tyrannisé (tout le combat) autour de la case visée et retire l'état Météoroïde.",
+   "Météore (Grasmera Somnambule, 1 à 4 PO) met l'état Météoroïde (tout le combat) sur sa cible et retire l'état Tyrannisé.",
+   "Un personnage en état Météoroïde touché par Tyrannisation, ou en état Tyrannisé touché par Météore, subit en plus des dommages de 50 % de ses PV.",
+   "Gravité (Grozilla Somnambule) attire de 4 cases ; sur un personnage en état Météoroïde, elle annule son tour.",
+   "Magnétisme (Grasmera Somnambule) : Grasmera Somnambule avance de 4 cases ; sur un personnage en état Tyrannisé, il annule son tour.",
+   "Au tour 5, puis tous les 5 tours, Grozilla Somnambule lance Atomes Crochus : l'état Masse Critique (1 tour) sur Grozilla Somnambule et Grasmera Somnambule.",
+   "Au tour suivant, Réaction en Chaîne met l'état Apocalypse sur Grasmera Somnambule si elle est à 4 cases ou plus de Grozilla Somnambule.",
+   "Dans l'état Apocalypse, Grasmera Somnambule peut lancer Apocalypse : tous ses ennemis sont tués, sur toute la carte.",
+   "Garder Grasmera Somnambule à moins de 4 cases de Grozilla Somnambule au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe."
   ],
   "status": "draft"
  }

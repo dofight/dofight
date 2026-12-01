@@ -4,8 +4,84 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-scarafeuilles.html",
  "guideUpdated": "17/06/2024",
  "status": "draft",
- "strategy": "Les Rouge, Bleu, Vert, Blanc et l'Immature adulte invoquent des Flammèches (attirent de 5 cases), que tous boostent. Le Noir et l'Immature adulte retirent tous les PM et se rendent invisibles avec leurs alliés proches.",
+ "strategy": "Les Scarafeuilles invoquent et boostent des Flammèches, qui attirent de 5 cases. Le Scarafeuille Noir, comme le Scarafeuille Immature devenu adulte, retire jusqu'à 10 PM et se rend invisible avec ses alliés proches.",
  "monsters": {
+  "797": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Scarafeuille Immature"
+    },
+    {
+     "id": "removes",
+     "param": "PO et PM à toute l'équipe"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés proches"
+    },
+    {
+     "id": "moves",
+     "param": "repousse autour de soi"
+    }
+   ],
+   "detail": "Tous les 5 tours, il invoque un Scarafeuille Immature ; celui-ci peut soigner le boss tant qu'il a l'état Scarafeuille Immature. Brouillard Empoisonné retire 6 PO et 2 PM à toute l'équipe pour 1 tour. Expulsion repousse aussi ses alliés."
+  },
+  "798": {
+   "tags": [
+    {
+     "id": "phase",
+     "param": "adulte au bout de 2 tours"
+    },
+    {
+     "id": "removes",
+     "param": "PM, une fois adulte"
+    },
+    {
+     "id": "heals",
+     "param": "soi ou un allié, immature"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM, immature"
+    },
+    {
+     "id": "invisible",
+     "param": "soi et alliés, une fois adulte"
+    },
+    {
+     "id": "summons",
+     "param": "Flammèche Terre, une fois adulte"
+    }
+   ],
+   "detail": "Il a d'abord l'état Scarafeuille Immature : il soigne, empoisonne et donne 2 PM à ses alliés. L'état est retiré 2 tours plus tard : il gagne PA, PM et Vitalité, et peut retirer 10 PM, se rendre invisible et invoquer.",
+   "mechanics": [
+    "gen-45-798"
+   ],
+   "deductions": [
+    {
+     "text": "Avec l'état Scarafeuille Immature : il soigne 7 % des PV max (lui-même ou un allié, dont le Scarabosse Doré)",
+     "status": "validé"
+    }
+   ]
+  },
+  "795": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM, jusqu'à 10"
+    },
+    {
+     "id": "invisible",
+     "param": "soi et alliés proches"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages des Flammèches"
+    }
+   ],
+   "detail": "Tous les 2 tours, Scarimmo retire 10 PM à sa cible pour 1 tour. À partir du tour 2, tous les 4 tours, il se rend invisible pour 1 tour avec ses alliés à 2 cases."
+  },
   "194": {
    "tags": [
     {
@@ -14,10 +90,9 @@
     },
     {
      "id": "buffs_allies",
-     "param": "les Flammèches"
+     "param": "Vitalité des Flammèches"
     }
-   ],
-   "detail": "Il invoque une Flammèche Feu, qui attire. Elemental Dispersion donne de la Vitalité à une Flammèche, quelle que soit sa couleur, au début du tour de la Flammèche, pendant 2 tours."
+   ]
   },
   "198": {
    "tags": [
@@ -27,10 +102,9 @@
     },
     {
      "id": "buffs_allies",
-     "param": "les Flammèches"
+     "param": "Critique des Flammèches"
     }
-   ],
-   "detail": "Il invoque une Flammèche Eau, qui attire. Elemental Dispersion donne du Critique à une Flammèche, quelle que soit sa couleur, au début du tour de la Flammèche, pendant 2 tours."
+   ]
   },
   "240": {
    "tags": [
@@ -40,10 +114,9 @@
     },
     {
      "id": "buffs_allies",
-     "param": "les Flammèches"
+     "param": "PM des Flammèches"
     }
-   ],
-   "detail": "Il invoque une Flammèche Terre, qui attire. Elemental Dispersion donne 1 PM à une Flammèche, quelle que soit sa couleur, au début du tour de la Flammèche, pendant 2 tours."
+   ]
   },
   "241": {
    "tags": [
@@ -53,10 +126,9 @@
     },
     {
      "id": "buffs_allies",
-     "param": "les Flammèches"
+     "param": "Portée des Flammèches"
     }
-   ],
-   "detail": "Il invoque une Flammèche Air, qui attire. Elemental Dispersion donne de la Portée à une Flammèche, quelle que soit sa couleur, au début du tour de la Flammèche, pendant 2 tours."
+   ]
   },
   "5496": {
    "tags": [
@@ -87,98 +159,6 @@
     {
      "id": "moves",
      "param": "attire de 5 cases"
-    }
-   ]
-  },
-  "795": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "tous les PM, 1 tour"
-    },
-    {
-     "id": "invisible",
-     "param": "soi et ses alliés proches"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "les Flammèches"
-    }
-   ],
-   "detail": "Scarimmo retire 10 PM à sa cible pour 1 tour. À partir de son 2e tour, il peut se rendre invisible 1 tour avec ses alliés à 2 cases ou moins. Il n'invoque pas de Flammèche ; Elemental Dispersion donne des Dommages à une Flammèche.",
-   "deductions": [
-    {
-     "text": "tous les PM, 1 tour",
-     "status": "à vérifier"
-    }
-   ]
-  },
-  "797": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Scarafeuille Immature"
-    },
-    {
-     "id": "removes",
-     "param": "PO et PM à toute l'équipe"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés proches"
-    },
-    {
-     "id": "moves",
-     "param": "repousse au CaC, alliés aussi"
-    }
-   ],
-   "detail": "Il invoque un Scarafeuille Immature tous les 5 tours au plus, même à sa limite, qui peut le soigner. Expulsion repousse de 3 cases tous ceux à son contact, alliés compris. Brouillard Empoisonné retire 6 PO et 2 PM à toute l'équipe.",
-   "deductions": [
-    {
-     "text": "retirent tous les PM",
-     "status": "à vérifier"
-    }
-   ]
-  },
-  "798": {
-   "tags": [
-    {
-     "id": "phase",
-     "param": "adulte à son 3e tour"
-    },
-    {
-     "id": "heals",
-     "param": "ses alliés, tant qu'immature"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM, tant qu'immature"
-    },
-    {
-     "id": "removes",
-     "param": "tous les PM, une fois adulte"
-    },
-    {
-     "id": "invisible",
-     "param": "une fois adulte"
-    },
-    {
-     "id": "summons",
-     "param": "Flammèche Terre, une fois adulte"
-    }
-   ],
-   "detail": "Ses 2 premiers tours, il est dans l'état Scarafeuille Immature : il soigne un allié, empoisonne ses ennemis et donne 2 PM à tous ses alliés. Ensuite, il est adulte pour tout le combat et prend les sorts d'un Scarafeuille.",
-   "mechanics": [
-    "gen-45-798"
-   ],
-   "deductions": [
-    {
-     "text": "tous les PM, une fois adulte",
-     "status": "à vérifier"
-    },
-    {
-     "text": "Le tuer avant son 3e tour : adulte, il retire tous les PM et se rend invisible avec ses alliés proches.",
-     "status": "validé"
     }
    ]
   }

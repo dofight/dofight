@@ -4,67 +4,20 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-bworks.html",
  "guideUpdated": "22/04/2025",
  "status": "draft",
- "strategy": "Le Bwork Mage repousse de 5 cases, le Bwork d'une case en croix. Kreuvète ressuscite le dernier allié mort avec tous ses PV, en état Zombi : il meurt si elle meurt.",
+ "strategy": "Le Bwork Mage repousse de 5 cases au CaC, un allié comme un ennemi. La Soufflette du Bwork repousse de 1 case tous ceux qui entourent la case visée. Le Trooll Apprivoisé retire des PA et des PM.",
  "monsters": {
   "792": {
    "tags": [
     {
      "id": "heals",
-     "param": "ses alliés, 50 % PV max"
+     "param": "soi et ses alliés"
     },
     {
      "id": "no_summon",
-     "param": "Abolissement les frappe"
+     "param": "les frappe"
     }
    ],
-   "detail": "Reconstitution Bwork soigne un allié de la moitié de ses PV max à lui. Mot Croisé soigne ses alliés et frappe ses ennemis en croix. Rage et Charge lui donnent des Dommages qui se cumulent. Abolissement frappe les invocations des deux camps."
-  },
-  "2680": {
-   "tags": [
-    {
-     "id": "revives",
-     "param": "avec 100 % de leurs PV"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place avec sa cible"
-    },
-    {
-     "id": "dispels_you",
-     "param": "au CaC"
-    },
-    {
-     "id": "removes",
-     "param": "Soins, se cumule"
-    }
-   ],
-   "detail": "Mordorsène ressuscite le dernier allié mort avec tous ses PV, en état Zombi : si Kreuvète meurt, il meurt aussi. À chaque lancer, elle gagne de la Puissance. Les dommages d'Hédite croissent avec les PV que Kreuvète a perdus."
-  },
-  "791": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA au CaC, PM à distance"
-    },
-    {
-     "id": "no_ap_mp_removal",
-     "param": "après Vindication : gagne PM/PA"
-    },
-    {
-     "id": "state",
-     "param": "Indéplaçable si poussé (4 tours)"
-    }
-   ],
-   "detail": "Pendant 4 tours après Vindication Troollesque : 1 PM par retrait de PA, 1 PA par retrait de PM ; poussé, il devient Indéplaçable et gagne de la Puissance au tour suivant. Puis 5 PM. Absorption Troollesque : 1 PM par coup Terre ou Neutre."
-  },
-  "876": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "repousse d'une case en croix"
-    }
-   ],
-   "detail": "Rage lui donne des Dommages qui se cumulent d'un lancer à l'autre. Soufflette repousse aussi ses alliés."
+   "detail": "Rage et Charge lui donnent des Dommages pendant 3 et 5 tours, cumulables et désenvoûtables. Reconstitution Bwork rend 50 % des PV max, à elle ou à un allié. Mot Croisé soigne ses alliés et frappe ses ennemis."
   },
   "53": {
    "tags": [
@@ -82,7 +35,7 @@
    "tags": [
     {
      "id": "inflicts",
-     "param": "Insoignable"
+     "param": "Insoignable, 2 tours"
     },
     {
      "id": "erodes",
@@ -90,18 +43,66 @@
     },
     {
      "id": "dodges_melee",
-     "param": "coups d'arme, en reculant"
+     "param": "après un coup d'arme"
     }
    ],
-   "detail": "Maléfice érode ses ennemis en croix autour de sa cible et leur donne l'état Insoignable. Après Punksnotdède, un coup d'arme subi lui fait esquiver tous les coups pendant 1 tour, en reculant d'une case. Béco Maléfique retire du Tacle."
+   "detail": "Maléfice met en état Insoignable et donne 20 % d'Érosion pendant 2 tours, en croix autour de la case visée. Béco Maléfique retire du Tacle et vole de l'Air aux invocations. Frappé à l'arme, il esquive tout coup 1 tour en reculant."
   },
   "74": {
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "Dommages, Puissance Sorts"
+     "param": "Dommages et Puissance Sorts"
     }
-   ]
+   ],
+   "detail": "Pendant 3 tours, Maîtrise des Armes de Jet donne des Dommages et Projectile Puissant de la Puissance Sorts, à lui ou à sa cible, alliée ou ennemie."
+  },
+  "791": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA et PM"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "lui donne PM ou PA"
+    },
+    {
+     "id": "state",
+     "param": "Indéplaçable si poussé"
+    }
+   ],
+   "detail": "Vindication Troollesque, 4 tours : un retrait de PA lui donne 1 PM, un retrait de PM 1 PA ; poussé, il prend l'état Indéplaçable et 200 Puissance au tour suivant. Absorption Troollesque, 2 tours : frappé en Terre ou Neutre, il gagne 1 PM."
+  },
+  "876": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    }
+   ],
+   "detail": "Soufflette repousse de 1 case tous ceux qui entourent la case visée, ses alliés compris. Rage lui donne des Dommages pendant 3 tours, cumulables et désenvoûtables."
+  },
+  "2680": {
+   "tags": [
+    {
+     "id": "revives",
+     "param": "le dernier mort, 100 % des PV"
+    },
+    {
+     "id": "moves",
+     "param": "échange avec sa cible"
+    },
+    {
+     "id": "dispels_you",
+     "param": "au CaC"
+    },
+    {
+     "id": "removes",
+     "param": "Soins, cumulable"
+    }
+   ],
+   "detail": "Elle ressuscite le dernier allié mort avec tous ses PV, dans l'état Zombi : si elle meurt, il meurt aussi. Hédite te désenvoûte et frappe d'autant plus qu'il lui manque de PV."
   }
  },
  "bossSummons": {

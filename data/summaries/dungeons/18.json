@@ -4,42 +4,34 @@
  "guide": "https://www.dofuspourlesnoobs.com/pitons-rocheux-des-craqueleurs.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "Sous Manteau Tellurique, le Craqueboule renvoie des dommages au CaC. Les Craqueleurs retirent des PA au CaC et des PM à distance. Frappe Sismique retire 1 PA par tour à 5 cases et soigne les monstres.",
+ "strategy": "Sous Manteau Tellurique, le Craqueboule renvoie des dommages sur les cases voisines. Presque tous retirent des PA ou des PM : Écrasement Handicapant au CaC, Jet de pierre jusqu'à 10 PO, Frappe Sismique autour du lanceur.",
  "monsters": {
   "669": {
    "tags": [
     {
      "id": "team_damage",
-     "param": "0 PA pour un tour, s'il a 12 PA"
+     "param": "et retire tous les PA"
     },
     {
      "id": "buffs_allies",
-     "param": "réduit les dommages reçus"
+     "param": "réduit les dommages subis"
     },
     {
      "id": "summons",
-     "param": "Craqueleurs ou Craqueboule"
+     "param": "Craqueleurs, Craqueboule"
     }
    ],
-   "detail": "Il gagne 1 PA par tour. À 12 PA, il peut lancer Pierre Étourdissante : toute l'équipe tombe à 0 PA pour un tour. Chaque dommage Terre ou Neutre subi par ses alliés ou lui à 2 cases augmente leur réduction de dommages.",
+   "detail": "Il commence à 8 PA. Coeur de Craqueleur lui donne 1 PA de plus à chacun de ses tours, pendant 5 tours. À 12 PA, il peut lancer Pierre Étourdissante : dommages Feu et perte de tous les PA (1 tour) pour toute l'équipe, sur toute la carte.",
    "mechanics": [
     "gen-18-669"
    ],
    "deductions": [
     {
-     "text": "Le désenvoûter ou lui retirer des PA retarde Pierre Étourdissante : elle coûte 12 PA et il en gagne 1 par tour.",
+     "text": "À 12 PA, il peut lancer Pierre Étourdissante",
      "status": "validé"
     },
     {
-     "text": "Seuls les dommages Terre ou Neutre font monter Peau de Granite : les dommages Feu, Eau ou Air ne la cumulent pas.",
-     "status": "à vérifier"
-    },
-    {
-     "text": "Désenvoûter l'allié sous Peau de Topaze : sinon chaque coup qu'il subit perd environ 4500 dommages pendant 3 tours.",
-     "status": "validé"
-    },
-    {
-     "text": "0 PA pour un tour, s'il a 12 PA",
+     "text": "Le désenvoûter retire les PA de Coeur de Craqueleur et retarde Pierre Étourdissante.",
      "status": "validé"
     }
    ]
@@ -50,56 +42,36 @@
      "id": "removes",
      "param": "PA au CaC, PM à distance"
     }
-   ]
+   ],
+   "detail": "Écrasement Handicapant retire 2 PA, jusqu'à deux fois par tour, une fois par cible. Jet de pierre retire 4 à 6 PM jusqu'à 10 PO. Carapace lui donne un bouclier pendant 2 tours (désenvoûtable)."
   },
   "293": {
    "tags": [
     {
      "id": "removes",
      "param": "PA autour de soi, PM à distance"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés"
     }
    ],
-   "detail": "Frappe Sismique : pendant 4 tours, chaque ennemi à 5 cases de lui perd 1 PA au début de son tour. Ses alliés à 5 cases et lui sont soignés au début de leur tour."
+   "detail": "Frappe Sismique, pendant 4 tours : au début de leur tour, tes personnages dans un cercle de 5 cases autour de lui perdent 1 PA, et ses alliés dans ce cercle sont soignés."
   },
   "826": {
    "tags": [
     {
      "id": "removes",
      "param": "PA autour de soi, PM à distance"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés"
     }
    ],
-   "detail": "Frappe Sismique : pendant 4 tours, chaque ennemi à 5 cases de lui perd 1 PA au début de son tour. Ses alliés à 5 cases et lui sont soignés au début de leur tour."
-  },
-  "483": {
-   "tags": [
-    {
-     "id": "reflect",
-     "param": "au CaC, 2 tours"
-    },
-    {
-     "id": "removes",
-     "param": "PA au CaC"
-    }
-   ],
-   "detail": "Manteau Tellurique : pendant 2 tours, il renvoie en Terre 30 % des dommages qu'il subit aux ennemis à côté de lui. Chaque Martèlement lui donne des Dommages pour 5 tours, cumulables et désenvoûtables."
+   "detail": "Frappe Sismique, pendant 4 tours : au début de leur tour, tes personnages dans un cercle de 5 cases autour de lui perdent 1 PA, et ses alliés dans ce cercle sont soignés."
   },
   "4570": {
    "tags": [
     {
      "id": "removes",
-     "param": "Résistance Terre et PM"
+     "param": "résistance Terre et PM"
     },
     {
      "id": "inflicts",
-     "param": "Terpané (2 tours)"
+     "param": "Terpané"
     },
     {
      "id": "buffs_allies",
@@ -110,28 +82,43 @@
      "param": "se téléporte"
     }
    ],
-   "detail": "Terpanation met l'état Terpané pour 2 tours. Sur une cible déjà dans l'état Terpané, elle fait environ le double de dommages Terre et l'état Terpané est retiré. Sismologie retire 25 % de Résistance Terre, cumulable."
+   "detail": "Terpanation met l'état Terpané. Sur un personnage déjà dans l'état Terpané, elle inflige plus de dommages Terre et l'état est retiré. Sismologie retire 25 % de résistance Terre et 1 PM, et donne des Dommages à ses alliés dans la zone."
   },
   "4573": {
    "tags": [
     {
      "id": "moves",
-     "param": "pousse"
+     "param": "repousse de 2 cases"
     },
     {
      "id": "moves_self",
      "param": "se téléporte en ligne"
     },
     {
-     "id": "buffs_allies",
-     "param": "1 PM à chaque tour"
+     "id": "removes",
+     "param": "Portée"
+    }
+   ],
+   "detail": "Plainitude : au début de son tour, il gagne 1 PM pour lui-même et 1 PM de plus par allié. Percussion le téléporte en ligne et repousse sa cible de 2 cases. Pierrade inflige des dommages Feu, puis encore à la fin du tour de sa cible."
+  },
+  "483": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "30 % autour de soi, 2 tours"
     },
     {
      "id": "removes",
-     "param": "PO"
+     "param": "PA au CaC"
     }
    ],
-   "detail": "Plainitude : au début de son tour, ses alliés gagnent 1 PM pour un tour."
+   "detail": "Sous Manteau Tellurique, ne pas rester à côté de lui : chaque coup qu'il subit renvoie des dommages sur les cases voisines. Martèlement lui donne des Dommages pendant 5 tours, qui se cumulent sans limite.",
+   "deductions": [
+    {
+     "text": "Sous Manteau Tellurique, ne pas rester à côté de lui : chaque coup qu'il subit renvoie des dommages sur les cases voisines.",
+     "status": "validé"
+    }
+   ]
   }
  }
 }
