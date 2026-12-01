@@ -263,8 +263,8 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   - Something done on the monster's first turn is « au début du combat » (Draegnerys's first Dragoeufs).
   - States that alternate from the first turn are said by turn parity: the Comte Harebourg's Alternance on odd turns,
     Mi-temps on even turns (he starts the fight in Alternance).
-  - A counter goes up one step: « la Rage d'Hell Mina monte d'un cran (I, II… V) », said as a count, not « elle monte
-    d'un état ».
+  - A counter goes up one step: « la Rage d'Hell Mina gagne un cumul (I, II… V) », said as a count, not « elle monte
+    d'un état ». The word is « cumul », never « cran » (owner, 2026-11-30, for every card); « stack » in English.
   - A summon with 0 PM is not « immobile » when a spell gives it PM: the Kimbo's Disciple moves once the Kimbo has
     been hit (it gains 1 PM). Read what its spells give before saying it never moves.
   - A change of behaviour (its AI, the game's word « fuyard ») is said when the owner or a guide gives it: the data
