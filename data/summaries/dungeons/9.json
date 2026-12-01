@@ -4,129 +4,203 @@
  "guide": "https://www.dofuspourlesnoobs.com/domaine-ancestral.html",
  "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "",
+ "strategy": "Le Champa Bleu Sombre attire ; sous 50 % de ses PV, il tue sa cible au corps à corps. L'Arakne Majeure pousse de 6 cases. Plusieurs monstres posent un poison PA et retirent des PA.",
  "monsters": {
   "173": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi-même, dès le tour 4"
+     "id": "poison_ap",
+     "param": "Neutre"
     },
     {
      "id": "removes",
-     "param": "PA, Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "poison_ap",
-     "param": "Neutre",
-     "source": "spells"
+     "param": "PA et Puissance"
     },
     {
      "id": "summons",
      "param": "Arakne Majeure"
     }
    ],
-   "detail": "Branche Paralysante : poison de 3 tours qui blesse pour chaque PA utilisé, désenvoûtable."
+   "detail": "Branche Paralysante : pendant 3 tours, sa cible subit des dommages Neutre à la fin de son tour pour chaque PA utilisé ; deux cibles par tour. Il invoque une Arakne Majeure dès le tour 3, puis tous les 5 tours."
+  },
+  "259": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "pousse de 6 cases"
+    },
+    {
+     "id": "dispels_you"
+    },
+    {
+     "id": "removes",
+     "param": "PA à distance"
+    }
+   ],
+   "detail": "Poutrage pousse sa cible de 6 cases au corps à corps. Coup du Monde désenvoûte sa cible. Ralentissement Araknéen retire 2 PA à distance, sur 4 cibles par tour, et se cumule sans limite."
+  },
+  "253": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "sous Motivation Sylvestre"
+    },
+    {
+     "id": "removes",
+     "param": "PA au CaC"
+    },
+    {
+     "id": "summons",
+     "param": "Tronknyde et Arbre Collant"
+    }
+   ],
+   "detail": "Il ne lance Racine Paralysante que dans l'état Motivation Sylvestre, donné par l'Abrakne Sombre. Pendant 4 tours, sa cible subit des dommages Neutre à la fin de son tour selon les PA utilisés."
+  },
+  "256": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "à distance, sous Tronc Commun"
+    },
+    {
+     "id": "glyphs",
+     "param": "-Fuite et dommages Eau"
+    }
+   ],
+   "detail": "Tronc Commun, désenvoûtable, pendant 2 tours : un coup à distance réduit presque tous ses dommages reçus ; un coup au corps à corps lui fait subir 40 % de dommages en plus. Le désenvoûter retire Tronc Commun.",
+   "deductions": [
+    {
+     "text": "à distance, sous Tronc Commun",
+     "status": "validé"
+    }
+   ]
+  },
+  "3344": {
+   "tags": [],
+   "detail": "Statique, sans sort."
+  },
+  "254": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "si poussés ou PM retirés"
+    },
+    {
+     "id": "removes",
+     "param": "PA au CaC, PM jusqu'à 2 PO"
+    }
+   ],
+   "detail": "Écorce agressive, désenvoûtable : les monstres en croix de 1 case autour de lui gagnent des Dommages pour 2 tours chaque fois qu'ils sont poussés ou perdent des PM. Abrakage lui donne de la Puissance et se cumule sans limite."
   },
   "651": {
    "tags": [
     {
+     "id": "buffs_allies",
+     "param": "Motivation Sylvestre, Critique"
+    },
+    {
      "id": "removes",
-     "param": "Résistance",
-     "source": "spells"
+     "param": "Résistances, après son bond"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
     },
     {
      "id": "summons",
-     "param": "Champas Sombres"
-    },
+     "param": "un Champa Sombre au hasard"
+    }
+   ],
+   "detail": "Bond affaiblissant : il se téléporte et retire 25 % de résistances, 2 tours, à tes personnages en croix de 1 case autour de sa case d'arrivée. Son état Motivation Sylvestre permet aux Abraknydes Sombres de lancer Racine Paralysante."
+  },
+  "4018": {
+   "tags": [
     {
-     "id": "buffs_allies",
-     "param": "Critique",
-     "source": "spells"
+     "id": "poison_mp",
+     "param": "Air"
     },
     {
      "id": "moves_self",
      "param": "se téléporte"
     }
-   ]
+   ],
+   "detail": "Téléportation du Champa : après son bond, tes personnages en croix de 1 case autour de lui subissent à la fin de leur tour, pendant 4 tours, des dommages Air égaux à 10 % de ses PV. Se cumule sans limite."
   },
-  "253": {
+  "4019": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA, Tacle"
+     "id": "heals",
+     "param": "ses alliés"
     },
     {
-     "id": "poison_ap",
-     "param": "Neutre",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Tronknyde, Arbre Collant"
+     "id": "steals",
+     "param": "PV au CaC"
     }
    ]
+  },
+  "4020": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "au CaC, sous 50 % de ses PV"
+    },
+    {
+     "id": "moves_you",
+     "param": "attire vers le Sacrifice"
+    }
+   ],
+   "detail": "Sacrifice Douloureux, au corps à corps : sous 50 % de ses PV, il tue sa cible et se tue ; au-dessus, il frappe en Eau. Attraction champêtre attire sa cible de 2 cases ; elle subit des dommages Eau au début de son tour, pendant 3 tours.",
+   "deductions": [
+    {
+     "text": "attire vers le Sacrifice",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "4021": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "Neutre"
+    },
+    {
+     "id": "removes",
+     "param": "PA ou PM"
+    }
+   ],
+   "detail": "Champ Hêtre, désenvoûtable, pendant 1 tour : chaque coup subi réduit les dommages qu'il reçoit, et chaque coup au corps à corps lui donne de la Puissance. Champ Homi, son poison PA, se cumule sans limite."
   },
   "917": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM, Tacle",
-     "source": "spells"
+     "id": "buffs_allies",
+     "param": "toute la carte, désenvoûtable"
     },
     {
-     "id": "buffs_allies",
-     "param": "Puissance, PO, Critique"
+     "id": "removes",
+     "param": "PM en ligne"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "param": "se téléporte"
     }
-   ]
-  },
-  "254": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi-même",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Dommages",
-     "source": "spells"
-    }
-   ]
-  },
-  "259": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "Complicité donne à lui et à ses alliés, sur toute la carte, au hasard de la Puissance, de la Portée ou du Critique pendant 3 tours. Désenvoûtable ; se cumule sans limite."
   }
  },
  "bossSummons": {
+  "253": [
+   256,
+   3344
+  ],
   "173": [
    259
+  ],
+  "651": [
+   4018,
+   4019,
+   4020,
+   4021
   ]
  }
 }

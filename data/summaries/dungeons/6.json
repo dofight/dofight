@@ -4,107 +4,130 @@
  "guide": "https://www.dofuspourlesnoobs.com/antre-du-dragon-cochon.html",
  "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "",
+ "strategy": "Les monstres retirent des PA et le Don Dorgan baisse l'Esquive PA de tes personnages. Le Cochon de Farle empoisonne les PA : chaque PA utilisé coûte des PV à la fin du tour. Le Don Duss Ang soigne les monstres proches.",
  "monsters": {
-  "3137": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PO, Résistances Poussée",
-     "source": "spells"
-    },
-    {
-     "id": "glyphs",
-     "param": "retirent des PA en début de tour"
-    },
-    {
-     "id": "moves",
-     "param": "pousse, échange de place"
-    }
-   ],
-   "detail": "Ne peut pas être portée. Ses glyphes entourent l'équipe dès le début du combat et il pousse ou échange de place pour t'y envoyer."
-  },
   "113": {
    "tags": [
     {
+     "id": "poison_ap",
+     "param": "Neutre, toute l'équipe"
+    },
+    {
      "id": "one_shot",
-     "param": "en utilisant des PA (poison)"
+     "param": "PA utilisés, Étourderie Mortelle"
     },
     {
      "id": "removes",
-     "param": "PA, tous les PM"
-    },
-    {
-     "id": "poison_ap",
-     "param": "Neutre",
-     "source": "spells"
+     "param": "PA au CaC, 14 PM"
     },
     {
      "id": "moves",
-     "param": "pousse"
+     "param": "repousse de 6 cases"
     }
    ],
-   "detail": "Tour 1 : Étourderie Mortelle empoisonne tous les personnages 2 tours. Attendre sans utiliser de PA ou se désenvoûter. Le garder loin avec du retrait PM. Pousse contre un obstacle : dégâts en plus."
-  },
-  "601": {
-   "tags": [
+   "detail": "Étourderie Mortelle touche tes personnages sur toute la carte. Pendant 2 tours, chaque personnage subit à la fin de son propre tour des dommages Neutre pour chaque PA qu'il a utilisé. Utiliser le moins de PA possible : chacun coûte des PV.",
+   "deductions": [
     {
-     "id": "removes",
-     "param": "caractéristiques"
+     "text": "PA utilisés, Étourderie Mortelle",
+     "status": "validé"
     },
     {
-     "id": "summons",
-     "param": "Cochon de Farle"
+     "text": "Utiliser le moins de PA possible : chacun coûte des PV.",
+     "status": "validé"
     }
    ]
   },
-  "600": {
+  "3137": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "Critique"
+     "id": "glyphs",
+     "param": "-4 PA à 4 cases ou plus de lui"
     },
     {
      "id": "moves",
-     "param": "attire au CaC"
-    }
-   ]
-  },
-  "603": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA"
+     "param": "échange de place, repousse"
     },
     {
-     "id": "poison_ap",
-     "param": "Feu",
-     "source": "spells"
+     "id": "removes",
+     "param": "PA, portée, Résistance Poussée"
+    }
+   ],
+   "detail": "Son aura couvre la carte à partir de 4 cases de lui : un personnage qui y commence son tour perd 4 PA. Avec l'état Gorgouillis, Lourde Coopération, à toute portée, échange sa place avec sa cible et repousse autour de la case visée.",
+   "mechanics": [
+    "gen-6-3137"
+   ],
+   "deductions": [
+    {
+     "text": "Être à 3 cases ou moins de lui au début de ton tour : l'aura ne retire pas de PA à moins de 4 cases.",
+     "status": "à vérifier"
     }
    ]
   },
   "3304": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
      "id": "inflicts",
-     "param": "Affaibli (pas d'arme)"
+     "param": "Affaibli"
     },
     {
      "id": "buffs_allies",
-     "param": "PM, PO",
-     "source": "spells"
+     "param": "PM et portée, désenvoûtable"
+    }
+   ],
+   "detail": "Flèche Douloureuse vise un personnage ou un autre monstre : 2 tours en état Affaibli, et 2 tours où chaque dommage subi en ajoute du même élément. Exhalation Porcine donne des PM et de la portée aux monstres en cercle de 2 cases."
+  },
+  "600": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 3 cases"
+    },
+    {
+     "id": "steals",
+     "param": "PV au CaC"
+    }
+   ],
+   "detail": "Perfusion le soigne, ainsi que les autres monstres en cercle de 3 cases autour de lui, et lui inflige des dommages Neutre. Tire-Bouffon attire de 3 cases, en ligne, un personnage ou un autre monstre."
+  },
+  "601": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Force, Agi, Int, Cha au CaC"
+    },
+    {
+     "id": "removes",
+     "param": "Esquive PA, en zone"
+    },
+    {
+     "id": "summons",
+     "param": "Cochon de Farle"
+    }
+   ],
+   "detail": "Menotage retire de l'Esquive PA à tes personnages en cercle de 2 cases, pour 4 tours, et se cumule sans limite : les retraits de PA des autres monstres passent mieux. Charge Sanguinaire, au CaC, se cumule aussi sans limite.",
+   "deductions": [
+    {
+     "text": "les retraits de PA des autres monstres passent mieux",
+     "status": "validé"
     }
    ]
+  },
+  "603": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "Feu, 4 tours"
+    },
+    {
+     "id": "removes",
+     "param": "PA"
+    }
+   ],
+   "detail": "Suçotement Porcin retire 3 à 4 PA à un personnage. Pendant 4 tours, à la fin de chacun de ses tours, ce personnage subit des dommages Feu pour chaque PA utilisé. Il se cumule sans limite."
   }
  }
 }

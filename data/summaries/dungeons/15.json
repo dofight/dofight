@@ -3,106 +3,144 @@
  "dungeon": "Tanière du Meulou",
  "guide": "https://www.dofuspourlesnoobs.com/taniere-du-meulou.html",
  "status": "draft",
- "strategy": "Retirer de la PO au Cocholou limite ses actions. Le Muloubard, Inébranlable 2 tours sur 4, ne peut pas être repoussé.",
- "bossSummons": {
-  "232": [
-   4870
-  ]
- },
+ "strategy": "Le Mergranlou repousse de 1 case en croix de 1 case autour de lui et donne à un autre monstre de la Puissance et 4 PA, désenvoûtables. Mulou, Cocholou et Mulounoké dévoilent les invisibles.",
  "monsters": {
   "232": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi-même sous 80 % PV"
+     "id": "summons",
+     "param": "Milimeulou, Mulou"
     },
     {
-     "id": "summons",
-     "param": "Milimeulou, tous les 8 tours"
+     "id": "no_summon",
+     "param": "Étripage les change en Mulou"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Puissance au monstre frappé"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même sous 80 % de ses PV"
     }
    ],
-   "detail": "Sa Rage Reconstituante ne marche que sous 80 % PV : le laisser vers 82 % pour qu'il la gâche, l'éroder, réduire ses soins. 1er coup de chaque personnage divisé par 2 ; +30 Puissance par coup reçu. Ce qu'il tue au CaC devient un Mulou."
+   "mechanics": [
+    "gen-15-232"
+   ],
+   "deductions": [
+    {
+     "text": "Seule la première attaque de chaque tour sur lui est réduite de moitié : l'ouvrir par une attaque secondaire, garder la principale pour après.",
+     "status": "validé"
+    }
+   ]
   },
   "4870": {
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "+2 PM, +200 Puissance à sa mort"
+     "param": "à sa mort : Puissance et 2 PM"
     },
+    {
+     "id": "summons",
+     "param": "Mulou"
+    }
+   ],
+   "detail": "À sa mort, les monstres gagnent 200 Puissance et 2 PM pour 2 tours, sur toute la carte. Un personnage touché par Mulanthropie qui meurt devient un Mulou. Grigriffes retire 20 Fuite et se cumule sans limite."
+  },
+  "102": {
+   "tags": [
     {
      "id": "inflicts",
-     "param": "Mulanthropie"
+     "param": "Pesanteur"
     },
     {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "id": "no_summon",
+     "param": "les tape en cercle de 5 cases"
     }
    ],
-   "detail": "Mulanthropie (au CaC, tous les 2 tours) : si sa cible meurt, un Mulou apparaît."
+   "detail": "Cri du Mulou ne tape que les invocations des personnages, dans un cercle de 5 cases autour de lui, et dévoile les invisibles. Soin Accéléré le soigne à la fin de son tour pendant 4 tours, désenvoûtable."
   },
-  "4869": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "PA et Puissance"
-    }
-   ]
-  },
-  "4868": {
-   "tags": [
-    {
-     "id": "moves_self",
-     "param": "s'attire sur sa cible"
-    }
-   ],
-   "detail": "Applique de l'érosion autour de lui et réduit les soins reçus."
-  },
-  "4867": {
+  "299": {
    "tags": [
     {
      "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "param": "PA"
+    },
+    {
+     "id": "dispels_you",
+     "param": "jusqu'à 9 PO"
     }
    ],
-   "detail": "Augmente les dégâts que tu subis et tape à distance ; lui retirer de la PO limite ses actions."
+   "detail": "Déchirement Intestinal coûte 1 PA et retire 2 PA pour 1 tour, une fois par cible. Désenvoutement Canin retire les envoûtements d'un personnage ou d'un monstre, jusqu'à 9 PO."
   },
   "4866": {
    "tags": [
     {
      "id": "poison_ap",
-     "param": "Terre",
-     "source": "spells"
+     "param": "Terre"
+    },
+    {
+     "id": "removes",
+     "param": "% de PV, se propage au contact"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "gagne 2 PM si on lui en retire"
     },
     {
      "id": "state",
      "param": "Inébranlable"
     }
    ],
-   "detail": "Ne peut pas être poussé et réduit les dégâts à distance 2 tours sur 4."
+   "detail": "Riffes retire 20 % de PV à sa cible pour 2 tours, puis aux personnages en croix de 1 case, à la fin du tour de la cible. Baïkeur se cumule sans limite, désenvoûtable : il subit moins de dommages à distance et reçoit x50 % de soins."
   },
-  "102": {
-   "tags": [
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    }
-   ]
-  },
-  "299": {
+  "4867": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "param": "PM en cercle de 2 cases"
+    }
+   ],
+   "detail": "Dents Longues : pendant 2 tours, sa cible subit x115 % de dommages à chaque coup reçu. Faim de Mulou retire 2 PM en cercle de 2 cases et se cumule sans limite. Grand Méchant : il subit x85 % de dommages pendant 2 tours, désenvoûtable."
+  },
+  "4868": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "20 % autour de soi"
     },
     {
-     "id": "dispels_you",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "avance de 5 cases en ligne"
+    },
+    {
+     "id": "removes",
+     "param": "PO, Tacle, Fuite autour de soi"
     }
-   ]
+   ],
+   "detail": "Froid de Mulou, en croix de 1 case autour de lui : 20 % d'Érosion, -20 Tacle, -20 Fuite et -2 PO pour 2 tours. Esprits Vengeurs : les personnages touchés reçoivent x70 % de soins pendant 1 tour."
+  },
+  "4869": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Puissance et PA, désenvoûtables"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 1 case autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "Retrait PA et PM"
+    }
+   ],
+   "detail": "Chaperon soigne un autre monstre et lui donne 200 Puissance et 4 PA pour 2 tours, désenvoûtables, mais aussi -10 % de résistances. Peur du Mulou repousse de 1 case en croix de 1 case autour de lui."
   }
+ },
+ "bossSummons": {
+  "232": [
+   4870
+  ]
  }
 }

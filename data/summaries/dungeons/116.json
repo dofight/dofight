@@ -3,77 +3,169 @@
  "dungeon": "Épreuve de Draegnerys",
  "guide": "https://www.dofuspourlesnoobs.com/epreuve-de-draegnerys.html",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "Les monstres se renforcent au tour 1 et au tour 4 (état Intrépide) : finir le combat vite.",
  "roomTags": [
   {
    "id": "phase",
    "param": "plus forts au tour 4 (Intrépide)"
   }
  ],
+ "status": "draft",
+ "strategy": "Les Dragoeufs, sauf l'Albâtre, passent de l'état Timide à l'état Audacieux, puis à l'état Intrépide, 2 ou 3 tours par étape : plus de PA, de PM et de Puissance. Les tuer tôt : en état Intrépide, ils ont 9 PA et 5 PM.",
  "monsters": {
-  "5823": {
+  "76": {
    "tags": [
+    {
+     "id": "phase",
+     "param": "Audacieux puis Intrépide"
+    },
     {
      "id": "buffs_allies",
-     "param": "PA, PM, Puissance à un allié"
-    },
-    {
-     "id": "summons",
-     "param": "un Dragoeuf tous les 2 tours"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "PA et PM, en état Intrépide"
     }
    ],
-   "detail": "Invoque deux Dragoeufs au tour 1, puis un tous les 2 tours, et booste fortement un allié."
+   "detail": "Dès l'état Audacieux, Entartrage frappe en croix de 1 case autour de sa cible. En état Intrépide, il donne aussi 2 PA aux monstres de cette croix ; Calcination, 2 PM à lui et aux autres monstres à 2 cases ou moins. Tous deux désenvoûtables."
   },
-  "5822": {
+  "87": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "id": "phase",
+     "param": "Audacieux puis Intrépide"
+    },
+    {
+     "id": "steals",
+     "param": "Agilité, en état Intrépide"
     }
-   ]
-  },
-  "89": {
-   "tags": [
+   ],
+   "detail": "Cataplasme frappe en croix de 1 case autour de lui : ne pas finir son tour à son contact. Dès l'état Audacieux, Cataplasme lui rembourse 2 PM. En état Intrépide, Cataplasme vole de l'Agilité et il frappe au corps à corps avec Engobage.",
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
+     "text": "ne pas finir son tour à son contact",
+     "status": "validé"
     }
    ]
   },
   "88": {
    "tags": [
     {
-     "id": "steals",
-     "param": "Chance",
-     "source": "spells"
-    }
-   ]
-  },
-  "87": {
-   "tags": [
+     "id": "phase",
+     "param": "Audacieux puis Intrépide"
+    },
     {
      "id": "steals",
-     "param": "Agilité",
-     "source": "spells"
+     "param": "Chance, en état Intrépide"
     }
-   ]
+   ],
+   "detail": "Feuilletage frappe en ligne. Dès l'état Audacieux, chaque Feuilletage ajoute 5 dégâts de base aux suivants pour 1 tour, jusqu'à 3 cumuls, désenvoûtable. En état Intrépide, il peut le lancer 3 fois par tour, et Fendage vole de la Chance."
   },
-  "76": {
+  "89": {
+   "tags": [
+    {
+     "id": "phase",
+     "param": "Audacieux puis Intrépide"
+    }
+   ],
+   "detail": "Silicose porte plus loin à chaque état : jusqu'à 7 PO en état Timide, 10 en état Audacieux, 13 en état Intrépide. En état Intrépide, Silicose retire aussi 1 PO pour 1 tour, et Crassier frappe jusqu'à 10 PO sans ligne de vue."
+  },
+  "5822": {
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "PA, PM",
-     "source": "spells"
+     "param": "Puissance, un type par tour"
+    },
+    {
+     "id": "removes",
+     "param": "2 PA en croix de 1 case"
+    }
+   ],
+   "detail": "Ronde élémentaire donne 100 Puissance pour 1 tour à un type de Dragoeuf par tour, invoqués compris : Calcaire, puis Charbon, Argile, Ardoise, et le cycle reprend. Dralbatre frappe aussi en Air au début du tour de chaque personnage touché."
+  },
+  "5823": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "un Dragoeuf tous les 2 tours"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA, PM, Puissance, Vitalité"
+    },
+    {
+     "id": "moves",
+     "param": "pousse de 2 cases"
+    }
+   ],
+   "detail": "Au début du combat, puis tous les 2 tours, il invoque un Dragoeuf au hasard : Calcaire, Ardoise, Argile ou Charbon. Somatotropine donne à un autre monstre 2 PA, 2 PM, 15 % Vitalité et 200 Puissance pour 2 tours ; elle se cumule sans limite.",
+   "deductions": [
+    {
+     "text": "Les tuer tôt : en état Intrépide, ils ont 9 PA et 5 PM.",
+     "status": "à vérifier"
     }
    ]
+  },
+  "90": {
+   "tags": [
+    {
+     "id": "phase",
+     "param": "Audacieux puis Intrépide"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA et PM, en état Intrépide"
+    }
+   ],
+   "detail": "Dès l'état Audacieux, Entartrage frappe en croix de 1 case autour de sa cible. En état Intrépide, il donne aussi 2 PA aux monstres de cette croix ; Calcination, 2 PM à lui et aux autres monstres à 2 cases ou moins. Tous deux désenvoûtables."
+  },
+  "170": {
+   "tags": [
+    {
+     "id": "phase",
+     "param": "Audacieux puis Intrépide"
+    },
+    {
+     "id": "steals",
+     "param": "Chance, en état Intrépide"
+    }
+   ],
+   "detail": "Feuilletage frappe en ligne. Dès l'état Audacieux, chaque Feuilletage ajoute 5 dégâts de base aux suivants pour 1 tour, jusqu'à 3 cumuls, désenvoûtable. En état Intrépide, il peut le lancer 3 fois par tour, et Fendage vole de la Chance."
+  },
+  "75": {
+   "tags": [
+    {
+     "id": "phase",
+     "param": "Audacieux puis Intrépide"
+    },
+    {
+     "id": "steals",
+     "param": "Agilité, en état Intrépide"
+    }
+   ],
+   "detail": "Cataplasme frappe en croix de 1 case autour de lui : ne pas finir son tour à son contact. Dès l'état Audacieux, Cataplasme lui rembourse 2 PM. En état Intrépide, Cataplasme vole de l'Agilité et il frappe au corps à corps avec Engobage.",
+   "deductions": [
+    {
+     "text": "ne pas finir son tour à son contact",
+     "status": "validé"
+    }
+   ]
+  },
+  "82": {
+   "tags": [
+    {
+     "id": "phase",
+     "param": "Audacieux puis Intrépide"
+    }
+   ],
+   "detail": "Silicose porte plus loin à chaque état : jusqu'à 7 PO en état Timide, 10 en état Audacieux, 13 en état Intrépide. En état Intrépide, Silicose retire aussi 1 PO pour 1 tour, et Crassier frappe jusqu'à 10 PO sans ligne de vue."
   }
+ },
+ "mechanics": [
+  "gen-116-room"
+ ],
+ "bossSummons": {
+  "5823": [
+   75,
+   82,
+   90,
+   170
+  ]
  }
 }

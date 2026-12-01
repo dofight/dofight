@@ -3,212 +3,311 @@
  "dungeon": "Caverne du Koulosse",
  "guide": "https://www.dofuspourlesnoobs.com/caverne-du-koulosse.html",
  "status": "draft",
- "strategy": "",
+ "strategy": "Koalak Immature, Indigo, Coco, Griotte et Reinette repoussent de 3 cases en croix de 1 case autour d'eux (Mama Koalak de 2). Glyphes des Blops : qui y finit son tour perd 30 % de résistances et subit des dommages.",
  "monsters": {
   "670": {
    "tags": [
     {
      "id": "removes",
-     "param": "tous les PA, 1 tour (Souffle)"
+     "param": "tous les PA de sa cible (1 tour)"
+    },
+    {
+     "id": "no_summon",
+     "param": "Souffle du Koulosse les tue"
     },
     {
      "id": "moves",
-     "param": "attire en ligne"
+     "param": "attire"
     },
     {
      "id": "summons",
-     "param": "Bouftou des cavernes, Boufcoul"
+     "param": "Bouftou des cavernes"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "son Bouftou des cavernes"
     }
    ],
-   "detail": "Ne tape pas, mais son Souffle (dès le tour 2, en ligne à 5 PO, avec ligne de vue) change un personnage en Boufcoul sans PA 1 tour : éviter ses lignes, se cacher, désenvoûter. Un Boufcoul invoqué rend ses alliés invisibles avec 5 PM."
-  },
-  "763": {
-   "tags": [
-    {
-     "id": "dispels_you",
-     "source": "spells"
-    }
-   ]
-  },
-  "755": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Dok Alako, Koalak Coco",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
+   "detail": "À partir du tour 2, Souffle du Koulosse, lancé en ligne, retire tous les PA de sa cible pendant 1 tour, jusqu'à trois personnages par tour, et tue l'invocation qu'il cible. Appel du Koulosse attire un personnage ou un autre monstre."
   },
   "671": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA, PM à distance"
+     "param": "PA et PM, se cumule"
     },
     {
      "id": "flees"
     }
-   ]
-  },
-  "784": {
-   "tags": [
-    {
-     "id": "poison_ap",
-     "param": "Neutre",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Dommages",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    }
-   ]
-  },
-  "754": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Blop Reinette invoqué",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "753": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Blop Griotte invoqué",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "Soins",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "752": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Blop Coco invoqué",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "751": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Blop Indigo invoqué",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "746": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Workette",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PO, Vitalité",
-     "source": "spells"
-    }
-   ]
-  },
-  "747": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "Résistance",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Résistance Terre",
-     "source": "spells"
-    }
-   ]
-  },
-  "748": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "Bavouille des Cavernes retire 2 PA et Crachouille des Cavernes 2 PM pendant 1 tour ; les lancers de plusieurs Bouftous des cavernes se cumulent sans limite. Le Koulosse peut lui donner 5 PM et des caractéristiques (désenvoûtable)."
   },
   "672": {
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "PM, Critique, Agilité",
-     "source": "spells"
+     "param": "invisibilité, PM, Agilité"
+    }
+   ],
+   "detail": "Bise du Boufcoul rend invisible pendant 1 tour un autre monstre à côté de lui et donne à ce monstre PM, Critique et Agilité pendant 2 tours. Désenvoûtable ; plusieurs lancers se cumulent sans limite."
+  },
+  "746": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Workette"
     },
     {
-     "id": "invisible",
-     "param": "un allié au CaC"
+     "id": "removes",
+     "param": "PO, se cumule"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PO et Vitalité"
     }
-   ]
+   ],
+   "detail": "Cécité retire de la PO à sa cible pendant 4 tours ; les lancers de plusieurs Warkos Marron se cumulent sans limite. Vision Lointaine donne PO et Vitalité à un autre monstre (désenvoûtable)."
+  },
+  "762": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "PA et Critique"
+    }
+   ],
+   "detail": "Baiser de Kaliptus donne PA et Critique pendant 3 tours aux monstres dans un cercle de 2 cases autour de la case visée (désenvoûtable). Implosion frappe Feu dans un cercle de 4 cases autour d'elle et la blesse elle aussi."
+  },
+  "747": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés, chaque tour"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Résistance Terre"
+    },
+    {
+     "id": "removes",
+     "param": "résistances, se cumule"
+    }
+   ],
+   "detail": "Dévotion : les monstres en croix de 1 case autour de la case visée sont soignés au début de chacun de leurs tours pendant 4 tours et gagnent de la Résistance Terre (désenvoûtable). Kalik retire 10 % de résistances dans un cercle de 3 cases."
+  },
+  "748": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse"
+    }
+   ],
+   "detail": "Décharge et Décharge Magistrale repoussent leur cible de 2 et de 3 cases ; Décharge Magistrale retire aussi de l'Esquive PA. Libération Koalak repousse de 3 cases tout ce qui est en croix de 1 case autour de lui, personnages et monstres."
+  },
+  "751": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Blop Indigo invoqué"
+    },
+    {
+     "id": "moves",
+     "param": "repousse autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "Esquive PM, se cumule"
+    }
+   ],
+   "detail": "Libération Koalak repousse de 3 cases tout ce qui est en croix de 1 case autour de lui, personnages et monstres. Défaillance Indigo retire de l'Esquive PM à sa cible pendant 2 tours ; plusieurs lancers se cumulent sans limite."
+  },
+  "752": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Blop Coco invoqué"
+    },
+    {
+     "id": "moves",
+     "param": "repousse autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "PO, se cumule"
+    }
+   ],
+   "detail": "Libération Koalak repousse de 3 cases tout ce qui est en croix de 1 case autour de lui, personnages et monstres. Défaillance Coco retire de la PO à sa cible pendant 2 tours ; plusieurs lancers se cumulent sans limite."
+  },
+  "753": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Blop Griotte invoqué"
+    },
+    {
+     "id": "moves",
+     "param": "repousse autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "Soins, se cumule"
+    }
+   ],
+   "detail": "Libération Koalak repousse de 3 cases tout ce qui est en croix de 1 case autour de lui, personnages et monstres. Défaillance Griotte retire des Soins à sa cible pendant 2 tours ; plusieurs lancers se cumulent sans limite."
+  },
+  "754": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Blop Reinette invoqué"
+    },
+    {
+     "id": "moves",
+     "param": "repousse autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance, se cumule"
+    }
+   ],
+   "detail": "Libération Koalak repousse de 3 cases tout ce qui est en croix de 1 case autour de lui, personnages et monstres. Défaillance Reinette retire de la Puissance à sa cible pendant 2 tours ; plusieurs lancers se cumulent sans limite."
+  },
+  "3366": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "-30 % résistances, Eau"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    }
+   ],
+   "detail": "Blyphe Koalak pose sous sa cible un glyphe de 3 tours ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Eau. Ses glyphes se cumulent sans limite."
+  },
+  "3367": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "-30 % résistances, Air"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    }
+   ],
+   "detail": "Blyphe Koalak pose sous sa cible un glyphe de 3 tours ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Air. Ses glyphes se cumulent sans limite."
+  },
+  "3368": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "-30 % résistances, Feu"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    }
+   ],
+   "detail": "Blyphe Koalak pose sous sa cible un glyphe de 3 tours ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Feu. Ses glyphes se cumulent sans limite."
+  },
+  "3369": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "-30 % résistances, Terre"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    }
+   ],
+   "detail": "Blyphe Koalak pose sous sa cible un glyphe de 3 tours ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Terre. Ses glyphes se cumulent sans limite."
+  },
+  "755": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "un monstre au hasard"
+    },
+    {
+     "id": "steals",
+     "param": "PA autour de soi"
+    },
+    {
+     "id": "moves",
+     "param": "repousse autour de soi"
+    }
+   ],
+   "detail": "Elle invoque au hasard un monstre parmi dix (Koalak, Dok Alako, Warko Marron, Piralak, Pékeualak). Autour d'elle, Chiquenaude vole 1 PA à tes personnages en cercle de 2 cases et Libération repousse de 2 cases en croix de 1 case."
+  },
+  "785": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "tous les PA et PM (2 tours)"
+    }
+   ],
+   "detail": "Ébranchage retire tous les PA et tous les PM de sa cible au corps à corps pendant 2 tours. Déracinage frappe Terre en croix de 2 cases autour de lui et lui donne de la Force ; plusieurs lancers se cumulent sans limite."
+  },
+  "786": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM"
+    }
+   ],
+   "detail": "Moulinet attire sa cible de 5 cases. Amorce lui donne 1 PM pendant 4 tours, ainsi qu'aux monstres dans un cercle de 2 cases autour de lui. Désenvoûtable ; plusieurs lancers se cumulent sans limite."
+  },
+  "763": {
+   "tags": [
+    {
+     "id": "dispels_you",
+     "param": "au corps à corps"
+    }
+   ],
+   "detail": "Coup de Tête retire les envoûtements de sa cible au corps à corps, personnage ou autre monstre. Échauffement lui donne PM et Dommages pendant 5 tours. Désenvoûtable ; plusieurs lancers se cumulent sans limite."
+  },
+  "784": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "Neutre"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Tourbe Empoisonnée, au corps à corps : pendant 5 tours, sa cible subit des dommages Neutre à la fin de son tour par PA utilisé ; se cumule sans limite. Bistouille donne des Dommages à lui et aux monstres en cercle de 2 cases autour de lui."
   }
+ },
+ "bossSummons": {
+  "746": [
+   762
+  ],
+  "755": [
+   785,
+   786
+  ],
+  "751": [
+   3366
+  ],
+  "752": [
+   3367
+  ],
+  "753": [
+   3368
+  ],
+  "754": [
+   3369
+  ]
  }
 }

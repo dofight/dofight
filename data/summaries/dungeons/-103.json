@@ -4,105 +4,210 @@
  "guide": "https://www.dofuspourlesnoobs.com/grozilla-et-grasmera.html",
  "guideUpdated": "21/07/2023",
  "status": "draft",
- "strategy": "",
+ "strategy": "La Krokille Novice Boueuse attire de 10 cases, la Krokille Novice Sèche échange sa place avec sa cible, la Krokille Juvénile Sèche repousse. Esprit de Meute booste chaque famille de Krokilles et les boss (désenvoûtable).",
  "monsters": {
+  "3294": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "par Grasmera, à 4 cases ou plus"
+    },
+    {
+     "id": "inflicts",
+     "param": "Tyrannisé (CaC)"
+    },
+    {
+     "id": "removes",
+     "param": "ton tour, en état Météoroïde"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 4 cases, en ligne"
+    },
+    {
+     "id": "summons",
+     "param": "Juvéniles changés en Novices"
+    }
+   ],
+   "detail": "Tyrannisation met l'état Tyrannisé et retire l'état Météoroïde. Sur un personnage en état Météoroïde, elle retire aussi 50 % de ses PV. Maturation change une Krokille Juvénile en Krokille Novice.",
+   "mechanics": [
+    "gen--103-3294"
+   ],
+   "deductions": [
+    {
+     "text": "Garder Grasmera à moins de 4 cases de Grozilla au tour de Réaction en Chaîne : sinon il prend l'état Apocalypse.",
+     "status": "à vérifier"
+    }
+   ]
+  },
   "3297": {
    "tags": [
     {
-     "id": "moves_self",
-     "param": "se rue sur sa cible en ligne"
+     "id": "one_shot",
+     "param": "toute l'équipe, état Apocalypse"
+    },
+    {
+     "id": "inflicts",
+     "param": "Météoroïde"
+    },
+    {
+     "id": "removes",
+     "param": "ton tour, en état Tyrannisé"
     },
     {
      "id": "summons",
      "param": "Krokilles Juvéniles"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 4 cases"
     }
    ],
-   "detail": "Inoffensif à distance ; ne se rue qu'à 2 PO ou plus : jouer à distance ou le tacler. Pas de one-shot dans cette version. Le tacler : l'empêche de se ruer.",
+   "detail": "Météore met l'état Météoroïde et retire l'état Tyrannisé. Sur un personnage en état Tyrannisé, il retire aussi 50 % de ses PV. Au tour qui suit Atomes Crochus, il prend l'état Apocalypse s'il est à 4 cases ou plus de Grozilla.",
    "mechanics": [
-    "grozilla-grasmera"
-   ]
-  },
-  "3294": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "attire en ligne"
-    }
+    "gen--103-3297"
    ],
-   "detail": "Inoffensif à distance ; n'attire qu'à 2 PO ou plus : jouer à distance ou le tacler. Pas de one-shot dans cette version. Le tacler : l'empêche d'attirer.",
-   "mechanics": [
-    "grozilla-grasmera"
-   ]
-  },
-  "3154": {
-   "tags": [
+   "deductions": [
     {
-     "id": "buffs_allies",
-     "param": "Fuite",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
-    },
-    {
-     "id": "invisible"
-    }
-   ]
-  },
-  "3153": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA à distance"
-    }
-   ]
-  },
-  "3152": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés"
-    },
-    {
-     "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
-    }
-   ],
-   "detail": "Peut donner à un allié un état qui le soigne beaucoup s'il est tapé dans un élément qu'il résiste."
-  },
-  "3151": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Dommages",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire en ligne"
+     "text": "Garder Grasmera à moins de 4 cases de Grozilla au tour de Réaction en Chaîne : sinon il prend l'état Apocalypse.",
+     "status": "à vérifier"
     }
    ]
   },
   "3150": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM"
+     "id": "poison_mp",
+     "param": "Neutre"
     },
     {
-     "id": "poison_mp",
-     "param": "Neutre",
-     "source": "spells"
+     "id": "removes",
+     "param": "PM et Esquive PM"
     },
     {
      "id": "buffs_allies",
-     "param": "Puissance, Tacle, Soins",
-     "source": "spells"
+     "param": "Krokilles et boss, par famille"
     }
-   ]
+   ],
+   "detail": "Venin Ankylosant : à la fin de son prochain tour, le personnage touché subit des dommages Neutre pour chaque PM utilisé. Le sort se cumule sans limite. Esprit de Meute booste chaque famille de Krokilles et les boss (désenvoûtable)."
+  },
+  "3151": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 10 cases, en ligne"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, cercle de 3 cases"
+    }
+   ],
+   "detail": "Entêtement Obsessionnel, au CaC, lui donne des dégâts de base pour 3 tours (désenvoûtable). Le bonus se cumule sans limite. Après Attraction Stabilisante, il est en état Indéplaçable 1 tour."
+  },
+  "3152": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Insoignable (CaC)"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    }
+   ],
+   "detail": "Contre-Faiblesse (désenvoûtable) : pendant 3 tours, le monstre visé est soigné à chaque coup subi dans son élément. Grozilla, Grasmera et les Krokilles Insipides sont soignés à chaque coup Terre, Feu, Eau ou Air."
+  },
+  "3153": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA, tous au CaC"
+    }
+   ],
+   "detail": "Noyade, au CaC, retire tous ses PA à sa cible pour 1 tour et lui donne l'état Intaclable. Hydrophilie : pendant 2 tours, sa cible perd de l'Esquive PA à chaque coup subi hors Eau. Le sort se cumule sans limite."
+  },
+  "3154": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place"
+    }
+   ],
+   "detail": "Ouragan Renversant échange sa place avec sa cible, qui devient invisible 1 tour. Fuite de Gaz : pendant 2 tours, s'il est taclé, lui et ses alliés gagnent de la Fuite sur toute la carte (désenvoûtable)."
+  },
+  "3145": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Krokilles et boss, par famille"
+    },
+    {
+     "id": "dispels_you",
+     "param": "à chaque coup subi au CaC"
+    }
+   ],
+   "detail": "Septicémie, au CaC : sa cible subit des dommages Neutre au début de ses 3 prochains tours. Immunodéficience : pendant 2 tours, sa cible perd ses envoûtements à chaque coup subi au CaC."
+  },
+  "3146": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, cercle de 3 cases"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Fange retire de la Fuite à sa cible, et il gagne du Tacle. Le sort se cumule sans limite. Rebond punitif : il se téléporte sur la case visée et frappe tes personnages en croix de 1 case autour de lui."
+  },
+  "3147": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ceux qui frappent sa cible"
+    },
+    {
+     "id": "removes",
+     "param": "Soins"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    }
+   ],
+   "detail": "Curée, au CaC : pendant 2 tours, qui frappe le personnage touché est soigné de 100 % des dommages infligés. Anémie retire des Soins à sa cible pour 2 tours. Le sort se cumule sans limite."
+  },
+  "3148": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "-3 PA, +2 PA aux monstres"
+    },
+    {
+     "id": "steals",
+     "param": "PA"
+    }
+   ],
+   "detail": "Flaque pose un glyphe en cercle de 3 cases pour 3 tours. Un personnage qui y commence son tour perd 3 PA ; un monstre y gagne 2 PA. Humectation vole 1 PA par coup, jusqu'à 4 fois par cible et par tour."
+  },
+  "3149": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    }
+   ],
+   "detail": "Souffle Percutant, au CaC, repousse sa cible de 4 cases. Il gagne des Dommages Poussée pour 1 tour. Assèchement retire des Dommages à sa cible et il en gagne, pour 2 tours. Le sort se cumule sans limite."
   }
+ },
+ "bossSummons": {
+  "3297": [
+   3145,
+   3146,
+   3147,
+   3148,
+   3149
+  ]
  }
 }

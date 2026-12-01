@@ -3,41 +3,69 @@
  "dungeon": "Chapiteau des Magik Riktus",
  "guide": "https://www.dofuspourlesnoobs.com/chapiteau-des-magik-riktus.html",
  "status": "draft",
- "strategy": "Le retrait PM ou PO sert peu : les sorts portent à 12 PO et plus.",
+ "strategy": "Le Bozoteur échange de place avec tes personnages ; le Tivelo les repousse. Le Graboule pose des pièges qui retirent des PA ou des PM ; ceux de Jonglerie mettent en état Pesanteur.",
  "monsters": {
   "4860": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Tacle",
-     "source": "spells"
-    },
-    {
      "id": "poison_mp",
-     "param": "Terre",
-     "source": "spells"
+     "param": "Terre, 2 tours"
     },
     {
      "id": "moves",
-     "param": "échange de place, pousse"
+     "param": "échange de place, repousse de 3"
     },
     {
      "id": "flees"
     }
    ],
-   "detail": "Début de tour : échange de place avec un personnage à son contact ; en Pesanteur ou Enraciné, celui-ci subit des dégâts Feu à la place. Vinriktus fait échanger sa cible avec l'allié le plus proche d'elle. Sous Reste assis, se déplacer peu."
+   "detail": "Au début de son tour, il échange de place avec ce qui est en croix de 1 case autour de lui, sauf si lui ou sa cible est en état Enraciné. Il frappe en Feu en croix de 1 case s'il est en état Enraciné ou Pesanteur, ou si sa cible l'est."
   },
-  "4865": {
+  "4861": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA, PM"
+     "id": "buffs_allies",
+     "param": "bouclier puis Puissance"
     },
     {
-     "id": "glyphs",
-     "param": "pièges : PA, PM, Pesanteur"
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "steals",
+     "param": "4 PO"
+    }
+   ],
+   "detail": "Baudruche donne à un autre monstre un bouclier de 20 % des PV max pour 1 tour, puis 100 Puissance au tour suivant. Les deux sont désenvoûtables."
+  },
+  "4862": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Fuite autour de soi"
     }
    ]
+  },
+  "4863": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Puissance, en diagonale"
+    },
+    {
+     "id": "erodes",
+     "param": "20 % autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "PO autour de soi"
+    }
+   ],
+   "detail": "Haleine Ardente donne 200 Puissance pour 2 tours aux autres monstres sur ses diagonales, jusqu'à 3 cases. Cette Puissance est désenvoûtable et se cumule sans limite."
   },
   "4864": {
    "tags": [
@@ -45,59 +73,21 @@
      "id": "removes",
      "param": "Puissance"
     }
-   ]
+   ],
+   "detail": "Chapeau de Roue refrappe sa cible à la fin de ses 2 tours suivants, Ériktion au début. Après Peintures, chaque dommage qu'il subit en début ou en fin de tour lui donne 100 Puissance pour 2 tours, désenvoûtable, sans limite de cumul."
   },
-  "4863": {
+  "4865": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PO autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    }
-   ]
-  },
-  "4862": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Fuite",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "4861": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PO"
+     "id": "inflicts",
+     "param": "Pesanteur (Jonglerie)"
     },
     {
      "id": "removes",
-     "param": "Puissance"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "bouclier et Puissance"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place"
+     "param": "PA et PM (pièges)"
     }
-   ]
+   ],
+   "detail": "Il pose des pièges. Balle Piégée retire 2 PA. Poirier frappe en Terre et retire 2 PM. Jonglerie, une case sur deux jusqu'à 4 cases, retire de l'Esquive PA et PM et met en état Pesanteur."
   }
  }
 }

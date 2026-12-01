@@ -571,5 +571,94 @@
    "Garder Grasmera Somnambule à moins de 4 cases de Grozilla Somnambule au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe."
   ],
   "status": "draft"
+ },
+ "gen-116-room": {
+  "title": "Mûrissement des Dragoeufs",
+  "gist": "Les Dragoeufs Calcaire, Argile, Ardoise et Charbon, invoqués compris, changent deux fois d'état et gagnent des sorts, des PA, des PM et de la Puissance.",
+  "points": [
+   "Au début du combat, en état Timide : 3 PA, 1 PM.",
+   "2 ou 3 tours plus tard, l'état Audacieux : il passe à 6 PA et 3 PM, avec 50 Puissance et 20 % Vitalité.",
+   "2 ou 3 tours après, l'état Intrépide remplace l'état Audacieux et ses bonus : 9 PA, 5 PM, 100 Puissance et 20 % Vitalité au total, et de nouveaux sorts.",
+   "Uniquement en Songes : en passant en état Intrépide, il frappe tes personnages à 8 cases ou moins et donne 2 PA et 2 PM aux autres monstres à 8 cases ou moins.",
+   "Le Dragoeuf Albâtre ne change pas d'état ; il donne 100 Puissance à un type de Dragoeuf par tour."
+  ],
+  "status": "draft"
+ },
+ "gen-91-230": {
+  "title": "Malédiction Pirate",
+  "gist": "Au début de son tour, il vise sur toute la carte ceux en état Maudit et un personnage ou une invocation sans cet état, et change en pirate ceux sous 30 % de PV.",
+  "points": [
+   "Coup de Sabre Maudit, au CaC : met sa cible en état Maudit et lui retire 150 Puissance, pour 2 tours.",
+   "Si la cible du Coup de Sabre Maudit a moins de 50 % de ses PV, il invoque un pirate au hasard : Boomba, Canondorf, Nakunbra, Ricanif ou Ivremor.",
+   "Au début de son tour, sur toute la carte, il vise un personnage ou une invocation sans l'état Maudit, et tous ceux en état Maudit.",
+   "Chaque cible a ses effets aléatoires minimisés pour 1 tour. Le Chouque lui vole des PV Eau si elle a plus de 30 % de ses PV.",
+   "Chaque cible sous 30 % de ses PV est tuée et remplacée par un pirate au hasard.",
+   "Garder tes personnages en état Maudit au-dessus de 30 % de leurs PV avant son tour : sinon ils sont tués et changés en pirates.",
+   "Téléportation Spectrale : il téléporte un autre monstre ou échange de place avec lui. Ce monstre gagne 200 Puissance pour 2 tours, désenvoûtable."
+  ],
+  "status": "draft"
+ },
+ "gen--103-3294": {
+  "title": "Tyrannisé, Météoroïde et Apocalypse",
+  "gist": "Grozilla met l'état Tyrannisé, Grasmera l'état Météoroïde : chacun retire 50 % des PV d'un personnage dans l'état de l'autre. Grasmera peut tuer toute l'équipe.",
+  "points": [
+   "Tyrannisation de Grozilla (CaC, croix de 1 case) met l'état Tyrannisé et retire l'état Météoroïde.",
+   "Météore de Grasmera met l'état Météoroïde et retire l'état Tyrannisé.",
+   "Un personnage en état Météoroïde frappé par Tyrannisation perd aussi 50 % de ses PV.",
+   "Un personnage en état Tyrannisé frappé par Météore perd aussi 50 % de ses PV.",
+   "Gravité de Grozilla attire de 4 cases : un personnage en état Météoroïde a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour).",
+   "Magnétisme de Grasmera : il avance de 4 cases ; un personnage en état Tyrannisé a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour).",
+   "Au tour 5, puis tous les 5 tours, Grozilla peut lancer Atomes Crochus : Grozilla et Grasmera prennent l'état Masse Critique (1 tour).",
+   "Au tour suivant, si Grasmera est à 4 cases ou plus de Grozilla, Réaction en Chaîne donne à Grasmera l'état Apocalypse, pour tout le combat.",
+   "En état Apocalypse, Grasmera peut lancer Apocalypse : tous tes personnages sont tués, sur toute la carte.",
+   "Garder Grasmera à moins de 4 cases de Grozilla au tour de Réaction en Chaîne : sinon il prend l'état Apocalypse."
+  ],
+  "status": "draft"
+ },
+ "gen--103-3297": {
+  "title": "Tyrannisé, Météoroïde et Apocalypse",
+  "gist": "Grozilla met l'état Tyrannisé, Grasmera l'état Météoroïde : chacun retire 50 % des PV d'un personnage dans l'état de l'autre. Grasmera peut tuer toute l'équipe.",
+  "points": [
+   "Tyrannisation de Grozilla (CaC, croix de 1 case) met l'état Tyrannisé et retire l'état Météoroïde.",
+   "Météore de Grasmera met l'état Météoroïde et retire l'état Tyrannisé.",
+   "Un personnage en état Météoroïde frappé par Tyrannisation perd aussi 50 % de ses PV.",
+   "Un personnage en état Tyrannisé frappé par Météore perd aussi 50 % de ses PV.",
+   "Gravité de Grozilla attire de 4 cases : un personnage en état Météoroïde a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour).",
+   "Magnétisme de Grasmera : il avance de 4 cases ; un personnage en état Tyrannisé a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour).",
+   "Au tour 5, puis tous les 5 tours, Grozilla peut lancer Atomes Crochus : Grozilla et Grasmera prennent l'état Masse Critique (1 tour).",
+   "Au tour suivant, si Grasmera est à 4 cases ou plus de Grozilla, Réaction en Chaîne donne à Grasmera l'état Apocalypse, pour tout le combat.",
+   "En état Apocalypse, Grasmera peut lancer Apocalypse : tous tes personnages sont tués, sur toute la carte.",
+   "Garder Grasmera à moins de 4 cases de Grozilla au tour de Réaction en Chaîne : sinon il prend l'état Apocalypse."
+  ],
+  "status": "draft"
+ },
+ "gen-6-3137": {
+  "title": "Aura de la Gorgouille",
+  "gist": "Au début du combat, il pose un glyphe-aura qui retire des PA à tes personnages loin de lui et lui permet de lancer Lourde Coopération.",
+  "points": [
+   "Au début du combat, il pose son glyphe-aura : toute la carte à partir de 4 cases de lui.",
+   "Un personnage qui commence son tour dans l'aura perd 4 PA pour ce tour.",
+   "Un monstre qui y commence son tour prend l'état Gorgouillis (1 tour), qui autorise Lourde Coopération.",
+   "Avec Gorgouillis, Lourde Coopération (toute portée) : échange de place avec sa cible, repousse de 3 cases autour de la case visée, perd l'état.",
+   "Sans l'état Gorgouillis, il peut lancer Yotsu-Zumô (3 à 8 PO) : -4 portée pour 3 tours, en croix de 1 case.",
+   "Au CaC, Oshi-Zumô repousse de 4 cases et retire 5 Résistance Poussée pour tout le combat, jusqu'à 10 cumuls.",
+   "Être à 3 cases ou moins de lui au début de ton tour : l'aura ne retire pas de PA à moins de 4 cases."
+  ],
+  "status": "draft"
+ },
+ "gen-15-232": {
+  "title": "Fureur du Meulou",
+  "gist": "Le Meulou amortit le premier coup de chaque tour, renforce les monstres frappés et change les morts en Mulous.",
+  "points": [
+   "Au début du tour de chaque personnage ou invocation, il prend l'état Meulou : la première attaque qu'il subit dans ce tour lui fait x50 % de dommages.",
+   "Une fois frappé, l'état Meulou est retiré : les attaques suivantes du même tour font leurs dommages entiers.",
+   "Seule la première attaque de chaque tour sur lui est réduite de moitié : l'ouvrir par une attaque secondaire, garder la principale pour après.",
+   "Chaque fois que lui ou un autre monstre subit des dommages, le monstre frappé gagne 30 Puissance pour 3 tours, désenvoûtable.",
+   "Étripage : un personnage ou une invocation tué pendant son tour devient un Mulou, sauf en état Porteur.",
+   "Il invoque un Milimeulou au contact (relance 8 tours). À sa mort, le Milimeulou donne 200 Puissance et 2 PM aux monstres pour 2 tours.",
+   "Dès le tour 2, sous 80 % de ses PV : Rage Reconstituante le soigne et lui donne Tacle et 2 PM. Les lancers se cumulent sans limite.",
+   "Le Mergranlou peut le soigner et lui donner 200 Puissance et 4 PA, désenvoûtables, mais aussi -10 % de résistances."
+  ],
+  "status": "draft"
  }
 }

@@ -3,76 +3,51 @@
  "dungeon": "Bateau du Chouque",
  "guide": "https://www.dofuspourlesnoobs.com/bateau-du-chouque.html",
  "status": "draft",
- "strategy": "Jouer à distance. L'Ivremor tape à distance et pose des glyphes Feu ; le Nakunbra gagne 1 PM à chaque coup reçu ; le Ricanif (5 PM) arrive vite au CaC.",
+ "strategy": "Le Nakunbra attire en ligne de toute distance et tue au CaC une cible sous 50 % de ses PV. Le Canondorf repousse et retire des résistances. L'Ivremor pose des glyphes de Feu et tue un personnage téléfragué dans sa zone.",
  "monsters": {
   "230": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "à son tour, si tu as ≤ 30 % PV"
+     "param": "sous 30 % PV, début de son tour"
     },
     {
-     "id": "removes",
-     "param": "Puissance"
+     "id": "no_summon",
+     "param": "tuées et changées en pirates"
     },
     {
      "id": "inflicts",
-     "param": "Maudit",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place avec un allié"
-    },
-    {
-     "id": "summons",
-     "param": "un pirate si cible sous 50 % PV"
-    }
-   ],
-   "detail": "À son début de tour, le plus proche et ceux qu'il a rendus Maudits (coup au CaC) font leurs jets minimum et prennent de l'Eau ; à 30 % PV ou moins, ils meurent. La Pesanteur bloque son échange de place ; seul, il n'est plus dangereux."
-  },
-  "4161": {
-   "tags": [
-    {
-     "id": "dispels_you",
-     "source": "spells"
-    },
-    {
-     "id": "glyphs",
-     "param": "dégâts Feu en début de tour"
-    },
-    {
-     "id": "flees"
-    }
-   ]
-  },
-  "4160": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "param": "Maudit au CaC (2 tours)"
     },
     {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    }
-   ]
-  },
-  "231": {
-   "tags": [
+     "param": "PV Eau, toute la carte"
+    },
+    {
+     "id": "summons",
+     "param": "un pirate au hasard"
+    },
     {
      "id": "removes",
-     "param": "Résistance autour de soi",
-     "source": "spells"
+     "param": "150 Puissance au CaC"
     },
     {
      "id": "moves",
-     "param": "pousse"
+     "param": "téléporte un autre monstre"
     },
     {
-     "id": "flees"
+     "id": "buffs_allies",
+     "param": "200 Puissance"
+    }
+   ],
+   "detail": "Au début de son tour, il vise un personnage ou une invocation sans l'état Maudit, et tous ceux en état Maudit. Il vole des PV Eau à ceux au-dessus de 30 % de leurs PV. Ceux sous 30 % sont tués et remplacés par un pirate au hasard.",
+   "mechanics": [
+    "gen-91-230"
+   ],
+   "deductions": [
+    {
+     "text": "Garder tes personnages en état Maudit au-dessus de 30 % de leurs PV avant son tour : sinon ils sont tués et changés en pirates.",
+     "status": "validé"
     }
    ]
   },
@@ -80,34 +55,83 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "au CaC, cible à 50 % PV max"
+     "param": "au CaC sous 50 % PV"
     },
     {
      "id": "moves",
-     "param": "attire tout en ligne"
+     "param": "attire de 3 cases en ligne"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "20 Tacle à 3 cases de sa cible"
     }
    ],
-   "detail": "Ne pas finir son tour en ligne avec lui. Gagne 1 PM chaque fois qu'il subit des dégâts."
+   "detail": "Il attire de 3 cases en ligne, de toute distance. Tranchage Mortel, au CaC, tue sa cible si elle a moins de 50 % de ses PV. Il gagne 1 PM pour 1 tour quand il subit des dommages."
   },
   "228": {
    "tags": [
     {
-     "id": "erodes",
-     "source": "spells"
+     "id": "invisible",
+     "param": "soi et les monstres à 2 cases"
     },
     {
      "id": "buffs_allies",
-     "param": "Critique",
-     "source": "spells"
-    },
-    {
-     "id": "invisible",
-     "param": "soi et ses alliés proches"
+     "param": "30 % Critique"
     },
     {
      "id": "flees"
     }
-   ]
+   ],
+   "detail": "Feu d'Artifesse rend invisibles pour 1 tour lui et les autres monstres à 2 cases autour de lui, et leur donne 30 % de Critique. C'est désenvoûtable. Bombe Pirate érode de 15 % en cercle de 1 case."
+  },
+  "231": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    },
+    {
+     "id": "removes",
+     "param": "25 % résistances autour de soi"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Canon Tournoyant repousse de 2 cases et retire 25 % de résistance à tous les éléments pour 1 tour, en cercle de 1 case autour de lui. Il se cumule 2 fois. Gros Boulet Pirate repousse de 2 cases, en ligne."
+  },
+  "4160": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "PM autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "100 Fuite au CaC"
+    }
+   ],
+   "detail": "Tornade de Lames vole 1 PM en cercle de 2 cases autour de lui. Elle se cumule sans limite. Coupe-genoux, au CaC, retire 100 Fuite pour 1 tour. Il peut le lancer trois fois par tour, sur des cibles différentes."
+  },
+  "4161": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "si téléfragué, dans sa zone"
+    },
+    {
+     "id": "glyphs",
+     "param": "Feu sur qui commence son tour"
+    },
+    {
+     "id": "dispels_you",
+     "param": "durée des effets -1"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Cocktail Rhumotov tue un personnage téléfragué dans son cercle de 1 case. Il pose un glyphe pour 2 tours, qui frappe en Feu qui commence son tour dessus. Il gagne 100 Intelligence ; Crachat de Rhum les lui retire."
   }
  }
 }
