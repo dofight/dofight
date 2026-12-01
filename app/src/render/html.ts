@@ -37,9 +37,26 @@ export const escText = (text: string): string => ordinals(esc(text));
 
 /** A written summary (a room's strategy, a monster's detail), already spaced: one sentence as a line, several as a
  * bullet list, easier to read at a glance. */
-export function prose(text: string, cls: string): string {
+export function prose(text: string, cls: string, unsure: string[] = []): string {
   const list = sentences(text);
+  // a sentence deduced from the game data and not confirmed yet ends with a « ? » the player can answer (owner,
+  // 2026-11-30): it opens a suggestion prefilled with that sentence
+  const line = (s: string) => withPositions(escText(s)) + (isUnsure(s, unsure) ? " " + unsureMark(s) : "");
   // a position in a summary is a /travel button, as everywhere a player reads one
-  if (list.length < 2) return `<div class="${cls}">${withPositions(escText(text))}</div>`;
-  return `<ul class="${cls} bullets">${list.map((s) => `<li>${withPositions(escText(s))}</li>`).join("")}</ul>`;
+  if (list.length < 2) return `<div class="${cls}">${line(text)}</div>`;
+  return `<ul class="${cls} bullets">${list.map((s) => `<li>${line(s)}</li>`).join("")}</ul>`;
 }
+
+const norm = (s: string) => s.replace(/\s+/g, " ").trim().replace(/[.!]$/, "");
+
+/** Whether a sentence is one of the card's unconfirmed deductions (the same words, or one holding the other). */
+export function isUnsure(sentence: string, unsure: string[]): boolean {
+  const s = norm(sentence);
+  return s.length >= 8 && unsure.some((u) => {
+    const d = norm(u);
+    return d.length >= 8 && (s === d || s.includes(d) || d.includes(s));
+  });
+}
+
+export const unsureMark = (sentence: string): string =>
+  `<button type="button" class="unsure" data-deduction="${esc(sentence)}" title="${esc(t("deduction.title"))}" aria-label="${esc(t("deduction.aria"))}">?</button>`;

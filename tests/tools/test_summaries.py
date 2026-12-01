@@ -252,3 +252,15 @@ def test_a_state_badge_the_states_line_already_shows_is_refused():
     assert any("states line" in e for e in validate(double, VOCAB, snap))
     more = summary(monsters={"147": {"tags": [{"id": "state", "param": "Indéplaçable si déplacé"}]}, "101": {"tags": []}})
     assert validate(more, VOCAB, snap) == []
+
+
+def test_a_deduction_must_be_written_in_its_card():
+    # the app puts a « ? » on the sentence that writes a deduction (owner, 2026-11-30): a text the card does not hold
+    # would never show it
+    ok = summary(monsters={"147": {"tags": [], "detail": "Il renvoie les sorts. Le taper au CaC.",
+                                   "deductions": [{"text": "Le taper au CaC", "status": "à vérifier"}]}, "101": {"tags": []}})
+    assert validate(ok, VOCAB, SNAPSHOT) == []
+    lost = summary(monsters={"147": {"tags": [], "detail": "Il renvoie les sorts.",
+                                     "deductions": [{"text": "Le taper au CaC", "status": "sûr"}]}, "101": {"tags": []}})
+    errors = validate(lost, VOCAB, SNAPSHOT)
+    assert any("not written in the card" in e for e in errors) and any("status" in e for e in errors)

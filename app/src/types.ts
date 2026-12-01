@@ -135,6 +135,9 @@ export interface MonsterSummary {
   mechanics?: string[];
   /** Its own guide (a wanted poster's DPLN page); a dungeon monster's guide is its dungeon's. */
   guide?: string;
+  /** Advice deduced from the game data, word for word as its card writes it; « à vérifier » until the guide or the
+   *  owner confirms it, shown with a « ? » that opens a prefilled suggestion (owner, 2026-11-30). */
+  deductions?: { text: string; status: "validé" | "à vérifier" }[];
 }
 
 /** One dungeon's summary (data/summaries/dungeons/<id>.json), monsters keyed by monster id. */

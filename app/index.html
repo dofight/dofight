@@ -128,6 +128,10 @@
           <div class="subject"><input id="report-subject" class="text" autocomplete="off" placeholder="Donjon, sous-zone, monstre…" data-i18n-placeholder="report.subjectPlaceholder"><div id="report-subject-list" class="subject-list" hidden></div></div>
           <label class="slider" for="report-kind" data-i18n="report.kind">Type</label>
           <select id="report-kind" class="select"></select>
+          <div id="report-deduction" class="deduction" hidden>
+            <p class="hint"><span data-i18n="report.deduction">Ce que dit la fiche :</span> <q id="report-deduction-text"></q></p>
+            <div class="verdict" role="radiogroup"><label><input type="radio" name="report-verdict" value="true"> <span data-i18n="report.verdictTrue">Vrai</span></label><label><input type="radio" name="report-verdict" value="false"> <span data-i18n="report.verdictFalse">Faux</span></label></div>
+          </div>
           <label class="slider" for="report-text" data-i18n="report.text">Ton message</label>
           <textarea id="report-text" class="text" rows="6" maxlength="1000" placeholder="Ex. : il retire aussi 2 PM en zone" data-i18n-placeholder="report.placeholder" aria-describedby="report-count"></textarea>
           <p id="report-count" class="hint count" aria-live="polite"></p>

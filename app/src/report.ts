@@ -7,7 +7,7 @@ import { DICTIONARIES } from "./i18n";
 import { DEFAULTS, type Settings } from "./settings";
 import type { Monster } from "./types";
 
-export const KINDS = ["wrongSummary", "missingBadge", "wrongData", "wrongMonsters", "bug", "idea"] as const;
+export const KINDS = ["wrongSummary", "missingBadge", "wrongData", "wrongMonsters", "checkDeduction", "bug", "idea"] as const;
 export type ReportKind = (typeof KINDS)[number];
 
 /** The kind as the report title shows it (the form shows it in the interface language, see i18n.ts). */
@@ -38,6 +38,9 @@ export interface ReportInput {
   kind: ReportKind;
   text: string;
   monster: Monster | null;
+  /** A sentence of a card deduced from the game data and not confirmed yet (its « ? »), and what the player says
+   *  of it: true, false, or not said. */
+  deduction?: { text: string; verdict: "true" | "false" | null } | null;
   /** What the suggestion is about when it is not a monster: a dungeon, a zone or an expedition (from the search). */
   subject?: { kind: string; label: string } | null;
   room: string | null; // the room shown in the overlay
@@ -64,6 +67,10 @@ export function buildReport(r: ReportInput) {
   if (r.monster) fields.push(field("Monster", `${r.monster.name} (#${r.monster.id}, ${r.monster.kind})`));
   else if (r.subject) fields.push(field("Subject", `${r.subject.label} (${r.subject.kind})`));
   if (r.room) fields.push(field("Room or zone shown", r.room));
+  if (r.deduction) {
+    fields.push(field("Deduction", r.deduction.text, false));
+    fields.push(field("Player says", r.deduction.verdict === "true" ? "True" : r.deduction.verdict === "false" ? "False" : "—"));
+  }
   if (r.attachState) {
     const read = r.reading;
     fields.push(field("Read on screen", read ? `${read.zoneRead ?? "not recognised"} → ${read.located ?? "not recognised"}` : "nothing read", false));

@@ -95,7 +95,10 @@ export function renderMonster(
   } else if (summary && summary.tags.length === 0) {
     parts.push(`<div class="empty">${t("monster.harmless")}</div>`);
   }
-  if (summary?.detail) parts.push(prose(frenchSpaces(summary.detail), "detail"));
+  if (summary?.detail) {
+    const unsure = (summary.deductions ?? []).filter((d) => d.status !== "validé").map((d) => frenchSpaces(d.text));
+    parts.push(prose(frenchSpaces(summary.detail), "detail", unsure));
+  }
   const chips = renderMechanicChips(summary?.mechanics, mechanics);
   if (chips) parts.push(chips);
   // a monster with its own guide (a wanted poster's « On recherche » page on DPLN)

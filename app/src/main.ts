@@ -1,7 +1,7 @@
 import { emit, listen } from "@tauri-apps/api/event";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { getVersion } from "@tauri-apps/api/app";
-import { buildReport, cooldownLeft, KINDS, type Reading, type ReportKind, headerForReport } from "./report";
+import { buildReport, cooldownLeft, KINDS, type Reading, type ReportInput, type ReportKind, headerForReport } from "./report";
 import { applyI18n, hasKey, setLang, t, type Key, type Lang } from "./i18n";
 import { check } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
@@ -1823,11 +1823,35 @@ function reportBody() {
     monster: m,
     subject: s && s.kind !== "monster" ? { kind: s.kind, label: s.label } : null,
     room: room?.title ?? null,
+    deduction: reportDeduction(),
     attachState: $<HTMLInputElement>("report-state").checked,
     reading: lastReading,
     settings,
     version,
   });
+}
+
+/** The deduction the suggestion checks (its « ? »), with the player's « Vrai » / « Faux », when the kind is that. */
+function reportDeduction(): ReportInput["deduction"] {
+  if ($<HTMLSelectElement>("report-kind").value !== "checkDeduction") return null;
+  const text = $("report-deduction-text").textContent ?? "";
+  if (!text) return null;
+  const v = document.querySelector<HTMLInputElement>('input[name="report-verdict"]:checked')?.value;
+  return { text, verdict: v === "true" || v === "false" ? v : null };
+}
+
+/** A card's « ? »: a suggestion on that monster, prefilled with the sentence to check (owner, 2026-11-30). */
+function openDeduction(monsterId: number, sentence: string): void {
+  const m = snap?.monsters.get(monsterId);
+  openReport(m ? { kind: "monster", label: m.name, info: "", monsterId } : roomSubject());
+  $<HTMLSelectElement>("report-kind").value = "checkDeduction";
+  $("report-deduction-text").textContent = sentence;
+  showDeduction();
+}
+
+function showDeduction(): void {
+  const on = $<HTMLSelectElement>("report-kind").value === "checkDeduction" && !!$("report-deduction-text").textContent;
+  $("report-deduction").hidden = !on;
 }
 
 /** The room shown, as a suggestion's subject (a dungeon, or a zone or expedition). */
@@ -1846,6 +1870,9 @@ function openReport(subject: Result | null): void {
   $("report-subject-list").hidden = true;
   $<HTMLSelectElement>("report-kind").value = subject ? KINDS[0] : "bug";
   $<HTMLTextAreaElement>("report-text").value = "";
+  $("report-deduction-text").textContent = "";
+  for (const r of document.querySelectorAll<HTMLInputElement>('input[name="report-verdict"]')) r.checked = false;
+  showDeduction();
   showReportCount();
   $("report-status").textContent = "";
   for (const id of ["view-main", "view-settings", "view-guide"]) $(id).hidden = true;
@@ -1876,7 +1903,8 @@ const REPORT_ERRORS: Record<string, Key> = {
 async function sendReport(): Promise<void> {
   const text = $<HTMLTextAreaElement>("report-text").value.trim();
   const status = $("report-status");
-  if (text.length < 5) {
+  // a « Vrai » or « Faux » on a deduction says enough on its own
+  if (text.length < 5 && !reportDeduction()?.verdict) {
     status.textContent = t("report.tooShort");
     return;
   }
@@ -1926,6 +1954,7 @@ document.addEventListener("keydown", (e) => {
   closeReport();
 });
 $("report-cancel").addEventListener("click", closeReport);
+$("report-kind").addEventListener("change", showDeduction);
 $("report-send").addEventListener("click", () => void sendReport());
 $("report-app").addEventListener("click", () => openReport(null));
 
@@ -2027,6 +2056,11 @@ document.addEventListener("click", async (e) => {
     // the button says « Copié » in place of its text for 2 s (or « Copie impossible »: the command is on screen)
     const ok = await writeText(travel.dataset.copy ?? "").then(() => true, () => false);
     showCopied(travel, ok);
+    return;
+  }
+  const unsure = target.closest<HTMLElement>("#room .unsure");
+  if (unsure) {
+    openDeduction(Number(unsure.closest<HTMLElement>(".mob")?.dataset.monster), unsure.dataset.deduction ?? "");
     return;
   }
   if (target.closest("#room .suggest")) {
