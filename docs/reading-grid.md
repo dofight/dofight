@@ -301,3 +301,10 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   The game data holds no AI: a fleeing AI is taken from the guide when it states it for that monster, or from the
   owner or a player who saw it, and written without its source; when nobody says it, nothing is written. The app already shows each spell's range, area and cost: a card does not repeat them, it says what they mean
   for the fight when that matters.
+- 2026-11-30 (owner, review of the second 10-dungeon run):
+  - The game's own description of a spell is game data: it wins over the guide (« la description du jeu fait toujours
+    foi par rapport à DPLN »); the guide wins over memory.
+  - A reflect goes back to whoever hits, unless the data draws its area around the monster.
+  - Values that change by step are all given, one per step: « Dans les états Corruption 1 à 4 : soins reçus x85, x70,
+    x55, x40 % », not « x85 à x40 % ».
+  - When the data and the guide disagree and nobody can tell, the card keeps the data and marks it as not sure (« ? »).
