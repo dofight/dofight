@@ -4,23 +4,59 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-squelettes.html",
  "guideUpdated": "12/11/2024",
  "status": "draft",
- "strategy": "Les 2 Chafer Draugr sont la vraie menace : rester à distance, leur retirer de la PO, peu de PM sous Hel.",
+ "strategy": "Tous les monstres sauf le Chafer Invisible ont une Résistance Poussée négative : les pousser contre un obstacle les blesse davantage. Do Fus Rah ! du Chafer Draugr leur donne de la Résistance Poussée.",
  "monsters": {
   "3238": {
    "tags": [
     {
-     "id": "summons",
-     "param": "4 illusions dès le tour 2"
+     "id": "removes",
+     "param": "PM à distance"
+    },
+    {
+     "id": "steals",
+     "param": "PV au CaC"
     }
    ],
-   "detail": "Taper une illusion la fait disparaître, taper le vrai les fait toutes disparaître. Pour le trouver : un sort de zone, ou un poison de fin de tour posé sur lui dès le tour 1 (il se révèle en le subissant)."
+   "detail": "Dès le tour 2, il peut lancer Bunshin : il crée des illusions, puis son tour se termine. Kikoha retire 1 PM à sa cible, une fois par cible et par tour. Bushido vole de la vie au CaC, en ligne.",
+   "deductions": [
+    {
+     "text": "les pousser contre un obstacle les blesse davantage",
+     "status": "à vérifier"
+    }
+   ]
   },
-  "3240": {
+  "3239": {
    "tags": [
     {
+     "id": "poison_mp",
+     "param": "Air"
+    },
+    {
+     "id": "glyphs",
+     "param": "Helheim : vol Air en fin de tour"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur au CaC"
+    },
+    {
+     "id": "moves",
+     "param": "pousse en ligne, alliés compris"
+    },
+    {
      "id": "removes",
-     "param": "Fuite, Résistances Eau, Dommages",
-     "source": "spells"
+     "param": "Résistance Poussée, cumul"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Résistance Poussée"
+    }
+   ],
+   "detail": "Hel : à la fin de son tour, le personnage visé perd des PV pour chaque PM utilisé. Un glyphe Helheim est posé sous lui : quiconque y finit son tour se fait voler de la vie. Do Fus Rah ! pousse de 5 cases tous ceux de la ligne.",
+   "deductions": [
+    {
+     "text": "Hel : à la fin de son tour, le personnage visé perd des PV pour chaque PM utilisé. Un glyphe Helheim est posé sous lui : quiconque y finit son tour se fait voler de la vie.",
+     "status": "validé"
     }
    ]
   },
@@ -28,53 +64,51 @@
    "tags": [
     {
      "id": "reflect",
-     "param": "un peu, 2 tours"
+     "param": "donne un renvoi à sa cible"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "pousse de 5 cases au CaC"
     }
-   ]
-  },
-  "396": {
-   "tags": [],
-   "harmless": true
-  },
-  "54": {
-   "tags": [],
-   "harmless": true
+   ],
+   "detail": "Disruption : pendant 2 tours, sa cible renvoie des dommages chaque fois qu'elle est frappée. Embrochement pousse de 5 cases au CaC, alliés compris."
   },
   "110": {
    "tags": [
     {
      "id": "invisible",
-     "source": "spells"
+     "param": "2 tours, tous les 4 tours"
     }
    ]
   },
-  "3239": {
+  "3240": {
    "tags": [
     {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "id": "removes",
+     "param": "Fuite et Résistance Eau, cumul"
     },
     {
-     "id": "poison_mp",
-     "param": "Air",
-     "source": "spells"
+     "id": "melee_resist",
+     "param": "après un coup au CaC"
     },
     {
-     "id": "glyphs",
-     "param": "ne pas finir dedans"
-    },
-    {
-     "id": "moves",
-     "param": "pousse de 5 en ligne"
+     "id": "moves_self",
+     "param": "avance de 2 cases"
     }
    ],
-   "detail": "Sous Hel, utiliser peu de PM (dégâts par PM utilisé) ; désenvoûter si possible. Rester à distance et lui retirer de la PO. Éviter les murs : la poussée fait de gros dégâts."
+   "detail": "Élancé de Couteau retire de la Fuite et de la Résistance Eau (cumulable 5 fois), puis il avance de 2 cases. Curare frappe en Eau. Pendant 3 tours, sa cible subit des dommages Eau au début de son tour (cumulable 3 fois).",
+   "deductions": [
+    {
+     "text": "Fuite et Résistance Eau, cumul",
+     "status": "validé"
+    }
+   ]
+  },
+  "396": {
+   "tags": []
+  },
+  "54": {
+   "tags": []
   }
  }
 }

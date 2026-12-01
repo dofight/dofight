@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/cour-du-bouftou-royal.html",
  "guideUpdated": "04/11/2024",
  "status": "draft",
- "strategy": "",
+ "strategy": "Le Bouftou Noir attire sa cible de 2 cases ; elle subit +20 % de dommages pendant 2 tours. Les Bouftons Blancs retirent 2 PA, les Noirs 2 PM. Le Chef de Guerre Bouftou attire ses alliés d'une case, sur toute la carte.",
  "monsters": {
   "147": {
    "tags": [
@@ -13,24 +13,29 @@
      "param": "ses alliés"
     },
     {
+     "id": "buffs_allies",
+     "param": "dommages subis -30 %"
+    },
+    {
      "id": "flees"
     }
    ],
-   "detail": "Ne tape qu'au CaC, puis recule. Soigne ses alliés jusqu'à 6 PO, pas lui-même. Un personnage ou une invocation près de lui sert d'appât : il frappe puis recule ; les autres restent hors de portée. Pas d'appât à fort tacle."
+   "detail": "Il soigne ses alliés jusqu'à deux fois par tour. Cuirasse Laineuse : l'allié ciblé subit 30 % de dommages en moins pendant 1 tour ; ce bonus se désenvoûte. Morsure du Bouftou Royal vole aussi de la vie aux invocations."
   },
-  "4822": {
+  "101": {
    "tags": [
     {
-     "id": "moves",
-     "param": "attire en ligne"
+     "id": "buffs_allies",
+     "param": "PM au contact"
     }
-   ]
+   ],
+   "detail": "Bêlement : à partir du tour 2, puis tous les 3 tours, ses alliés au contact gagnent 2 PM pendant 1 tour ; ce bonus se désenvoûte."
   },
-  "148": {
+  "134": {
    "tags": [
     {
-     "id": "moves_self",
-     "param": "fonce sur sa cible en ligne"
+     "id": "removes",
+     "param": "2 PA à distance"
     }
    ]
   },
@@ -38,28 +43,31 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "param": "2 PM à distance"
     }
    ]
   },
-  "134": {
+  "148": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire ses alliés"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 3 cases"
     }
-   ]
+   ],
+   "detail": "Ralliement de Guerre attire ses alliés d'une case, sur toute la carte, et retire 15 % de Fuite à sa cible pendant 1 tour. Fureur du Bouftou : il avance de 3 cases, puis frappe."
   },
-  "101": {
+  "4822": {
    "tags": [
     {
-     "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire de 2 cases"
     }
-   ]
+   ],
+   "detail": "Grognement : sa cible subit 20 % de dommages en plus pendant 2 tours. Haleine du Bouftou attire sa cible de 2 cases vers lui."
   }
  }
 }

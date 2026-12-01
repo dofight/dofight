@@ -4,62 +4,62 @@
  "guide": "https://www.dofuspourlesnoobs.com/crypte-de-kardorim.html",
  "guideUpdated": "04/11/2024",
  "status": "draft",
- "strategy": "",
+ "strategy": "Pas de mécanique propre au donjon. Le Sergent Chafer donne de la Puissance et le Chafer Piquier des Dommages à tous leurs alliés, sur toute la carte. Le Chafer Furtif peut se rendre invisible un tour sur trois.",
  "monsters": {
-  "4051": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Kardorib, repousse de 2 cases"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
-    }
-   ],
-   "detail": "Ne tape qu'au CaC et a peu de PV. Invoque le Kardorib au tour 1, puis tous les 6 tours : le garder à distance, il tape au CaC et repousse de 2 cases (dégâts de poussée contre un obstacle)."
-  },
-  "4050": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
-    }
-   ]
-  },
-  "4049": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Dommages",
-     "source": "spells"
-    }
-   ]
-  },
-  "4048": {
+  "4046": {
    "tags": []
   },
   "4047": {
    "tags": [
     {
      "id": "invisible",
-     "source": "spells"
+     "param": "1 tour, tous les 3 tours"
     }
-   ]
+   ],
+   "detail": "À partir de son 2e tour, il peut se rendre invisible pour 1 tour, une fois tous les 3 tours. Un sort qui désenvoûte retire son invisibilité."
   },
-  "4046": {
+  "4048": {
    "tags": []
+  },
+  "4049": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, toute la carte"
+    }
+   ],
+   "detail": "Une fois tous les 3 tours, il peut donner des Dommages pour 1 tour à tous ses alliés, où qu'ils soient. Le bonus est désenvoûtable."
+  },
+  "4050": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Puissance, toute la carte"
+    }
+   ],
+   "detail": "Une fois tous les 3 tours, il peut donner de la Puissance pour 2 tours à tous ses alliés, où qu'ils soient. Le bonus est désenvoûtable."
+  },
+  "4051": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Kardorib"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM autour de soi"
+    }
+   ],
+   "detail": "Au corps à corps, il peut frapper deux cibles différentes par tour avec Casse-crâne. Il peut invoquer un Kardorib tous les 6 tours. Dès son 2e tour, il peut donner 1 PM pour 1 tour à lui et à ses alliés proches, tous les 3 tours."
   },
   "4052": {
    "tags": [
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "pousse de 2 cases"
     }
-   ]
+   ],
+   "detail": "Son Embrochement frappe au corps à corps et repousse sa cible de 2 cases, un allié comme un ennemi."
   }
  },
  "bossSummons": {

@@ -451,5 +451,53 @@
   ],
   "guide": "https://www.dofuspourlesnoobs.com/arche-dotomaiuml.html",
   "status": "draft"
+ },
+ "gen-45-798": {
+  "title": "Croissance",
+  "gist": "Le Scarafeuille Immature change de sorts et de caractéristiques à son 3e tour, pour tout le combat.",
+  "points": [
+   "Au début de son 1er tour, il prend l'état Scarafeuille Immature pour 2 tours.",
+   "Immature : Scarasoin soigne un allié de 7 % des PV max ; Scarapoison inflige des dommages Terre au début du tour de sa cible, 2 tours.",
+   "Immature, à son 2e tour : Scarenvol donne 2 PM à tous ses alliés pour 1 tour.",
+   "À son 3e tour, l'état est retiré : il gagne 1 PA, 1 PM et 20 % de Vitalité pour tout le combat.",
+   "Ses résistances deviennent Neutre 25 %, Feu 0 %, Eau 0 %, Air -50 % ; Terre reste à 100 %.",
+   "Adulte : Scarimmo retire 10 PM pour 1 tour, Scarinvi le rend invisible avec ses alliés proches, Scarinvoc invoque une Flammèche Terre.",
+   "Le tuer avant son 3e tour : adulte, il retire tous les PM et se rend invisible avec ses alliés proches."
+  ],
+  "status": "draft"
+ },
+ "gen--102-3295": {
+  "title": "Tyrannisé, Météoroïde et Apocalypse",
+  "gist": "Grozilla et Grasmera mettent chacun sur les personnages un état que l'autre punit, et Grasmera trop loin de Grozilla peut tuer toute l'équipe.",
+  "points": [
+   "Grozilla met l'état Tyrannisé au CaC (Tyrannisation) ; Grasmera met l'état Météoroïde à distance (Météore).",
+   "À chaque coup, l'état mis par l'autre boss est enlevé : un personnage n'a jamais les deux états à la fois.",
+   "Tyrannisation sur un personnage en état Météoroïde, ou Météore sur un personnage en état Tyrannisé : en plus, des dommages égaux à 50 % de ses PV.",
+   "Gravité de Grozilla sur un personnage en état Météoroïde, ou Magnétisme de Grasmera sur un personnage en état Tyrannisé : le tour de ce personnage est annulé.",
+   "Gravité attire sa cible de 4 cases, alliée ou ennemie : elle peut aussi attirer Grasmera. Magnétisme fait avancer Grasmera de 4 cases.",
+   "Grozilla peut lancer Atomes Crochus dès le tour 5, puis tous les 5 tours : les deux boss prennent l'état Masse Critique pour 1 tour.",
+   "Au tour suivant de Grozilla, Réaction en Chaîne : si Grasmera est à 4 cases ou plus de lui, elle prend l'état Apocalypse pour tout le combat.",
+   "En état Apocalypse, Grasmera peut lancer Apocalypse : elle tue tous ses ennemis, sur toute la carte.",
+   "Garder Grasmera à moins de 4 cases de Grozilla au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe avec Apocalypse.",
+   "L'état Apocalypse reste même si Grozilla meurt."
+  ],
+  "status": "draft"
+ },
+ "gen--102-3298": {
+  "title": "Tyrannisé, Météoroïde et Apocalypse",
+  "gist": "Grozilla et Grasmera mettent chacun sur les personnages un état que l'autre punit, et Grasmera trop loin de Grozilla peut tuer toute l'équipe.",
+  "points": [
+   "Grozilla met l'état Tyrannisé au CaC (Tyrannisation) ; Grasmera met l'état Météoroïde à distance (Météore).",
+   "À chaque coup, l'état mis par l'autre boss est enlevé : un personnage n'a jamais les deux états à la fois.",
+   "Tyrannisation sur un personnage en état Météoroïde, ou Météore sur un personnage en état Tyrannisé : en plus, des dommages égaux à 50 % de ses PV.",
+   "Gravité de Grozilla sur un personnage en état Météoroïde, ou Magnétisme de Grasmera sur un personnage en état Tyrannisé : le tour de ce personnage est annulé.",
+   "Gravité attire sa cible de 4 cases, alliée ou ennemie : elle peut aussi attirer Grasmera. Magnétisme fait avancer Grasmera de 4 cases.",
+   "Grozilla peut lancer Atomes Crochus dès le tour 5, puis tous les 5 tours : les deux boss prennent l'état Masse Critique pour 1 tour.",
+   "Au tour suivant de Grozilla, Réaction en Chaîne : si Grasmera est à 4 cases ou plus de lui, elle prend l'état Apocalypse pour tout le combat.",
+   "En état Apocalypse, Grasmera peut lancer Apocalypse : elle tue tous ses ennemis, sur toute la carte.",
+   "Garder Grasmera à moins de 4 cases de Grozilla au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe avec Apocalypse.",
+   "L'état Apocalypse reste même si Grozilla meurt."
+  ],
+  "status": "draft"
  }
 }

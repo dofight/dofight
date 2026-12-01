@@ -4,77 +4,126 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-bworks.html",
  "guideUpdated": "22/04/2025",
  "status": "draft",
- "strategy": "Garder le Bwork à distance : il n'est dangereux qu'au CaC.",
+ "strategy": "Le Bwork Mage repousse de 5 cases au CaC, le Bwork d'une case en croix autour de la case visée. Le Bwork Archer donne des Dommages et de la Puissance Sorts à lui-même ou à un allié. Le Tofu Maléfique rend insoignable.",
  "monsters": {
-  "2680": {
-   "tags": [
-    {
-     "id": "revives",
-     "param": "avec 100 % de leurs PV"
-    },
-    {
-     "id": "removes",
-     "param": "Soins",
-     "source": "spells"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
-    }
-   ],
-   "detail": "Présente dans la fosse du cachot seulement pendant l'invasion de la Montagne Basse des Craqueleurs. Inutile de l'affronter : remonter par l'échelle."
-  },
-  "791": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi-même",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
-    }
-   ]
-  },
   "792": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi-même et ses alliés"
+     "param": "soi ou un allié, 50 % PV max"
     },
     {
-     "id": "area_damage",
-     "param": "Mot Croisé, croix de taille 3"
+     "id": "heals",
+     "param": "ses alliés en croix"
     }
    ],
-   "detail": "La garder à distance, équipe espacée (Mot Croisé en croix jusqu'à 9 PO). Reconstitution Bwork (relance 6 tours) : laisser un monstre bas en PV pour qu'elle la lance dessus, puis la tuer dans les 6 tours. Sensible au retrait PM."
+   "detail": "Rage et Charge lui donnent des Dommages qui se cumulent d'un lancer à l'autre, désenvoûtables. Reconstitution Bwork soigne la Bworkette ou un allié, en ligne, de la moitié de ses PV max.",
+   "deductions": [
+    {
+     "text": "désenvoûtables",
+     "status": "à vérifier"
+    }
+   ]
   },
   "876": {
-   "tags": [],
-   "detail": "Peut servir d'appât : le laisser bas en PV pour que la Bworkette utilise sa Reconstitution dessus."
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse d'une case en croix"
+    }
+   ],
+   "detail": "Éventration frappe au corps à corps, jusqu'à deux cibles différentes par tour. Rage lui donne des Dommages qui se cumulent d'un lancer à l'autre. Soufflette repousse tout le monde en croix autour de la case visée, alliés compris."
   },
   "53": {
    "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 5 cases au CaC"
+    },
     {
      "id": "summons",
      "param": "Tofu Maléfique"
     }
    ]
   },
+  "111": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Insoignable, 2 tours"
+    },
+    {
+     "id": "erodes",
+     "param": "20 %, 2 tours"
+    },
+    {
+     "id": "dodges_melee",
+     "param": "après un coup d'arme, recule"
+    }
+   ],
+   "detail": "Maléfice érode et rend insoignable en croix autour de la case visée. Béco Maléfique vole de la vie en Air à sa cible et lui retire du Tacle. Avec Punksnotdède, après un coup d'arme reçu, il esquive les coups 1 tour en reculant d'une case."
+  },
   "74": {
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "Dommages, Puissance"
+     "param": "Dommages et Puissance Sorts"
+    }
+   ],
+   "detail": "Il tape à distance sans ligne de vue. Maîtrise des Armes de Jet et Projectile Puissant donnent des Dommages et de la Puissance Sorts pour 3 tours, à lui ou à un allié."
+  },
+  "791": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA au CaC, PM en ligne"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "gagne PM ou PA en échange"
+    },
+    {
+     "id": "state",
+     "param": "Indéplaçable si poussé"
+    }
+   ],
+   "detail": "Sous Vindication Troollesque (4 tours), un retrait de PA lui donne 1 PM, un retrait de PM 1 PA ; poussé, Indéplaçable 1 tour, puis 200 Puissance au tour suivant. Frappé en Terre ou Neutre sous Absorption Troollesque : +1 PM."
+  },
+  "2680": {
+   "tags": [
+    {
+     "id": "revives",
+     "param": "avec 100 % de leurs PV, Zombi"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place avec sa cible"
+    },
+    {
+     "id": "dispels_you",
+     "param": "au CaC"
+    },
+    {
+     "id": "removes",
+     "param": "Soins, se cumule"
+    },
+    {
+     "id": "steals",
+     "param": "élément au hasard"
+    }
+   ],
+   "detail": "Mordorsène ressuscite le dernier allié mort avec tous ses PV, en état Zombi, et gagne 400 Puissance pour 2 tours. Si Kreuvète est achevée, ses Zombis meurent aussi. Hédite frappe d'autant plus fort qu'elle a perdu de PV.",
+   "deductions": [
+    {
+     "text": "Si Kreuvète est achevée, ses Zombis meurent aussi.",
+     "status": "à vérifier"
     }
    ]
   }
+ },
+ "bossSummons": {
+  "53": [
+   111
+  ]
  }
 }

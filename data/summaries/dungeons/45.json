@@ -4,26 +4,89 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-scarafeuilles.html",
  "guideUpdated": "17/06/2024",
  "status": "draft",
- "strategy": "Le Scarafeuille Noir rend lui et ses alliés proches invisibles dès son 2e tour. Rester à distance : les monstres tapent surtout à courte portée. Les Immatures se transforment au bout de 2 tours.",
+ "strategy": "Les Rouge, Bleu, Vert, Blanc et l'Immature adulte invoquent des Flammèches (attirent de 5 cases), que tous boostent. Le Noir et l'Immature adulte retirent tous les PM et se rendent invisibles avec leurs alliés proches.",
  "monsters": {
-  "797": {
+  "194": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi-même et ses alliés"
+     "id": "summons",
+     "param": "Flammèche Feu"
     },
     {
-     "id": "removes",
-     "param": "PM et PO à toute l'équipe"
-    },
+     "id": "buffs_allies",
+     "param": "les Flammèches"
+    }
+   ],
+   "detail": "Il invoque une Flammèche Feu, qui attire. Elemental Dispersion donne de la Vitalité à une Flammèche, quelle que soit sa couleur, au début du tour de la Flammèche, pendant 2 tours."
+  },
+  "198": {
+   "tags": [
     {
      "id": "summons",
-     "param": "Scarafeuille Immature"
+     "param": "Flammèche Eau"
     },
     {
+     "id": "buffs_allies",
+     "param": "les Flammèches"
+    }
+   ],
+   "detail": "Il invoque une Flammèche Eau, qui attire. Elemental Dispersion donne du Critique à une Flammèche, quelle que soit sa couleur, au début du tour de la Flammèche, pendant 2 tours."
+  },
+  "240": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Flammèche Terre"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "les Flammèches"
+    }
+   ],
+   "detail": "Il invoque une Flammèche Terre, qui attire. Elemental Dispersion donne 1 PM à une Flammèche, quelle que soit sa couleur, au début du tour de la Flammèche, pendant 2 tours."
+  },
+  "241": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Flammèche Air"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "les Flammèches"
+    }
+   ],
+   "detail": "Il invoque une Flammèche Air, qui attire. Elemental Dispersion donne de la Portée à une Flammèche, quelle que soit sa couleur, au début du tour de la Flammèche, pendant 2 tours."
+  },
+  "5496": {
+   "tags": [
+    {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "attire de 5 cases"
+    }
+   ]
+  },
+  "5497": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 5 cases"
+    }
+   ]
+  },
+  "5495": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 5 cases"
+    }
+   ]
+  },
+  "5498": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 5 cases"
     }
    ]
   },
@@ -31,91 +94,107 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PM"
+     "param": "tous les PM, 1 tour"
     },
     {
      "id": "invisible",
-     "param": "soi et ses alliés, dès le tour 2"
+     "param": "soi et ses alliés proches"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "les Flammèches"
+    }
+   ],
+   "detail": "Scarimmo retire 10 PM à sa cible pour 1 tour. À partir de son 2e tour, il peut se rendre invisible 1 tour avec ses alliés à 2 cases ou moins. Il n'invoque pas de Flammèche ; Elemental Dispersion donne des Dommages à une Flammèche.",
+   "deductions": [
+    {
+     "text": "tous les PM, 1 tour",
+     "status": "à vérifier"
     }
    ]
   },
-  "241": {
+  "797": {
    "tags": [
     {
      "id": "summons",
-     "param": "Flammèche Air",
-     "source": "spells"
+     "param": "Scarafeuille Immature"
     },
     {
-     "id": "buffs_allies",
-     "param": "PO",
-     "source": "spells"
-    }
-   ],
-   "detail": "Immunisé à l'Air."
-  },
-  "240": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Flammèche Terre",
-     "source": "spells"
+     "id": "removes",
+     "param": "PO et PM à toute l'équipe"
     },
     {
-     "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
-    }
-   ],
-   "detail": "Immunisé à la Terre."
-  },
-  "198": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Flammèche Eau",
-     "source": "spells"
+     "id": "heals",
+     "param": "soi et ses alliés proches"
     },
     {
-     "id": "buffs_allies",
-     "param": "Critique",
-     "source": "spells"
+     "id": "moves",
+     "param": "repousse au CaC, alliés aussi"
     }
    ],
-   "detail": "Immunisé à l'Eau."
-  },
-  "194": {
-   "tags": [
+   "detail": "Il invoque un Scarafeuille Immature tous les 5 tours au plus, même à sa limite, qui peut le soigner. Expulsion repousse de 3 cases tous ceux à son contact, alliés compris. Brouillard Empoisonné retire 6 PO et 2 PM à toute l'équipe.",
+   "deductions": [
     {
-     "id": "summons",
-     "param": "Flammèche Feu",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Vitalité",
-     "source": "spells"
+     "text": "retirent tous les PM",
+     "status": "à vérifier"
     }
-   ],
-   "detail": "Immunisé au Feu."
+   ]
   },
   "798": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi-même et ses alliés"
+     "id": "phase",
+     "param": "adulte à son 3e tour"
     },
     {
-     "id": "phase",
-     "param": "se transforme au bout de 2 tours"
+     "id": "heals",
+     "param": "ses alliés, tant qu'immature"
     },
     {
      "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
+     "param": "PM, tant qu'immature"
+    },
+    {
+     "id": "removes",
+     "param": "tous les PM, une fois adulte"
+    },
+    {
+     "id": "invisible",
+     "param": "une fois adulte"
+    },
+    {
+     "id": "summons",
+     "param": "Flammèche Terre, une fois adulte"
     }
    ],
-   "detail": "Devient le Scarafeuille de son élément de résistance, plus dangereux."
+   "detail": "Ses 2 premiers tours, il est dans l'état Scarafeuille Immature : il soigne un allié, empoisonne ses ennemis et donne 2 PM à tous ses alliés. Ensuite, il est adulte pour tout le combat et prend les sorts d'un Scarafeuille.",
+   "mechanics": [
+    "gen-45-798"
+   ],
+   "deductions": [
+    {
+     "text": "tous les PM, une fois adulte",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Le tuer avant son 3e tour : adulte, il retire tous les PM et se rend invisible avec ses alliés proches.",
+     "status": "validé"
+    }
+   ]
   }
+ },
+ "bossSummons": {
+  "240": [
+   5495
+  ],
+  "194": [
+   5496
+  ],
+  "198": [
+   5497
+  ],
+  "241": [
+   5498
+  ]
  }
 }

@@ -9,69 +9,52 @@
   "799": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
      "id": "summons",
-     "param": "un monstre du donjon"
+     "param": "un monstre du donjon au hasard"
     }
    ],
-   "detail": "Invoque un monstre du donjon tous les 6 tours."
-  },
-  "4821": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
-    }
-   ]
-  },
-  "4820": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Puissance autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
-   ]
-  },
-  "79": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    }
-   ]
-  },
-  "78": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
-    }
-   ]
+   "detail": "Dès son 2e tour, puis au plus tous les 3 tours, il invoque au hasard une Gardienne Champêtre, un Pissenlit Diabolique, une Rose Démoniaque ou un Épouvanteur. Goinfrage, au CaC, lui donne des Dommages pour 2 tours."
   },
   "48": {
    "tags": [
     {
      "id": "poison_ap",
-     "param": "Feu",
-     "source": "spells"
+     "param": "Feu"
+    }
+   ],
+   "detail": "Poison Sauvage : pendant 3 tours, à la fin de chaque tour de sa cible, celle-ci subit des dommages Feu pour chaque PA qu'elle a utilisé."
+  },
+  "4820": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 3 cases en ligne"
+    }
+   ]
+  },
+  "4821": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Puissance autour de soi"
+    }
+   ],
+   "detail": "Engrais donne de la Puissance (désenvoûtable) à la Gardienne Champêtre et à ses alliés à 3 cases autour d'elle, et les soigne."
+  },
+  "78": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA et PM au CaC"
+    }
+   ],
+   "detail": "Rose Épineuse retire 1 PA et 1 PM à sa cible, jusqu'à 2 fois par tour, sur des cibles différentes."
+  },
+  "79": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM"
     }
    ]
   }
