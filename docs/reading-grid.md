@@ -4,8 +4,11 @@ Summaries are what makes Dofight worth opening. They are short, identical in for
 say what changes how a fight is played. This grid is applied to every dungeon; the user's review corrections are
 added here as rules (section "Rulings from reviews"), never only fixed in one dungeon.
 
-Source: the Dofus pour les Noobs (DPLN) guide of the dungeon, checked against the
-game data of each monster's spells. Never invent: what the guide does not support is not written.
+Source: the game data, each monster's spells read as they are. The Dofus pour les Noobs (DPLN) guide of the
+dungeon only validates what is written (owner, 2026-11-30): a deduction it confirms is « validé », the others stay
+« à vérifier »; what the guide says and a summary lacks is fixed in how the data is read, never copied into the card.
+What the game data cannot hold (a monster's AI: it flees, whom it aims at) is kept on a list apart until the owner
+sees it in game. Never invent: what the data does not show is not written.
 
 ## Output (per dungeon, `data/summaries/dungeons/<dungeonId>.json`)
 
@@ -32,14 +35,18 @@ game data of each monster's spells. Never invent: what the guide does not suppor
 ## What earns a tag
 
 1. **Danger** (red, shown first): what can kill a character or lose the fight.
-   - `one_shot`: the guide says it can kill a character in one hit or one turn; the parameter says when.
+   - `one_shot`: the data shows a hit or a turn that can kill a character from full life: « Tue la cible », or a
+     huge resistance loss followed by a hit (the Tynrils' Hiffe, then Helse in melee); the parameter says when.
    - `invulnerable`: the monster cannot be damaged until something happens; the parameter says what lifts it.
-   - `big_damage`: much stronger than the other monsters of the room, or a single spell the guide warns about.
-   - `area_damage` only when the guide insists on spreading out or the zone is the main threat (e.g. Grand Ougah).
-     Having an area spell is not enough.
-   - `heals`, `removes`, `steals`, `reflect`, `team_damage`: only when the guide calls it a problem.
+   - `big_damage`: not used for now (see the 2026-11-30 ruling).
+   - `area_damage` only when the zone is the main threat: it covers most of the room or reaches the whole team (e.g.
+     Grand Ougah). Having an area spell is not enough.
+   - `heals`, `removes`, `steals`, `reflect`, `team_damage`: only when it changes how the fight is played (a full
+     heal, a removal that stops a character playing, a reflect); having the effect is not enough. Which of these are
+     dangers is under review (owner, 2026-11-30: the dangers are mostly what moves a character, reflects and
+     one-shots, not heals or stolen characteristics).
 2. **Conseil** (blue): an action the player should take: placement (`no_melee_end`, `out_of_sight`, `spread_out`,
-   `lock`, `reduce_range`), `dispel`, `hit_element` (only for a clear weakness the guide recommends). `kill_condition`
+   `lock`, `reduce_range`), `dispel` (no element badge: see the 2026-11-08 ruling). `kill_condition`
    « Pour le tuer » for a monster that only dies when a condition is met (the Krobes: « 3 tours sans aucun soin »). No kill order:
    it is subjective (user, 2026-11-07).
 3. **Mécanique** (yellow): how the monster works when it matters to plan the fight: `phase`, `summons`,
@@ -284,3 +291,9 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
     listed apart as a deduction. Compared with the guide, a deduction it confirms is « validé »; one it does not
     confirm stays « à vérifier », shown to the player as not sure (owner, 2026-11-30, replacing the 2026-11-29 rule
     that kept deduced advice out of the summary).
+- 2026-11-30 (owner, night): summaries do not depend on the guide. The rulings above that say « when the guide says »,
+  « write the strategy from « Stratégie globale » first » or « follow the guide's description » date from summaries
+  written from the guide; for a summary written from the game data, the data decides and the guide only validates.
+  The game data holds no AI (fleeing, whom it aims at): such a behaviour is kept apart until the owner confirms it in
+  game. The app already shows each spell's range, area and cost: a card does not repeat them, it says what they mean
+  for the fight when that matters.
