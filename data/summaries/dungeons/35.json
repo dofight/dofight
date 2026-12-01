@@ -4,31 +4,42 @@
  "guide": "https://www.dofuspourlesnoobs.com/laboratoire-de-brumen-tinctorias.html",
  "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "Frapper le Kolérat blesse, empoisonne et raccourcit les effets des personnages à son contact. Le Crowneille donne des PM et de la Portée à ses alliés proches ; ces bonus sont désenvoûtables.",
+ "strategy": "Le Kolérat blesse et désenvoûte les personnages à son contact chaque fois qu'il subit des dommages, même frappé à distance : ne pas rester à son contact. Le Scorbute retire Force, Agilité, Chance et Intelligence en zone.",
  "monsters": {
   "3100": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA ou PM à tous si soigné"
+     "param": "PA ou PM au personnage soigné"
     },
     {
      "id": "removes",
-     "param": "résistances en zone"
+     "param": "30 % résistances en zone"
     },
     {
      "id": "removes",
      "param": "PM au CaC"
     }
    ],
-   "detail": "Chaque soin reçu par Nelween retire 1 PA (1 tour) à tous les personnages, ou 1 PM selon le tirage du début du combat. Son Soin Diffus vole de la vie, donc la soigne. La désenvoûter minimise les effets aléatoires des personnages 1 tour.",
+   "detail": "Dans son combat, un personnage soigné perd 1 PA ou 1 PM (1 tour). Un personnage désenvoûté a ses effets aléatoires minimisés (1 tour). Exhalation Toxique retire 30 % de résistances dans tous les éléments (2 tours).",
+   "mechanics": [
+    "gen-35-3100"
+   ],
    "deductions": [
     {
-     "text": "Son Soin Diffus vole de la vie, donc la soigne.",
-     "status": "validé"
+     "text": "Soigner et se désenvoûter le moins possible : chaque soin coûte 1 PA ou 1 PM, chaque désenvoûtement minimise les effets aléatoires.",
+     "status": "à vérifier"
     },
     {
-     "text": "ou 1 PM selon le tirage du début du combat.",
+     "text": "Le Croc Gland désenvoûte sa cible : dans ce combat, ses effets aléatoires sont alors minimisés.",
+     "status": "à vérifier"
+    },
+    {
+     "text": "il peut le lancer sur plusieurs personnages à son contact",
+     "status": "à vérifier"
+    },
+    {
+     "text": "ne pas rester à son contact",
      "status": "à vérifier"
     }
    ]
@@ -39,6 +50,13 @@
      "id": "removes",
      "param": "caractéristiques en zone"
     }
+   ],
+   "detail": "Altération retire Force, Agilité, Chance et Intelligence (5 tours) aux personnages dans un cercle de 5 cases autour de la case visée. Les retraits de plusieurs Scorbutes s'additionnent.",
+   "deductions": [
+    {
+     "text": "Les retraits de plusieurs Scorbutes s'additionnent.",
+     "status": "à vérifier"
+    }
    ]
   },
   "299": {
@@ -48,10 +66,10 @@
      "param": "PA au CaC"
     },
     {
-     "id": "dispels_you",
-     "param": "un personnage ou un monstre"
+     "id": "dispels_you"
     }
-   ]
+   ],
+   "detail": "Déchirement Intestinal retire 2 PA (1 tour) au CaC pour 1 PA. Désenvoutement Canin enlève les envoûtements de sa cible. Dans le combat de Nelween, un personnage désenvoûté a ses effets aléatoires minimisés."
   },
   "300": {
    "tags": [
@@ -61,16 +79,10 @@
     },
     {
      "id": "inflicts",
-     "param": "Affaibli au CaC"
+     "param": "Affaibli"
     }
    ],
-   "detail": "Chaque coup reçu blesse et empoisonne les personnages à son contact (poison de 3 tours, cumulable). Le coup réduit aussi de 4 tours la durée de leurs effets. Rester loin de lui quand on le frappe évite tout cela.",
-   "deductions": [
-    {
-     "text": "Rester loin de lui quand on le frappe évite tout cela.",
-     "status": "à vérifier"
-    }
-   ]
+   "detail": "Chaque fois qu'il subit des dommages, les personnages à son contact perdent 4 tours de durée de leurs effets et subissent des dommages Neutre, puis d'autres en début de tour pendant 3 tours. Ces poisons se cumulent."
   },
   "301": {
    "tags": [
@@ -78,19 +90,21 @@
      "id": "moves",
      "param": "repousse de 1 case"
     }
-   ]
+   ],
+   "detail": "Souffle Canin repousse de 1 case tous ceux autour de la case visée, ses alliés compris. Aboiement Sauvage inflige des dommages Air au début du tour de chaque personnage à 5 cases de lui, pendant 5 tours."
   },
   "3096": {
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "PM et Portée, désenvoûtable"
+     "param": "PM et PO, désenvoûtable"
     },
     {
      "id": "moves_self",
      "param": "recule de 2 cases"
     }
-   ]
+   ],
+   "detail": "Bâillement donne 2 PM et 4 PO (4 tours) à lui et à ses alliés à 4 cases. Ce bonus est désenvoûtable. Catubodua frappe et le fait reculer de 2 cases."
   }
  }
 }

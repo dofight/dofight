@@ -466,40 +466,6 @@
   ],
   "status": "draft"
  },
- "gen--102-3295": {
-  "title": "Tyrannisé, Météoroïde et Apocalypse",
-  "gist": "Grozilla et Grasmera mettent chacun sur les personnages un état que l'autre punit, et Grasmera trop loin de Grozilla peut tuer toute l'équipe.",
-  "points": [
-   "Grozilla met l'état Tyrannisé au CaC (Tyrannisation) ; Grasmera met l'état Météoroïde à distance (Météore).",
-   "À chaque coup, l'état mis par l'autre boss est enlevé : un personnage n'a jamais les deux états à la fois.",
-   "Tyrannisation sur un personnage en état Météoroïde, ou Météore sur un personnage en état Tyrannisé : en plus, des dommages égaux à 50 % de ses PV.",
-   "Gravité de Grozilla sur un personnage en état Météoroïde, ou Magnétisme de Grasmera sur un personnage en état Tyrannisé : le tour de ce personnage est annulé.",
-   "Gravité attire sa cible de 4 cases, alliée ou ennemie : elle peut aussi attirer Grasmera. Magnétisme fait avancer Grasmera de 4 cases.",
-   "Grozilla peut lancer Atomes Crochus dès le tour 5, puis tous les 5 tours : les deux boss prennent l'état Masse Critique pour 1 tour.",
-   "Au tour suivant de Grozilla, Réaction en Chaîne : si Grasmera est à 4 cases ou plus de lui, elle prend l'état Apocalypse pour tout le combat.",
-   "En état Apocalypse, Grasmera peut lancer Apocalypse : elle tue tous ses ennemis, sur toute la carte.",
-   "Garder Grasmera à moins de 4 cases de Grozilla au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe avec Apocalypse.",
-   "L'état Apocalypse reste même si Grozilla meurt."
-  ],
-  "status": "draft"
- },
- "gen--102-3298": {
-  "title": "Tyrannisé, Météoroïde et Apocalypse",
-  "gist": "Grozilla et Grasmera mettent chacun sur les personnages un état que l'autre punit, et Grasmera trop loin de Grozilla peut tuer toute l'équipe.",
-  "points": [
-   "Grozilla met l'état Tyrannisé au CaC (Tyrannisation) ; Grasmera met l'état Météoroïde à distance (Météore).",
-   "À chaque coup, l'état mis par l'autre boss est enlevé : un personnage n'a jamais les deux états à la fois.",
-   "Tyrannisation sur un personnage en état Météoroïde, ou Météore sur un personnage en état Tyrannisé : en plus, des dommages égaux à 50 % de ses PV.",
-   "Gravité de Grozilla sur un personnage en état Météoroïde, ou Magnétisme de Grasmera sur un personnage en état Tyrannisé : le tour de ce personnage est annulé.",
-   "Gravité attire sa cible de 4 cases, alliée ou ennemie : elle peut aussi attirer Grasmera. Magnétisme fait avancer Grasmera de 4 cases.",
-   "Grozilla peut lancer Atomes Crochus dès le tour 5, puis tous les 5 tours : les deux boss prennent l'état Masse Critique pour 1 tour.",
-   "Au tour suivant de Grozilla, Réaction en Chaîne : si Grasmera est à 4 cases ou plus de lui, elle prend l'état Apocalypse pour tout le combat.",
-   "En état Apocalypse, Grasmera peut lancer Apocalypse : elle tue tous ses ennemis, sur toute la carte.",
-   "Garder Grasmera à moins de 4 cases de Grozilla au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe avec Apocalypse.",
-   "L'état Apocalypse reste même si Grozilla meurt."
-  ],
-  "status": "draft"
- },
  "gen-25-1027": {
   "title": "Coraillement Magistral",
   "gist": "Un bonus de PA lui permet de lancer Frappe de Corail Magistrale, qui tue un personnage à son contact.",
@@ -529,6 +495,98 @@
    "Désenvoûter l'allié sous Peau de Topaze : sinon chaque coup qu'il subit perd environ 4500 dommages pendant 3 tours.",
    "Il invoque au hasard un Craqueboule, un Craqueleur ou un Craqueleur des Plaines.",
    "La Frappe Sismique des Craqueleurs des Plaines et de Kirboule l'Érodé le soigne aussi au début de son tour."
+  ],
+  "status": "draft"
+ },
+ "gen-113-5653": {
+  "title": "Fondu Déchaîné",
+  "gist": "Chaque monstre qui meurt laisse sur sa case un glyphe qui donne Puissance et PA à qui s'y trouve.",
+  "points": [
+   "Au début du combat, tous les monstres reçoivent Fondu Déchaîné : leur mort pose un glyphe sur leur case.",
+   "Qui se trouve sur le glyphe gagne 300 Puissance, 3 PA et l'état Chocomatose pendant 2 tours.",
+   "Au plus tous les 3 tours, il peut invoquer un Twakeuf, qui reçoit aussi Fondu Déchaîné.",
+   "Un seul glyphe Fondu Déchaîné à la fois : il ne se cumule pas.",
+   "Tuer un monstre loin des autres : sinon le glyphe de sa case peut donner 300 Puissance et 3 PA à un monstre.",
+   "Dès le tour 4, au plus tous les 2 tours, Éclat frappe les personnages à 2 cases ou moins de lui et les repousse de 2 cases.",
+   "Chocolave retire 20 % de Résistance Terre pour 1 tour : ses sorts Terre (Cacaobstwuant, Éclat) frappent alors plus fort."
+  ],
+  "status": "draft"
+ },
+ "gen-35-3100": {
+  "title": "Sang empoisonné",
+  "gist": "Sur toute la carte, Nelween punit les soins et les désenvoûtements reçus par les personnages.",
+  "points": [
+   "Au début du combat, Empoisonnement du sang est posé sur tous les personnages de la carte.",
+   "Un personnage qui reçoit des soins perd 1 PA ou 1 PM (1 tour), l'un des deux au hasard.",
+   "Un personnage désenvoûté a ses effets aléatoires minimisés (1 tour) : ses dommages et ses soins prennent leur valeur la plus basse.",
+   "Le Croc Gland désenvoûte sa cible : dans ce combat, ses effets aléatoires sont alors minimisés.",
+   "Soigner et se désenvoûter le moins possible : chaque soin coûte 1 PA ou 1 PM, chaque désenvoûtement minimise les effets aléatoires.",
+   "Exhalation Toxique retire 30 % de résistances dans tous les éléments (2 tours) aux personnages à 3 cases de la case visée, qui est à son contact.",
+   "Les personnages touchés reçoivent Toxine surprise : s'ils subissent des dommages sous 2 tours, les monstres à 3 cases d'eux gagnent Intercepte les dommages (?).",
+   "Mord Mollet retire 2 PM (1 tour) au CaC pour 1 PA : il peut le lancer sur plusieurs personnages à son contact.",
+   "Soin Diffus vole de la vie. Si sa cible est soignée dans le tour, les monstres au contact de la cible sont soignés de 100 % des dommages subis (?)."
+  ],
+  "status": "draft"
+ },
+ "gen-27-2960": {
+  "title": "Poupée et état Maudit",
+  "gist": "Après Bouboule, frapper la Poupée Aycetroy renvoie les dommages aux personnages en état Maudit ; chaque monstre frappé soigne ses alliés proches.",
+  "points": [
+   "Au début du combat, Bénédiction Moonesque : quand un monstre subit des dommages, ses alliés à 1 ou 2 cases de lui sont soignés de 50 % de ces dommages.",
+   "Il invoque une Poupée Aycetroy. Il ne peut en invoquer une autre qu'à la mort de la Poupée.",
+   "À la fin de chacun de ses tours, la Poupée gagne 50 Puissance pour tout le combat et frappe les personnages à 2 cases ou moins d'elle.",
+   "Bouboule frappe un personnage et le met en état Maudit (1 tour).",
+   "Pendant 1 tour après Bouboule, tout dommage subi par la Poupée est renvoyé à 100 % à chaque personnage en état Maudit, où qu'il soit.",
+   "Ebilation attire de 2 cases les personnages en croix autour de lui ; ceux en état Maudit perdent aussi 20 % de Critique (1 tour).",
+   "Ne pas frapper la Poupée tant qu'un personnage est en état Maudit : il encaisserait les mêmes dommages.",
+   "Frapper un monstre isolé : frappé, il soigne de la moitié des dommages ses alliés à 1 ou 2 cases de lui."
+  ],
+  "status": "draft"
+ },
+ "gen-39-1051": {
+  "title": "Tonneaux Pirates",
+  "gist": "Gourlo résiste à 200 % à tout ; seul le Rhum Fourbe d'un Tonneau Pirate collé à lui baisse une de ses résistances.",
+  "points": [
+   "Gourlo invoque un Tonneau Pirate par tour, entre 6 et 12 cases de lui, et gagne 200 Agilité pendant 1 tour.",
+   "Chaque Tonneau a un élément tiré au hasard : il résiste à 100 % dans cet élément, ce qui se lit sur sa ligne de résistances.",
+   "Le Tonneau n'a pas de PM. Il gagne 1 PA par tour (Motivation Naturelle) et ne peut lancer Rhum Fourbe (4 PA) qu'après quelques tours.",
+   "Rhum Fourbe : tous ceux en croix autour du Tonneau perdent 200 % de résistance dans son élément pendant 3 tours, personnages et Gourlo compris.",
+   "Le même sort soigne les alliés du Tonneau en croix autour de lui et leur donne 25 Dommages pendant 2 tours.",
+   "Si Gourlo est collé au Tonneau quand celui-ci lance Rhum Fourbe, il tombe à 0 % dans cet élément pendant 3 tours : la fenêtre pour le frapper dans cet élément.",
+   "Un personnage collé au Tonneau perd aussi 200 % dans cet élément : si le Tonneau est Feu, les coups Feu de Gourlo le frappent sans ces 200 % de résistance.",
+   "Un gros boulet sur un autre boulet touche tous ceux de sa zone, alliés de Gourlo et Tonneaux compris."
+  ],
+  "status": "draft"
+ },
+ "gen--102-3295": {
+  "title": "Tyrannisé, Météoroïde et Apocalypse",
+  "gist": "Chaque boss ajoute des dommages sur une cible dans l'état laissé par l'autre ; Grozilla peut donner l'état Apocalypse à Grasmera, qui peut tuer toute l'équipe.",
+  "points": [
+   "Tyrannisation (Grozilla, au CaC) met l'état Tyrannisé ; la cible perd l'état Météoroïde.",
+   "Météore (Grasmera, 1 à 4 PO) met l'état Météoroïde ; la cible perd l'état Tyrannisé.",
+   "Sur une cible dans l'état laissé par l'autre boss, chacun de ces deux sorts ajoute des dommages égaux à 50 % des PV de la cible.",
+   "Gravité (Grozilla) attire de 4 cases en ligne ; une cible dans l'état Météoroïde passe aussi son tour.",
+   "Magnétisme (Grasmera, en ligne) : elle avance de 4 cases ; une cible dans l'état Tyrannisé passe aussi son tour.",
+   "Grozilla peut lancer Atomes Crochus dès le tour 5, puis au plus tous les 5 tours : les deux boss prennent l'état Masse Critique pour 1 tour.",
+   "Au tour suivant, Réaction en Chaîne donne l'état Apocalypse à Grasmera si elle est à 4 cases ou plus de Grozilla.",
+   "L'état Apocalypse dure tout le combat. Avec cet état, Grasmera peut lancer Apocalypse, qui tue tous ses ennemis sur toute la carte.",
+   "Garder Grasmera à moins de 4 cases de Grozilla quand Réaction en Chaîne se déclenche : sinon elle prend l'état Apocalypse et peut tuer toute l'équipe."
+  ],
+  "status": "draft"
+ },
+ "gen--102-3298": {
+  "title": "Tyrannisé, Météoroïde et Apocalypse",
+  "gist": "Chaque boss ajoute des dommages sur une cible dans l'état laissé par l'autre ; Grozilla peut donner l'état Apocalypse à Grasmera, qui peut tuer toute l'équipe.",
+  "points": [
+   "Tyrannisation (Grozilla, au CaC) met l'état Tyrannisé ; la cible perd l'état Météoroïde.",
+   "Météore (Grasmera, 1 à 4 PO) met l'état Météoroïde ; la cible perd l'état Tyrannisé.",
+   "Sur une cible dans l'état laissé par l'autre boss, chacun de ces deux sorts ajoute des dommages égaux à 50 % des PV de la cible.",
+   "Gravité (Grozilla) attire de 4 cases en ligne ; une cible dans l'état Météoroïde passe aussi son tour.",
+   "Magnétisme (Grasmera, en ligne) : elle avance de 4 cases ; une cible dans l'état Tyrannisé passe aussi son tour.",
+   "Grozilla peut lancer Atomes Crochus dès le tour 5, puis au plus tous les 5 tours : les deux boss prennent l'état Masse Critique pour 1 tour.",
+   "Au tour suivant, Réaction en Chaîne donne l'état Apocalypse à Grasmera si elle est à 4 cases ou plus de Grozilla.",
+   "L'état Apocalypse dure tout le combat. Avec cet état, Grasmera peut lancer Apocalypse, qui tue tous ses ennemis sur toute la carte.",
+   "Garder Grasmera à moins de 4 cases de Grozilla quand Réaction en Chaîne se déclenche : sinon elle prend l'état Apocalypse et peut tuer toute l'équipe."
   ],
   "status": "draft"
  }

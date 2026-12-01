@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/maison-fantome.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "Le Boostache Prépubère repousse d'une case, soigne ses alliés et se rend invisible. À la mort d'un de ses alliés, la Gargrouille prend l'état Rancune et 2 PM.",
+ "strategy": "Le Boostache Prépubère repousse. Le Tofu Maléfique érode de 20 % et rend insoignable autour de sa cible, pendant 1 tour. Le Kwoan met en Pesanteur les personnages à son contact.",
  "monsters": {
   "2975": {
    "tags": [
@@ -14,74 +14,71 @@
     },
     {
      "id": "moves",
-     "param": "repousse autour de soi"
+     "param": "repousse de 3 cases"
     },
     {
      "id": "removes",
-     "param": "PA autour de soi, 2 tours"
+     "param": "2 PA autour de soi, 2 tours"
     },
     {
      "id": "erodes",
-     "param": "au CaC"
+     "param": "30 % au CaC"
     },
     {
      "id": "summons",
      "param": "Ashi-magari"
     }
    ],
-   "detail": "Il ressuscite le dernier allié mort avec 100 % de ses PV, en état Zombi : si le Boostache est achevé, ses Zombis le sont aussi. Frayeurs repousse de 3 cases autour de lui. Chaque personnage touché perd 2 PA au début de son tour, 2 tours."
+   "detail": "Il ressuscite le dernier allié mort avec 100 % de ses PV, en état Zombi : si Boostache est achevé, ses Zombis le sont aussi. Frayeurs repousse de 3 cases autour de lui. Chaque personnage touché perd 2 PA au début de ses 2 tours suivants."
   },
   "2976": {
    "tags": [
     {
      "id": "removes",
-     "param": "PM à 0 autour de soi"
+     "param": "tous les PM autour de soi"
     },
     {
      "id": "inflicts",
      "param": "Pesanteur autour de soi"
     }
    ],
-   "detail": "À son tour, il met les personnages à son contact à 0 PM et en état Pesanteur, 1 tour. Il a 1 PM. Ne pas rester à son contact à la fin de ton tour.",
-   "deductions": [
-    {
-     "text": "Ne pas rester à son contact à la fin de ton tour",
-     "status": "validé"
-    }
-   ]
+   "detail": "Une fois par tour, Enchevêtrement retire tous les PM aux personnages à son contact et les met en Pesanteur. Il n'a qu'1 PM."
   },
   "111": {
    "tags": [
     {
      "id": "inflicts",
-     "param": "Insoignable"
+     "param": "Insoignable autour de sa cible"
     },
     {
-     "id": "erodes"
+     "id": "erodes",
+     "param": "20 % autour de sa cible"
     },
     {
      "id": "dodges_melee",
-     "param": "après un coup d'arme"
-    },
-    {
-     "id": "removes",
-     "param": "Tacle, se cumule"
+     "param": "après un coup d'arme subi"
     }
    ],
-   "detail": "Maléfice met l'état Insoignable et 20 % d'Érosion en croix autour de la case visée. Punksnotdède : s'il est touché par une arme, il esquive les coups de ce tour en reculant d'une case."
+   "detail": "Après Punksnotdède, s'il subit un coup d'arme, il esquive tous les coups en reculant d'une case, pendant 1 tour. Le désenvoûter lui retire cet effet.",
+   "deductions": [
+    {
+     "text": "Le désenvoûter lui retire cet effet",
+     "status": "à vérifier"
+    }
+   ]
   },
   "127": {
    "tags": [
     {
-     "id": "buffs_allies",
-     "param": "Puissance, se cumule"
-    },
-    {
      "id": "steals",
      "param": "Force et Chance autour de soi"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Puissance, se cumule"
     }
    ],
-   "detail": "Force des Âmes Putrides donne 50 Puissance à un allié pendant 4 tours. Ce bonus se cumule et se désenvoûte. Nosfuraté vole Force et Chance aux personnages autour de lui pendant 2 tours."
+   "detail": "Force des Âmes Putrides donne 50 Puissance à un allié pendant 4 tours. Ce bonus se cumule d'un lancer à l'autre. Nosfuraté vole Force et Chance aux personnages autour de lui pendant 2 tours. Ce vol se cumule aussi."
   },
   "154": {
    "tags": [
@@ -91,10 +88,29 @@
     },
     {
      "id": "removes",
-     "param": "PO"
+     "param": "3 PO autour de sa cible"
+    },
+    {
+     "id": "state",
+     "param": "Intaclable 2 tours"
     }
    ],
-   "detail": "Déplacement Libre lui donne l'état Intaclable pendant 2 tours et met les personnages à son contact en état Pesanteur."
+   "detail": "Déplacement Libre lui donne l'état Intaclable et 10 Esquive PM pendant 2 tours. Le même sort met en Pesanteur les personnages à son contact."
+  },
+  "498": {
+   "tags": [
+    {
+     "id": "state",
+     "param": "Rancune à la mort d'un allié"
+    }
+   ],
+   "detail": "Au début du combat, il perd 65 % de résistance dans 3 éléments au hasard. Chaque allié mort lui donne l'état Rancune et 2 PM. En état Rancune, il peut lancer Couteau, qui retire ces effets : il retrouve toutes ses résistances.",
+   "deductions": [
+    {
+     "text": "il retrouve toutes ses résistances",
+     "status": "à vérifier"
+    }
+   ]
   },
   "3235": {
    "tags": [
@@ -104,29 +120,14 @@
     },
     {
      "id": "moves",
-     "param": "repousse d'une case"
+     "param": "repousse"
     },
     {
      "id": "invisible",
      "param": "1 tour"
     }
    ],
-   "detail": "Timidité le rend invisible et le met en état Pacifiste pendant 1 tour. S'il est touché pendant ce tour, il réduit les dommages qu'il subit. Caresse Effrayante soigne l'allié visé et repousse d'une case les personnages autour de cet allié."
-  },
-  "498": {
-   "tags": [
-    {
-     "id": "state",
-     "param": "Rancune à la mort d'un allié"
-    }
-   ],
-   "detail": "Il perd 65 % de résistance dans 3 éléments au hasard. À la mort d'un allié, il prend l'état Rancune et 2 PM. En état Rancune, il peut lancer Couteau. Couteau retire les effets de Rancune Totale, sans doute aussi la perte de résistances.",
-   "deductions": [
-    {
-     "text": "sans doute aussi la perte de résistances",
-     "status": "à vérifier"
-    }
-   ]
+   "detail": "Invisible, il est en état Pacifiste et subit moins de dommages, pendant 1 tour. Caresse Effrayante soigne un allié à son contact et repousse les personnages autour de cet allié."
   }
  },
  "bossSummons": {

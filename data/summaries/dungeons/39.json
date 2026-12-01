@@ -4,24 +4,75 @@
  "guide": "https://www.dofuspourlesnoobs.com/arche-dotomaiuml.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "Ne jamais finir au CaC du Flib : chaque coup fait passer ton tour.",
- "bossSummons": {
-  "1051": [
-   1080
-  ]
- },
+ "strategy": "Plusieurs monstres déplacent : Barbroussa échange de place à toute distance, Nakunbra attire de 3 cases en ligne, Canondorf repousse. Au corps à corps, Nakunbra tue une cible sous 50 % PV.",
  "monsters": {
-  "231": {
+  "1051": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "sauf Rhum Fourbe à son contact"
+    },
+    {
+     "id": "summons",
+     "param": "Tonneaux Pirates"
+    }
+   ],
+   "detail": "Il résiste à 200 % à tous les éléments. Quand un Tonneau Pirate lance Rhum Fourbe, tous ceux en croix autour du Tonneau perdent 200 % de résistance dans son élément pendant 3 tours, Gourlo compris.",
+   "mechanics": [
+    "gen-39-1051"
+   ],
+   "deductions": [
+    {
+     "text": "sauf Rhum Fourbe à son contact",
+     "status": "validé"
+    },
+    {
+     "text": "Le Tonneau n'a pas de PM. Il gagne 1 PA par tour (Motivation Naturelle) et ne peut lancer Rhum Fourbe (4 PA) qu'après quelques tours.",
+     "status": "validé"
+    },
+    {
+     "text": "Si Gourlo est collé au Tonneau quand celui-ci lance Rhum Fourbe, il tombe à 0 % dans cet élément pendant 3 tours : la fenêtre pour le frapper dans cet élément.",
+     "status": "validé"
+    },
+    {
+     "text": "Un personnage collé au Tonneau perd aussi 200 % dans cet élément : si le Tonneau est Feu, les coups Feu de Gourlo le frappent sans ces 200 % de résistance.",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "1080": {
    "tags": [
     {
      "id": "removes",
-     "param": "Résistance autour de soi",
-     "source": "spells"
+     "param": "200 % rés. d'un élément en croix"
     },
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "heals",
+     "param": "ses alliés en croix"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "25 Dommages en croix"
+    }
+   ],
+   "detail": "Il n'a pas de PM. Son élément, tiré à chaque invocation, est celui où il résiste à 100 %. Quand il lance Rhum Fourbe, tous ceux en croix autour de lui perdent 200 % de résistance dans cet élément pendant 3 tours, Gourlo compris."
+  },
+  "228": {
+   "tags": [
+    {
+     "id": "invisible",
+     "param": "soi et ses alliés à 2 cases"
+    },
+    {
+     "id": "erodes",
+     "param": "15 % en zone"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "30 % Critique à 2 cases"
+    },
+    {
+     "id": "flees"
     }
    ]
   },
@@ -29,106 +80,78 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "au CaC (Tranchage Mortel)"
+     "param": "au CaC sous 50 % PV"
     },
     {
      "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
-   ]
-  },
-  "228": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Critique",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "invisible",
-     "source": "spells"
-    }
-   ]
-  },
-  "1051": {
-   "tags": [
-    {
-     "id": "invulnerable",
-     "param": "sans Tonneau Pirate collé à lui"
-    },
-    {
-     "id": "removes",
-     "param": "Critique",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Tonneau Pirate, chaque tour"
-    }
-   ],
-   "detail": "Coller des Tonneaux Pirate contre lui : chacun lui retire 200 % de résistance dans un élément, celui auquel ce Tonneau résiste. Le bloquer entre les Tonneaux pour qu'il reste à leur contact.",
-   "mechanics": [
-    "gourlo-barrels"
-   ]
-  },
-  "1080": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "200 % Rés. à ce qui le touche"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
+     "param": "attire de 3 cases en ligne"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages",
-     "source": "spells"
+     "param": "Tacle à 3 cases"
     }
    ],
-   "detail": "Résiste à 100 % à un seul élément. Invoqué depuis 3 tours, il retire à son tour 200 % de résistance dans cet élément à tout ce qui le touche, pour 3 tours : Gourlo, mais aussi tes personnages. Il ne bouge pas."
+   "detail": "Il attire de 3 cases en ligne, à toute distance et sans ligne de vue. Au corps à corps, Tranchage Mortel tue une cible sous 50 % de ses PV. Il gagne 1 PM quand il est frappé."
   },
-  "1049": {
+  "231": {
    "tags": [
     {
      "id": "moves",
-     "param": "échange de place, toute la carte"
+     "param": "repousse"
+    },
+    {
+     "id": "removes",
+     "param": "25 % rés. autour de soi"
+    },
+    {
+     "id": "flees"
     }
-   ]
+   ],
+   "detail": "Canon Tournoyant repousse de 2 cases ceux à son contact et leur retire 25 % de résistance à tous les éléments pendant 1 tour, cumulable 2 fois. Gros Boulet Pirate repousse aussi de 2 cases, à toute distance en ligne."
   },
   "1048": {
    "tags": [
     {
      "id": "removes",
-     "param": "PM, Agilité",
-     "source": "spells"
+     "param": "PM au CaC, cumulable"
     }
-   ]
+   ],
+   "detail": "Crochet retire 1 PM à sa cible au début de chacun de ses 2 prochains tours. Il se cumule sans limite. Glouto Rhum retire Agilité et Esquive PM en zone."
+  },
+  "1049": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place, toute distance"
+    }
+   ],
+   "detail": "Abordage échange sa place avec sa cible, à toute distance et sans ligne de vue."
   },
   "1050": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Puissance autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA",
-     "source": "spells"
+     "id": "inflicts",
+     "param": "Tour annulé, au CaC"
     },
     {
      "id": "invisible",
-     "param": "tous les combattants"
+     "param": "tous les combattants de la carte"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "4 PA à 2 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance autour de soi"
     }
-   ]
+   ],
+   "detail": "Au corps à corps, Passton Tournoube fait perdre son tour à sa cible. Prestidigitation rend invisibles tous les combattants de la carte pendant 1 tour."
   }
+ },
+ "bossSummons": {
+  "1051": [
+   1080
+  ]
  }
 }

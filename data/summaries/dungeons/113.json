@@ -4,31 +4,42 @@
  "guide": "https://www.dofuspourlesnoobs.com/fonderie-des-waddicts.html",
  "guideUpdated": "22/04/2025",
  "status": "draft",
- "strategy": "Tous les monstres sauf Mawabouaino peuvent se téléporter n'importe où sur la carte, sans ligne de vue (Mowfal) : se tenir loin d'eux ne met pas à l'abri.",
+ "strategy": "Tous les monstres sauf Mawabouaino peuvent se téléporter n'importe où sur la carte une fois par tour (Mowfal) : se tenir loin d'eux ne les tient pas à distance.",
  "monsters": {
   "5653": {
    "tags": [
     {
      "id": "glyphs",
-     "param": "à chaque mort d'un monstre"
+     "param": "à la mort d'un monstre"
     },
     {
      "id": "summons",
      "param": "Twakeuf"
     },
     {
-     "id": "moves",
-     "param": "repousse de 2 autour de soi"
-    },
-    {
      "id": "removes",
      "param": "PM"
+    },
+    {
+     "id": "moves",
+     "param": "repousse autour de soi"
     }
    ],
-   "detail": "Quand un monstre meurt, un glyphe Fondu Déchaîné est posé sous Mawabouaino. Qui s'y trouve gagne 300 Puissance, 3 PA et l'état Chocomatose pendant 2 tours. La mort des Twakeuf qu'il invoque compte aussi.",
+   "detail": "Quand un monstre meurt, un glyphe Fondu Déchaîné est posé sur sa case : qui s'y trouve gagne 300 Puissance, 3 PA et l'état Chocomatose pendant 2 tours. Les Twakeuf qu'il invoque en posent un aussi à leur mort.",
+   "mechanics": [
+    "gen-113-5653"
+   ],
    "deductions": [
     {
-     "text": "se tenir loin d'eux ne met pas à l'abri",
+     "text": "Tuer un monstre loin des autres : sinon le glyphe de sa case peut donner 300 Puissance et 3 PA à un monstre.",
+     "status": "validé"
+    },
+    {
+     "text": "ses sorts Terre (Cacaobstwuant, Éclat) frappent alors plus fort.",
+     "status": "à vérifier"
+    },
+    {
+     "text": "se tenir loin d'eux ne les tient pas à distance",
      "status": "validé"
     }
    ]
@@ -36,28 +47,34 @@
   "5652": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Tacle, se cumule"
-    },
-    {
      "id": "steals",
      "param": "Vitalité"
+    },
+    {
+     "id": "removes",
+     "param": "Tacle, cumulable"
     }
    ],
-   "detail": "Chaque Spiwitueuw retire 20 Tacle à sa cible pendant 2 tours ; ces retraits se cumulent."
+   "detail": "Invoqué par Mawabouaino. Absowption vole 100 Vitalité à sa cible. Chaque Spiwitueuw retire 20 Tacle pour 2 tours ; les retraits se cumulent. Sa mort pose aussi un glyphe Fondu Déchaîné."
   },
   "5689": {
    "tags": [
     {
      "id": "moves",
-     "param": "attire de 1 case"
+     "param": "attire"
     },
     {
      "id": "removes",
      "param": "PM"
     }
    ],
-   "detail": "Chaque Wagglutinant donne 20 Tacle au Wadnozéam pendant 2 tours ; ces gains se cumulent. Ses sorts touchent aussi un monstre qu'il vise."
+   "detail": "Chaque Wagglutinant lui donne 20 Tacle pour 2 tours, jusqu'à 2 fois par tour ; les bonus se cumulent. Plus il frappe au corps à corps, plus il est dur de le quitter. Pouwsuite le fait avancer de 3 cases.",
+   "deductions": [
+    {
+     "text": "plus il frappe au corps à corps, plus il est dur de le quitter",
+     "status": "à vérifier"
+    }
+   ]
   },
   "5690": {
    "tags": [
@@ -66,29 +83,29 @@
      "param": "Puissance"
     }
    ],
-   "detail": "Stéwoïdes retire 100 Puissance à sa cible et en donne 100 au Waccro pendant 2 tours. Ce bonus est désenvoûtable."
+   "detail": "Stéwoïdes retire 100 Puissance à sa cible et en donne 100 au Waccro, pour 2 tours."
   },
   "5691": {
    "tags": [
     {
      "id": "removes",
-     "param": "PO, se cumule"
+     "param": "PO, cumulable"
     }
    ],
-   "detail": "Chokobombawde et Twanchée touchent tout le monde dans leur zone, ses alliés compris."
+   "detail": "Chokobombawde et Twanchée touchent tout le monde dans leur zone, ses alliés compris. Chaque Ombwage retire 1 PO pour 2 tours ; les retraits se cumulent."
   },
   "5692": {
    "tags": [
     {
      "id": "heals",
-     "param": "monstres autour de sa cible"
+     "param": "ses alliés"
     },
     {
      "id": "buffs_allies",
-     "param": "PM, dommages, résistances"
+     "param": "PM, dommages ou résistances"
     }
    ],
-   "detail": "Secouwiste soigne les monstres collés à sa cible d'autant que les dommages qu'elle subit. Œufowie donne à un allié 10 % de dommages finaux au-dessus de 50 % PV, 10 % de résistances en dessous. Ses bonus sont désenvoûtables."
+   "detail": "Secouwiste soigne les monstres autour de sa cible d'autant que les dommages infligés. Œufowie donne à un allié 10 % de Dommages finaux s'il a plus de 50 % de ses PV, 10 % de Résistance sinon."
   }
  }
 }

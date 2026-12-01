@@ -10,86 +10,72 @@
   }
  ],
  "status": "draft",
- "strategy": "Chaque sort d'attaque des monstres met l'état Faiblesse de son élément : -20 % de résistance par cumul (3 au plus), 3 tours. Le Rakoopeur met Faiblesse prysmatique : -10 % dans tous les éléments par cumul, 2 tours.",
+ "strategy": "Chaque monstre sauf le Rakoopeur retire à sa cible 20 % de résistance dans son élément pendant 3 tours, cumulable 3 fois (-60 %). Le Rakoopeur retire 10 % dans les cinq éléments pendant 2 tours, cumulable 3 fois (-30 %).",
  "monsters": {
   "7192": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Résistance Eau, 3 cumuls"
+     "id": "buffs_allies",
+     "param": "3 PA"
     },
     {
      "id": "moves",
      "param": "attire de 1 case"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA"
     }
    ],
-   "detail": "Jet de salive met l'état Faiblesse eau. Cri d'alerte donne 3 PA pour 1 tour aux alliés en croix autour de la case visée."
+   "detail": "Cri d'alerte donne 3 PA pour 1 tour aux alliés en croix autour de la case visée. Jet de salive attire sa cible de 1 case."
   },
   "7193": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Résistance Air, 3 cumuls"
+     "id": "buffs_allies",
+     "param": "2 PM autour de soi"
     },
     {
      "id": "moves",
-     "param": "pousse de 1 case"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM"
+     "param": "repousse de 1 case"
     }
    ],
-   "detail": "Rafale de plumes met l'état Faiblesse air. Atterrissage donne 2 PM pour 1 tour à lui et à ses alliés autour de lui."
+   "detail": "Atterrissage donne 2 PM pour 1 tour à lui et à ses alliés, dans un cercle de 2 cases autour de lui. Rafale de plumes repousse sa cible de 1 case."
   },
   "7194": {
    "tags": [
-    {
-     "id": "removes",
-     "param": "Résistance Terre, 3 cumuls"
-    },
     {
      "id": "moves_self",
      "param": "avance de 4 cases"
     }
    ],
-   "detail": "Ses sorts mettent l'état Faiblesse terre. Plaquage le fait avancer de 4 cases en ligne, puis il frappe les ennemis en croix de 1 case."
+   "detail": "Plaquage : il avance de 4 cases en ligne vers la case visée, puis frappe ses ennemis en croix autour de cette case."
   },
   "7195": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Résistance Neutre, 3 cumuls"
-    },
-    {
      "id": "buffs_allies",
-     "param": "partage des dommages"
+     "param": "partage les dommages"
     }
    ],
-   "detail": "Impact écrasant met l'état Faiblesse neutre. Empressement : pendant 2 tours, ses alliés en croix autour de la case visée partagent les dommages que subit l'un d'eux."
+   "detail": "Empressement : pendant 2 tours, les alliés en croix autour de la case visée partagent entre eux les dommages que l'un d'eux subit."
   },
   "7196": {
    "tags": [
     {
      "id": "removes",
-     "param": "Résistance Feu, 3 cumuls"
-    },
-    {
-     "id": "inflicts",
-     "param": "soins reçus x50 %"
+     "param": "moitié des soins reçus"
     }
    ],
-   "detail": "Ses sorts mettent l'état Faiblesse feu. Croc brûlant divise par 2 les soins que reçoit sa cible pendant 1 tour. Lacération lui donne 10 % de Critique pour 2 tours."
+   "detail": "Croc brûlant : si sa cible reçoit des soins dans le tour, elle n'en reçoit que la moitié pendant 1 tour. Lacération lui donne 10 % de Critique pendant 2 tours, cumulable 3 fois.",
+   "deductions": [
+    {
+     "text": "cumulable 3 fois",
+     "status": "à vérifier"
+    }
+   ]
   },
   "7197": {
    "tags": [
     {
      "id": "removes",
-     "param": "toutes les résistances, 3 cumuls"
+     "param": "résistances, cumulable 3 fois"
     },
     {
      "id": "moves_self",
@@ -100,7 +86,7 @@
      "param": "bouclier"
     }
    ],
-   "detail": "Ses sorts mettent l'état Faiblesse prysmatique : -10 % de résistance dans tous les éléments par cumul, jusqu'à 3 cumuls, pendant 2 tours. Camaraderie le téléporte en ligne et donne un bouclier à l'allié visé."
+   "detail": "Serpe boomerang et Serpette frappent dans les cinq éléments et retirent 10 % de résistance dans chacun pendant 2 tours, cumulable 3 fois. Camaraderie : il se téléporte en ligne et donne un bouclier à un allié pendant 2 tours."
   }
  }
 }

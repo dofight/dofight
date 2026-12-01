@@ -4,58 +4,87 @@
  "guide": "https://www.dofuspourlesnoobs.com/village-kanniboul.html",
  "guideUpdated": "21/06/2026",
  "status": "draft",
- "strategy": "Retirer de la PO au Kanniboul Sarbak.",
+ "strategy": "Les Kanniboul se boostent entre eux, à 2 cases ou moins de celui qui lance : Puissance, Bouclier, Portée, PM… Ces boosts sont désenvoûtables. Le Kanniboul Ark repousse de 5 cases.",
  "monsters": {
   "2960": {
    "tags": [
     {
      "id": "reflect",
-     "param": "la Poupée, sur le perso Maudit"
+     "param": "de la Poupée, vers les Maudits"
     },
     {
-     "id": "inflicts",
-     "param": "Maudit",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "Critique autour de soi",
-     "source": "spells"
+     "id": "heals",
+     "param": "les voisins d'un monstre frappé"
     },
     {
      "id": "summons",
      "param": "Poupée Aycetroy"
     },
     {
+     "id": "inflicts",
+     "param": "Maudit"
+    },
+    {
      "id": "moves",
-     "param": "attire en croix autour de soi"
+     "param": "attire en croix"
     }
    ],
-   "detail": "Ne pas taper la Poupée : ses dégâts subis vont au personnage Maudit, et il la réinvoque dès sa mort. Elle tape à 2 cases en fin de tour, de plus en plus fort. Elle échange de place et retire de la PO (tour 1, puis tous les 4 tours).",
+   "detail": "Bouboule met sa cible en état Maudit. Pendant 1 tour, tout dommage subi par la Poupée Aycetroy est renvoyé à 100 % aux personnages en état Maudit. À la mort de la Poupée, il peut en invoquer une autre.",
    "mechanics": [
-    "moonesque-blessing"
-   ]
-  },
-  "4151": {
-   "tags": [
+    "gen-27-2960"
+   ],
+   "deductions": [
     {
-     "id": "buffs_allies",
-     "param": "PM, Fuite, Puissance, Tacle, PO",
-     "source": "spells"
+     "text": "Ne pas frapper la Poupée tant qu'un personnage est en état Maudit : il encaisserait les mêmes dommages.",
+     "status": "validé"
+    },
+    {
+     "text": "Frapper un monstre isolé : frappé, il soigne de la moitié des dommages ses alliés à 1 ou 2 cases de lui.",
+     "status": "validé"
     }
    ]
   },
-  "214": {
+  "2961": {
    "tags": [
     {
-     "id": "poison_ap",
-     "param": "Terre",
-     "source": "spells"
+     "id": "reflect",
+     "param": "vers les Maudits, après Bouboule"
+    },
+    {
+     "id": "moves",
+     "param": "téléporte ou échange de place"
+    },
+    {
+     "id": "removes",
+     "param": "Portée"
+    }
+   ],
+   "detail": "Invoquée par le Kanniboul Ebil. À la fin de chacun de ses tours, elle gagne 50 Puissance pour tout le combat et frappe les personnages à 2 cases ou moins d'elle. À sa mort, le Kanniboul Ebil peut en invoquer une autre."
+  },
+  "211": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 5 cases"
+    }
+   ]
+  },
+  "212": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "sur celui qu'il a frappé"
     },
     {
      "id": "buffs_allies",
-     "param": "PO",
-     "source": "spells"
+     "param": "Puissance"
+    }
+   ],
+   "detail": "Après Éternuement Collatéral, pendant 1 tour, le personnage touché encaisse à sa place les dommages que le Kanniboul Eth subit. Effet désenvoûtable : désenvoûter le Kanniboul Eth avant de le frapper, sinon tes coups blessent ce personnage.",
+   "deductions": [
+    {
+     "text": "désenvoûter le Kanniboul Eth avant de le frapper, sinon tes coups blessent ce personnage",
+     "status": "validé"
     }
    ]
   },
@@ -63,56 +92,35 @@
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "bouclier"
+     "param": "Bouclier"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 1 case"
     }
    ]
   },
-  "212": {
+  "214": {
    "tags": [
     {
-     "id": "steals",
-     "param": "Agilité",
-     "source": "spells"
+     "id": "poison_ap",
+     "param": "Terre"
     },
     {
      "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
+     "param": "Portée"
     }
    ],
-   "detail": "Éternuement Collatéral (au CaC) : le personnage touché prend tous les dégâts infligés à l'Eth pendant 1 tour. Désenvoûter l'Eth, pas le personnage. Désenvoûter : Éternuement, sur l'Eth."
+   "detail": "Sarbakanniboul : à la fin de son prochain tour, le personnage touché subit des dommages Terre pour chaque PA qu'il a utilisé."
   },
-  "211": {
+  "4151": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Résistance",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "repousse de 5 cases"
+     "id": "buffs_allies",
+     "param": "un au hasard (PM, Puissance…)"
     }
-   ]
-  },
-  "2961": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "te téléporte",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "Tambour Motivant donne un seul bonus au hasard (PM, Fuite, Puissance, Tacle ou Portée, 1 tour) à lui et ses alliés à 2 cases ou moins."
   }
  },
  "bossSummons": {
