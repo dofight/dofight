@@ -19,7 +19,7 @@ export function zoneSummary(monsters: Monster[], s: Snapshot): string {
   return t("room.watch", { list: lines.join(" ; ") });
 }
 
-/** The same, as the panel shows it: « À surveiller : » then one bullet per monster, all of them. */
+/** The same, as the panel shows it: « Dangers : » then one bullet per monster, all of them. */
 function zoneSummaryHtml(monsters: Monster[], s: Snapshot): string {
   const lines = zoneLines(monsters, s);
   if (!lines.length) return `<div class="strat">${esc(t("room.nothing"))}</div>`;

@@ -58,14 +58,14 @@
       "icon": "badges/reflect.webp"
     },
     "revives": {
-      "category": "danger",
+      "category": "mechanic",
       "label": "Ressuscite ses alliés",
       "labelEn": "Revives its allies",
       "param": "optional",
       "icon": "badges/revives.webp"
     },
     "inflicts": {
-      "category": "danger",
+      "category": "mechanic",
       "label": "Met en état",
       "labelEn": "Inflicts a state",
       "param": "what",
@@ -86,21 +86,21 @@
       "icon": "badges/poison_mp.webp"
     },
     "heals": {
-      "category": "danger",
+      "category": "mechanic",
       "label": "Soigne",
       "labelEn": "Heals",
       "param": "who",
       "icon": "badges/heals.webp"
     },
     "removes": {
-      "category": "danger",
+      "category": "mechanic",
       "label": "Retire",
       "labelEn": "Removes",
       "param": "what",
       "icon": "badges/removes.webp"
     },
     "steals": {
-      "category": "danger",
+      "category": "mechanic",
       "label": "Vole",
       "labelEn": "Steals",
       "param": "what",
@@ -198,7 +198,7 @@
       "icon": "badges/state.webp"
     },
     "erodes": {
-      "category": "danger",
+      "category": "mechanic",
       "label": "Érode",
       "labelEn": "Erodes",
       "param": "optional",
@@ -210,6 +210,13 @@
       "labelEn": "Swaps places when hit",
       "param": "optional",
       "icon": "badges/swaps_on_hit.webp"
+    },
+    "moves_you": {
+      "category": "danger",
+      "label": "Te déplace",
+      "labelEn": "Moves you",
+      "param": "how",
+      "icon": "badges/moves.webp"
     },
     "reduce_range": {
       "category": "tip",
@@ -233,28 +240,28 @@
       "icon": "badges/no_summon.webp"
     },
     "ranged_resist": {
-      "category": "danger",
+      "category": "mechanic",
       "label": "Résiste à distance",
       "labelEn": "Resists ranged damage",
       "param": "percent",
       "icon": "badges/ranged_resist.webp"
     },
     "melee_resist": {
-      "category": "danger",
+      "category": "mechanic",
       "label": "Résiste au CaC",
       "labelEn": "Resists melee damage",
       "param": "optional",
       "icon": "badges/melee_resist.webp"
     },
     "dodges_melee": {
-      "category": "danger",
+      "category": "mechanic",
       "label": "Esquive au CaC",
       "labelEn": "Dodges melee hits",
       "param": "optional",
       "icon": "badges/dodges_melee.webp"
     },
     "weapon_immune": {
-      "category": "danger",
+      "category": "mechanic",
       "label": "Immunisé aux armes",
       "labelEn": "Immune to weapons",
       "param": "optional",
@@ -289,7 +296,7 @@
       "icon": "badges/redirects.webp"
     },
     "dispels_you": {
-      "category": "danger",
+      "category": "mechanic",
       "label": "Désenvoûte",
       "labelEn": "Dispels you",
       "param": "optional",

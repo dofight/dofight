@@ -441,7 +441,7 @@ describe("zone summary", () => {
       [3, { tags: [{ id: "one_shot", param: "toujours" }] }],
     ]);
     expect(zoneSummary([calm], s)).toBe("Rien de spécial dans cette sous-zone.");
-    expect(plain(zoneSummary([calm, mean, wanted], s))).toBe("À surveiller : Solfataré (one-shot au CaC).");
+    expect(plain(zoneSummary([calm, mean, wanted], s))).toBe("Dangers : Solfataré (one-shot au CaC).");
   });
 });
 

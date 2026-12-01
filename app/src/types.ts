@@ -144,7 +144,7 @@ export interface RoomSummary {
   dungeonId: number;
   dungeon: string;
   status: "draft" | "reviewed";
-  /** Absent for a zone whose file only adds mechanics: the panel then writes its « À surveiller » list. */
+  /** Absent for a zone whose file only adds mechanics: the panel then writes its « Dangers » list. */
   strategy?: string;
   guide?: string;
   guideUpdated?: string;

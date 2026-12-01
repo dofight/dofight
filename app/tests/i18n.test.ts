@@ -122,9 +122,9 @@ describe("English interface", () => {
   it("writes the zone summary with the English badge labels", () => {
     const s = { ...makeSnapshot(), vocabulary: vocab, monsterSummaries: new Map([[36, { tags: [{ id: "revives" }] }]]) };
     const bouftou = s.monsters.get(36)!;
-    expect(plain(zoneSummary([bouftou], s))).toBe("À surveiller : Bouftou (ressuscite ses alliés).");
+    expect(plain(zoneSummary([bouftou], s))).toBe("Dangers : Bouftou (ressuscite ses alliés).");
     setLang("en");
-    expect(zoneSummary([bouftou], s)).toBe("Watch out for: Bouftou (revives allies).");
+    expect(zoneSummary([bouftou], s)).toBe("Dangers: Bouftou (revives allies).");
     expect(zoneSummary([], s)).toBe("Nothing special in this subarea.");
   });
 

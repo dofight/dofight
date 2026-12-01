@@ -35,17 +35,20 @@ well come from the owner in game or a player's report); a monster the guide says
 
 ## What earns a tag
 
-1. **Danger** (red, shown first): what can kill a character or lose the fight.
+1. **Danger** (red, shown first): only what can kill a character or lose the fight (owner, 2026-11-30: the dangers
+   are mostly what moves a character, reflects and one-shots; 3,406 monsters of 5,135 carried a red badge).
    - `one_shot`: the data shows a hit or a turn that can kill a character from full life: « Tue la cible », or a
      huge resistance loss followed by a hit (the Tynrils' Hiffe, then Helse in melee); the parameter says when.
    - `invulnerable`: the monster cannot be damaged until something happens; the parameter says what lifts it.
-   - `big_damage`: not used for now (see the 2026-11-30 ruling).
-   - `area_damage` only when the zone is the main threat: it covers most of the room or reaches the whole team (e.g.
-     Grand Ougah). Having an area spell is not enough.
-   - `heals`, `removes`, `steals`, `reflect`, `team_damage`: only when it changes how the fight is played (a full
-     heal, a removal that stops a character playing, a reflect); having the effect is not enough. Which of these are
-     dangers is under review (owner, 2026-11-30: the dangers are mostly what moves a character, reflects and
-     one-shots, not heals or stolen characteristics).
+   - `moves_you` « Te déplace »: a character is moved INTO something (a glyph, a melee one-shot, its start cell),
+     teleported or swapped; the parameter says into what. An ordinary push or pull stays the yellow `moves`, and the
+     badges derived from spells never write `moves_you`.
+   - `reflect`, `team_damage`, `poison_ap`, `poison_mp`, `swaps_on_hit`.
+   - `big_damage` and `area_damage` are not used: a spell's range and area are already on the card (owner,
+     2026-11-30); a real placement mechanic (stay within 6 cells of the Globilum) goes in the detail or the strategy.
+   - `heals`, `removes`, `steals`, `revives`, `erodes`, `dispels_you`, `inflicts` and the resistance badges are
+     **Mécanique**, written only when they change the fight: PM to 0, an effect that stacks, the whole team, a full
+     heal.
 2. **Conseil** (blue): an action the player should take: placement (`no_melee_end`, `out_of_sight`, `spread_out`,
    `lock`, `reduce_range`), `dispel` (no element badge: see the 2026-11-08 ruling). `kill_condition`
    « Pour le tuer » for a monster that only dies when a condition is met (the Krobes: « 3 tours sans aucun soin »). No kill order:
@@ -102,7 +105,7 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
 - The room strategy never describes the boss fight (owner, 2026-11-17): a boss mechanic goes on the boss's card,
   and when it does not fit there (detail, badges), into a sheet on the boss.
 - A monster detail that only repeats the sheet is shortened or dropped; its badges stay.
-- A zone file can carry only `mechanics` (no `strategy`): the panel keeps its generated « À surveiller » list. Its
+- A zone file can carry only `mechanics` (no `strategy`): the panel keeps its generated « Dangers » list. Its
   `monsters` copy the dungeon's entries so the monsters keep their badges.
 - English for the title, gist and points goes into `en.json` in the same change (`validate` checks it).
 
