@@ -26,10 +26,6 @@
      "source": "spells"
     },
     {
-     "id": "out_of_sight",
-     "param": "Fatalité de 3 à 10 PO"
-    },
-    {
      "id": "moves",
      "param": "attire",
      "source": "spells"

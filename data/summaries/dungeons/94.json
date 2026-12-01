@@ -105,9 +105,6 @@
      "id": "poison_mp",
      "param": "Feu",
      "source": "spells"
-    },
-    {
-     "id": "no_melee_end"
     }
    ],
    "detail": "Gagne 1 PM par coup reçu. Mawatougeri fait perdre des PV par PM utilisé."

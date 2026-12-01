@@ -22,10 +22,6 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "le garder à distance"
-    },
-    {
      "id": "moves_self",
      "param": "s'attire"
     },
@@ -52,10 +48,6 @@
     {
      "id": "heals",
      "param": "tous autour de sa cible"
-    },
-    {
-     "id": "reduce_range",
-     "param": "pour ses pièges"
     },
     {
      "id": "glyphs",
@@ -151,9 +143,6 @@
      "id": "removes",
      "param": "PA",
      "source": "spells"
-    },
-    {
-     "id": "reduce_range"
     },
     {
      "id": "glyphs",

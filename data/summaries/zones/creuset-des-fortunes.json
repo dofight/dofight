@@ -26,10 +26,6 @@
      "source": "spells"
     },
     {
-     "id": "remove_mp",
-     "param": "plutôt que le pousser"
-    },
-    {
      "id": "state",
      "param": "+1 PM à chaque poussée"
     }

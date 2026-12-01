@@ -21,10 +21,6 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "garder à 6 cases ou plus"
-    },
-    {
      "id": "moves",
      "param": "échange de place avec un allié"
     },

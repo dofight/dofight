@@ -109,10 +109,6 @@
   "5805": {
    "tags": [
     {
-     "id": "no_melee_end",
-     "param": "éruption Feu autour de lui"
-    },
-    {
      "id": "glyphs",
      "param": "dégâts Feu, retire 2 PM"
     }

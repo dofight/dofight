@@ -62,10 +62,6 @@
     {
      "id": "heals",
      "param": "ses alliés si on tape sa cible"
-    },
-    {
-     "id": "spread_out",
-     "param": "autour d'une cible marquée"
     }
    ]
   },

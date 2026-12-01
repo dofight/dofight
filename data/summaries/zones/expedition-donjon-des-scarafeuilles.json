@@ -23,10 +23,6 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "Brouillard Empoisonné"
-    },
-    {
      "id": "summons",
      "param": "Scarafeuille Immature",
      "source": "spells"
@@ -39,7 +35,8 @@
    ],
    "mechanics": [
     "golden-scarabugly-leaves"
-   ]
+   ],
+   "detail": "Désenvoûter : Brouillard Empoisonné."
   },
   "7822": {
    "tags": [

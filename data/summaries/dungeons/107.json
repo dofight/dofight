@@ -94,10 +94,6 @@
      "param": "croix autour d'un perso Brûlé"
     },
     {
-     "id": "spread_out",
-     "param": "s'écarter d'un perso en Brûlure"
-    },
-    {
      "id": "steals",
      "param": "PM",
      "source": "spells"

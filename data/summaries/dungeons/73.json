@@ -27,10 +27,6 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "rester loin de lui"
-    },
-    {
      "id": "moves",
      "param": "attire en ligne, tours impairs"
     }
@@ -93,10 +89,6 @@
      "id": "removes",
      "param": "PO",
      "source": "spells"
-    },
-    {
-     "id": "out_of_sight",
-     "param": "ou à moins de 5 PO de lui"
     },
     {
      "id": "moves",

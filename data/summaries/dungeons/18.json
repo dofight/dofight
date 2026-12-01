@@ -19,13 +19,9 @@
     {
      "id": "summons",
      "param": "un Craqueleur, tous les 3 tours"
-    },
-    {
-     "id": "dispel",
-     "param": "protections de ses alliés"
     }
    ],
-   "detail": "8 PA au départ, +1 PA par tour : le désenvoûter. À 12 PA, il lance Pierre Étourdissante, qui retire 100 PA à toute l'équipe. Sa Frappe touche aussi ses alliés autour de la cible."
+   "detail": "8 PA au départ, +1 PA par tour : le désenvoûter. À 12 PA, il lance Pierre Étourdissante, qui retire 100 PA à toute l'équipe. Sa Frappe touche aussi ses alliés autour de la cible. Désenvoûter : protections de ses alliés."
   },
   "4573": {
    "tags": [

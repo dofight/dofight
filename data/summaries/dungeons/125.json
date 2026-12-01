@@ -22,10 +22,6 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "soigne le monstre au contact"
-    },
-    {
      "id": "summons",
      "param": "Bourgeon, un par tour"
     }

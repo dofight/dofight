@@ -15,10 +15,6 @@
      "source": "spells"
     },
     {
-     "id": "out_of_sight",
-     "param": "tape à portée infinie"
-    },
-    {
      "id": "summons",
      "param": "un Kipik par tour, 5 au plus"
     },

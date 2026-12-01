@@ -57,7 +57,6 @@ export const DEFAULTS: Settings = {
   roomSummary: true,
   thumbnails: true,
   tagsDanger: true,
-  tagsTip: true,
   tagsMechanic: true,
   resistances: true,
   spells: true,

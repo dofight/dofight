@@ -22,14 +22,6 @@
      "param": "Intacleur/Pesanteur/Insoignable"
     },
     {
-     "id": "dispel",
-     "param": "poisons (5 tours, cumulables)"
-    },
-    {
-     "id": "lock",
-     "param": "200 Tacle, dos à un obstacle"
-    },
-    {
      "id": "phase",
      "param": "à 75, 50 et 25 % PV"
     },

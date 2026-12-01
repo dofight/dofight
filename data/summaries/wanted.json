@@ -96,15 +96,12 @@
     "463": {
       "tags": [
         {
-          "id": "lock",
-          "param": "l'entourer : il reste sur place"
-        },
-        {
           "id": "invisible",
           "source": "spells"
         }
       ],
-      "guide": "https://www.dofuspourlesnoobs.com/on-recherche-fouduglen-l-ecureuil.html"
+      "guide": "https://www.dofuspourlesnoobs.com/on-recherche-fouduglen-l-ecureuil.html",
+      "detail": "Le tacler : l'entourer : il reste sur place."
     },
     "464": {
       "tags": [
@@ -147,17 +144,10 @@
           "id": "removes",
           "param": "PA, Puissance",
           "source": "spells"
-        },
-        {
-          "id": "dispel",
-          "param": "Armure rocailleuse"
-        },
-        {
-          "id": "no_melee_end",
-          "param": "à plus de 8 PO à son tour"
         }
       ],
-      "guide": "https://www.dofuspourlesnoobs.com/on-recherche-rok-gnorok.html"
+      "guide": "https://www.dofuspourlesnoobs.com/on-recherche-rok-gnorok.html",
+      "detail": "Désenvoûter : Armure rocailleuse."
     },
     "552": {
       "tags": [
@@ -231,10 +221,6 @@
           "param": "au CaC, tours 6, 11, 16…"
         },
         {
-          "id": "no_melee_end",
-          "param": "rester à plus de 7 PO"
-        },
-        {
           "id": "summons",
           "param": "Boufmouth de guerre",
           "source": "spells"
@@ -265,14 +251,6 @@
           "source": "spells"
         },
         {
-          "id": "no_melee_end",
-          "param": "rester à plus de 6 PO"
-        },
-        {
-          "id": "spread_out",
-          "param": "loin du perso Mise en scène"
-        },
-        {
           "id": "heals",
           "param": "soi et ses alliés",
           "source": "spells"
@@ -290,10 +268,6 @@
         {
           "id": "steals",
           "param": "1 PA à son CaC, début de tour"
-        },
-        {
-          "id": "no_melee_end",
-          "param": "rester à plus de 6 PO"
         },
         {
           "id": "moves_self",
@@ -346,20 +320,12 @@
           "source": "spells"
         },
         {
-          "id": "no_melee_end",
-          "param": "le garder à distance"
-        },
-        {
-          "id": "dispel",
-          "param": "ses boosts (PM, Dommages)"
-        },
-        {
           "id": "buffs_allies",
           "param": "Dommages, PM, Critique, PO",
           "source": "spells"
         }
       ],
-      "detail": "Lui retirer de la PO lui donne +50 % de résistances pour 2 tours.",
+      "detail": "Lui retirer de la PO lui donne +50 % de résistances pour 2 tours. Désenvoûter : ses boosts (PM, Dommages).",
       "guide": "https://www.dofuspourlesnoobs.com/on-recherche-vengeuse-masquee.html"
     },
     "2906": {
@@ -475,16 +441,12 @@
           "source": "spells"
         },
         {
-          "id": "dispel",
-          "param": "Statue de Miel"
-        },
-        {
           "id": "buffs_allies",
           "param": "PA",
           "source": "spells"
         }
       ],
-      "detail": "Chaque ligne de dégâts lui donne 30 % de résistance dans son élément (2 tours) ; chaque sort de débuff lui en retire 30 % partout. À sa mort, il soigne tous les monstres au maximum.",
+      "detail": "Chaque ligne de dégâts lui donne 30 % de résistance dans son élément (2 tours) ; chaque sort de débuff lui en retire 30 % partout. À sa mort, il soigne tous les monstres au maximum. Désenvoûter : Statue de Miel.",
       "guide": "https://www.dofuspourlesnoobs.com/on-recherche-viti-glourson.html"
     },
     "2970": {
@@ -501,10 +463,6 @@
         {
           "id": "erodes",
           "source": "spells"
-        },
-        {
-          "id": "no_melee_end",
-          "param": "à plus de 5 PO, +1 par PM gagné"
         },
         {
           "id": "buffs_allies",
@@ -580,9 +538,6 @@
           "source": "spells"
         },
         {
-          "id": "remove_mp"
-        },
-        {
           "id": "summons",
           "param": "Gobus instable, Œuf de la Mort",
           "source": "spells"
@@ -611,19 +566,11 @@
           "source": "spells"
         },
         {
-          "id": "out_of_sight",
-          "param": "pas en ligne avec lui"
-        },
-        {
-          "id": "lock",
-          "param": "le bloquer dans un coin"
-        },
-        {
           "id": "glyphs",
           "param": "soin, -Rés., Pesanteur, érosion"
         }
       ],
-      "detail": "Invulnérable sauf le tour après avoir fini son tour dans sa croix bleue (Surtension). Bloqué dans un coin, il pose ses glyphes sur les invocations. -2 PA et poison par PM utilisé tout le combat.",
+      "detail": "Invulnérable sauf le tour après avoir fini son tour dans sa croix bleue (Surtension). Bloqué dans un coin, il pose ses glyphes sur les invocations. -2 PA et poison par PM utilisé tout le combat. Le tacler : le bloquer dans un coin.",
       "guide": "https://www.dofuspourlesnoobs.com/on-recherche-mekamouth.html"
     },
     "3402": {
@@ -642,15 +589,11 @@
           "source": "spells"
         },
         {
-          "id": "dispel",
-          "param": "Du fond du cœur"
-        },
-        {
           "id": "state",
           "param": "tout le monde Inébranlable"
         }
       ],
-      "detail": "Les dégâts au CaC sur lui sont presque annulés. Tes personnages ont -2 PM tout le combat et perdent 50 % de résistances à chaque échange de place ou téléportation.",
+      "detail": "Les dégâts au CaC sur lui sont presque annulés. Tes personnages ont -2 PM tout le combat et perdent 50 % de résistances à chaque échange de place ou téléportation. Désenvoûter : Du fond du cœur.",
       "guide": "https://www.dofuspourlesnoobs.com/on-recherche-culbutoeuf.html"
     },
     "3403": {
@@ -667,10 +610,6 @@
           "id": "inflicts",
           "param": "Pesanteur",
           "source": "spells"
-        },
-        {
-          "id": "no_ap_mp_removal",
-          "param": "ni le pousser"
         },
         {
           "id": "moves",
@@ -700,17 +639,9 @@
           "id": "inflicts",
           "param": "Affaibli",
           "source": "spells"
-        },
-        {
-          "id": "spread_out",
-          "param": "ne pas finir collé à un allié"
-        },
-        {
-          "id": "dispel",
-          "param": "Retour à l'envoyeur"
         }
       ],
-      "detail": "Une tentative de retrait PM le rend vulnérable 1 tour mais lui donne +63 PO : tous ses sorts, dont son gros coup au CaC, portent alors en ligne. Touché par Sentence : aucun soin pendant 2 tours.",
+      "detail": "Une tentative de retrait PM le rend vulnérable 1 tour mais lui donne +63 PO : tous ses sorts, dont son gros coup au CaC, portent alors en ligne. Touché par Sentence : aucun soin pendant 2 tours. Désenvoûter : Retour à l'envoyeur.",
       "guide": "https://www.dofuspourlesnoobs.com/on-recherche-le-psikopompe.html"
     },
     "3524": {
@@ -727,10 +658,6 @@
           "id": "removes",
           "param": "PM, Tacle, Résistance",
           "source": "spells"
-        },
-        {
-          "id": "spread_out",
-          "param": "Grillade tape à 2 PO autour"
         },
         {
           "id": "moves_self",
@@ -808,16 +735,12 @@
           "source": "spells"
         },
         {
-          "id": "dispel",
-          "param": "Croûte"
-        },
-        {
           "id": "moves",
           "param": "attire",
           "source": "spells"
         }
       ],
-      "detail": "Croûte retire PO, PA puis PM et fait passer le tour 3 tours plus tard : se désenvoûter avant. Chaque coup Eau le soigne, chaque coup Terre le booste en Puissance. Ni poussé ni porté.",
+      "detail": "Croûte retire PO, PA puis PM et fait passer le tour 3 tours plus tard : se désenvoûter avant. Chaque coup Eau le soigne, chaque coup Terre le booste en Puissance. Ni poussé ni porté. Désenvoûter : Croûte.",
       "guide": "https://www.dofuspourlesnoobs.com/on-recherche-gadoo.html"
     },
     "3528": {
@@ -835,10 +758,6 @@
           "id": "removes",
           "param": "Vitalité, Puissance",
           "source": "spells"
-        },
-        {
-          "id": "spread_out",
-          "param": "Stranguronces se propage"
         },
         {
           "id": "summons",
@@ -905,9 +824,6 @@
           "source": "spells"
         },
         {
-          "id": "spread_out"
-        },
-        {
           "id": "moves",
           "param": "échange de place",
           "source": "spells"
@@ -954,10 +870,6 @@
           "source": "spells"
         },
         {
-          "id": "remove_mp",
-          "param": "plutôt que le pousser"
-        },
-        {
           "id": "state",
           "param": "+1 PM à chaque poussée"
         }
@@ -970,10 +882,6 @@
         {
           "id": "one_shot",
           "param": "dans 3 tours, sous 50 % PV"
-        },
-        {
-          "id": "no_melee_end",
-          "param": "rester à plus de 7 PO"
         },
         {
           "id": "summons",
@@ -1040,10 +948,6 @@
           "param": "dans 3 tours, sous 50 % PV"
         },
         {
-          "id": "no_melee_end",
-          "param": "rester à plus de 7 PO"
-        },
-        {
           "id": "summons",
           "param": "7 doubles"
         },
@@ -1069,10 +973,6 @@
           "id": "heals",
           "param": "soi-même",
           "source": "spells"
-        },
-        {
-          "id": "no_melee_end",
-          "param": "rester à plus de 2 PO"
         },
         {
           "id": "buffs_allies",
@@ -1155,9 +1055,6 @@
           "source": "spells"
         },
         {
-          "id": "spread_out"
-        },
-        {
           "id": "moves",
           "param": "pousse, attire",
           "source": "spells"
@@ -1236,9 +1133,6 @@
           "source": "spells"
         },
         {
-          "id": "spread_out"
-        },
-        {
           "id": "moves_self",
           "param": "se téléporte",
           "source": "spells"
@@ -1277,10 +1171,6 @@
           "param": "Pacifiste en vue de la Cocolune"
         },
         {
-          "id": "out_of_sight",
-          "param": "de la Cocolune à son tour"
-        },
-        {
           "id": "summons",
           "param": "Cocolune",
           "source": "spells"
@@ -1304,10 +1194,6 @@
         {
           "id": "area_damage",
           "param": "répété par chaque Nufor en vue"
-        },
-        {
-          "id": "no_melee_end",
-          "param": "rester à plus de 4 PO"
         },
         {
           "id": "summons",
@@ -1360,10 +1246,6 @@
           "source": "spells"
         },
         {
-          "id": "no_melee_end",
-          "param": "rester à plus de 6 PO"
-        },
-        {
           "id": "summons",
           "param": "Bolesh",
           "source": "spells"
@@ -1377,10 +1259,6 @@
         {
           "id": "removes",
           "param": "2 PM à tous, tout le combat"
-        },
-        {
-          "id": "no_melee_end",
-          "param": "rester à plus de 6 PO"
         },
         {
           "id": "state",
@@ -1462,10 +1340,6 @@
         {
           "id": "removes",
           "param": "Résistance Neutre au CaC"
-        },
-        {
-          "id": "no_melee_end",
-          "param": "rester à plus de 4 PO"
         }
       ],
       "detail": "Réduit les dégâts subis au CaC et à l'arme : le frapper à distance avec des sorts. Il révèle les invisibles à 3 PO d'un perso qu'il marque.",
@@ -1516,15 +1390,13 @@
           "id": "flees"
         },
         {
-          "id": "lock"
-        },
-        {
           "id": "moves",
           "param": "pousse",
           "source": "spells"
         }
       ],
-      "guide": "https://www.dofuspourlesnoobs.com/on-recherche-dragodingo.html"
+      "guide": "https://www.dofuspourlesnoobs.com/on-recherche-dragodingo.html",
+      "detail": "Le tacler."
     },
     "4276": {
       "tags": [
@@ -1537,10 +1409,6 @@
           "id": "steals",
           "param": "PO",
           "source": "spells"
-        },
-        {
-          "id": "spread_out",
-          "param": "ne pas rester alignés"
         },
         {
           "id": "moves",
@@ -1568,10 +1436,6 @@
         {
           "id": "erodes",
           "source": "spells"
-        },
-        {
-          "id": "spread_out",
-          "param": "frappe en croix au CaC"
         },
         {
           "id": "moves_self",
@@ -1618,10 +1482,6 @@
           "id": "inflicts",
           "param": "Pacifiste, Insoignable",
           "source": "spells"
-        },
-        {
-          "id": "out_of_sight",
-          "param": "pas en ligne avec lui"
         }
       ],
       "detail": "Garder un perso à 5 PO ou moins au début de son tour, sinon il passe Invulnérable. Il gagne 1 PM par tour (10 max) : moins il bouge, plus il tape fort, jusqu'à 10 PO sans ligne de vue.",
@@ -1662,10 +1522,6 @@
           "source": "spells"
         },
         {
-          "id": "spread_out",
-          "param": "pas à plusieurs à 5 PO de lui"
-        },
-        {
           "id": "moves",
           "param": "attire de 6 à 8 PO"
         }
@@ -1677,10 +1533,6 @@
         {
           "id": "inflicts",
           "param": "Cacterrorisé, dégâts subis x2"
-        },
-        {
-          "id": "no_melee_end",
-          "param": "sinon il devient invisible"
         },
         {
           "id": "summons",
@@ -1744,10 +1596,6 @@
         {
           "id": "heals",
           "param": "soi-même, 2 fois par tour"
-        },
-        {
-          "id": "spread_out",
-          "param": "tous ses sorts tapent en zone"
         },
         {
           "id": "phase",
@@ -1825,10 +1673,6 @@
           "source": "spells"
         },
         {
-          "id": "spread_out",
-          "param": "pas en ligne ni en diagonale"
-        },
-        {
           "id": "erodes",
           "source": "spells"
         }
@@ -1842,10 +1686,6 @@
           "id": "removes",
           "param": "Soins",
           "source": "spells"
-        },
-        {
-          "id": "spread_out",
-          "param": "porteur de Mine Goblitérante"
         },
         {
           "id": "no_summon",
@@ -1912,10 +1752,6 @@
           "source": "spells"
         },
         {
-          "id": "spread_out",
-          "param": "pas alignés, ni groupés"
-        },
-        {
           "id": "summons",
           "param": "3 Images Miroir sous 50 % PV"
         }
@@ -1950,14 +1786,6 @@
     "5074": {
       "tags": [
         {
-          "id": "spread_out",
-          "param": "son poison tape à 2 PO autour"
-        },
-        {
-          "id": "dispel",
-          "param": "Laitage sur lui-même"
-        },
-        {
           "id": "summons",
           "param": "Fontaine Laiteuse",
           "source": "spells"
@@ -1976,7 +1804,7 @@
           "source": "spells"
         }
       ],
-      "detail": "Aucun sort de frappe : ses dégâts viennent du poison de début de tour et des glyphes des Fontaines (rester à plus de 5 PO). Retirer PA ou PM à ses alliés leur donne des PA ou les fait attirer.",
+      "detail": "Aucun sort de frappe : ses dégâts viennent du poison de début de tour et des glyphes des Fontaines (rester à plus de 5 PO). Retirer PA ou PM à ses alliés leur donne des PA ou les fait attirer. Désenvoûter : Laitage sur lui-même.",
       "guide": "https://www.dofuspourlesnoobs.com/on-recherche-la-vashkiwi.html"
     },
     "5076": {
@@ -2011,10 +1839,6 @@
         {
           "id": "inflicts",
           "param": "Indéplaçable"
-        },
-        {
-          "id": "spread_out",
-          "param": "ne pas rester en ligne"
         },
         {
           "id": "summons",
@@ -2052,10 +1876,6 @@
           "source": "spells"
         },
         {
-          "id": "no_melee_end",
-          "param": "à plus de 3 PO des monstres"
-        },
-        {
           "id": "buffs_allies",
           "param": "PM autour de soi"
         }
@@ -2085,10 +1905,6 @@
           "id": "removes",
           "param": "PO, Fuite",
           "source": "spells"
-        },
-        {
-          "id": "spread_out",
-          "param": "Hanté en cercle de 5 PO"
         }
       ],
       "detail": "En fin de tour, il échange de place avec un ennemi à plus de 4 PO. Sous Hanté, utiliser le moins de PA et de PM possible.",
@@ -2105,10 +1921,6 @@
           "param": "PA entre alliés (glyphe marron)"
         },
         {
-          "id": "dispel",
-          "param": "Souffle embrumé"
-        },
-        {
           "id": "glyphs",
           "param": "-Puissance, -Rés. et -PO"
         },
@@ -2121,7 +1933,7 @@
           "param": "Champignon de Carter"
         }
       ],
-      "detail": "Glyphe bleu : finir son tour dedans fait passer le tour suivant. Les monstres pris dans son glyphe marron quand il le pose le blessent quand on les frappe. Tuer le Champignon donne de la Puissance autour.",
+      "detail": "Glyphe bleu : finir son tour dedans fait passer le tour suivant. Les monstres pris dans son glyphe marron quand il le pose le blessent quand on les frappe. Tuer le Champignon donne de la Puissance autour. Désenvoûter : Souffle embrumé.",
       "guide": "https://www.dofuspourlesnoobs.com/on-recherche-carter-le-pillard.html"
     },
     "8063": {
@@ -2140,10 +1952,6 @@
           "id": "removes",
           "param": "Dommages Critique",
           "source": "spells"
-        },
-        {
-          "id": "no_melee_end",
-          "param": "quand il tape au CaC"
         },
         {
           "id": "phase",

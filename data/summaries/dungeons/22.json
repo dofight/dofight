@@ -22,10 +22,6 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "Spore Hanchambre, Bizarrerie"
-    },
-    {
      "id": "summons",
      "param": "monstres de la zone, 1 par tour"
     },
@@ -86,9 +82,6 @@
     {
      "id": "steals",
      "param": "PA"
-    },
-    {
-     "id": "no_melee_end"
     },
     {
      "id": "buffs_allies",

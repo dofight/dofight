@@ -22,10 +22,6 @@
      "source": "spells"
     },
     {
-     "id": "lock",
-     "param": "tacleur entre lui et l'équipe"
-    },
-    {
      "id": "summons",
      "param": "Minikrone (ton camp)"
     }
@@ -34,10 +30,6 @@
   },
   "4808": {
    "tags": [
-    {
-     "id": "out_of_sight",
-     "param": "si à 100 % PV"
-    },
     {
      "id": "moves",
      "param": "attire, pousse",

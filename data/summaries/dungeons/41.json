@@ -55,10 +55,6 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "au CaC, fait passer le tour"
-    },
-    {
      "id": "buffs_allies",
      "param": "PA",
      "source": "spells"

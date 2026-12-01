@@ -9,9 +9,6 @@
   "478": {
    "tags": [
     {
-     "id": "no_melee_end"
-    },
-    {
      "id": "moves",
      "param": "pousse"
     }
@@ -23,10 +20,6 @@
     {
      "id": "removes",
      "param": "PM"
-    },
-    {
-     "id": "out_of_sight",
-     "param": "pas en ligne avec lui"
     },
     {
      "id": "redirects",
@@ -84,9 +77,6 @@
      "param": "PA en zone"
     },
     {
-     "id": "spread_out"
-    },
-    {
      "id": "summons",
      "param": "Flammèche Fumeuse"
     }
@@ -98,9 +88,6 @@
     {
      "id": "heals",
      "param": "soi-même et ses alliés"
-    },
-    {
-     "id": "no_melee_end"
     }
    ],
    "detail": "Cri de Reconstitution (relance 7 tours) soigne beaucoup, elle ou un allié, puis la rend Insoignable 3 tours : la blesser un peu, l'isoler, et l'entamer une fois le sort lancé."

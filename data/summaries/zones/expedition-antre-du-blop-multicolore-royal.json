@@ -27,15 +27,11 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "poison, Puissance, Résistances"
-    },
-    {
      "id": "buffs_allies",
      "param": "300 Puissance aux Blops Royaux"
     }
    ],
-   "detail": "Il perd ses 100 % de résistances dans l'élément de chaque Blop Royal tué : Reinette Terre, Indigo Eau, Griotte Feu, Coco Air."
+   "detail": "Il perd ses 100 % de résistances dans l'élément de chaque Blop Royal tué : Reinette Terre, Indigo Eau, Griotte Feu, Coco Air. Désenvoûter : poison, Puissance, Résistances."
   },
   "7784": {
    "tags": [
@@ -43,10 +39,6 @@
      "id": "steals",
      "param": "PM",
      "source": "spells"
-    },
-    {
-     "id": "reduce_range",
-     "param": "ne tape alors qu'au CaC"
     },
     {
      "id": "summons",
@@ -67,10 +59,6 @@
      "source": "spells"
     },
     {
-     "id": "reduce_range",
-     "param": "ne tape alors qu'au CaC"
-    },
-    {
      "id": "summons",
      "param": "Blop de sa couleur"
     },
@@ -89,10 +77,6 @@
      "source": "spells"
     },
     {
-     "id": "reduce_range",
-     "param": "ne tape alors qu'au CaC"
-    },
-    {
      "id": "summons",
      "param": "Blop de sa couleur"
     },
@@ -109,10 +93,6 @@
      "id": "steals",
      "param": "PM",
      "source": "spells"
-    },
-    {
-     "id": "reduce_range",
-     "param": "ne tape alors qu'au CaC"
     },
     {
      "id": "summons",

@@ -71,10 +71,6 @@
      "param": "poussé contre un obstacle"
     },
     {
-     "id": "dispel",
-     "param": "Gloursbi-boulga"
-    },
-    {
      "id": "moves",
      "param": "pousse"
     },
@@ -83,7 +79,7 @@
      "param": "se téléporte"
     }
    ],
-   "detail": "Gloursbi-boulga : chaque coup reçu lui donne des dommages de poussée. Le désenvoûter ou ne pas le frapper."
+   "detail": "Gloursbi-boulga : chaque coup reçu lui donne des dommages de poussée. Le désenvoûter ou ne pas le frapper. Désenvoûter : Gloursbi-boulga."
   },
   "2863": {
    "tags": [

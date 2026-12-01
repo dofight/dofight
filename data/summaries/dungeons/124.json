@@ -47,10 +47,6 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "frappe tous ceux à son contact"
-    },
-    {
      "id": "glyphs",
      "param": "retire des PM"
     }

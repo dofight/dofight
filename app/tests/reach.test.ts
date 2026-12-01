@@ -47,7 +47,7 @@ describe("reach", () => {
 
 describe("reach on screen", () => {
   const show = { details: true, spells: true, spellBadges: false, resistances: false, thumbnails: false, suggest: false,
-    tagsDanger: true, tagsTip: true, tagsMechanic: true } as unknown as Display;
+    tagsDanger: true, tagsMechanic: true } as unknown as Display;
   const spells = new Map([pistirage, petaclier, nez, buff].map((s) => [s.id, s]));
 
   it("shows each spell's range, sorted by reach, and no reach in words", () => {

@@ -8,9 +8,9 @@ import { icon as navIcon } from "./icons";
 import { rangeCaption, rangeMarks, spellOrder } from "../reach";
 
 // danger, then mechanics, then tips (owner, 2026-11-24)
-const TAG_ORDER: TagKind[] = ["danger", "mechanic", "tip"];
-const TAG_SHOWN: Record<TagKind, keyof Display> = { danger: "tagsDanger", tip: "tagsTip", mechanic: "tagsMechanic" };
-const TAG_KIND_LABEL: Record<TagKind, Key> = { danger: "opt.tagsDanger", tip: "opt.tagsTip", mechanic: "opt.tagsMechanic" };
+const TAG_ORDER: TagKind[] = ["danger", "mechanic"];
+const TAG_SHOWN: Record<TagKind, keyof Display> = { danger: "tagsDanger", mechanic: "tagsMechanic" };
+const TAG_KIND_LABEL: Record<TagKind, Key> = { danger: "opt.tagsDanger", mechanic: "opt.tagsMechanic" };
 const ELEMENTS: [Element, string][] = [["n", "neutral"], ["e", "earth"], ["f", "fire"], ["w", "water"], ["a", "air"]];
 
 /** A small label after the name for monsters that are not the zone's own (« Avis de recherche », « Spécial »…), the

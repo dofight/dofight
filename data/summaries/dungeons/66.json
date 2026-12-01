@@ -18,23 +18,11 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "au CaC il gagne de la Vitalité"
-    },
-    {
-     "id": "dispel",
-     "param": "son bonus de Vitalité"
-    },
-    {
-     "id": "reduce_range",
-     "param": "l'empêche d'attirer"
-    },
-    {
      "id": "moves",
      "param": "attire en ligne, pousse"
     }
    ],
-   "detail": "Ressuscite dès le tour 3 un monstre à 1 % PV, Invulnérable 1 tour (désenvoûtable). Peste Issyde : la cible renvoie la moitié des dégâts subis à ses alliés proches."
+   "detail": "Ressuscite dès le tour 3 un monstre à 1 % PV, Invulnérable 1 tour (désenvoûtable). Peste Issyde : la cible renvoie la moitié des dégâts subis à ses alliés proches. Désenvoûter : son bonus de Vitalité."
   },
   "3307": {
    "tags": [

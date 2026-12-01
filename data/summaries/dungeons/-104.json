@@ -9,10 +9,6 @@
   "3296": {
    "tags": [
     {
-     "id": "lock",
-     "param": "bloque son rush"
-    },
-    {
      "id": "moves_self",
      "param": "fonce sur sa cible"
     },
@@ -21,7 +17,7 @@
      "param": "Krokille Juvénile au hasard"
     }
    ],
-   "detail": "Inoffensif à distance : jouer à distance ou le tacler.",
+   "detail": "Inoffensif à distance : jouer à distance ou le tacler. Le tacler : bloque son rush.",
    "mechanics": [
     "grozilla-grasmera"
    ]
@@ -29,16 +25,12 @@
   "3293": {
    "tags": [
     {
-     "id": "lock",
-     "param": "bloque son attirance"
-    },
-    {
      "id": "moves",
      "param": "attire",
      "source": "spells"
     }
    ],
-   "detail": "Inoffensif à distance : jouer à distance ou le tacler.",
+   "detail": "Inoffensif à distance : jouer à distance ou le tacler. Le tacler : bloque son attirance.",
    "mechanics": [
     "grozilla-grasmera"
    ]

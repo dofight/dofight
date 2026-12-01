@@ -88,9 +88,6 @@
      "param": "au CaC"
     },
     {
-     "id": "no_melee_end"
-    },
-    {
      "id": "moves",
      "param": "échange de place",
      "source": "spells"

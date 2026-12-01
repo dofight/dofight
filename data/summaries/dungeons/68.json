@@ -18,10 +18,6 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "ses Dommages gagnés sur glyphe"
-    },
-    {
      "id": "moves_self",
      "param": "se téléporte",
      "source": "spells"
@@ -145,15 +141,12 @@
      "source": "spells"
     },
     {
-     "id": "lock",
-     "param": "il ne tape pas de près"
-    },
-    {
      "id": "moves",
      "param": "pousse",
      "source": "spells"
     }
-   ]
+   ],
+   "detail": "Le tacler : il ne tape pas de près."
   }
  }
 }

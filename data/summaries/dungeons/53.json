@@ -26,16 +26,12 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "Motivatos à 13-14 PA"
-    },
-    {
      "id": "summons",
      "param": "Tofu lancé",
      "source": "spells"
     }
    ],
-   "detail": "Destinos (tours 1, 4, 7…) désenvoûte, transforme en Tofu, retire 100 PA, empoisonne et repousse autour de lui : s'en éloigner, effets désenvoûtables. Le garder à distance. Invoque aussi des Tofus lancés."
+   "detail": "Destinos (tours 1, 4, 7…) désenvoûte, transforme en Tofu, retire 100 PA, empoisonne et repousse autour de lui : s'en éloigner, effets désenvoûtables. Le garder à distance. Invoque aussi des Tofus lancés. Désenvoûter : Motivatos à 13-14 PA."
   },
   "829": {
    "tags": [

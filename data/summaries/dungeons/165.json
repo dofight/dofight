@@ -30,10 +30,6 @@
      "source": "spells"
     },
     {
-     "id": "out_of_sight",
-     "param": "se téléporte en ligne de vue"
-    },
-    {
      "id": "phase",
      "param": "à 1 PV, récupère tous ses PV"
     }
@@ -52,10 +48,6 @@
   "8039": {
    "tags": [
     {
-     "id": "dispel",
-     "param": "échange de Martignasse"
-    },
-    {
      "id": "buffs_allies",
      "param": "Vitalité",
      "source": "spells"
@@ -65,7 +57,7 @@
      "param": "échange de place"
     }
    ],
-   "detail": "Martignasse échange de place, puis te ramène en fin de tour (Pesanteur ou désenvoûtement l'empêchent). Sa réaction passe ton tour (Naissances) ou échange de place (Chasse)."
+   "detail": "Martignasse échange de place, puis te ramène en fin de tour (Pesanteur ou désenvoûtement l'empêchent). Sa réaction passe ton tour (Naissances) ou échange de place (Chasse). Désenvoûter : échange de Martignasse."
   },
   "8038": {
    "tags": [
@@ -74,15 +66,11 @@
      "param": "réaction en saison du Repos"
     },
     {
-     "id": "dispel",
-     "param": "Résistances données"
-    },
-    {
      "id": "buffs_allies",
      "param": "Résistances"
     }
    ],
-   "detail": "Ne pas placer d'invocation près de lui : son coup au CaC touche aussi l'entité la plus proche de la cible."
+   "detail": "Ne pas placer d'invocation près de lui : son coup au CaC touche aussi l'entité la plus proche de la cible. Désenvoûter : Résistances données."
   }
  }
 }

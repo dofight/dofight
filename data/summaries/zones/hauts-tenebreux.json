@@ -127,9 +127,6 @@
      "source": "spells"
     },
     {
-     "id": "reduce_range"
-    },
-    {
      "id": "glyphs",
      "param": "pièges autour de la cible"
     }

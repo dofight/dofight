@@ -57,12 +57,7 @@
    "detail": "La garder à distance, équipe espacée (Mot Croisé en croix jusqu'à 9 PO). Reconstitution Bwork (relance 6 tours) : laisser un monstre bas en PV pour qu'elle la lance dessus, puis la tuer dans les 6 tours. Sensible au retrait PM."
   },
   "876": {
-   "tags": [
-    {
-     "id": "no_melee_end",
-     "param": "dangereux seulement au CaC"
-    }
-   ],
+   "tags": [],
    "detail": "Peut servir d'appât : le laisser bas en PV pour que la Bworkette utilise sa Reconstitution dessus."
   },
   "53": {

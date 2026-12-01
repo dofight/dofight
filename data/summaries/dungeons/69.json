@@ -13,10 +13,6 @@
      "source": "spells"
     },
     {
-     "id": "spread_out",
-     "param": "aucun allié aligné avec lui"
-    },
-    {
      "id": "no_ap_mp_removal",
      "param": "Cristallisation : +3 PM"
     },

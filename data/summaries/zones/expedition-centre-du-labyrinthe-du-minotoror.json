@@ -19,10 +19,6 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "Toromachine"
-    },
-    {
      "id": "buffs_allies",
      "param": "Puissance, Vitalité",
      "source": "spells"
@@ -90,10 +86,6 @@
      "id": "steals",
      "param": "PM",
      "source": "spells"
-    },
-    {
-     "id": "no_melee_end",
-     "param": "d'aucun ennemi"
     },
     {
      "id": "moves",

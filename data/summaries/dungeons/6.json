@@ -40,10 +40,6 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "ne frappe qu'au CaC"
-    },
-    {
      "id": "moves",
      "param": "pousse"
     }

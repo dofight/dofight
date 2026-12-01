@@ -23,14 +23,6 @@
      "param": "via la Zizanie"
     },
     {
-     "id": "no_melee_end",
-     "param": "le tenir à distance"
-    },
-    {
-     "id": "spread_out",
-     "param": "Zizanie : pas d'allié à 2 PO"
-    },
-    {
      "id": "moves",
      "param": "attire, échange de place",
      "source": "spells"
@@ -58,27 +50,20 @@
   "3656": {
    "tags": [
     {
-     "id": "lock",
-     "param": "taclé, il ne joue pas"
-    },
-    {
      "id": "buffs_allies",
      "param": "Invulnérabilité, Puissance"
     },
     {
      "id": "flees"
     }
-   ]
+   ],
+   "detail": "Le tacler : taclé, il ne joue pas."
   },
   "3655": {
    "tags": [
     {
      "id": "one_shot",
      "param": "si la cible ne le frappe pas"
-    },
-    {
-     "id": "reduce_range",
-     "param": "il devient inoffensif"
     },
     {
      "id": "flees"

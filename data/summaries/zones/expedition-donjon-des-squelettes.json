@@ -47,9 +47,6 @@
      "param": "Rip au CaC si poussée bloquée"
     },
     {
-     "id": "no_melee_end"
-    },
-    {
      "id": "moves",
      "param": "pousse",
      "source": "spells"

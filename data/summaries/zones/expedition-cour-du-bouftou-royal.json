@@ -6,12 +6,6 @@
  "guideUpdated": "04/11/2024",
  "status": "draft",
  "strategy": "Frisette : chacun gagne 20 % de dégâts par ennemi en ligne avec lui et en perd 20 % par allié en ligne : ne pas rester en ligne avec un allié.",
- "roomTags": [
-  {
-   "id": "spread_out",
-   "param": "pas en ligne avec un allié"
-  }
- ],
  "monsters": {
   "7835": {
    "tags": [

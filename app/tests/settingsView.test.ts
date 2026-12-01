@@ -174,9 +174,9 @@ it("sets the text size (90 to 110 %) on the panel, remembered for the other wind
   expect(document.documentElement.style.getPropertyValue("--zoom")).toBe("1");
 });
 
-it("lists the three badges under one card", () => {
+it("lists the two kinds of badges under one card (no tips since 2026-11-30)", () => {
   const labels = [...document.querySelectorAll("#opts-badges .switch .optname")].map((s) => s.textContent);
-  expect(labels).toEqual(["Danger", "Mécanique", "Conseil"]);
+  expect(labels).toEqual(["Danger", "Mécanique"]);
 });
 
 it("opens a monster row on click", async () => {
@@ -234,7 +234,7 @@ it("switches the whole interface to English and back from the settings", () => {
   expect(document.querySelector("#view-settings .back b")!.textContent).toBe("Settings");
   expect(document.getElementById("q")!.getAttribute("placeholder")).toBe("Monster, subarea or dungeon…");
   const badges = [...document.querySelectorAll("#opts-badges .switch .optname")].map((s) => s.textContent);
-  expect(badges).toEqual(["Danger", "Mechanic", "Tip"]);
+  expect(badges).toEqual(["Danger", "Mechanic"]);
   // the switches keep their state when they are written again
   const spells = document.querySelector<HTMLInputElement>('#view-settings input[data-key="spells"]')!;
   expect(spells.checked).toBe(JSON.parse(localStorage.getItem("dofight.settings")!).spells);

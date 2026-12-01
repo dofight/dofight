@@ -12,10 +12,6 @@
      "param": "sous Carapace d'Ailes"
     },
     {
-     "id": "dispel",
-     "param": "Carapace d'Ailes"
-    },
-    {
      "id": "summons",
      "param": "Corbac"
     },
@@ -67,10 +63,6 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "Buvette (Résistances)"
-    },
-    {
      "id": "buffs_allies",
      "param": "Résistances au contact"
     },
@@ -79,14 +71,11 @@
      "param": "pousse",
      "source": "spells"
     }
-   ]
+   ],
+   "detail": "Désenvoûter : Buvette (Résistances)."
   },
   "824": {
    "tags": [
-    {
-     "id": "out_of_sight",
-     "param": "hors de sa ligne"
-    },
     {
      "id": "moves",
      "param": "attire puis repousse de 12"
@@ -115,10 +104,6 @@
   "4580": {
    "tags": [
     {
-     "id": "out_of_sight",
-     "param": "hors de sa ligne"
-    },
-    {
      "id": "moves",
      "param": "attire puis repousse de 12"
     }
@@ -143,10 +128,6 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "Buvette (Résistances)"
-    },
-    {
      "id": "buffs_allies",
      "param": "Résistances au contact"
     },
@@ -155,7 +136,8 @@
      "param": "pousse",
      "source": "spells"
     }
-   ]
+   ],
+   "detail": "Désenvoûter : Buvette (Résistances)."
   },
   "7829": {
    "tags": [

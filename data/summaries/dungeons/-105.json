@@ -13,10 +13,6 @@
      "param": "un par tour si Grozilla est mort"
     },
     {
-     "id": "lock",
-     "param": "bloque son rush"
-    },
-    {
      "id": "moves_self",
      "param": "s'attire sur sa cible"
     },
@@ -32,17 +28,14 @@
    ],
    "mechanics": [
     "grozilla-grasmera"
-   ]
+   ],
+   "detail": "Le tacler : bloque son rush."
   },
   "3142": {
    "tags": [
     {
      "id": "one_shot",
      "param": "un par tour si Grasmera est mort"
-    },
-    {
-     "id": "lock",
-     "param": "bloque son attirance"
     },
     {
      "id": "moves",
@@ -56,7 +49,8 @@
    ],
    "mechanics": [
     "grozilla-grasmera"
-   ]
+   ],
+   "detail": "Le tacler : bloque son attirance."
   },
   "3164": {
    "tags": [

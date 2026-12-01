@@ -22,13 +22,6 @@
      "param": "PA au CaC"
     },
     {
-     "id": "no_melee_end"
-    },
-    {
-     "id": "out_of_sight",
-     "param": "tours 1, 6, 11 (attirance)"
-    },
-    {
      "id": "moves",
      "param": "attire toute l'équipe de 3 cases"
     }
@@ -69,9 +62,6 @@
      "id": "poison_ap",
      "param": "Feu",
      "source": "spells"
-    },
-    {
-     "id": "no_melee_end"
     },
     {
      "id": "buffs_allies",

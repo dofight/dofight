@@ -13,14 +13,10 @@
      "param": "Puissance à toute l'équipe"
     },
     {
-     "id": "dispel",
-     "param": "malus de Puissance"
-    },
-    {
      "id": "flees"
     }
    ],
-   "detail": "Ne fait mal qu'en critique : sa Cawotte Woyale lui en donne (+10 %) et pose un glyphe qui soigne les monstres et rend insoignable : ne pas commencer ni finir son tour dedans."
+   "detail": "Ne fait mal qu'en critique : sa Cawotte Woyale lui en donne (+10 %) et pose un glyphe qui soigne les monstres et rend insoignable : ne pas commencer ni finir son tour dedans. Désenvoûter : malus de Puissance."
   },
   "99": {
    "tags": [

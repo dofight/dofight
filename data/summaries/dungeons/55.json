@@ -13,10 +13,6 @@
      "param": "soigner un perso collé à lui"
     },
     {
-     "id": "spread_out",
-     "param": "les soins blessent les voisins"
-    },
-    {
      "id": "moves",
      "param": "échange de place",
      "source": "spells"

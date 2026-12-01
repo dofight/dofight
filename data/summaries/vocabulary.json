@@ -5,13 +5,9 @@
       "label": "Danger",
       "order": 1
     },
-    "tip": {
-      "label": "Conseil",
-      "order": 2
-    },
     "mechanic": {
       "label": "Mécanique",
-      "order": 3
+      "order": 2
     }
   },
   "tags": {
@@ -106,41 +102,6 @@
       "param": "what",
       "icon": "badges/steals.webp"
     },
-    "no_melee_end": {
-      "category": "tip",
-      "label": "Ne pas finir au CaC",
-      "labelEn": "Don't end your turn in melee",
-      "param": "optional",
-      "icon": "badges/no_melee_end.webp"
-    },
-    "out_of_sight": {
-      "category": "tip",
-      "label": "Rester hors de sa vue",
-      "labelEn": "Stay out of its sight",
-      "param": "optional",
-      "icon": "badges/out_of_sight.webp"
-    },
-    "spread_out": {
-      "category": "tip",
-      "label": "Ne pas rester groupés",
-      "labelEn": "Spread out",
-      "param": "optional",
-      "icon": "badges/spread_out.webp"
-    },
-    "dispel": {
-      "category": "tip",
-      "label": "Désenvoûter",
-      "labelEn": "Dispel",
-      "param": "what",
-      "icon": "badges/dispel.webp"
-    },
-    "lock": {
-      "category": "tip",
-      "label": "Le tacler",
-      "labelEn": "Lock it",
-      "param": "optional",
-      "icon": "badges/lock.webp"
-    },
     "phase": {
       "category": "mechanic",
       "label": "Change de phase",
@@ -218,24 +179,10 @@
       "param": "how",
       "icon": "badges/moves.webp"
     },
-    "reduce_range": {
-      "category": "tip",
-      "label": "Lui retirer de la PO",
-      "labelEn": "Reduce its range",
-      "param": "optional",
-      "icon": "badges/reduce_range.webp"
-    },
-    "remove_mp": {
-      "category": "tip",
-      "label": "Lui retirer des PM",
-      "labelEn": "Remove its MP",
-      "param": "optional",
-      "icon": "badges/remove_mp.webp"
-    },
     "no_summon": {
-      "category": "tip",
-      "label": "Ne pas invoquer",
-      "labelEn": "Don't summon",
+      "category": "mechanic",
+      "label": "Invocations",
+      "labelEn": "Summons",
       "param": "optional",
       "icon": "badges/no_summon.webp"
     },
@@ -268,16 +215,16 @@
       "icon": "badges/weapon_immune.webp"
     },
     "no_ap_mp_removal": {
-      "category": "tip",
-      "label": "Ne pas lui retirer PA/PM",
-      "labelEn": "Don't remove its AP/MP",
+      "category": "mechanic",
+      "label": "Retrait PA/PM",
+      "labelEn": "AP/MP removal",
       "param": "optional",
       "icon": "badges/no_ap_mp_removal.webp"
     },
     "hit_to_heal": {
-      "category": "tip",
-      "label": "Le taper pour se soigner",
-      "labelEn": "Hit it to heal yourself",
+      "category": "mechanic",
+      "label": "Soigne qui le frappe",
+      "labelEn": "Heals whoever hits it",
       "param": "optional",
       "icon": "badges/hit_to_heal.webp"
     },
@@ -303,7 +250,7 @@
       "icon": "badges/dispels_you.webp"
     },
     "kill_condition": {
-      "category": "tip",
+      "category": "mechanic",
       "label": "Pour le tuer",
       "labelEn": "To kill it",
       "param": "what",

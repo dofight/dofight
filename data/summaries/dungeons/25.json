@@ -16,9 +16,6 @@
      "id": "removes",
      "param": "Agilité",
      "source": "spells"
-    },
-    {
-     "id": "no_melee_end"
     }
    ],
    "detail": "Inoffensif à distance. Coraillement Magistral : +12 PA mais 0 PM pendant 4 tours (relance 5 tours). Beaucoup de PV, peu de résistances."
@@ -42,12 +39,9 @@
      "id": "heals",
      "param": "soi et ses alliés",
      "source": "spells"
-    },
-    {
-     "id": "dispel",
-     "param": "Décapsulation"
     }
-   ]
+   ],
+   "detail": "Désenvoûter : Décapsulation."
   },
   "1066": {
    "tags": [
@@ -59,12 +53,9 @@
      "id": "heals",
      "param": "soi et ses alliés",
      "source": "spells"
-    },
-    {
-     "id": "dispel",
-     "param": "Décapsulation"
     }
-   ]
+   ],
+   "detail": "Désenvoûter : Décapsulation."
   },
   "1065": {
    "tags": [
@@ -76,12 +67,9 @@
      "id": "heals",
      "param": "soi et ses alliés",
      "source": "spells"
-    },
-    {
-     "id": "dispel",
-     "param": "Décapsulation"
     }
-   ]
+   ],
+   "detail": "Désenvoûter : Décapsulation."
   },
   "1064": {
    "tags": [
@@ -93,12 +81,9 @@
      "id": "heals",
      "param": "soi et ses alliés",
      "source": "spells"
-    },
-    {
-     "id": "dispel",
-     "param": "Décapsulation"
     }
-   ]
+   ],
+   "detail": "Désenvoûter : Décapsulation."
   },
   "1063": {
    "tags": [

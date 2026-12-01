@@ -69,12 +69,6 @@
      "id": "heals",
      "param": "soi et ses alliés",
      "source": "spells"
-    },
-    {
-     "id": "spread_out"
-    },
-    {
-     "id": "reduce_range"
     }
    ]
   },
@@ -84,9 +78,6 @@
      "id": "removes",
      "param": "Fuite",
      "source": "spells"
-    },
-    {
-     "id": "no_melee_end"
     },
     {
      "id": "moves_self",

@@ -20,7 +20,7 @@ export function spell(p: Partial<Spell> & Pick<Spell, "id" | "name">): Spell {
 export const VOCAB: Vocabulary = {
   tags: {
     one_shot: { category: "danger", label: "One-shot", param: "condition", icon: "spell/effect/77.webp" },
-    kill_first: { category: "tip", label: "Tuer en premier", param: "optional", icon: null },
+    kill_first: { category: "mechanic", label: "Tuer en premier", param: "optional", icon: null },
     phase: { category: "mechanic", label: "Change de phase", param: "when", icon: null },
     flees: { category: "mechanic", label: "Fuyard", param: "none", icon: null },
   },

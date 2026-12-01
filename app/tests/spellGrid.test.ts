@@ -261,7 +261,7 @@ describe("zone thumbnails on the effect rows", () => {
 
 describe("a monster's spells as a list", () => {
   const show = { details: true, spells: true, spellBadges: true, resistances: false, thumbnails: false, suggest: false,
-    tagsDanger: true, tagsTip: true, tagsMechanic: true } as unknown as Display;
+    tagsDanger: true, tagsMechanic: true } as unknown as Display;
   const hitting = Array.from({ length: 9 }, (_, i) => spell({ id: 100 + i, name: `Sort ${i}`, rangeMin: 1, rangeMax: 9 - i, effects: [hit()] }));
   const buff = spell({ id: 200, name: "Bonus", rangeMin: 0, rangeMax: 0, effects: [{ ...hit(), text: "+100 Puissance", target: "self" }] });
   const spells = new Map([...hitting, buff].map((s) => [s.id, s]));

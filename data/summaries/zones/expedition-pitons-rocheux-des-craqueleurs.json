@@ -24,10 +24,6 @@
      "param": "à 20 PA, retire 6 PA à tous"
     },
     {
-     "id": "dispel",
-     "param": "son gain de PA"
-    },
-    {
      "id": "no_ap_mp_removal",
      "param": "inutile, 500 Esquive PA"
     },

@@ -14,9 +14,6 @@
     {
      "id": "heals",
      "param": "allié tapé Terre ou Neutre"
-    },
-    {
-     "id": "no_melee_end"
     }
    ],
    "detail": "Kackitu (au CaC, tous les 7 tours) tue sa cible si elle subit du Terre ou Neutre ce tour-là : lui laisser une invocation au CaC. Ne pas soigner sous Peste Noire (le vol de vie ne compte pas). Ne pas taper Terre/Neutre sous Kackisoigne."

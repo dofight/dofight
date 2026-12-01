@@ -5,7 +5,6 @@
   --bg:#3e4650; --card:#21303c; --line:#3a4856; --fg:#e8edf2; --muted:#9aa6b2;
   --gold:#e3b54f; --gold-soft:rgba(227,181,79,.16); --yellow:#f2d54b; --blue:#63adf2;
   --danger-bg:rgba(230,80,70,.18); --danger-fg:#ff9d92;
-  --tip-bg:rgba(99,173,242,.16); --tip-fg:#8cc4f7;
   --mech-bg:rgba(170,130,255,.16); --mech-fg:#c9a7ff; /* « Mécanique » badges: their own violet in every theme */
   --warn-bg:rgba(242,213,75,.14); --warn-fg:#f2d54b; /* warnings: a reading that is blocked, a spell shape to watch */
   /* a spell drawn on the grid: the game's own colours in every theme (render/spellGrid.ts) */
@@ -163,7 +162,6 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .tags{display:flex;flex-wrap:wrap;gap:4px}
 .tag{font-size:12.5px;padding:2px 8px;border-radius:10px;font-weight:600}
 .tag.danger{background:var(--danger-bg);color:var(--danger-fg)}
-.tag.tip{background:var(--tip-bg);color:var(--tip-fg)}
 .tag.mechanic{background:var(--mech-bg);color:var(--mech-fg)}
 .detail{font-size:13px;color:var(--muted)}
 .unsure{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:3px;padding:0;border:1px solid currentColor;border-radius:50%;background:none;color:var(--warn-fg);font-weight:700;font-size:10px;line-height:1;cursor:pointer;vertical-align:1px}

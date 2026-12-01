@@ -89,10 +89,6 @@
      "param": "Pacifiste, en ligne à 3 PO"
     },
     {
-     "id": "no_melee_end",
-     "param": "le garder à distance"
-    },
-    {
      "id": "moves",
      "param": "échange de place, pousse",
      "source": "spells"

@@ -35,10 +35,6 @@
      "param": "PA et PM en zone"
     },
     {
-     "id": "out_of_sight",
-     "param": "derrière un obstacle au réveil"
-    },
-    {
      "id": "summons",
      "param": "Monture, booste les monstres"
     },
@@ -155,9 +151,6 @@
     {
      "id": "removes",
      "param": "PO et Critique"
-    },
-    {
-     "id": "reduce_range"
     },
     {
      "id": "summons",

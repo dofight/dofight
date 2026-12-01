@@ -26,10 +26,6 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "rester à plus de 2 PO"
-    },
-    {
      "id": "buffs_allies",
      "param": "Puissance",
      "source": "spells"
@@ -97,9 +93,6 @@
     {
      "id": "one_shot",
      "param": "au CaC"
-    },
-    {
-     "id": "no_melee_end"
     },
     {
      "id": "moves",

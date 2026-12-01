@@ -179,9 +179,6 @@
      "source": "spells"
     },
     {
-     "id": "reduce_range"
-    },
-    {
      "id": "moves",
      "param": "échange de place",
      "source": "spells"

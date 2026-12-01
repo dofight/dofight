@@ -55,10 +55,6 @@
      "param": "PM, PO"
     },
     {
-     "id": "out_of_sight",
-     "param": "il se booste par perso en vue"
-    },
-    {
      "id": "buffs_allies",
      "param": "PO",
      "source": "spells"

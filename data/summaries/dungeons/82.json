@@ -28,10 +28,6 @@
     {
      "id": "heals",
      "param": "ceux qui frappent sa cible"
-    },
-    {
-     "id": "dispel",
-     "param": "ses poisons sur tes alliés"
     }
    ],
    "detail": "Le frapper sans utiliser de PM ; son poison Toxmose (2 tours) disparaît à sa mort. Le tuer avant le tour 6 : Poison Volatile pose un glyphe qui augmente les dégâts subis. Venin Salvateur : le ciblé prend plus et soigne qui le frappe."
@@ -41,9 +37,6 @@
     {
      "id": "steals",
      "param": "PO"
-    },
-    {
-     "id": "reduce_range"
     },
     {
      "id": "flees"

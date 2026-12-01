@@ -49,18 +49,17 @@ well come from the owner in game or a player's report); a monster the guide says
    - `heals`, `removes`, `steals`, `revives`, `erodes`, `dispels_you`, `inflicts` and the resistance badges are
      **Mécanique**, written only when they change the fight: PM to 0, an effect that stacks, the whole team, a full
      heal.
-2. **Conseil** (blue): an action the player should take: placement (`no_melee_end`, `out_of_sight`, `spread_out`,
-   `lock`, `reduce_range`), `dispel` (no element badge: see the 2026-11-08 ruling). `kill_condition`
-   « Pour le tuer » for a monster that only dies when a condition is met (the Krobes: « 3 tours sans aucun soin »). No kill order:
-   it is subjective (user, 2026-11-07).
-3. **Mécanique** (yellow): how the monster works when it matters to plan the fight: `phase`, `summons`,
-   `buffs_allies`, `moves`, `glyphs`, `flees`, `state`.
+2. **Mécanique** (yellow): how the monster works when it matters to plan the fight: `phase`, `summons`,
+   `buffs_allies`, `moves`, `glyphs`, `flees`, `state`, and four facts that go against a player's habit, said as
+   facts: `hit_to_heal` « Soigne qui le frappe », `no_ap_mp_removal` « Retrait PA/PM » (what a removal does to it),
+   `no_summon` « Invocations » (what it does to summons), `kill_condition` « Pour le tuer » (the Krobes: « 3 tours
+   sans aucun soin »).
 
-Choosing between them (owner, 2026-11-09): a badge whose text reads as an instruction to the player (« Ne pas… »,
-« Le taper… ») is a **Conseil**; one that describes the monster (« il invoque… », « il se téléporte… ») is a
-**Mécanique**; **Danger** is kept for what can kill a character or lose the fight. When a mechanic's whole use is an
-action the player takes, write the action as a tip (Capitaine Ekarlatte: « Le taper pour se soigner », not « État :
-le taper te soigne »).
+No tip badges (owner, 2026-11-30, on Fable's count: 17 of 30 tips only restated a spell the card already shows).
+Advice is written in the `detail`, the `strategy` or a mechanic sheet, as a sentence with its reason (« Le tacler :
+taclé, il ne joue pas »); a deduced one is listed in the card's `deductions` and shows a « ? » until confirmed. No
+kill order: it is subjective (user, 2026-11-07). **Danger** is kept for what can kill a character or lose the fight;
+the rest describes the monster.
 
 ## What does not earn a tag
 

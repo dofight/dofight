@@ -97,7 +97,7 @@ export interface Spell {
   conditions: string[];
 }
 
-export type TagKind = "danger" | "tip" | "mechanic";
+export type TagKind = "danger" | "mechanic";
 
 /** One tag of a summary: an id from the vocabulary and an optional short parameter. */
 export interface Tag {
@@ -212,7 +212,6 @@ export interface Display {
   roomSummary: boolean;
   thumbnails: boolean;
   tagsDanger: boolean;
-  tagsTip: boolean;
   tagsMechanic: boolean;
   resistances: boolean;
   spells: boolean;

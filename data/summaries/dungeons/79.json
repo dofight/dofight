@@ -47,10 +47,6 @@
     {
      "id": "heals",
      "param": "ses alliés (Phormage)"
-    },
-    {
-     "id": "no_melee_end",
-     "param": "des monstres en Phobie"
     }
    ]
   },

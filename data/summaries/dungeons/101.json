@@ -17,10 +17,6 @@
      "param": "PA, PM, PO, Vitalité, caract."
     },
     {
-     "id": "spread_out",
-     "param": "ne pas finir collé à un allié"
-    },
-    {
      "id": "state",
      "param": "Tactique : élément et bonus"
     }
@@ -85,13 +81,9 @@
     {
      "id": "reflect",
      "param": "tous les sorts pendant 1 tour"
-    },
-    {
-     "id": "dispel",
-     "param": "Pixor (renvoi des sorts)"
     }
    ],
-   "detail": "Taper avec une arme au CaC le booste en puissance et renvoie une partie des dégâts autour de lui."
+   "detail": "Taper avec une arme au CaC le booste en puissance et renvoie une partie des dégâts autour de lui. Désenvoûter : Pixor (renvoi des sorts)."
   },
   "4604": {
    "tags": [

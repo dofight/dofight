@@ -24,10 +24,6 @@
      "param": "Carapace d'Ailes, vol de vie"
     },
     {
-     "id": "dispel",
-     "param": "Carapace d'Ailes"
-    },
-    {
      "id": "buffs_allies",
      "param": "50 % Rés. à ses alliés"
     },
@@ -51,15 +47,12 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "le perso qui a perdu 100 % Rés."
-    },
-    {
      "id": "buffs_allies",
      "param": "PO",
      "source": "spells"
     }
-   ]
+   ],
+   "detail": "Désenvoûter : le perso qui a perdu 100 % Rés.."
   },
   "7830": {
    "tags": [
@@ -90,10 +83,6 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "Buvette (75 % Rés.)"
-    },
-    {
      "id": "buffs_allies",
      "param": "Résistance",
      "source": "spells"
@@ -103,7 +92,8 @@
      "param": "pousse",
      "source": "spells"
     }
-   ]
+   ],
+   "detail": "Désenvoûter : Buvette (75 % Rés.)."
   }
  }
 }

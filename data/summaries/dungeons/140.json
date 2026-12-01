@@ -27,10 +27,6 @@
      "source": "spells"
     },
     {
-     "id": "out_of_sight",
-     "param": "quand il est sur son îlot"
-    },
-    {
      "id": "phase",
      "param": "à 50 % PV"
     }
@@ -39,10 +35,6 @@
   },
   "7209": {
    "tags": [
-    {
-     "id": "out_of_sight",
-     "param": "ou rester à 4 PO ou moins"
-    },
     {
      "id": "glyphs",
      "param": "retire les PM en fin de tour"
@@ -56,10 +48,6 @@
   "7208": {
    "tags": [
     {
-     "id": "out_of_sight",
-     "param": "ou rester à 4 PO ou moins"
-    },
-    {
      "id": "moves",
      "param": "attire en croix (Poing aqueux)"
     },
@@ -70,24 +58,11 @@
    "detail": "Ne pas laisser d'invocation en ligne avec un personnage : il la frappe et attire tout le monde dessus, en vue des autres monstres."
   },
   "7207": {
-   "tags": [
-    {
-     "id": "dispel",
-     "param": "Partage Épineux"
-    },
-    {
-     "id": "out_of_sight",
-     "param": "ou rester à 4 PO ou moins"
-    }
-   ],
-   "detail": "Partage Épineux : partage ses dégâts avec un allié en ligne et gagne de la vitalité à chaque coup reçu."
+   "tags": [],
+   "detail": "Partage Épineux : partage ses dégâts avec un allié en ligne et gagne de la vitalité à chaque coup reçu. Désenvoûter : Partage Épineux."
   },
   "7206": {
    "tags": [
-    {
-     "id": "out_of_sight",
-     "param": "ou rester à 4 PO ou moins"
-    },
     {
      "id": "moves",
      "param": "pousse"
@@ -108,10 +83,6 @@
     {
      "id": "inflicts",
      "param": "Enraciné (casse le Tacle)"
-    },
-    {
-     "id": "out_of_sight",
-     "param": "ou rester à 4 PO ou moins"
     }
    ]
   }

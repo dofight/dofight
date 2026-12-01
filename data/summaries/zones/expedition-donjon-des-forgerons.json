@@ -6,12 +6,6 @@
  "guideUpdated": "12/11/2024",
  "status": "draft",
  "strategy": "Les monstres sont inoffensifs à distance mais tapent très fort au CaC : les garder à distance.",
- "roomTags": [
-  {
-   "id": "no_melee_end",
-   "param": "monstres très forts au CaC"
-  }
- ],
  "monsters": {
   "7795": {
    "tags": [

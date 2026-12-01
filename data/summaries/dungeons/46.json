@@ -44,9 +44,6 @@
     {
      "id": "one_shot",
      "param": "au CaC"
-    },
-    {
-     "id": "no_melee_end"
     }
    ]
   },
@@ -139,9 +136,6 @@
     {
      "id": "removes",
      "param": "PA et PM (totem) à son CaC"
-    },
-    {
-     "id": "no_melee_end"
     },
     {
      "id": "summons",

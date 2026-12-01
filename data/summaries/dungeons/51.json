@@ -24,10 +24,6 @@
      "param": "Tynrils collés l'un à l'autre"
     },
     {
-     "id": "remove_mp",
-     "param": "ses 2 PM"
-    },
-    {
      "id": "moves",
      "param": "échange de place",
      "source": "spells"
@@ -47,10 +43,6 @@
     {
      "id": "heals",
      "param": "Tynrils collés l'un à l'autre"
-    },
-    {
-     "id": "remove_mp",
-     "param": "ses 2 PM"
     },
     {
      "id": "moves",
@@ -74,10 +66,6 @@
      "param": "Tynrils collés l'un à l'autre"
     },
     {
-     "id": "remove_mp",
-     "param": "ses 2 PM"
-    },
-    {
      "id": "moves",
      "param": "échange de place",
      "source": "spells"
@@ -97,10 +85,6 @@
     {
      "id": "heals",
      "param": "Tynrils collés l'un à l'autre"
-    },
-    {
-     "id": "remove_mp",
-     "param": "ses 2 PM"
     },
     {
      "id": "moves",

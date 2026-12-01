@@ -10,7 +10,7 @@ import type { Display, RoomSummary } from "../src/types";
 import { badgeText, makeSnapshot, monster, plain, spell, VOCAB } from "./fixtures";
 
 const ALL: Display = {
-  roomSummary: true, thumbnails: true, tagsDanger: true, tagsTip: true, tagsMechanic: true,
+  roomSummary: true, thumbnails: true, tagsDanger: true, tagsMechanic: true,
   resistances: true, spells: true, spellBadges: true, details: true,
 };
 const everyIcon = (p: string) => `icons/${p}`;
@@ -177,10 +177,10 @@ describe("renderMonster", () => {
     expect(folded.querySelector(".mdanger img")?.getAttribute("src")).toBe("icons/states/stateImmobilization.webp");
   });
 
-  it("orders tags danger, mechanic, tip and skips unknown ids (owner, 2026-11-24)", () => {
+  it("orders tags danger then mechanic and skips unknown ids (owner, 2026-11-24; no tips since 2026-11-30)", () => {
     // (without the stats line, the phase stays a badge)
     const card = dom(renderMonster(m, s.spells, { tags }, { ...ALL, details: false }, everyIcon, true, VOCAB));
-    expect([...card.querySelectorAll(".tag")].map((t) => t.className.split(" ")[1])).toEqual(["danger", "mechanic", "tip"]);
+    expect([...card.querySelectorAll(".tag")].map((t) => t.className.split(" ")[1])).toEqual(["danger", "mechanic", "mechanic"]);
   });
 
   it("reads the HP thresholds of the phases, not other percentages", () => {
@@ -205,7 +205,7 @@ describe("renderMonster", () => {
   it("writes the label, then the parameter", () => {
     const card = dom(renderMonster(m, s.spells, { tags }, ALL, everyIcon, true, VOCAB));
     expect(badgeText(card.querySelector(".tag.danger"))).toBe("One-shot · au CaC");
-    expect(badgeText(card.querySelector(".tag.tip"))).toBe("Tuer en premier");
+    expect(badgeText([...card.querySelectorAll(".tag.mechanic")].at(-1) ?? null)).toBe("Tuer en premier");
     expect(card.querySelector(".tag.danger img")).not.toBeNull();
   });
 

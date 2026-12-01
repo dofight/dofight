@@ -83,10 +83,6 @@
      "source": "spells"
     },
     {
-     "id": "out_of_sight",
-     "param": "derrière un obstacle"
-    },
-    {
      "id": "phase",
      "param": "à 50 % PV, monte sur son vautour"
     },

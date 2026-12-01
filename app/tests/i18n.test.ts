@@ -18,7 +18,7 @@ afterEach(() => {
 
 const noIcon = () => null;
 const ALL: Display = {
-  roomSummary: true, thumbnails: true, tagsDanger: true, tagsTip: true, tagsMechanic: true,
+  roomSummary: true, thumbnails: true, tagsDanger: true, tagsMechanic: true,
   resistances: true, spells: true, spellBadges: true, details: true,
 };
 const vocab: Vocabulary = {

@@ -15,13 +15,6 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "son bonus de PO"
-    },
-    {
-     "id": "reduce_range"
-    },
-    {
      "id": "moves",
      "param": "attire en ligne, pousse"
     },
@@ -31,7 +24,7 @@
      "source": "spells"
     }
    ],
-   "detail": "Rester hors de sa ligne. Placer les personnages fragiles au fond de la carte et lui retirer PM et PO. Sans personne en ligne, il tape Terre à distance en retirant des PA."
+   "detail": "Rester hors de sa ligne. Placer les personnages fragiles au fond de la carte et lui retirer PM et PO. Sans personne en ligne, il tape Terre à distance en retirant des PA. Désenvoûter : son bonus de PO."
   },
   "260": {
    "tags": [

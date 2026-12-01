@@ -42,13 +42,8 @@
    "detail": "Au-dessus de 50 % PV, attire son attaquant de 1 case ; en dessous, gagne des dommages critiques à chaque ligne de dégâts reçue."
   },
   "3842": {
-   "tags": [
-    {
-     "id": "dispel",
-     "param": "bonus de Vitalité"
-    }
-   ],
-   "detail": "Sous 50 % PV, chaque ligne de dégâts lui donne de la Vitalité : le finir avec de gros coups à une ligne. Désenvoûter ce bonus peut le tuer."
+   "tags": [],
+   "detail": "Sous 50 % PV, chaque ligne de dégâts lui donne de la Vitalité : le finir avec de gros coups à une ligne. Désenvoûter ce bonus peut le tuer. Désenvoûter : bonus de Vitalité."
   },
   "3841": {
    "tags": [

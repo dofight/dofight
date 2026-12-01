@@ -30,10 +30,6 @@
      "source": "spells"
     },
     {
-     "id": "lock",
-     "param": "l'entourer (il pousse)"
-    },
-    {
      "id": "summons",
      "param": "Feu",
      "source": "spells"
@@ -44,7 +40,7 @@
      "source": "spells"
     }
    ],
-   "detail": "L'entourer hors de son glyphe (qui le soigne et réduit les dégâts à distance) : s'il n'utilise aucun PM, il devient vulnérable 2 tours."
+   "detail": "L'entourer hors de son glyphe (qui le soigne et réduit les dégâts à distance) : s'il n'utilise aucun PM, il devient vulnérable 2 tours. Le tacler : l'entourer (il pousse)."
   },
   "7857": {
    "tags": [

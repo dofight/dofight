@@ -30,10 +30,6 @@
      "source": "spells"
     },
     {
-     "id": "out_of_sight",
-     "param": "tentacule Primaire devant lui"
-    },
-    {
      "id": "summons",
      "param": "tentacule de l'élément tapé"
     }
@@ -83,10 +79,6 @@
     {
      "id": "one_shot",
      "param": "au CaC, Kralamoure vulnérable"
-    },
-    {
-     "id": "no_melee_end",
-     "param": "il fait passer ton tour"
     }
    ],
    "detail": "Invoqué quand le Kralamoure est frappé Eau. +2 PM quand le Kralamoure est vulnérable."

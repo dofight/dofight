@@ -53,10 +53,6 @@
      "source": "spells"
     },
     {
-     "id": "out_of_sight",
-     "param": "dès Nimpatience 3"
-    },
-    {
      "id": "moves",
      "param": "pousse",
      "source": "spells"

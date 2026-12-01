@@ -45,9 +45,6 @@
     {
      "id": "erodes",
      "source": "spells"
-    },
-    {
-     "id": "reduce_range"
     }
    ]
   },

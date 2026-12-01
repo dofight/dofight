@@ -120,10 +120,6 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "il fait passer ton tour"
-    },
-    {
      "id": "buffs_allies",
      "param": "PA",
      "source": "spells"

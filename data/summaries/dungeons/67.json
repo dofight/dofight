@@ -22,10 +22,6 @@
      "source": "spells"
     },
     {
-     "id": "reduce_range",
-     "param": "et lui retirer des PM"
-    },
-    {
      "id": "buffs_allies",
      "param": "Dommages, Tacle",
      "source": "spells"

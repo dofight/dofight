@@ -25,10 +25,6 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "le taper à plus de 2 PO"
-    },
-    {
      "id": "moves_self",
      "param": "fonce sur sa cible"
     },

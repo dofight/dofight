@@ -28,10 +28,6 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "Nintrépidité (PM, bouclier)"
-    },
-    {
      "id": "moves_self",
      "param": "bond de 5 cases, tours pairs"
     }
@@ -92,14 +88,6 @@
      "source": "spells"
     },
     {
-     "id": "out_of_sight",
-     "param": "pas en ligne avec lui"
-    },
-    {
-     "id": "lock",
-     "param": "contre un mur"
-    },
-    {
      "id": "removes",
      "param": "PM",
      "source": "spells"
@@ -113,7 +101,7 @@
      "param": "recule"
     }
    ],
-   "detail": "Taclé et dos à un mur, il ne peut plus reculer ni taper (il tape de 3 PO minimum)."
+   "detail": "Taclé et dos à un mur, il ne peut plus reculer ni taper (il tape de 3 PO minimum). Le tacler : contre un mur."
   },
   "5314": {
    "tags": [

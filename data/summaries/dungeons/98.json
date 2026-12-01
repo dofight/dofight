@@ -19,10 +19,6 @@
      "param": "toi et l'entité la plus proche"
     },
     {
-     "id": "out_of_sight",
-     "param": "sinon téléporté au CaC, Folie"
-    },
-    {
      "id": "moves",
      "param": "échange de place",
      "source": "spells"
@@ -36,9 +32,6 @@
      "id": "removes",
      "param": "PM",
      "source": "spells"
-    },
-    {
-     "id": "reduce_range"
     },
     {
      "id": "buffs_allies",
@@ -72,10 +65,6 @@
   },
   "4450": {
    "tags": [
-    {
-     "id": "no_melee_end",
-     "param": "rester loin de lui"
-    },
     {
      "id": "summons",
      "param": "doubles de tes personnages"

@@ -28,10 +28,6 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end",
-     "param": "le garder à distance"
-    },
-    {
      "id": "moves_self",
      "param": "se téléporte"
     },
@@ -54,10 +50,6 @@
      "source": "spells"
     },
     {
-     "id": "dispel",
-     "param": "Ninspiration"
-    },
-    {
      "id": "buffs_allies",
      "param": "bouclier dès Nimpatience 3"
     },
@@ -65,7 +57,8 @@
      "id": "redirects",
      "param": "partage, échange de place"
     }
-   ]
+   ],
+   "detail": "Désenvoûter : Ninspiration."
   },
   "7217": {
    "tags": [
@@ -86,10 +79,6 @@
      "id": "steals",
      "param": "PO",
      "source": "spells"
-    },
-    {
-     "id": "out_of_sight",
-     "param": "dès Nimpatience 3"
     },
     {
      "id": "moves",

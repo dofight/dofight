@@ -12,27 +12,20 @@
   "3656": {
    "tags": [
     {
-     "id": "lock",
-     "param": "taclé, il ne joue pas"
-    },
-    {
      "id": "buffs_allies",
      "param": "Invulnérabilité, Puissance"
     },
     {
      "id": "flees"
     }
-   ]
+   ],
+   "detail": "Le tacler : taclé, il ne joue pas."
   },
   "3655": {
    "tags": [
     {
      "id": "one_shot",
      "param": "si la cible ne le frappe pas"
-    },
-    {
-     "id": "reduce_range",
-     "param": "il devient inoffensif"
     },
     {
      "id": "flees"

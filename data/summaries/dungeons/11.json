@@ -117,9 +117,6 @@
      "id": "steals",
      "param": "PM, Vitalité",
      "source": "spells"
-    },
-    {
-     "id": "no_melee_end"
     }
    ],
    "detail": "Ne peut pas tuer les Blops Royaux ni les autres Gloutoblops. Chaque entité mangée lui donne des PM et de la vitalité."

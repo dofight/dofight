@@ -14,10 +14,6 @@
      "param": "le placer sur 3 glyphes de morts"
     },
     {
-     "id": "out_of_sight",
-     "param": "pas en ligne avec un monstre"
-    },
-    {
      "id": "moves",
      "param": "attire ; téléporte si vulnérable"
     },
@@ -44,10 +40,6 @@
      "param": "Puissance"
     },
     {
-     "id": "no_melee_end",
-     "param": "rester à plus de 4 PO"
-    },
-    {
      "id": "moves",
      "param": "échange de place",
      "source": "spells"
@@ -63,9 +55,6 @@
     {
      "id": "inflicts",
      "param": "Pesanteur, Affaibli au CaC"
-    },
-    {
-     "id": "no_melee_end"
     },
     {
      "id": "flees"

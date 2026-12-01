@@ -23,10 +23,6 @@
      "source": "spells"
     },
     {
-     "id": "out_of_sight",
-     "param": "tape seulement en ligne"
-    },
-    {
      "id": "summons",
      "param": "Poupée Aycetroy"
     },
@@ -57,9 +53,6 @@
      "source": "spells"
     },
     {
-     "id": "reduce_range"
-    },
-    {
      "id": "buffs_allies",
      "param": "PO",
      "source": "spells"
@@ -87,19 +80,12 @@
      "source": "spells"
     },
     {
-     "id": "no_melee_end"
-    },
-    {
-     "id": "dispel",
-     "param": "Éternuement, sur l'Eth"
-    },
-    {
      "id": "buffs_allies",
      "param": "Puissance",
      "source": "spells"
     }
    ],
-   "detail": "Éternuement Collatéral (au CaC) : le personnage touché prend tous les dégâts infligés à l'Eth pendant 1 tour. Désenvoûter l'Eth, pas le personnage."
+   "detail": "Éternuement Collatéral (au CaC) : le personnage touché prend tous les dégâts infligés à l'Eth pendant 1 tour. Désenvoûter l'Eth, pas le personnage. Désenvoûter : Éternuement, sur l'Eth."
   },
   "211": {
    "tags": [

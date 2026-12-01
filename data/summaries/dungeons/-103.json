@@ -9,10 +9,6 @@
   "3297": {
    "tags": [
     {
-     "id": "lock",
-     "param": "l'empêche de se ruer"
-    },
-    {
      "id": "moves_self",
      "param": "se rue sur sa cible en ligne"
     },
@@ -21,7 +17,7 @@
      "param": "Krokilles Juvéniles"
     }
    ],
-   "detail": "Inoffensif à distance ; ne se rue qu'à 2 PO ou plus : jouer à distance ou le tacler. Pas de one-shot dans cette version.",
+   "detail": "Inoffensif à distance ; ne se rue qu'à 2 PO ou plus : jouer à distance ou le tacler. Pas de one-shot dans cette version. Le tacler : l'empêche de se ruer.",
    "mechanics": [
     "grozilla-grasmera"
    ]
@@ -29,15 +25,11 @@
   "3294": {
    "tags": [
     {
-     "id": "lock",
-     "param": "l'empêche d'attirer"
-    },
-    {
      "id": "moves",
      "param": "attire en ligne"
     }
    ],
-   "detail": "Inoffensif à distance ; n'attire qu'à 2 PO ou plus : jouer à distance ou le tacler. Pas de one-shot dans cette version.",
+   "detail": "Inoffensif à distance ; n'attire qu'à 2 PO ou plus : jouer à distance ou le tacler. Pas de one-shot dans cette version. Le tacler : l'empêche d'attirer.",
    "mechanics": [
     "grozilla-grasmera"
    ]

@@ -9,10 +9,6 @@
   "3298": {
    "tags": [
     {
-     "id": "lock",
-     "param": "bloque son rush (2 PO mini)"
-    },
-    {
      "id": "summons",
      "param": "Krokille Juvénile au hasard"
     },
@@ -21,7 +17,7 @@
      "param": "fonce sur sa cible"
     }
    ],
-   "detail": "Inoffensif à distance : jouer à distance ou le tacler.",
+   "detail": "Inoffensif à distance : jouer à distance ou le tacler. Le tacler : bloque son rush (2 PO mini).",
    "mechanics": [
     "grozilla-grasmera"
    ]
@@ -29,15 +25,11 @@
   "3295": {
    "tags": [
     {
-     "id": "lock",
-     "param": "bloque son attirance (2 PO mini)"
-    },
-    {
      "id": "moves",
      "param": "attire de 4 cases"
     }
    ],
-   "detail": "Inoffensif à distance : jouer à distance ou le tacler.",
+   "detail": "Inoffensif à distance : jouer à distance ou le tacler. Le tacler : bloque son attirance (2 PO mini).",
    "mechanics": [
     "grozilla-grasmera"
    ]

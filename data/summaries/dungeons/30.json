@@ -12,14 +12,6 @@
      "param": "tous les PA, 1 tour (Souffle)"
     },
     {
-     "id": "out_of_sight",
-     "param": "jamais en ligne avec lui"
-    },
-    {
-     "id": "reduce_range",
-     "param": "ses sorts deviennent CaC"
-    },
-    {
      "id": "moves",
      "param": "attire en ligne"
     },
