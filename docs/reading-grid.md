@@ -40,8 +40,9 @@ well come from the owner in game or a player's report); a monster the guide says
    - `one_shot`: the data shows a hit or a turn that can kill a character from full life: « Tue la cible », or a
      huge resistance loss followed by a hit (the Tynrils' Hiffe, then Helse in melee); the parameter says when.
    - `invulnerable`: the monster cannot be damaged until something happens; the parameter says what lifts it.
-   - `moves_you` « Te déplace »: a character is moved INTO something (a glyph, a melee one-shot, its start cell),
-     teleported or swapped; the parameter says into what. An ordinary push or pull stays the yellow `moves`, and the
+   - `moves_you` « Te déplace »: a character is moved INTO something that hurts it (a glyph, a melee one-shot, its
+     start cell), by a push, a pull, a teleport or a swap; the parameter says into what. A teleport or a swap with
+     nothing dangerous where the character lands stays the yellow `moves` (owner, 2026-11-30). An ordinary push or pull stays the yellow `moves`, and the
      badges derived from spells never write `moves_you`.
    - `reflect`, `team_damage`, `poison_ap`, `poison_mp`, `swaps_on_hit`.
    - `big_damage` and `area_damage` are not used: a spell's range and area are already on the card (owner,
