@@ -281,8 +281,8 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
     goes back to the attacker only.
   - A Songes-only mechanic opens with « Uniquement en Songes : » (the zone gives it, the player is told so).
 - 2026-11-30 (owner, review of 30 bosses written from the game data alone, evening):
-  - « Joueur » only when summons are left out. A line that takes summons too says « un allié » or « un personnage ou
-    une invocation »: an invocation killed by the Meulou's Étripage becomes a Mulou too.
+  - « Joueur » only when summons are left out. A line that takes summons too says « un personnage ou
+    une invocation » (« un allié » there was dropped on 2026-12-01, below): an invocation killed by the Meulou's Étripage becomes a Mulou too.
   - « Tous ses alliés » takes the monster in: the Meulou's Fureur gives him the Puissance when he is hit.
   - A Songes-only state stays in the summary, said « Uniquement en Songes : … », so the player knows (the Roi Nidas).
   - No bare numbers a player cannot use (« Kitos coûte 15 PA, plus que ses 10 PA »). A deduction that explains a
@@ -308,3 +308,22 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   - Values that change by step are all given, one per step: « Dans les états Corruption 1 à 4 : soins reçus x85, x70,
     x55, x40 % », not « x85 à x40 % ».
   - When the data and the guide disagree and nobody can tell, the card keeps the data and marks it as not sure (« ? »).
+- 2026-12-01 (owner, review of the 20 generated dungeons): a card names the sides, it never leaves « allié » or
+  « ennemi » for the player to place. A player reads « un allié » as one of his own: the Blops' « Désenvoûter l'allié
+  sous Blotection » (the Blop's ally, a monster) read as a teammate, the Bwork Archer's « à sa cible, alliée ou
+  ennemie » as boosting a player, Nelween's interception as the monsters shielding each other.
+  - The monsters' side: « un autre monstre », « un monstre », « lui et les autres monstres ». The players' side: « tes
+    personnages », « un personnage », « un personnage ou une invocation » when summons count too.
+  - « ses alliés » / « ses ennemis » / « soi et ses alliés », with the monster as the owner, stay (the badge forms
+    above). Never « un allié », « l'allié », « les alliés », « aux alliés », « allié(e) ou ennemi(e) ».
+  - A boost the monster casts on one target of either side (the data's « a,A ») goes to a monster: « lui ou un autre
+    monstre ». An interception the player hit lays on the monsters around him makes him take their damage: a debuff.
+  - The gate refuses a card with a bare « allié » or « ennemi » (`private.tools.gen_assemble`).
+  - What a sheet line states is a fact, not a deduction to check: « désenvoûtable » (the game's own flag: a boost
+    so marked goes with a dispel, and dispelling it is the answer), « se cumule sans limite » (several casts, from one
+    monster or several, add up). The Corailleur Magistral's dispel and the Palmifleurs' Décapsulation came back
+    « à vérifier » for DPLN's silence; the owner confirmed both from the data.
+  - No word for how hurt a monster is that the game does not give: « une fois très entamé » is out; say the threshold
+    the data gives (« sous 50 % de ses PV ») or nothing (the Coffre des Forgerons' Tchaiste, already settled: it hits
+    very hard, not a one-shot).
+  - A zone is given with its size: « en croix de 1 case autour de lui », not « en croix » (the Buffalourd's Plaquage).
