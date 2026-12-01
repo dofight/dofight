@@ -7,8 +7,9 @@ added here as rules (section "Rulings from reviews"), never only fixed in one du
 Source: the game data, each monster's spells read as they are. The Dofus pour les Noobs (DPLN) guide of the
 dungeon only validates what is written (owner, 2026-11-30): a deduction it confirms is « validé », the others stay
 « à vérifier »; what the guide says and a summary lacks is fixed in how the data is read, never copied into the card.
-What the game data cannot hold (a monster's AI: it flees, whom it aims at) is kept on a list apart until the owner
-sees it in game. Never invent: what the data does not show is not written.
+What the game data cannot hold (a monster's AI: it flees, whom it aims at) is the one thing taken from outside:
+a fleeing AI the guide states for a monster is written (`flees`), with no mention of where it comes from (it may as
+well come from the owner in game or a player's report); a monster the guide says nothing about gets nothing. Never invent: what the data does not show is not written.
 
 ## Output (per dungeon, `data/summaries/dungeons/<dungeonId>.json`)
 
@@ -294,6 +295,6 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
 - 2026-11-30 (owner, night): summaries do not depend on the guide. The rulings above that say « when the guide says »,
   « write the strategy from « Stratégie globale » first » or « follow the guide's description » date from summaries
   written from the guide; for a summary written from the game data, the data decides and the guide only validates.
-  The game data holds no AI (fleeing, whom it aims at): such a behaviour is kept apart until the owner confirms it in
-  game. The app already shows each spell's range, area and cost: a card does not repeat them, it says what they mean
+  The game data holds no AI: a fleeing AI is taken from the guide when it states it for that monster, or from the
+  owner or a player who saw it, and written without its source; when nobody says it, nothing is written. The app already shows each spell's range, area and cost: a card does not repeat them, it says what they mean
   for the fight when that matters.
