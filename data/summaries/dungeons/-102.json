@@ -4,14 +4,10 @@
  "guide": "https://www.dofuspourlesnoobs.com/grozilla-et-grasmera.html",
  "guideUpdated": "21/07/2023",
  "status": "draft",
- "strategy": "La Krokille Juvénile Sèche repousse de 4 cases. L'Insipide booste toutes les Krokilles, sur toute la carte. L'Humide vole des PA ; son glyphe retire 3 PA à l'ennemi qui commence son tour dessus.",
+ "strategy": "La Krokille Juvénile Sèche repousse de 4 cases. L'Insipide booste toutes les Krokilles, sur toute la carte. L'Humide vole des PA ; son glyphe retire 3 PA au personnage qui commence son tour dessus.",
  "monsters": {
   "3295": {
    "tags": [
-    {
-     "id": "one_shot",
-     "param": "Grasmera Somnambule à 4+ cases"
-    },
     {
      "id": "inflicts",
      "param": "Tyrannisé (tout le combat)"
@@ -29,27 +25,13 @@
      "param": "invocations : Vitalité, Dommages"
     }
    ],
-   "detail": "Sur un personnage en état Météoroïde (donné par Grasmera Somnambule), Tyrannisation ajoute des dommages de 50 % de ses PV. Au tour 5, puis tous les 5 tours, Atomes Crochus peut donner l'état Apocalypse à Grasmera Somnambule.",
+   "detail": "Sur un personnage en état Météoroïde (donné par Grasmera Somnambule), Tyrannisation ajoute des dommages de 50 % de ses PV actuels. L'état Apocalypse d'Atomes Crochus vise une autre Grasmera, absente de ce combat.",
    "mechanics": [
     "gen--102-3295"
-   ],
-   "deductions": [
-    {
-     "text": "Grasmera Somnambule à 4+ cases",
-     "status": "à vérifier"
-    },
-    {
-     "text": "Garder Grasmera Somnambule à moins de 4 cases de Grozilla Somnambule au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe.",
-     "status": "à vérifier"
-    }
    ]
   },
   "3298": {
    "tags": [
-    {
-     "id": "one_shot",
-     "param": "toute l'équipe, état Apocalypse"
-    },
     {
      "id": "inflicts",
      "param": "Météoroïde (tout le combat)"
@@ -67,15 +49,9 @@
      "param": "avance de 4 cases"
     }
    ],
-   "detail": "Sur un personnage en état Tyrannisé (donné par Grozilla Somnambule), Météore ajoute des dommages de 50 % de ses PV. Dans l'état Apocalypse (Atomes Crochus), elle peut lancer Apocalypse, qui tue tous ses ennemis sur toute la carte.",
+   "detail": "Sur un personnage en état Tyrannisé (donné par Grozilla Somnambule), Météore ajoute des dommages de 50 % de ses PV actuels. Apocalypse demande l'état Apocalypse, qu'aucun monstre de ce combat ne lui donne.",
    "mechanics": [
     "gen--102-3298"
-   ],
-   "deductions": [
-    {
-     "text": "Garder Grasmera Somnambule à moins de 4 cases de Grozilla Somnambule au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe.",
-     "status": "à vérifier"
-    }
    ]
   },
   "3145": {
@@ -89,7 +65,7 @@
      "param": "sa cible, si dommages au CaC"
     }
    ],
-   "detail": "Esprit de Meute booste chaque Krokille selon son type, sur toute la carte : Puissance, Tacle, Soins, Retrait PA ou Fuite. Les boosts se cumulent et sont désenvoûtables."
+   "detail": "Esprit de Meute booste chaque Krokille selon son type, sur toute la carte : Puissance, Tacle, Soins, Retrait PA ou Fuite. Les boosts se cumulent et sont désenvoûtables. Septicémie : 6 à 10 dommages Neutre par tour, 3 tours."
   },
   "3146": {
    "tags": [
@@ -120,7 +96,7 @@
    "tags": [
     {
      "id": "glyphs",
-     "param": "-3 PA ennemis, +2 PA alliés"
+     "param": "PA : -3 personnages, +2 monstres"
     },
     {
      "id": "steals",
@@ -133,13 +109,17 @@
     {
      "id": "moves",
      "param": "repousse de 4 cases"
+    },
+    {
+     "id": "steals",
+     "param": "Dommages"
     }
    ],
    "detail": "Souffle Percutant lui donne aussi des Dommages Poussée : le personnage repoussé contre un obstacle subit des dommages.",
    "deductions": [
     {
      "text": "le personnage repoussé contre un obstacle subit des dommages",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   }

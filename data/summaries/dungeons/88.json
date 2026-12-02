@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/cache-de-kankreblath.html",
  "guideUpdated": "04/11/2024",
  "status": "draft",
- "strategy": "Le Céglumen attire en ligne ; son glyphe retire 2 PM à qui y commence son tour. Le Mirgrillon repousse. Le Pyrasite donne 2 PM et 50 Puissance à ses alliés, sur toute la carte (désenvoûtable).",
+ "strategy": "Le Céglumen attire en ligne ; son glyphe retire 2 PM à qui y commence son tour. Le Mirgrillon repousse. Le Pyrasite donne 2 PM et 50 Puissance à lui et à ses alliés, sur toute la carte (désenvoûtable).",
  "monsters": {
   "3940": {
    "tags": []
@@ -16,7 +16,7 @@
      "param": "PM et Puissance, toute la carte"
     }
    ],
-   "detail": "Cri de l'insecte ardent donne 2 PM et 50 Puissance pour 1 tour à ses alliés (désenvoûtable). Souffle brûlant inflige encore des dégâts Feu à ceux qu'il touche, au début de leur tour, pendant 2 tours. Il se cumule 2 fois."
+   "detail": "Cri de l'insecte ardent donne 2 PM et 50 Puissance pour 1 tour à lui et à ses alliés (désenvoûtable). Souffle brûlant inflige encore des dégâts Feu à ceux qu'il touche, au début de leur tour, pendant 2 tours. Il se cumule 2 fois."
   },
   "3942": {
    "tags": [

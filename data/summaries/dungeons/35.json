@@ -91,7 +91,7 @@
      "param": "repousse de 1 case"
     }
    ],
-   "detail": "Souffle Canin repousse de 1 case tous ceux autour de la case visée, ses alliés compris. Aboiement Sauvage inflige des dommages Air au début du tour de chaque personnage à 5 cases de lui, pendant 5 tours."
+   "detail": "Souffle Canin repousse de 1 case tous ceux au contact de la case visée (pas celui qui s'y trouve), ses alliés compris. Aboiement Sauvage inflige des dommages Air au début du tour de chaque personnage à 5 cases de lui, pendant 5 tours."
   },
   "3096": {
    "tags": [

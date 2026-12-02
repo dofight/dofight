@@ -10,7 +10,7 @@
   }
  ],
  "status": "draft",
- "strategy": "Travail d'équipe ! : tout monstre sauf Dagobert utilisant ses PM donne 5 % de dommages finaux (3 tours, 3 cumuls au plus) aux alliés à 1 ou 2 cases. Tacler un monstre l'empêche d'utiliser ses PM, donc de donner ce bonus.",
+ "strategy": "Travail d'équipe ! : tout monstre sauf Dagobert utilisant ses PM donne 5 % de dommages finaux (3 tours, 3 cumuls au plus) aux monstres à 1 ou 2 cases de lui. Un monstre taclé n'utilise pas ses PM, donc ne le donne pas.",
  "monsters": {
   "6903": {
    "tags": [
@@ -38,7 +38,7 @@
      "status": "à vérifier"
     },
     {
-     "text": "Tacler un monstre l'empêche d'utiliser ses PM, donc de donner ce bonus.",
+     "text": "Un monstre taclé n'utilise pas ses PM, donc ne le donne pas.",
      "status": "à vérifier"
     }
    ]

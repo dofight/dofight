@@ -4,14 +4,10 @@
  "guide": "https://www.dofuspourlesnoobs.com/grozilla-et-grasmera.html",
  "guideUpdated": "21/07/2023",
  "status": "draft",
- "strategy": "La Krokille Novice Boueuse attire de 10 cases, la Krokille Novice Sèche échange sa place avec sa cible, la Krokille Juvénile Sèche repousse. Esprit de Meute booste chaque famille de Krokilles et les boss (désenvoûtable).",
+ "strategy": "La Krokille Novice Boueuse attire de 10 cases, la Krokille Novice Sèche échange sa place avec sa cible, la Krokille Juvénile Sèche repousse. Esprit de Meute booste chaque famille de Krokilles (désenvoûtable).",
  "monsters": {
   "3294": {
    "tags": [
-    {
-     "id": "one_shot",
-     "param": "par Grasmera, à 4 cases ou plus"
-    },
     {
      "id": "inflicts",
      "param": "Tyrannisé (CaC)"
@@ -29,23 +25,13 @@
      "param": "Juvéniles changés en Novices"
     }
    ],
-   "detail": "Tyrannisation met l'état Tyrannisé et retire l'état Météoroïde. Sur un personnage en état Météoroïde, elle retire aussi 50 % de ses PV. Maturation change une Krokille Juvénile en Krokille Novice.",
+   "detail": "Tyrannisation met l'état Tyrannisé et retire l'état Météoroïde. Sur un personnage en état Météoroïde, elle retire aussi 50 % de ses PV actuels. Maturation change une Krokille Juvénile en Krokille Novice.",
    "mechanics": [
     "gen--103-3294"
-   ],
-   "deductions": [
-    {
-     "text": "Garder Grasmera à moins de 4 cases de Grozilla au tour de Réaction en Chaîne : sinon il prend l'état Apocalypse.",
-     "status": "à vérifier"
-    }
    ]
   },
   "3297": {
    "tags": [
-    {
-     "id": "one_shot",
-     "param": "toute l'équipe, état Apocalypse"
-    },
     {
      "id": "inflicts",
      "param": "Météoroïde"
@@ -63,15 +49,9 @@
      "param": "avance de 4 cases"
     }
    ],
-   "detail": "Météore met l'état Météoroïde et retire l'état Tyrannisé. Sur un personnage en état Tyrannisé, il retire aussi 50 % de ses PV. Au tour qui suit Atomes Crochus, il prend l'état Apocalypse s'il est à 4 cases ou plus de Grozilla.",
+   "detail": "Météore met l'état Météoroïde et retire l'état Tyrannisé. Sur un personnage en état Tyrannisé, il retire aussi 50 % de ses PV actuels.",
    "mechanics": [
     "gen--103-3297"
-   ],
-   "deductions": [
-    {
-     "text": "Garder Grasmera à moins de 4 cases de Grozilla au tour de Réaction en Chaîne : sinon il prend l'état Apocalypse.",
-     "status": "à vérifier"
-    }
    ]
   },
   "3150": {
@@ -86,10 +66,10 @@
     },
     {
      "id": "buffs_allies",
-     "param": "Krokilles et boss, par famille"
+     "param": "Krokilles, par famille"
     }
    ],
-   "detail": "Venin Ankylosant : à la fin de son prochain tour, le personnage touché subit des dommages Neutre pour chaque PM utilisé. Le sort se cumule sans limite. Esprit de Meute booste chaque famille de Krokilles et les boss (désenvoûtable)."
+   "detail": "Venin Ankylosant : à la fin de son prochain tour, le personnage touché subit des dommages Neutre pour chaque PM utilisé. Le sort se cumule sans limite. Esprit de Meute booste chaque famille de Krokilles (désenvoûtable)."
   },
   "3151": {
    "tags": [
@@ -115,13 +95,17 @@
      "param": "soi et ses alliés"
     }
    ],
-   "detail": "Contre-Faiblesse (désenvoûtable) : pendant 3 tours, le monstre visé est soigné à chaque coup subi dans son élément. Grozilla, Grasmera et les Krokilles Insipides sont soignés à chaque coup Terre, Feu, Eau ou Air."
+   "detail": "Contre-Faiblesse (désenvoûtable) : pendant 3 tours, le monstre visé est soigné à chaque coup subi dans son élément. Les Krokilles Insipides sont soignées à chaque coup Terre, Feu, Eau ou Air."
   },
   "3153": {
    "tags": [
     {
      "id": "removes",
      "param": "PA, tous au CaC"
+    },
+    {
+     "id": "removes",
+     "param": "2 à 3 PA, à distance"
     }
    ],
    "detail": "Noyade, au CaC, retire tous ses PA à sa cible pour 1 tour et lui donne l'état Intaclable. Hydrophilie : pendant 2 tours, sa cible perd de l'Esquive PA à chaque coup subi hors Eau. Le sort se cumule sans limite."
@@ -139,7 +123,7 @@
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "Krokilles et boss, par famille"
+     "param": "Krokilles, par famille"
     },
     {
      "id": "dispels_you",

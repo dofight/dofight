@@ -467,52 +467,6 @@
   ],
   "status": "draft"
  },
- "gen-35-3100": {
-  "title": "Sang empoisonné",
-  "gist": "Sur toute la carte, Nelween punit les soins et les désenvoûtements reçus par les personnages.",
-  "points": [
-   "Au début du combat, Empoisonnement du sang est posé sur tous les personnages de la carte.",
-   "Un personnage qui reçoit des soins perd 1 PA ou 1 PM (1 tour), l'un des deux au hasard.",
-   "Un personnage désenvoûté a ses effets aléatoires minimisés (1 tour) : ses dommages et ses soins prennent leur valeur la plus basse.",
-   "Le Croc Gland désenvoûte sa cible : dans ce combat, ses effets aléatoires sont alors minimisés.",
-   "Soigner et se désenvoûter le moins possible : chaque soin coûte 1 PA ou 1 PM, chaque désenvoûtement minimise les effets aléatoires.",
-   "Exhalation Toxique retire 30 % de résistances dans tous les éléments (2 tours) aux personnages à 3 cases de la case visée, qui est à son contact.",
-   "Les personnages touchés reçoivent Toxine surprise : s'ils subissent des dommages sous 2 tours, les monstres à 3 cases d'eux gagnent Intercepte les dommages (?).",
-   "Mord Mollet retire 2 PM (1 tour) au CaC pour 1 PA : il peut le lancer sur plusieurs personnages à son contact.",
-   "Soin Diffus vole de la vie. Si sa cible est soignée dans le tour, les monstres au contact de la cible sont soignés de 100 % des dommages subis (?)."
-  ],
-  "status": "draft"
- },
- "gen-27-2960": {
-  "title": "Poupée et état Maudit",
-  "gist": "Après Bouboule, frapper la Poupée Aycetroy renvoie les dommages aux personnages en état Maudit ; chaque monstre frappé soigne ses alliés proches.",
-  "points": [
-   "Au début du combat, Bénédiction Moonesque : quand un monstre subit des dommages, ses alliés à 1 ou 2 cases de lui sont soignés de 50 % de ces dommages.",
-   "Il invoque une Poupée Aycetroy. Il ne peut en invoquer une autre qu'à la mort de la Poupée.",
-   "À la fin de chacun de ses tours, la Poupée gagne 50 Puissance pour tout le combat et frappe les personnages à 2 cases ou moins d'elle.",
-   "Bouboule frappe un personnage et le met en état Maudit (1 tour).",
-   "Pendant 1 tour après Bouboule, tout dommage subi par la Poupée est renvoyé à 100 % à chaque personnage en état Maudit, où qu'il soit.",
-   "Ebilation attire de 2 cases les personnages en croix autour de lui ; ceux en état Maudit perdent aussi 20 % de Critique (1 tour).",
-   "Ne pas frapper la Poupée tant qu'un personnage est en état Maudit : il encaisserait les mêmes dommages.",
-   "Frapper un monstre isolé : frappé, il soigne de la moitié des dommages ses alliés à 1 ou 2 cases de lui."
-  ],
-  "status": "draft"
- },
- "gen-39-1051": {
-  "title": "Tonneaux Pirates",
-  "gist": "Gourlo résiste à 200 % à tout ; seul le Rhum Fourbe d'un Tonneau Pirate collé à lui baisse une de ses résistances.",
-  "points": [
-   "Gourlo invoque un Tonneau Pirate par tour, entre 6 et 12 cases de lui, et gagne 200 Agilité pendant 1 tour.",
-   "Chaque Tonneau a un élément tiré au hasard : il résiste à 100 % dans cet élément, ce qui se lit sur sa ligne de résistances.",
-   "Le Tonneau n'a pas de PM. Il gagne 1 PA par tour (Motivation Naturelle) et ne peut lancer Rhum Fourbe (4 PA) qu'après quelques tours.",
-   "Rhum Fourbe : tous ceux en croix autour du Tonneau perdent 200 % de résistance dans son élément pendant 3 tours, personnages et Gourlo compris.",
-   "Le même sort soigne les alliés du Tonneau en croix autour de lui et leur donne 25 Dommages pendant 2 tours.",
-   "Si Gourlo est collé au Tonneau quand celui-ci lance Rhum Fourbe, il tombe à 0 % dans cet élément pendant 3 tours : la fenêtre pour le frapper dans cet élément.",
-   "Un personnage collé au Tonneau perd aussi 200 % dans cet élément : si le Tonneau est Feu, les coups Feu de Gourlo le frappent sans ces 200 % de résistance.",
-   "Un gros boulet sur un autre boulet touche tous ceux de sa zone, alliés de Gourlo et Tonneaux compris."
-  ],
-  "status": "draft"
- },
  "gen-18-669": {
   "title": "Pierre Étourdissante et peaux",
   "gist": "Il accumule des PA jusqu'à pouvoir lancer Pierre Étourdissante, et protège ses alliés avec trois sorts de peau.",
@@ -526,49 +480,6 @@
    "Les trois peaux sont désenvoûtables.",
    "Tous les 3 tours, il peut invoquer au hasard un Craqueboule, un Craqueleur ou un Craqueleur des Plaines.",
    "Frappe du Craqueleur Légendaire touche tout le monde dans un cercle de 2 cases autour de sa cible, ses alliés compris."
-  ],
-  "status": "draft"
- },
- "gen-45-798": {
-  "title": "Croissance du Scarafeuille Immature",
-  "gist": "Le Scarafeuille Immature change de sorts et de caractéristiques 2 tours après son premier tour.",
-  "points": [
-   "Au début de son premier tour, il prend l'état Scarafeuille Immature pour 2 tours.",
-   "Avec l'état Scarafeuille Immature : il soigne 7 % des PV max (lui-même ou un allié, dont le Scarabosse Doré), empoisonne en Terre et donne 2 PM à ses alliés.",
-   "2 tours plus tard, l'état est retiré : +1 PA, +1 PM, +20 % Vitalité, +35 % Résistance Neutre, +10 % Feu et Eau, -40 % Air.",
-   "Adulte, sans l'état : il frappe en croix, retire 10 PM pour 1 tour, se rend invisible avec ses alliés proches et invoque une Flammèche Terre."
-  ],
-  "status": "draft"
- },
- "gen--102-3295": {
-  "title": "Tyrannisé, Météoroïde et Apocalypse",
-  "gist": "Frappé par un boss dans l'état donné par l'autre, un personnage subit en plus des dommages de 50 % de ses PV ; Atomes Crochus peut donner Apocalypse à Grasmera.",
-  "points": [
-   "Tyrannisation (Grozilla Somnambule, au CaC) met l'état Tyrannisé (tout le combat) autour de la case visée et retire l'état Météoroïde.",
-   "Météore (Grasmera Somnambule, 1 à 4 PO) met l'état Météoroïde (tout le combat) sur sa cible et retire l'état Tyrannisé.",
-   "Un personnage en état Météoroïde touché par Tyrannisation, ou en état Tyrannisé touché par Météore, subit en plus des dommages de 50 % de ses PV.",
-   "Gravité (Grozilla Somnambule) attire de 4 cases ; sur un personnage en état Météoroïde, elle annule son tour.",
-   "Magnétisme (Grasmera Somnambule) : Grasmera Somnambule avance de 4 cases ; sur un personnage en état Tyrannisé, il annule son tour.",
-   "Au tour 5, puis tous les 5 tours, Grozilla Somnambule lance Atomes Crochus : l'état Masse Critique (1 tour) sur Grozilla Somnambule et Grasmera Somnambule.",
-   "Au tour suivant, Réaction en Chaîne met l'état Apocalypse sur Grasmera Somnambule si elle est à 4 cases ou plus de Grozilla Somnambule.",
-   "Dans l'état Apocalypse, Grasmera Somnambule peut lancer Apocalypse : tous ses ennemis sont tués, sur toute la carte.",
-   "Garder Grasmera Somnambule à moins de 4 cases de Grozilla Somnambule au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe."
-  ],
-  "status": "draft"
- },
- "gen--102-3298": {
-  "title": "Tyrannisé, Météoroïde et Apocalypse",
-  "gist": "Frappé par un boss dans l'état donné par l'autre, un personnage subit en plus des dommages de 50 % de ses PV ; Atomes Crochus peut donner Apocalypse à Grasmera.",
-  "points": [
-   "Tyrannisation (Grozilla Somnambule, au CaC) met l'état Tyrannisé (tout le combat) autour de la case visée et retire l'état Météoroïde.",
-   "Météore (Grasmera Somnambule, 1 à 4 PO) met l'état Météoroïde (tout le combat) sur sa cible et retire l'état Tyrannisé.",
-   "Un personnage en état Météoroïde touché par Tyrannisation, ou en état Tyrannisé touché par Météore, subit en plus des dommages de 50 % de ses PV.",
-   "Gravité (Grozilla Somnambule) attire de 4 cases ; sur un personnage en état Météoroïde, elle annule son tour.",
-   "Magnétisme (Grasmera Somnambule) : Grasmera Somnambule avance de 4 cases ; sur un personnage en état Tyrannisé, il annule son tour.",
-   "Au tour 5, puis tous les 5 tours, Grozilla Somnambule lance Atomes Crochus : l'état Masse Critique (1 tour) sur Grozilla Somnambule et Grasmera Somnambule.",
-   "Au tour suivant, Réaction en Chaîne met l'état Apocalypse sur Grasmera Somnambule si elle est à 4 cases ou plus de Grozilla Somnambule.",
-   "Dans l'état Apocalypse, Grasmera Somnambule peut lancer Apocalypse : tous ses ennemis sont tués, sur toute la carte.",
-   "Garder Grasmera Somnambule à moins de 4 cases de Grozilla Somnambule au tour qui suit Atomes Crochus : sinon elle peut tuer toute l'équipe."
   ],
   "status": "draft"
  },
@@ -598,40 +509,6 @@
   ],
   "status": "draft"
  },
- "gen--103-3294": {
-  "title": "Tyrannisé, Météoroïde et Apocalypse",
-  "gist": "Grozilla met l'état Tyrannisé, Grasmera l'état Météoroïde : chacun retire 50 % des PV d'un personnage dans l'état de l'autre. Grasmera peut tuer toute l'équipe.",
-  "points": [
-   "Tyrannisation de Grozilla (CaC, croix de 1 case) met l'état Tyrannisé et retire l'état Météoroïde.",
-   "Météore de Grasmera met l'état Météoroïde et retire l'état Tyrannisé.",
-   "Un personnage en état Météoroïde frappé par Tyrannisation perd aussi 50 % de ses PV.",
-   "Un personnage en état Tyrannisé frappé par Météore perd aussi 50 % de ses PV.",
-   "Gravité de Grozilla attire de 4 cases : un personnage en état Météoroïde a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour).",
-   "Magnétisme de Grasmera : il avance de 4 cases ; un personnage en état Tyrannisé a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour).",
-   "Au tour 5, puis tous les 5 tours, Grozilla peut lancer Atomes Crochus : Grozilla et Grasmera prennent l'état Masse Critique (1 tour).",
-   "Au tour suivant, si Grasmera est à 4 cases ou plus de Grozilla, Réaction en Chaîne donne à Grasmera l'état Apocalypse, pour tout le combat.",
-   "En état Apocalypse, Grasmera peut lancer Apocalypse : tous tes personnages sont tués, sur toute la carte.",
-   "Garder Grasmera à moins de 4 cases de Grozilla au tour de Réaction en Chaîne : sinon il prend l'état Apocalypse."
-  ],
-  "status": "draft"
- },
- "gen--103-3297": {
-  "title": "Tyrannisé, Météoroïde et Apocalypse",
-  "gist": "Grozilla met l'état Tyrannisé, Grasmera l'état Météoroïde : chacun retire 50 % des PV d'un personnage dans l'état de l'autre. Grasmera peut tuer toute l'équipe.",
-  "points": [
-   "Tyrannisation de Grozilla (CaC, croix de 1 case) met l'état Tyrannisé et retire l'état Météoroïde.",
-   "Météore de Grasmera met l'état Météoroïde et retire l'état Tyrannisé.",
-   "Un personnage en état Météoroïde frappé par Tyrannisation perd aussi 50 % de ses PV.",
-   "Un personnage en état Tyrannisé frappé par Météore perd aussi 50 % de ses PV.",
-   "Gravité de Grozilla attire de 4 cases : un personnage en état Météoroïde a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour).",
-   "Magnétisme de Grasmera : il avance de 4 cases ; un personnage en état Tyrannisé a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour).",
-   "Au tour 5, puis tous les 5 tours, Grozilla peut lancer Atomes Crochus : Grozilla et Grasmera prennent l'état Masse Critique (1 tour).",
-   "Au tour suivant, si Grasmera est à 4 cases ou plus de Grozilla, Réaction en Chaîne donne à Grasmera l'état Apocalypse, pour tout le combat.",
-   "En état Apocalypse, Grasmera peut lancer Apocalypse : tous tes personnages sont tués, sur toute la carte.",
-   "Garder Grasmera à moins de 4 cases de Grozilla au tour de Réaction en Chaîne : sinon il prend l'état Apocalypse."
-  ],
-  "status": "draft"
- },
  "gen-6-3137": {
   "title": "Aura de la Gorgouille",
   "gist": "Au début du combat, il pose un glyphe-aura qui retire des PA à tes personnages loin de lui et lui permet de lancer Lourde Coopération.",
@@ -643,6 +520,128 @@
    "Sans l'état Gorgouillis, il peut lancer Yotsu-Zumô (3 à 8 PO) : -4 portée pour 3 tours, en croix de 1 case.",
    "Au CaC, Oshi-Zumô repousse de 4 cases et retire 5 Résistance Poussée pour tout le combat, jusqu'à 10 cumuls.",
    "Être à 3 cases ou moins de lui au début de ton tour : l'aura ne retire pas de PA à moins de 4 cases."
+  ],
+  "status": "draft"
+ },
+ "gen-100-4621": {
+  "title": "Garde-bouclier",
+  "gist": "Un coup à distance le fait se téléporter sur une case proche.",
+  "points": [
+   "Quand il subit des dommages à distance et n'a pas l'état Feinte, il se téléporte en croix de 1 case.",
+   "Provocaspion attire tes personnages de 3 cases, où qu'ils soient sur la carte, et lui donne 50 Puissance 3 tours.",
+   "Au CaC, un premier Darmoclès met sa cible dans l'état Sursis 2 tours.",
+   "Un second Darmoclès sur une cible dans l'état Sursis fait plus de dommages, retire l'état Sursis et soigne le Mantiscore.",
+   "Force Poigne vole 2 PA ; si sa cible est soignée dans le tour, il gagne 20 Puissance.",
+   "L'Ouroboulos peut lui donner 10 % de résistances avec Carapassable."
+  ],
+  "status": "draft"
+ },
+ "gen--102-3295": {
+  "title": "Tyrannisé, Météoroïde et Apocalypse",
+  "gist": "Frappé par un boss dans l'état donné par l'autre, un personnage subit en plus des dommages de 50 % de ses PV actuels.",
+  "points": [
+   "Tyrannisation (Grozilla Somnambule, au CaC) met l'état Tyrannisé (tout le combat) autour de la case visée et retire l'état Météoroïde.",
+   "Météore (Grasmera Somnambule, 1 à 4 PO) met l'état Météoroïde (tout le combat) sur sa cible et retire l'état Tyrannisé.",
+   "Un personnage en état Météoroïde touché par Tyrannisation, ou en état Tyrannisé touché par Météore, subit en plus des dommages de 50 % de ses PV actuels.",
+   "Gravité (Grozilla Somnambule) attire de 4 cases ; sur un personnage en état Météoroïde, elle annule son tour.",
+   "Magnétisme (Grasmera Somnambule) : Grasmera Somnambule avance de 4 cases ; sur un personnage en état Tyrannisé, il annule son tour.",
+   "Atomes Crochus (Grozilla Somnambule) donne l'état Apocalypse à une autre Grasmera, absente de ce combat : Grasmera Somnambule ne lance pas Apocalypse."
+  ],
+  "status": "draft"
+ },
+ "gen--102-3298": {
+  "title": "Tyrannisé, Météoroïde et Apocalypse",
+  "gist": "Frappé par un boss dans l'état donné par l'autre, un personnage subit en plus des dommages de 50 % de ses PV actuels.",
+  "points": [
+   "Tyrannisation (Grozilla Somnambule, au CaC) met l'état Tyrannisé (tout le combat) autour de la case visée et retire l'état Météoroïde.",
+   "Météore (Grasmera Somnambule, 1 à 4 PO) met l'état Météoroïde (tout le combat) sur sa cible et retire l'état Tyrannisé.",
+   "Un personnage en état Météoroïde touché par Tyrannisation, ou en état Tyrannisé touché par Météore, subit en plus des dommages de 50 % de ses PV actuels.",
+   "Gravité (Grozilla Somnambule) attire de 4 cases ; sur un personnage en état Météoroïde, elle annule son tour.",
+   "Magnétisme (Grasmera Somnambule) : Grasmera Somnambule avance de 4 cases ; sur un personnage en état Tyrannisé, il annule son tour.",
+   "Atomes Crochus (Grozilla Somnambule) donne l'état Apocalypse à une autre Grasmera, absente de ce combat : Grasmera Somnambule ne lance pas Apocalypse."
+  ],
+  "status": "draft"
+ },
+ "gen--103-3294": {
+  "title": "Tyrannisé et Météoroïde",
+  "gist": "Grozilla met l'état Tyrannisé, Grasmera l'état Météoroïde : chacun retire 50 % des PV actuels de qui a l'état de l'autre.",
+  "points": [
+   "Tyrannisation de Grozilla (CaC, croix de 1 case) met l'état Tyrannisé et retire l'état Météoroïde.",
+   "Météore de Grasmera met l'état Météoroïde et retire l'état Tyrannisé.",
+   "Un personnage en état Météoroïde frappé par Tyrannisation perd aussi 50 % de ses PV actuels.",
+   "Un personnage en état Tyrannisé frappé par Météore perd aussi 50 % de ses PV actuels.",
+   "Gravité de Grozilla attire de 4 cases : un personnage en état Météoroïde a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour).",
+   "Magnétisme de Grasmera : il avance de 4 cases ; un personnage en état Tyrannisé a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour)."
+  ],
+  "status": "draft"
+ },
+ "gen--103-3297": {
+  "title": "Tyrannisé et Météoroïde",
+  "gist": "Grozilla met l'état Tyrannisé, Grasmera l'état Météoroïde : chacun retire 50 % des PV actuels de qui a l'état de l'autre.",
+  "points": [
+   "Tyrannisation de Grozilla (CaC, croix de 1 case) met l'état Tyrannisé et retire l'état Météoroïde.",
+   "Météore de Grasmera met l'état Météoroïde et retire l'état Tyrannisé.",
+   "Un personnage en état Météoroïde frappé par Tyrannisation perd aussi 50 % de ses PV actuels.",
+   "Un personnage en état Tyrannisé frappé par Météore perd aussi 50 % de ses PV actuels.",
+   "Gravité de Grozilla attire de 4 cases : un personnage en état Météoroïde a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour).",
+   "Magnétisme de Grasmera : il avance de 4 cases ; un personnage en état Tyrannisé a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour)."
+  ],
+  "status": "draft"
+ },
+ "gen-27-2960": {
+  "title": "Poupée et état Maudit",
+  "gist": "Après Bouboule, frapper la Poupée Aycetroy renvoie les dommages aux personnages en état Maudit ; chaque monstre frappé soigne ses alliés proches.",
+  "points": [
+   "Au début du combat, Bénédiction Moonesque : quand un monstre subit des dommages, ses alliés à 1 ou 2 cases de lui sont soignés de 50 % de ces dommages.",
+   "Il invoque une Poupée Aycetroy. Il ne peut en invoquer une autre qu'à la mort de la Poupée.",
+   "À la fin de chacun de ses tours, la Poupée gagne 50 Puissance pour tout le combat et frappe les personnages à 2 cases ou moins d'elle, elle comprise.",
+   "Bouboule frappe un personnage et le met en état Maudit (1 tour).",
+   "Pendant 1 tour après Bouboule, tout dommage subi par la Poupée, même ses propres coups, est renvoyé à 100 % à chaque personnage en état Maudit, où qu'il soit.",
+   "Ebilation attire de 2 cases les personnages en croix autour de lui ; ceux en état Maudit perdent aussi 20 % de Critique (1 tour).",
+   "Ne pas frapper la Poupée tant qu'un personnage est en état Maudit : il encaisserait les mêmes dommages.",
+   "Frapper un monstre isolé : frappé, il soigne de la moitié des dommages ses alliés à 1 ou 2 cases de lui."
+  ],
+  "status": "draft"
+ },
+ "gen-45-798": {
+  "title": "Croissance du Scarafeuille Immature",
+  "gist": "Le Scarafeuille Immature change de sorts et de caractéristiques 2 tours après son premier tour.",
+  "points": [
+   "Au début de son premier tour, il prend l'état Scarafeuille Immature pour 2 tours.",
+   "Avec l'état Scarafeuille Immature : il soigne 7 % des PV max (lui ou un autre monstre, dont le boss), empoisonne en Terre et donne 2 PM à tous les monstres.",
+   "2 tours plus tard, l'état est retiré : +1 PA, +1 PM, +20 % Vitalité, +35 % Résistance Neutre, +10 % Feu et Eau, -40 % Air.",
+   "Adulte, sans l'état : il frappe en croix, retire 10 PM pour 1 tour, se rend invisible avec ses alliés proches et invoque une Flammèche Terre."
+  ],
+  "status": "draft"
+ },
+ "gen-35-3100": {
+  "title": "Sang empoisonné",
+  "gist": "Sur toute la carte, Nelween punit les soins et les désenvoûtements reçus par les personnages.",
+  "points": [
+   "Au début du combat, Empoisonnement du sang est posé sur tous les personnages de la carte.",
+   "Un personnage qui reçoit des soins perd 1 PA ou 1 PM (1 tour), l'un des deux au hasard.",
+   "Un personnage désenvoûté a ses effets aléatoires minimisés (1 tour) : ses dommages et ses soins prennent leur valeur la plus basse.",
+   "Le Croc Gland désenvoûte sa cible : dans ce combat, ses effets aléatoires sont alors minimisés.",
+   "Soigner et se désenvoûter le moins possible : chaque soin coûte 1 PA ou 1 PM, chaque désenvoûtement minimise les effets aléatoires.",
+   "Exhalation Toxique retire 30 % de résistances dans tous les éléments (2 tours) aux personnages à 3 cases de la case visée, qui est à son contact.",
+   "Toxine surprise : si un personnage touché subit des dommages sous 2 tours, il encaisse ceux que subissent les monstres à 3 cases de lui (désenvoûtable).",
+   "Mord Mollet retire 2 PM (1 tour) au CaC pour 1 PA : il peut le lancer sur plusieurs personnages à son contact.",
+   "Soin Diffus vole de la vie. Si sa cible est soignée dans le tour, les monstres au contact de la cible sont soignés de 100 % des dommages subis (?)."
+  ],
+  "status": "draft"
+ },
+ "gen-39-1051": {
+  "title": "Tonneaux Pirates",
+  "gist": "Gourlo résiste à 200 % à tout ; seul le Rhum Fourbe d'un Tonneau Pirate collé à lui baisse une de ses résistances.",
+  "points": [
+   "Gourlo invoque un Tonneau Pirate par tour, entre 6 et 12 cases de lui, et gagne 200 Agilité pendant 1 tour.",
+   "Chaque Tonneau a un élément tiré au hasard : il résiste à 100 % dans cet élément, ce qui se lit sur sa ligne de résistances.",
+   "Le Tonneau n'a pas de PM. Il gagne 1 PA par tour (Motivation Naturelle) et ne peut lancer Rhum Fourbe (4 PA) qu'après quelques tours.",
+   "Rhum Fourbe : tous ceux en croix autour du Tonneau perdent 200 % de résistance dans son élément pendant 3 tours, personnages et Gourlo compris.",
+   "Le même sort soigne le Tonneau et ses alliés en croix autour de lui et leur donne 25 Dommages pendant 2 tours.",
+   "Si Gourlo est collé au Tonneau quand celui-ci lance Rhum Fourbe, il tombe à 0 % dans cet élément pendant 3 tours : la fenêtre pour le frapper dans cet élément.",
+   "Un personnage collé au Tonneau perd aussi 200 % dans cet élément : si le Tonneau est Feu, les coups Feu de Gourlo le frappent sans ces 200 % de résistance.",
+   "Un gros boulet sur un autre boulet touche tous ceux de sa zone, autres monstres et Tonneaux compris."
   ],
   "status": "draft"
  },

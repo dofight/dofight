@@ -59,7 +59,7 @@
      "param": "ses alliés, état Dégel"
     }
    ],
-   "detail": "En état Gelé, il donne 2 PM à tous ses alliés, puis 100 Puissance au tour suivant ; les deux sont désenvoûtables. En état Dégel, Kitsouqueue frappe en ligne et soigne ses alliés touchés de 10 % de leurs PV max."
+   "detail": "En état Gelé, il donne 2 PM à lui et à tous ses alliés, puis 100 Puissance au tour suivant ; les deux sont désenvoûtables. En état Dégel, Kitsouqueue frappe en ligne et soigne ses alliés touchés de 10 % de leurs PV max."
   },
   "899": {
    "tags": [
@@ -97,7 +97,7 @@
      "param": "Intelligence, état Gelé"
     }
    ],
-   "detail": "En état Gelé, Kwakoukus pousse de 3 cases, en ligne, et Wakpotus vole 50 Intelligence, cumulable 2 fois. En état Dégel, Kwakiboost donne de la Puissance désenvoûtable à tous ses alliés, 2 tours par lancer, cumulable sans limite."
+   "detail": "En état Gelé, Kwakoukus pousse de 3 cases, en ligne, et Wakpotus vole 50 Intelligence, cumulable 2 fois. En état Dégel, Kwakiboost donne de la Puissance désenvoûtable à lui et à tous ses alliés, 2 tours par lancer, cumulable sans limite."
   }
  }
 }

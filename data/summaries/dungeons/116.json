@@ -9,6 +9,9 @@
    "param": "plus forts au tour 4 (Intrépide)"
   }
  ],
+ "mechanics": [
+  "gen-116-room"
+ ],
  "status": "draft",
  "strategy": "Les Dragoeufs, sauf l'Albâtre, passent de l'état Timide à l'état Audacieux, puis à l'état Intrépide, 2 ou 3 tours par étape : plus de PA, de PM et de Puissance. Les tuer tôt : en état Intrépide, ils ont 9 PA et 5 PM.",
  "monsters": {
@@ -157,9 +160,6 @@
    "detail": "Silicose porte plus loin à chaque état : jusqu'à 7 PO en état Timide, 10 en état Audacieux, 13 en état Intrépide. En état Intrépide, Silicose retire aussi 1 PO pour 1 tour, et Crassier frappe jusqu'à 10 PO sans ligne de vue."
   }
  },
- "mechanics": [
-  "gen-116-room"
- ],
  "bossSummons": {
   "5823": [
    75,

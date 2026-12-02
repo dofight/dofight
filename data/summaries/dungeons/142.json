@@ -10,7 +10,7 @@
   }
  ],
  "status": "draft",
- "strategy": "Chaque monstre sauf le Rakoopeur retire à sa cible 20 % de résistance dans son élément pendant 3 tours, cumulable 3 fois (-60 %). Le Rakoopeur retire 10 % dans les cinq éléments pendant 2 tours, cumulable 3 fois (-30 %).",
+ "strategy": "Chaque monstre sauf le Rakoopeur retire à sa cible 20 % de résistance dans son élément (3 tours, cumulable 3 fois : -60 %) ; le Rakoopeur, 10 % dans les cinq (2 tours, -30 %). Tous sauf le Grolours se l'infligent aussi.",
  "monsters": {
   "7192": {
    "tags": [
@@ -23,7 +23,7 @@
      "param": "attire de 1 case"
     }
    ],
-   "detail": "Cri d'alerte donne 3 PA pour 1 tour aux alliés en croix autour de la case visée. Jet de salive attire sa cible de 1 case."
+   "detail": "Cri d'alerte donne 3 PA pour 1 tour aux monstres en croix autour de la case visée. Jet de salive attire sa cible de 1 case."
   },
   "7193": {
    "tags": [
@@ -54,7 +54,7 @@
      "param": "partage les dommages"
     }
    ],
-   "detail": "Empressement : pendant 2 tours, les alliés en croix autour de la case visée partagent entre eux les dommages que l'un d'eux subit."
+   "detail": "Empressement : pendant 2 tours, les monstres en croix autour de la case visée partagent entre eux les dommages que l'un d'eux subit."
   },
   "7196": {
    "tags": [
@@ -86,7 +86,7 @@
      "param": "bouclier"
     }
    ],
-   "detail": "Serpe boomerang et Serpette frappent dans les cinq éléments et retirent 10 % de résistance dans chacun pendant 2 tours, cumulable 3 fois. Camaraderie : il se téléporte en ligne et donne un bouclier à un allié pendant 2 tours."
+   "detail": "Serpe boomerang et Serpette frappent dans les cinq éléments et retirent 10 % de résistance dans chacun à sa cible et à lui-même (2 tours, cumulable 3 fois). Camaraderie : il se téléporte en ligne et donne un bouclier à un monstre (2 tours)."
   }
  }
 }

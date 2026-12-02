@@ -54,7 +54,7 @@
      "param": "Tronknyde et Arbre Collant"
     }
    ],
-   "detail": "Il ne lance Racine Paralysante que dans l'état Motivation Sylvestre, donné par l'Abrakne Sombre. Pendant 4 tours, sa cible subit des dommages Neutre à la fin de son tour selon les PA utilisés."
+   "detail": "Il ne lance Racine Paralysante que dans l'état Motivation Sylvestre, donné par l'Abrakne Sombre et gardé après la mort de celle-ci. Pendant 4 tours, sa cible subit des dommages Neutre à la fin de son tour selon les PA utilisés."
   },
   "256": {
    "tags": [
@@ -90,7 +90,7 @@
      "param": "PA au CaC, PM jusqu'à 2 PO"
     }
    ],
-   "detail": "Écorce agressive, désenvoûtable : les monstres en croix de 1 case autour de lui gagnent des Dommages pour 2 tours chaque fois qu'ils sont poussés ou perdent des PM. Abrakage lui donne de la Puissance et se cumule sans limite."
+   "detail": "Écorce agressive, désenvoûtable : lui et les monstres en croix de 1 case autour de lui gagnent des Dommages pour 2 tours chaque fois qu'ils sont poussés ou perdent des PM. Abrakage lui donne de la Puissance et se cumule sans limite."
   },
   "651": {
    "tags": [
@@ -124,7 +124,7 @@
      "param": "se téléporte"
     }
    ],
-   "detail": "Téléportation du Champa : après son bond, tes personnages en croix de 1 case autour de lui subissent à la fin de leur tour, pendant 4 tours, des dommages Air égaux à 10 % de ses PV. Se cumule sans limite."
+   "detail": "Téléportation du Champa : après son bond, tes personnages en croix de 1 case autour de lui subissent à la fin de leur tour, pendant 4 tours, des dommages Air égaux à 10 % de ses PV actuels. Se cumule sans limite."
   },
   "4019": {
    "tags": [

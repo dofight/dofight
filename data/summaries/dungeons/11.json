@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/clos-des-blops.html",
  "guideUpdated": "12/11/2024",
  "status": "draft",
- "strategy": "Le Gloutoblop tue au corps à corps la cible de Gloutage, alliée ou ennemie, sauf les Blops Royaux et les Gloutoblops. Les Blops posent des glyphes qui retirent des PM. Ils rendent aussi leurs invocations invisibles.",
+ "strategy": "Le Gloutoblop tue au corps à corps la cible de Gloutage, monstre ou personnage, sauf les Blops Royaux et les Gloutoblops. Les Blops posent des glyphes qui retirent des PM. Ils rendent aussi leurs invocations invisibles.",
  "monsters": {
   "1184": {
    "tags": [
@@ -15,12 +15,16 @@
     {
      "id": "summons",
      "param": "monstres du donjon au hasard"
+    },
+    {
+     "id": "steals",
+     "param": "PM à distance"
     }
    ],
-   "detail": "Blotection donne 100 % de Résistance Air à un allié pendant 3 tours, cumulable. Désenvoûter l'allié sous Blotection : sinon il ne subit plus de dommages Air. Il invoque au hasard un monstre du donjon, Gloutoblop compris.",
+   "detail": "Blotection donne 100 % de Résistance Air à un monstre pendant 3 tours, cumulable. Désenvoûter le monstre sous Blotection : sinon il ne subit plus de dommages Air. Il invoque au hasard un monstre du donjon, Gloutoblop compris.",
    "deductions": [
     {
-     "text": "Désenvoûter l'allié sous Blotection : sinon il ne subit plus de dommages Air.",
+     "text": "Désenvoûter le monstre sous Blotection : sinon il ne subit plus de dommages Air.",
      "status": "à vérifier"
     }
    ]
@@ -34,12 +38,16 @@
     {
      "id": "summons",
      "param": "monstres du donjon au hasard"
+    },
+    {
+     "id": "steals",
+     "param": "PM à distance"
     }
    ],
-   "detail": "Blotection donne 100 % de Résistance Feu à un allié pendant 3 tours, cumulable. Désenvoûter l'allié sous Blotection : sinon il ne subit plus de dommages Feu. Il invoque au hasard un monstre du donjon, Gloutoblop compris.",
+   "detail": "Blotection donne 100 % de Résistance Feu à un monstre pendant 3 tours, cumulable. Désenvoûter le monstre sous Blotection : sinon il ne subit plus de dommages Feu. Il invoque au hasard un monstre du donjon, Gloutoblop compris.",
    "deductions": [
     {
-     "text": "Désenvoûter l'allié sous Blotection : sinon il ne subit plus de dommages Feu.",
+     "text": "Désenvoûter le monstre sous Blotection : sinon il ne subit plus de dommages Feu.",
      "status": "à vérifier"
     }
    ]
@@ -53,12 +61,16 @@
     {
      "id": "summons",
      "param": "monstres du donjon au hasard"
+    },
+    {
+     "id": "steals",
+     "param": "PM à distance"
     }
    ],
-   "detail": "Blotection donne 100 % de Résistance Eau à un allié pendant 3 tours, cumulable. Désenvoûter l'allié sous Blotection : sinon il ne subit plus de dommages Eau. Il invoque au hasard un monstre du donjon, Gloutoblop compris.",
+   "detail": "Blotection donne 100 % de Résistance Eau à un monstre pendant 3 tours, cumulable. Désenvoûter le monstre sous Blotection : sinon il ne subit plus de dommages Eau. Il invoque au hasard un monstre du donjon, Gloutoblop compris.",
    "deductions": [
     {
-     "text": "Désenvoûter l'allié sous Blotection : sinon il ne subit plus de dommages Eau.",
+     "text": "Désenvoûter le monstre sous Blotection : sinon il ne subit plus de dommages Eau.",
      "status": "à vérifier"
     }
    ]
@@ -72,12 +84,16 @@
     {
      "id": "summons",
      "param": "monstres du donjon au hasard"
+    },
+    {
+     "id": "steals",
+     "param": "PM à distance"
     }
    ],
-   "detail": "Blotection donne 100 % de Résistance Terre à un allié pendant 3 tours, cumulable. Désenvoûter l'allié sous Blotection : sinon il ne subit plus de dommages Terre. Il invoque au hasard un monstre du donjon, Gloutoblop compris.",
+   "detail": "Blotection donne 100 % de Résistance Terre à un monstre pendant 3 tours, cumulable. Désenvoûter le monstre sous Blotection : sinon il ne subit plus de dommages Terre. Il invoque au hasard un monstre du donjon, Gloutoblop compris.",
    "deductions": [
     {
-     "text": "Désenvoûter l'allié sous Blotection : sinon il ne subit plus de dommages Terre.",
+     "text": "Désenvoûter le monstre sous Blotection : sinon il ne subit plus de dommages Terre.",
      "status": "à vérifier"
     }
    ]
@@ -96,7 +112,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Blyphe retire 1 PM à la pose. Son glyphe inflige des dommages Air et retire 1 PM à chaque ennemi qui finit son tour dessus, cumulable. Cache Biblop rend invisibles les invocations de son camp pendant 2 tours."
+   "detail": "Blyphe retire 1 PM à la pose. Son glyphe inflige des dommages Air et retire 1 PM à chacun de tes personnages qui finit son tour dessus, cumulable. Cache Biblop rend invisibles les invocations de son camp pendant 2 tours."
   },
   "274": {
    "tags": [
@@ -112,7 +128,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Blyphe retire 1 PM à la pose. Son glyphe inflige des dommages Eau et retire 1 PM à chaque ennemi qui finit son tour dessus, cumulable. Cache Biblop rend invisibles les invocations de son camp pendant 2 tours."
+   "detail": "Blyphe retire 1 PM à la pose. Son glyphe inflige des dommages Eau et retire 1 PM à chacun de tes personnages qui finit son tour dessus, cumulable. Cache Biblop rend invisibles les invocations de son camp pendant 2 tours."
   },
   "275": {
    "tags": [
@@ -128,7 +144,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Blyphe retire 1 PM à la pose. Son glyphe inflige des dommages Feu et retire 1 PM à chaque ennemi qui finit son tour dessus, cumulable. Cache Biblop rend invisibles les invocations de son camp pendant 2 tours."
+   "detail": "Blyphe retire 1 PM à la pose. Son glyphe inflige des dommages Feu et retire 1 PM à chacun de tes personnages qui finit son tour dessus, cumulable. Cache Biblop rend invisibles les invocations de son camp pendant 2 tours."
   },
   "276": {
    "tags": [
@@ -144,7 +160,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Blyphe retire 1 PM à la pose. Son glyphe inflige des dommages Terre et retire 1 PM à chaque ennemi qui finit son tour dessus, cumulable. Cache Biblop rend invisibles les invocations de son camp pendant 2 tours."
+   "detail": "Blyphe retire 1 PM à la pose. Son glyphe inflige des dommages Terre et retire 1 PM à chacun de tes personnages qui finit son tour dessus, cumulable. Cache Biblop rend invisibles les invocations de son camp pendant 2 tours."
   },
   "277": {
    "tags": [
@@ -193,7 +209,7 @@
      "param": "Vitalité et PM, cumulables"
     }
    ],
-   "detail": "Gloutage tue sa cible au corps à corps, alliée ou ennemie, sauf les Blops Royaux et les Gloutoblops. Il lui vole aussi 200 Vitalité et 2 PM pendant 4 tours, cumulables. Rester hors de son corps à corps : sinon il te tue.",
+   "detail": "Gloutage tue sa cible au corps à corps, monstre ou personnage, sauf les Blops Royaux et les Gloutoblops. Il lui vole aussi 200 Vitalité et 2 PM pendant 4 tours, cumulables. Rester hors de son corps à corps : sinon il te tue.",
    "deductions": [
     {
      "text": "Rester hors de son corps à corps : sinon il te tue.",
@@ -205,7 +221,7 @@
    "tags": [
     {
      "id": "poison_mp",
-     "param": "Terre, autour de soi"
+     "param": "Terre, à 2 cases de soi"
     },
     {
      "id": "removes",
@@ -216,7 +232,7 @@
      "param": "PM au CaC"
     }
    ],
-   "detail": "Bloprojection frappe autour de lui. À la fin de ton tour suivant, chaque PM utilisé inflige des dommages Terre. Après Bloprojection, ne pas bouger : chaque PM utilisé coûte des PV. Blopiction retire 4 PO pendant 3 tours.",
+   "detail": "Bloprojection frappe à exactement 2 cases de lui. À la fin de ton tour suivant, chaque PM utilisé inflige des dommages Terre. Après Bloprojection, ne pas bouger : chaque PM utilisé coûte des PV. Blopiction retire 4 PO pendant 3 tours.",
    "deductions": [
     {
      "text": "Après Bloprojection, ne pas bouger : chaque PM utilisé coûte des PV.",

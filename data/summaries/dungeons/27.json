@@ -59,13 +59,17 @@
      "param": "Portée"
     }
    ],
-   "detail": "Invoquée par le Kanniboul Ebil. À la fin de chacun de ses tours, elle gagne 50 Puissance pour tout le combat et frappe les personnages à 2 cases ou moins d'elle. À sa mort, le Kanniboul Ebil peut en invoquer une autre."
+   "detail": "Invoquée par le Kanniboul Ebil. À la fin de chacun de ses tours, elle gagne 50 Puissance pour tout le combat et frappe les personnages à 2 cases ou moins d'elle, elle comprise. À sa mort, le Kanniboul Ebil peut en invoquer une autre."
   },
   "211": {
    "tags": [
     {
      "id": "moves",
      "param": "repousse de 5 cases"
+    },
+    {
+     "id": "removes",
+     "param": "5 % de résistances"
     }
    ]
   },
@@ -73,11 +77,15 @@
    "tags": [
     {
      "id": "reflect",
-     "param": "sur celui qu'il a frappé"
+     "param": "vers le personnage touché"
     },
     {
      "id": "buffs_allies",
      "param": "Puissance"
+    },
+    {
+     "id": "steals",
+     "param": "50 Agilité"
     }
    ],
    "detail": "Après Éternuement Collatéral, pendant 1 tour, le personnage touché encaisse à sa place les dommages que le Kanniboul Eth subit. Effet désenvoûtable : désenvoûter le Kanniboul Eth avant de le frapper, sinon tes coups blessent ce personnage.",

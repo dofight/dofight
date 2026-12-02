@@ -20,7 +20,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Il soigne ses alliés jusqu'à deux fois par tour. Cuirasse Laineuse : l'allié ciblé subit 30 % de dommages en moins pendant 1 tour ; ce bonus se désenvoûte. Morsure du Bouftou Royal vole aussi de la vie aux invocations."
+   "detail": "Il soigne ses alliés jusqu'à deux fois par tour. Cuirasse Laineuse : le monstre ciblé subit 30 % de dommages en moins pendant 1 tour ; ce bonus se désenvoûte. Morsure du Bouftou Royal vole aussi de la vie aux invocations."
   },
   "101": {
    "tags": [
@@ -29,7 +29,7 @@
      "param": "PM au contact"
     }
    ],
-   "detail": "Bêlement : à partir du tour 2, puis tous les 3 tours, ses alliés au contact gagnent 2 PM pendant 1 tour ; ce bonus se désenvoûte."
+   "detail": "Bêlement : à partir du tour 2, puis tous les 3 tours, lui et ses alliés au contact gagnent 2 PM pendant 1 tour ; ce bonus se désenvoûte."
   },
   "134": {
    "tags": [
