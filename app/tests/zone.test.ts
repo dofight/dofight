@@ -17,6 +17,7 @@ describe("zone", () => {
     expect(lit("étoile 1")).toBe(9);
     expect(lit("carré 1")).toBe(9);
     expect(lit("cercle 2 1")).toBe(12); // rings 1 to 2: the centre is spared
+    expect(lit("cercle 2 2")).toBe(8); // the game's ring « O »: only the cells at exactly 2
     expect(lit("cône 2")).toBe(1 + 3 + 5);
     expect(lit("ligne 3")).toBe(4);
   });
@@ -24,6 +25,8 @@ describe("zone", () => {
   it("labels sizes, rings, unlimited and inverted areas", () => {
     expect(zoneLabel("étoile 2", true)).toBe("Étoile 2 autour de lui");
     expect(zoneLabel("cercle 3 1", false)).toBe("Cercle 1 à 3 sur la case ciblée");
+    expect(zoneLabel("cercle 4 4", true)).toBe("Cercle à exactement 4 cases autour de lui");
+    expect(zoneLabel("cercle 1 1", false)).toBe("Cercle à exactement 1 case sur la case ciblée");
     expect(zoneLabel("ligne 63", false)).toBe("Ligne illimitée sur la case ciblée");
     expect(zoneLabel("cercle-inversé 63 5", true)).toBe("Cercle inversé à partir de 5 cases autour de lui");
     expect(zoneLabel("cases", false)).toBe("Cases fixes de la carte");
