@@ -4,165 +4,199 @@
  "guide": "https://www.dofuspourlesnoobs.com/centre-du-labyrinthe-du-minotoror.html",
  "guideUpdated": "06/05/2024",
  "status": "draft",
- "strategy": "Rester loin des monstres, dangereux surtout au CaC. Éviter d'invoquer : la Malédiction du Mominotor tue les invocations et retire des PM à toute l'équipe.",
+ "strategy": "Le Mominotor tue toutes les invocations, des deux camps. Gamino, Serpiplume, Mominotor et Déminoboule retirent des PM ; Gamino, Scaratos et Déminoboule boostent les monstres autour d'eux (désenvoûtable).",
  "monsters": {
+  "121": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 6 cases au CaC"
+    },
+    {
+     "id": "summons",
+     "param": "Tofu lancé"
+    }
+   ],
+   "detail": "Sabotage, au CaC et sans ligne de vue, deux fois par tour : il frappe un personnage ou un autre monstre et le repousse de 6 cases. Graines Magiques donne au Tofu lancé 100 Vitalité et 50 Dommages (2 tours, désenvoûtable)."
+  },
+  "120": {
+   "tags": []
+  },
   "827": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PA",
-     "source": "spells"
+     "param": "tous les PA 3 tours, au CaC"
     },
     {
      "id": "dispels_you",
-     "param": "autour de soi",
-     "source": "spells"
+     "param": "en croix de 1 case autour de soi"
     },
     {
      "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "param": "soi et ses alliés (Kitos)"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 5 cases"
+    },
+    {
+     "id": "steals",
+     "param": "PA et PV"
     },
     {
      "id": "summons",
-     "param": "Tofu lancé",
-     "source": "spells"
+     "param": "Tofu lancé"
+    }
+   ],
+   "mechanics": [
+    "gen-4-827"
+   ],
+   "deductions": [
+    {
+     "text": "Il a 10 PA : il peut lancer Kitos dès 15 PA, après plusieurs tours de Motivatos, plus tôt s'il vole des PA.",
+     "status": "validé"
     },
     {
-     "id": "buffs_allies",
-     "param": "Agilité, PM",
-     "source": "spells"
+     "text": "Lui retirer des PA retarde Kitos : il ne peut le lancer qu'à 15 PA.",
+     "status": "validé"
     }
    ]
   },
-  "829": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PA, PM, PO, Résistance Eau",
-     "source": "spells"
-    }
-   ]
+  "5502": {
+   "tags": []
   },
   "668": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "id": "buffs_allies",
+     "param": "Dommages et PM, cercle de 2"
     },
     {
-     "id": "buffs_allies",
-     "param": "Dommages, PM",
-     "source": "spells"
-    }
-   ]
-  },
-  "121": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Tofu lancé, chaque tour"
+     "id": "removes",
+     "param": "3 PM"
     }
    ],
-   "detail": "Sabotage repousse de 6 cases : les dégâts de poussée s'ajoutent si un obstacle est derrière. Peut booster ses invocations en Vitalité et dommages."
+   "detail": "Esprit d'équipe (2 tours, désenvoûtable) : 2 PM et des Dommages pour lui et les monstres à 2 cases, plus de Dommages aux boss, au Mominotor et au Déminoboule. S'il gagne 1 PA, Chevauchée Malicieuse lui donne 10 PM et 100 Agilité (4 tours)."
+  },
+  "829": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Résistance Eau, se cumule"
+    }
+   ],
+   "detail": "Boulette retire de la Résistance Eau à sa cible pendant 5 tours, une fois par cible et par tour ; les cumuls s'ajoutent. Venin Déstabilisateur retire 1 PA, 1 PM et 1 PO."
   },
   "830": {
    "tags": [
     {
-     "id": "reflect",
-     "param": "soi et ses alliés proches"
-    },
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
      "id": "buffs_allies",
-     "param": "Résistances, PA"
+     "param": "Résistances, PA, renvoi"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 3 cases"
     }
-   ]
-  },
-  "832": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM, Puissance"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "Cuticule donne à lui et aux monstres à 2 cases des Résistances et du renvoi de dommages (2 tours). Recueillement leur donne 1 à 2 PA (6 tours) et un soin au début de leur prochain tour. Tout est désenvoûtable."
   },
   "831": {
    "tags": [
     {
+     "id": "no_summon",
+     "param": "il tue toutes les invocations"
+    },
+    {
      "id": "removes",
-     "param": "PM à toute l'équipe"
+     "param": "PM de tes personnages, 2 tours"
     },
     {
      "id": "moves",
-     "param": "attire en ligne"
+     "param": "attire de 8 cases"
     },
     {
      "id": "summons",
      "param": "Dégelée"
     }
    ],
-   "detail": "Malédiction (s'il existe une invocation ennemie, tous les 6 tours) : tue toutes les invocations et retire des PM à toute l'équipe. Il n'invoque qu'en ligne à 2 PO : bloquer ses 4 cases autour l'en empêche."
+   "detail": "Malédiction du Mominotor tue toutes les invocations des deux camps, sur toute la carte. Pendant 2 tours, tes personnages perdent 3 PM au début de chacun de leurs tours (6 en coup critique)."
+  },
+  "828": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "au hasard, toute la carte"
+    }
+   ],
+   "detail": "Papouille, une fois par tour : au hasard, un soin ou un bonus (Agilité, Intelligence, Chance, Force ou Vitalité, 2 tours, désenvoûtable) pour lui et tous ses alliés, sur toute la carte."
+  },
+  "832": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM et Puissance, 3 tours"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Puissance, croix de 1 case"
+    },
+    {
+     "id": "moves",
+     "param": "repousse autour de soi"
+    }
+   ],
+   "detail": "Souffle Étourdissant, au CaC : sa cible perd de la Puissance pendant 3 tours, et 2 à 3 PM au début de chacun de ses tours, pendant 3 tours. Souffle Libératoire repousse de 3 cases tout ce qui est en croix de 1 case."
   },
   "3740": {
    "tags": [
     {
-     "id": "summons",
-     "param": "Mur",
-     "source": "spells"
+     "id": "kill_condition",
+     "param": "un glyphe Labyrinthe (sortie)"
     },
     {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "échange avec un Minogolem"
+    },
+    {
+     "id": "summons",
+     "param": "Minogolems et Murs"
     }
+   ],
+   "mechanics": [
+    "gen-4-3740"
    ]
   },
-  "120": {
-   "tags": []
+  "3741": {
+   "tags": [],
+   "detail": "Statique, 1 PV. Le Minogolem séculaire, dans l'état Sel, prend sa place."
+  },
+  "3742": {
+   "tags": [],
+   "detail": "Statique, 1 PV. Le Minogolem séculaire, dans l'état Or, prend sa place."
+  },
+  "3743": {
+   "tags": [],
+   "detail": "Statique, 1 PV. Le Minogolem séculaire, dans l'état Sang, prend sa place."
+  },
+  "3744": {
+   "tags": [],
+   "detail": "Statique, 1 PV. Le Minogolem séculaire en pose deux côte à côte, n'importe où sur la carte."
   }
  },
  "bossSummons": {
-  "827": [
-   120
-  ],
   "121": [
-   120
+   120,
+   3741,
+   3742,
+   3743,
+   3744
+  ],
+  "831": [
+   828
+  ],
+  "827": [
+   5502
   ]
  }
 }

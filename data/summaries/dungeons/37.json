@@ -4,92 +4,47 @@
  "guide": "https://www.dofuspourlesnoobs.com/caverne-de-nowel.html",
  "guideUpdated": "30/11/2023",
  "status": "draft",
- "strategy": "",
+ "strategy": "Beaucoup de retraits de PM : le Croc gland de Nowel vole 1 PM à tes personnages en vue, sur toute la carte, tous les 2 tours. Le Bonhomme de neige pousse de 5 cases ; la Bouboule de neige soigne ses alliés proches.",
  "monsters": {
   "872": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "au CaC"
+     "param": "au CaC, sans l'état Fragilisé"
     },
     {
-     "id": "heals",
-     "param": "soi-même, à bas PV"
-    },
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "id": "moves_you",
+     "param": "attire vers sa mêlée"
     },
     {
      "id": "phase",
-     "param": "à 20 % PV : se sépare en deux"
-    },
-    {
-     "id": "moves",
-     "param": "attire en ligne"
+     "param": "soin complet, puis Séparé"
     },
     {
      "id": "summons",
-     "param": "cadeaux, Demi Papa Nowel"
+     "param": "enfants, Demi Papa Nowel"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "+5 PO par retrait de PM"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
     }
    ],
-   "detail": "Le finir en un tour avant son soin (vers 20 % PV). Séparé, tuer ses jambes (Papa Nowel) gagne le combat ; le Demi Papa Nowel retire des PM, change en cadeau (-4 PA, Affaibli) et pousse. Retirer des PM au Papa Nowel lui donne de la PO."
-  },
-  "2622": {
-   "tags": [
+   "detail": "Sans l'état Fragilisé, Infantophagie tue sa cible au corps à corps, personnage ou monstre, et soigne Papa Nowel ; Aspir'nenfan attire de 3 cases en ligne. Sans l'état Fragilisé, rester à plus d'une case de lui : sinon il te tue d'un coup.",
+   "mechanics": [
+    "gen-37-872"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "text": "attire vers sa mêlée",
+     "status": "validé"
     },
     {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    }
-   ]
-  },
-  "891": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    }
-   ]
-  },
-  "867": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    }
-   ]
-  },
-  "845": {
-   "tags": [
-    {
-     "id": "moves_self",
-     "param": "se téléporte au contact"
-    },
-    {
-     "id": "moves",
-     "param": "pousse"
-    }
-   ]
-  },
-  "840": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM autour de soi",
-     "source": "spells"
+     "text": "Sans l'état Fragilisé, rester à plus d'une case de lui : sinon il te tue d'un coup.",
+     "status": "validé"
     }
    ]
   },
@@ -97,71 +52,123 @@
    "tags": [
     {
      "id": "inflicts",
-     "param": "Affaibli",
-     "source": "spells"
+     "param": "Affaibli, -4 PA non esquivables"
     },
     {
      "id": "summons",
-     "param": "Kol'nenfan, Koup'nenfan",
-     "source": "spells"
+     "param": "enfants, tous les 2 tours"
     },
     {
      "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Esquive PM, PM",
-     "source": "spells"
+     "param": "PA et PM"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "pousse de 6 cases"
     }
-   ]
+   ],
+   "detail": "Invoqué par Papa Nowel quand il prend l'état Séparé. Empaquetage te met dans l'état Affaibli et te retire 4 PA non esquivables pour 2 tours, puis 1 PM au début de chacun de tes 2 tours suivants."
   },
   "880": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire de 6 cases"
     },
     {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "id": "removes",
+     "param": "PA ou PM"
     }
-   ]
+   ],
+   "detail": "Goûter, au hasard : un vol de vie au début de chacun de tes tours pendant 4 tours, -1 PA au début de chacun de tes tours pendant 4 tours, ou -1 PM au début de ton tour. Attraction enfantine attire de 6 cases."
   },
   "881": {
    "tags": [
     {
      "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "param": "PM en ligne"
     }
-   ]
+   ],
+   "detail": "Coupage frappe et retire 2 PM sur une ligne de 3 cases, personnages et monstres compris."
   },
   "882": {
    "tags": [
     {
      "id": "glyphs",
-     "param": "un piège qui explose (Bombombe)",
-     "source": "spells"
+     "param": "piège : dommages, -40 Agilité"
     }
-   ]
+   ],
+   "detail": "Bombombe pose un piège qui frappe et retire 40 Agilité (3 tours) dans un cercle de 1 case, personnages et monstres compris."
   },
   "887": {
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
+     "param": "+150 Puissance, toute la carte"
     }
-   ]
+   ],
+   "detail": "Cadeau puissant donne 150 Puissance aux autres monstres sur toute la carte, pour 1 tour, à chaque tour ; désenvoûtable. Selon l'exemplaire, il résiste à 70 % dans tous les éléments, ou pas du tout."
+  },
+  "2622": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "1 PM à tes personnages en vue"
+    },
+    {
+     "id": "removes",
+     "param": "PA au CaC"
+    }
+   ],
+   "detail": "Aboiement vole 1 PM à tes personnages en ligne de vue, sur toute la carte, tous les 2 tours ; plusieurs Crocs gland se cumulent. Déchirement intestinal retire 2 PA au CaC."
+  },
+  "840": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "soi-même si frappé, 1 fois sur 2"
+    },
+    {
+     "id": "removes",
+     "param": "PM autour de soi"
+    }
+   ],
+   "detail": "Chance du kanigrou hivernal : pendant 2 tours, chaque coup reçu a une chance sur deux de le soigner du montant, sinon il subit des dommages doublés ; désenvoûtable. Chute majestueuse retire 2 PM dans un cercle de 2 cases."
+  },
+  "845": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "pousse de 5 cases"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Poussée d'Egul : il se téléporte en ligne et repousse de 5 cases. Esprit de Nowel lui donne 50 Dommages Poussée pour 2 tours : un personnage poussé contre un obstacle subit des dommages."
+  },
+  "867": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés autour de soi"
+    }
+   ],
+   "detail": "Neige soignante soigne de 10 % de leurs PV max les autres monstres à 1 ou 2 cases d'elle, deux fois par tour, et se donne un bouclier."
+  },
+  "891": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "15 % au CaC"
+    },
+    {
+     "id": "state",
+     "param": "Indéplaçable, +3 PM"
+    }
+   ],
+   "detail": "Patinage lui donne 3 PM et l'état Indéplaçable pour 2 tours ; désenvoûtable. Marteau d'Okim érode de 15 % au corps à corps."
   }
  },
  "bossSummons": {

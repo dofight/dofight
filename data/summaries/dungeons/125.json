@@ -3,92 +3,119 @@
  "dungeon": "Bambusaie de Damadrya",
  "guide": "https://www.dofuspourlesnoobs.com/bambusaie-de-damadrya.html",
  "status": "draft",
- "strategy": "",
- "bossSummons": {
-  "6326": [
-   6328
-  ]
- },
+ "strategy": "Les monstres frappent dans un élément au hasard (Air, Eau, Feu ou Terre) et mettent le personnage touché dans l'état Mémoire des éléments de cet élément pour 1 tour.",
  "monsters": {
   "6326": {
    "tags": [
     {
      "id": "erodes",
-     "param": "toute l'équipe (Sangsuc)"
-    },
-    {
-     "id": "removes",
-     "param": "PM, Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Bourgeon, un par tour"
-    }
-   ],
-   "detail": "Sangsuc (tout le combat) : érosion et vol de vie à chaque fin de tour. Finir son tour au CaC d'un monstre le soigne, ou lui donne un bouclier s'il a tous ses PV."
-  },
-  "6328": {
-   "tags": [],
-   "detail": "20 PM : il court à ton contact et explose (dégâts dans un élément au hasard), puis meurt. Difficile à éviter."
-  },
-  "6323": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi-même",
-     "source": "spells"
+     "param": "20 % sur toute ton équipe"
     },
     {
      "id": "steals",
-     "param": "Agilité",
-     "source": "spells"
+     "param": "vie à la fin de ton tour"
     },
     {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    }
-   ]
-  },
-  "6322": {
-   "tags": []
-  },
-  "6321": {
-   "tags": [
+     "id": "heals",
+     "param": "les monstres à ton contact"
+    },
     {
      "id": "removes",
-     "param": "Soins reçus",
-     "source": "spells"
-    }
-   ],
-   "detail": "Bulbronce : l'allié ciblé, frappé, renvoie une partie des dégâts sur les cases à son contact."
-  },
-  "6320": {
-   "tags": [
-    {
-     "id": "dispels_you"
+     "param": "1 PM par coup, se cumule"
     },
     {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "id": "summons",
+     "param": "Bourgeon"
+    }
+   ],
+   "detail": "Urticaire frappe en croix de 2 cases autour d'elle, monstres compris, et retire 50 Puissance pour 1 tour à tous ceux qu'elle touche.",
+   "mechanics": [
+    "gen-125-6326"
+   ],
+   "deductions": [
+    {
+     "text": "Finir son tour sans monstre au contact : sinon ce monstre est soigné ou reçoit un bouclier.",
+     "status": "validé"
+    },
+    {
+     "text": "Une invocation arrivée plus tard prend l'état Sangsuc et 20 % d'Érosion pour 7 tours.",
+     "status": "à vérifier"
     }
    ]
+  },
+  "6328": {
+   "tags": [],
+   "detail": "Le Bourgeon a 20 PM. Il frappe au CaC dans un élément au hasard, puis se tue."
   },
   "6318": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
+     "param": "ses alliés autour de soi"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 1 case"
     }
-   ]
+   ],
+   "detail": "Photosynthèse rend 10 % de leurs PV max aux monstres en carré de 2 cases autour de lui, Damadrya comprise."
+  },
+  "6320": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 7 cases"
+    },
+    {
+     "id": "dispels_you",
+     "param": "-1 tour aux effets de sa cible"
+    }
+   ],
+   "detail": "Pistirage attire sa cible de 7 cases en ligne et frappe en cercle de 2 cases autour de la case visée. Pétaclier raccourcit d'un tour les effets de sa cible. Le Floristile prend en même temps un bouclier désenvoûtable."
+  },
+  "6321": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "20 % autour de sa cible"
+    },
+    {
+     "id": "removes",
+     "param": "moitié des soins reçus"
+    }
+   ],
+   "detail": "Bulbronce : pendant 2 tours, quand sa cible subit des dommages, 20 % sont renvoyés à tous ceux en croix de 1 case autour d'elle, monstres compris. La cible de Nectarissement ne reçoit que 50 % des soins pendant 1 tour."
+  },
+  "6322": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "avance de 4 cases vers sa cible"
+    }
+   ],
+   "detail": "Chaque Bulbation lui donne 5 % de Critique pour tout le combat, jusqu'à 10 cumuls. Pollinisation le fait avancer de 4 cases vers sa cible et frappe deux fois. En coup critique, Frappe Vivace le met dans l'état Intaclable pour 1 tour."
+  },
+  "6323": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même"
+    },
+    {
+     "id": "steals",
+     "param": "Agilité"
+    }
+   ],
+   "detail": "Plongeon le téléporte sur la case visée, puis frappe deux fois en cercle de 2 cases autour de lui. Bactrasoin lui rend 20 % de ses PV max, tous les 2 tours. Amphibaffe vole 50 Agilité pour 1 tour ; jusqu'à 2 vols par tour se cumulent."
   }
+ },
+ "bossSummons": {
+  "6326": [
+   6328
+  ]
  }
 }

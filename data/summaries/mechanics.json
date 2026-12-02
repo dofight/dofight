@@ -677,5 +677,104 @@
    "Wouste repousse de 3 cases un de tes personnages. Substitution : le Wa Wobot échange sa place avec un Tamponneur."
   ],
   "status": "draft"
+ },
+ "gen-77-3652": {
+  "title": "Intérêts",
+  "gist": "Chaque coup que Malléfisk reçoit donne 100 Puissance pour tout le combat à lui et à celui qui frappe, jusqu'à ce que ces cumuls soient retirés.",
+  "points": [
+   "Chaque coup reçu lui donne 100 Puissance pour tout le combat, et autant à celui qui frappe. Les cumuls s'additionnent sans limite.",
+   "Sous 50 % de ses PV, chaque coup reçu lui donne aussi 500 Bouclier pour 1 tour, désenvoûtable.",
+   "Chté Hu ! échange sa place avec un personnage en diagonale et retire à ce personnage ses cumuls d'Intérêts.",
+   "Au tour 6, puis tous les 5 tours, Nonoube Noharnak retire les cumuls d'Intérêts à tous, lui compris.",
+   "Le même sort frappe tes personnages sur toute la carte, en Feu : 20 % des PV qu'il a perdus par érosion.",
+   "Le même sort lui donne 1000 Bouclier pour 2 tours, et 2 PM de plus à son tour suivant ; les deux sont désenvoûtables.",
+   "Sous 50 % de ses PV, chaque coup lui donne 500 Bouclier : le frapper en peu de coups."
+  ],
+  "status": "draft"
+ },
+ "gen-92-226": {
+  "title": "Totems du Darkli Moon",
+  "gist": "Le Moon a 200 % de résistance dans chaque élément. Seuls les totems du Darkli Moon, amenés sur leur glyphe, la retirent, élément par élément.",
+  "points": [
+   "Le Moon invoque le Darkli Moon une seule fois. Le Darkli Moon a l'état Invulnérable tout le combat.",
+   "Le Darkli Moon invoque un totem par tour pendant 4 tours : Feu, Eau, Air et Terre, dans un ordre au hasard.",
+   "Le Darkli Moon pose un glyphe de la couleur de chaque totem.",
+   "Un totem sur son glyphe retire au Moon 200 % de résistance dans son élément, tant qu'il y reste.",
+   "Frappé dans son élément, un totem est attiré en ligne vers l'attaquant. Il a 100 % de résistance dans cet élément.",
+   "Tous les 5 tours, le Darkli Moon tue tous les totems et recommence, dans un nouvel ordre.",
+   "Frappé, le Darkli Moon échange sa place avec l'attaquant. Le Moon gagne alors 100 Puissance pour 1 tour, cumulable.",
+   "Aucun totem n'est Neutre : le Moon garde 200 % de résistance Neutre tout le combat."
+  ],
+  "status": "draft"
+ },
+ "gen-37-872": {
+  "title": "Fragilisé et Séparé",
+  "gist": "Une seule fois, Papa Nowel peut se soigner entièrement et prendre l'état Fragilisé ; dans cet état, il peut invoquer Demi Papa Nowel et prendre l'état Séparé.",
+  "points": [
+   "Au début du combat, il peut tuer au CaC (Infantophagie), attirer de 3 cases (Aspir'nenfan), retirer des PM (Engluement) et invoquer un enfant tous les 4 tours.",
+   "Trak'nenfan invoque au hasard un Kol'nenfan, un Koup'nenfan, un Pet'nenfan ou un Cadob'Onux.",
+   "Une seule fois, il peut lancer Embûche de Nowel : soin complet et état Fragilisé pour 4 tours.",
+   "Dans l'état Fragilisé, il ne peut ni tuer, ni attirer, ni invoquer d'enfant ; il peut retirer des PM (Engluement) et lancer Dichotomie.",
+   "Dichotomie : il invoque Demi Papa Nowel, l'état Fragilisé est retiré, il prend l'état Séparé et perd 50 % de sa Vitalité pour tout le combat.",
+   "Dans l'état Séparé, il peut de nouveau tuer au CaC et attirer, mais ne retire plus de PM ni n'invoque d'enfant : Demi Papa Nowel invoque, tous les 2 tours.",
+   "Chaque tentative de lui retirer des PM, esquivée ou non, lui donne 5 PO pour 1 tour ; cela se cumule."
+  ],
+  "status": "draft"
+ },
+ "gen-41-1071": {
+  "title": "Hololole",
+  "gist": "Silf a 200 % de résistance dans tous les éléments ; seul Hololole, qui coûte plus de PA qu'il n'en a, permet de les baisser.",
+  "points": [
+   "Rasage : 100 Vitalité (4 tours). Pendant 4 tours, chaque tentative de retrait de PA, esquivée ou non, lui donne 2 PA (4 tours). Les deux sont désenvoûtables.",
+   "Hololole coûte 14 PA, il en a 8 : il faut lui faire gagner 6 PA, soit trois tentatives de retrait de PA, pour qu'il puisse le lancer.",
+   "Hololole donne à Silf et aux autres monstres, sur toute la carte, 900 Puissance (3 tours) et 500 % de résistance Neutre (6 tours), désenvoûtables.",
+   "Pendant 2 tours, un monstre frappé dans un élément fait perdre 50 % de résistance dans cet élément à tous, monstres et personnages, dans un cercle de 6 cases.",
+   "Pendant ces 2 tours, Silf frappé dans un élément gagne 50 % de résistance dans les trois autres (2 tours).",
+   "Le frapper toujours dans le même élément : chaque coup y baisse sa résistance de 50 % et monte celle des trois autres.",
+   "Chaque Rasboul Mineur, qu'il invoque jusqu'à deux fois par tour, peut le soigner entièrement au contact."
+  ],
+  "status": "draft"
+ },
+ "gen-125-6326": {
+  "title": "Sangsuc",
+  "gist": "Damadrya met toute ton équipe dans l'état Sangsuc au début du combat, puis vole de la vie à chacun à la fin de son propre tour.",
+  "points": [
+   "Au début du combat, chaque personnage ou invocation prend l'état Sangsuc et 20 % d'Érosion pour tout le combat.",
+   "À la fin de son propre tour, chaque personnage ou invocation subit un vol de vie dans un élément au hasard (Air, Eau, Feu ou Terre).",
+   "Au même moment, les monstres en croix de 1 case autour de celui qui finit son tour sont soignés, ou reçoivent un bouclier s'ils ont tous leurs PV.",
+   "Finir son tour sans monstre au contact : sinon ce monstre est soigné ou reçoit un bouclier.",
+   "Une invocation arrivée plus tard prend l'état Sangsuc et 20 % d'Érosion pour 7 tours.",
+   "À la mort de Damadrya, les effets de Sangsuc sont retirés sur toute la carte."
+  ],
+  "status": "draft"
+ },
+ "gen-4-827": {
+  "title": "Destinos et Kitos",
+  "gist": "Destinos vide les PA de tes personnages à son contact ; les PA qu'il gagne lui ouvrent Kitos, un soin de toute son équipe.",
+  "points": [
+   "Destinos (1 PA, tous les 3 tours) touche la croix de 1 case autour de lui.",
+   "Tes personnages touchés perdent leurs envoûtements et 100 PA non esquivables pendant 3 tours.",
+   "Pendant 3 tours, ils subissent des dommages Feu au début de chacun de leurs tours.",
+   "Lui et les monstres en croix de 1 case gagnent 500 Agilité (3 tours) et 3 PM (4 tours), désenvoûtables.",
+   "Destinos repousse aussi de 5 cases tout ce qui est en croix de 5 cases autour de lui.",
+   "Motivatos lui donne 1 PA pour 6 tours, une fois par tour ; les cumuls s'ajoutent. Mythos vole 2 PA à un personnage, deux fois par tour.",
+   "Il a 10 PA : il peut lancer Kitos dès 15 PA, après plusieurs tours de Motivatos, plus tôt s'il vole des PA.",
+   "Kitos : lui et ses alliés sont soignés au début de chacun de leurs tours pendant 3 tours, sur toute la carte (désenvoûtable).",
+   "Lui retirer des PA retarde Kitos : il ne peut le lancer qu'à 15 PA."
+  ],
+  "status": "draft"
+ },
+ "gen-4-3740": {
+  "title": "Labyrinthe",
+  "gist": "Le Minogolem séculaire meurt quand une entité atteint un glyphe Labyrinthe ; il échange de place avec ses Minogolems et pose des Murs.",
+  "points": [
+   "Au début du combat, il invoque un Minogolem de sel, un d'or et un de sang, et pose les glyphes Labyrinthe, sur des cases fixes de la carte.",
+   "Quand une entité se trouve sur un glyphe Labyrinthe, elle lance Sortie, qui tue le Minogolem séculaire.",
+   "À chaque tour, il est dans un des états Sang, Sel ou Or (1 tour), dans un ordre tiré au hasard tous les 4 tours.",
+   "Dès son 2e tour, Remplacement l'échange de place avec le Minogolem de la couleur de son état (Sang, Or ou Sel).",
+   "Dès son 2e tour, il invoque des Murs (ligne de 2 cases), n'importe où sur la carte et sans ligne de vue.",
+   "Les Minogolems et les Murs sont statiques, avec 1 PV."
+  ],
+  "status": "draft"
  }
 }

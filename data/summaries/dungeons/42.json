@@ -3,81 +3,79 @@
  "dungeon": "Garde-manger du Rat Blanc",
  "guide": "https://www.dofuspourlesnoobs.com/garde-manger-du-rat-blanc.html",
  "status": "draft",
- "strategy": "L'Aloevée Rate soigne ses alliés et fuit.",
+ "strategy": "L'Aloevée Rate soigne les monstres autour de sa cible de 20 % de leurs PV max. Le Chak Rat donne du Critique à lui et aux autres monstres, sur toute la carte ; ce bonus se cumule sans limite.",
  "monsters": {
   "940": {
    "tags": [
     {
+     "id": "state",
+     "param": "Résiste à l'élément subi"
+    },
+    {
      "id": "dispels_you",
-     "param": "si soigné sous Peste Blanche"
+     "param": "si sa cible est soignée"
     }
    ],
-   "detail": "Rascasse (2 tours) : chaque coup lui donne 50 % de résistance dans l'élément utilisé. Le désenvoûter remet ses résistances à zéro. Un personnage sous Peste Blanche perd tous ses envoûtements s'il est soigné."
+   "detail": "Rascasse (2 tours) : chaque élément subi lui donne 50 % de résistance à cet élément, 2 tours, sans limite, désenvoûtable. Peste Blanche : soigner le personnage ciblé dans les 4 tours le désenvoûte. Ravage : +50 % Critique 1 tour, cumulable."
   },
   "6744": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés"
-    },
-    {
-     "id": "removes",
-     "param": "Soins reçus"
+     "param": "ses alliés, 20 % PV max"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "pousse"
     },
     {
      "id": "flees"
     }
-   ]
-  },
-  "6743": {
-   "tags": []
-  },
-  "942": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Tacle, Fuite",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
    ],
-   "detail": "Commence avec un bouclier de la moitié de ses PV ; perd 50 % de résistances au tour 4."
-  },
-  "941": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Critique",
-     "source": "spells"
-    }
-   ]
+   "detail": "Soignerat soigne les monstres en cercle de 2 cases autour de sa cible de 20 % de leurs PV max. Avec Drainerat, elle se soigne en vol de vie."
   },
   "938": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA, Résistance, Critique, Fuite",
-     "source": "spells"
+     "param": "PA en zone, se cumule"
     },
     {
      "id": "dispels_you",
-     "source": "spells"
+     "param": "réduit la durée de tes effets"
     }
-   ]
+   ],
+   "detail": "Collapserat retire 1 PA (2 en critique) pendant 2 tours à tes personnages en cercle de 2 cases. Se cumule sans limite. Freinerat réduit de 1 tour la durée des effets du personnage ciblé."
+  },
+  "941": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Critique, toute la carte"
+    }
+   ],
+   "detail": "Préciserat donne 15 % de Critique à lui et aux autres monstres, sur toute la carte, pendant 2 tours. Se cumule sans limite. Affinerat lui donne 5 % de Critique pour tout le combat à chaque lancer qui touche un de tes personnages au contact."
+  },
+  "942": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
+    },
+    {
+     "id": "state",
+     "param": "Bouclier de 50 % de ses PV max"
+    }
+   ],
+   "detail": "Au début du combat, il prend un bouclier de 50 % de ses PV max. Dans 3 tours, il perd 50 % de résistance dans tous les éléments pendant 2 tours. Stabiliserat retire 40 Tacle au personnage ciblé."
+  },
+  "6743": {
+   "tags": [],
+   "detail": "Aurat : il gagne 2 PM ce tour. Au tour suivant : -2 PM et 10 % de résistance dans tous les éléments. Au tour d'après : -10 % de résistance et 10 % de dommages finaux. Puis -10 % de dommages finaux. Désenvoûtable."
   }
  }
 }

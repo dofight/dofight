@@ -3,8 +3,6 @@
  "dungeon": "Fabrique de Malléfisk",
  "guide": "https://www.dofuspourlesnoobs.com/fabrique-mallefisk.html",
  "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
- "status": "draft",
- "strategy": "",
  "roomTags": [
   {
    "id": "phase",
@@ -15,9 +13,19 @@
   "dimension-waves",
   "enurado-modifiers"
  ],
+ "status": "draft",
+ "strategy": "Le Berserkoffre échange sa place avec un personnage et attire ; le Mimikado et le Précieux repoussent. Le Boursoin soigne les monstres ; après Tact, chaque coup reçu soigne aussi tes personnages à 1 ou 2 cases de lui.",
  "monsters": {
   "3652": {
    "tags": [
+    {
+     "id": "team_damage",
+     "param": "au tour 6, puis tous les 5 tours"
+    },
+    {
+     "id": "dispels_you",
+     "param": "la Puissance d'Intérêts"
+    },
     {
      "id": "steals",
      "param": "PM"
@@ -27,16 +35,54 @@
      "param": "échange de place"
     }
    ],
-   "detail": "Intérêts : lui et celui qui le tape gagnent de la Puissance à chaque coup. Sous 50 % PV, gagne du bouclier par ligne de dégâts reçue : le taper avec de gros coups à une ligne."
-  },
-  "3667": {
-   "tags": [
+   "mechanics": [
+    "gen-77-3652"
+   ],
+   "deductions": [
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "text": "Sous 50 % de ses PV, chaque coup lui donne 500 Bouclier : le frapper en peu de coups.",
+     "status": "validé"
     }
    ]
+  },
+  "3663": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "monstres ; tous près après Tact"
+    }
+   ],
+   "detail": "Renflouage soigne un autre monstre de 10 % de ses PV max ; Pondération, les monstres en croix de 1 case autour de la case visée. Après Tact, pendant 1 tour, chaque coup reçu soigne tous ceux à 1 ou 2 cases de lui, tes personnages compris."
+  },
+  "3664": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM, sans ligne de vue"
+    },
+    {
+     "id": "steals",
+     "param": "PO en zone"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Mimissile retire 3 PM pour 1 tour, sans ligne de vue ; il ne se cumule pas sur un même personnage. Pou repousse de 2 cases et retire 100 Puissance pour 1 tour."
+  },
+  "3665": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "au CaC, se cumule"
+    },
+    {
+     "id": "steals",
+     "param": "Force"
+    }
+   ],
+   "detail": "Éruption érode de 20 % pour 2 tours et se cumule sans limite. Après Décompression, pendant 1 tour, chaque coup qu'il reçoit lui donne 100 Puissance et 1 PM pour 1 tour ; ces cumuls s'additionnent."
   },
   "3666": {
    "tags": [
@@ -45,56 +91,24 @@
      "param": "1 tour, désenvoûtable"
     },
     {
-     "id": "removes",
-     "param": "PA"
-    },
-    {
      "id": "moves",
-     "param": "échange de place, attire",
-     "source": "spells"
-    }
-   ]
-  },
-  "3665": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Force",
-     "source": "spells"
+     "param": "échange de place, attire"
     },
-    {
-     "id": "erodes",
-     "source": "spells"
-    }
-   ]
-  },
-  "3664": {
-   "tags": [
     {
      "id": "removes",
-     "param": "PM, Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "3663": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés"
+     "param": "PA au CaC"
     }
    ],
-   "detail": "Tact : le taper soigne tout ce qui est à 2 cases de lui du double des dégâts reçus."
+   "detail": "Saut de Joie échange sa place avec un personnage ; le Berserkoffre prend alors l'état Invulnérable pour 1 tour, désenvoûtable. Langueur attire de 2 cases tes personnages en étoile de 2 cases autour de lui ; Fouetreinte retire 4 PA au CaC."
+  },
+  "3667": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Chaque Morsurprise lui donne 10 dégâts de base de plus pour tout le combat, jusqu'à 5 fois. Bondulations repousse de 2 cases tes personnages à 1 ou 2 cases de la case visée."
   }
  }
 }

@@ -3,86 +3,101 @@
  "dungeon": "Arbre de Moon",
  "guide": "https://www.dofuspourlesnoobs.com/arbre-de-moon.html",
  "status": "draft",
- "strategy": "Ne pas finir au CaC du Gloutovore.",
- "bossSummons": {
-  "226": [
-   225
-  ]
- },
+ "strategy": "Les Do repoussent ; la Domoizelle leur donne des Dommages Poussée et des PM, désenvoûtables. Le Gloutovore attire en ligne et tue au CaC (Gobage). Le Trukikol retire tous les PM dans un anneau.",
  "monsters": {
   "226": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "totem sur le glyphe assorti"
+     "param": "sauf totem posé sur son glyphe"
     },
     {
      "id": "removes",
-     "param": "PA, PM, PO",
-     "source": "spells"
+     "param": "PA, PM et PO, cumulable"
     },
     {
      "id": "moves",
-     "param": "téléporte symétriquement"
+     "param": "téléporte par symétrie"
     },
     {
      "id": "summons",
      "param": "Darkli Moon"
     }
    ],
-   "detail": "100 % de résistances partout. Le Moon perd sa résistance dans un élément quand le totem de cet élément, invoqué par Darkli Moon, est posé sur le glyphe de sa couleur."
+   "detail": "Il a 200 % de résistance dans chaque élément. Un totem posé sur son glyphe lui retire celle de son élément. Marteau de Moon retire PA, PM et PO, cumulable. Choc Sismique téléporte par symétrie tes personnages qu'il touche.",
+   "mechanics": [
+    "gen-92-226"
+   ]
   },
   "225": {
    "tags": [
     {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "swaps_on_hit",
+     "param": "et le Moon gagne de la Puissance"
+    },
+    {
      "id": "summons",
-     "param": "4 totems et leurs glyphes"
+     "param": "Totems Feu, Eau, Air et Terre"
     },
     {
      "id": "moves",
-     "param": "échange de place"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "+100 Puissance au Moon si frappé"
+     "param": "échange de place avec sa cible"
     }
    ],
-   "detail": "Totems : rouge Feu, vert Air, bleu Eau, jaune Terre, chacun avec un glyphe de sa couleur. Taper un totem en ligne dans son élément l'attire à ton contact. Frapper Darkli Moon t'échange de place avec lui."
+   "detail": "Il invoque un totem par tour pendant 4 tours, dans un ordre au hasard. Tous les 5 tours, il tue tous les totems et recommence. Frappé, il échange sa place avec l'attaquant ; le Moon gagne alors 100 Puissance pour 1 tour, cumulable."
   },
-  "4163": {
+  "2815": {
    "tags": [
     {
-     "id": "buffs_allies",
-     "param": "Dommages Poussée, PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Dodounes"
+     "id": "moves_self",
+     "param": "attiré si frappé en Feu"
     }
-   ]
+   ],
+   "detail": "Statique, 100 % de résistance Feu. Frappé en Feu, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Incandescent, il retire au Moon 200 % de résistance Feu, tant qu'il y reste."
   },
-  "4162": {
+  "2816": {
    "tags": [
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "attiré si frappé en Eau"
     }
-   ]
+   ],
+   "detail": "Statique, 100 % de résistance Eau. Frappé en Eau, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Aquatique, il retire au Moon 200 % de résistance Eau, tant qu'il y reste."
   },
-  "217": {
+  "2817": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "attiré si frappé en Air"
+    }
+   ],
+   "detail": "Statique, 100 % de résistance Air. Frappé en Air, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Venteux, il retire au Moon 200 % de résistance Air, tant qu'il y reste."
+  },
+  "2818": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "attiré si frappé en Terre"
+    }
+   ],
+   "detail": "Statique, 100 % de résistance Terre. Frappé en Terre, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Terrestre, il retire au Moon 200 % de résistance Terre, tant qu'il y reste."
+  },
+  "215": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA, toute la PO"
+     "param": "tous les PM, non esquivable"
+    },
+    {
+     "id": "moves",
+     "param": "attire qui frappe ses cibles"
     }
-   ]
+   ],
+   "detail": "Virevoltage collant pose un anneau à exactement 3 cases de sa cible : un personnage dessus perd tous ses PM pour 1 tour, sans esquive. Électromagnétisme : pendant 1 tour, qui frappe un personnage touché est attiré de 3 cases vers lui."
   },
   "216": {
    "tags": [
@@ -91,31 +106,121 @@
      "param": "au CaC (Gobage)"
     },
     {
-     "id": "heals",
-     "param": "soi-même"
+     "id": "moves_you",
+     "param": "attire vers son Gobage"
     },
     {
-     "id": "no_ap_mp_removal"
-    },
-    {
-     "id": "moves",
-     "param": "attire en ligne"
+     "id": "no_ap_mp_removal",
+     "param": "PM : soigne les monstres"
     }
    ],
-   "detail": "Chaque tentative de retrait PM soigne les monstres de 15 % de leurs PV ; chaque tentative de retrait PA lui donne 1 PM pour le combat."
+   "detail": "Gobage tue un personnage au CaC ; le Gloutovore se soigne entièrement et gagne 1 PM pour le combat. Crasse Piration attire de 3 cases en ligne. Tenter de retirer des PM à un monstre le soigne de 15 % ; des PA au Gloutovore lui donnent 1 PM.",
+   "deductions": [
+    {
+     "text": "attire vers son Gobage",
+     "status": "validé"
+    }
+   ]
   },
-  "215": {
+  "217": {
    "tags": [
     {
      "id": "glyphs",
-     "param": "retire tous les PM"
+     "param": "-63 PO et état Chassé"
+    },
+    {
+     "id": "removes",
+     "param": "PA et PO"
+    },
+    {
+     "id": "inflicts",
+     "param": "Chassé sur son glyphe"
+    }
+   ],
+   "detail": "L'Attaque du Chasseur pose un glyphe de 2 tours autour de sa cible : dedans, un personnage perd sa portée et a l'état Chassé. Sur un personnage Chassé, Tir Embusqué fait plus de dommages et retire 6 PA au lieu de 2."
+  },
+  "4162": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    }
+   ],
+   "detail": "Dochirure marque pour 1 tour les personnages qu'il touche : s'ils subissent des dommages de poussée, ils subissent aussi des dommages Neutre. La Domoizelle lui donne des Dommages Poussée et 2 PM."
+  },
+  "4163": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Dommages Poussée et 2 PM"
+    },
+    {
+     "id": "summons",
+     "param": "Dokachu, Dolbinos ou Dolivar"
     },
     {
      "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "param": "repousse de 2 cases"
     }
-   ]
+   ],
+   "detail": "Poussée Dormone donne pour 1 tour, sur toute la carte, des Dommages Poussée et 2 PM à elle-même, au Dostrogo, au Dokachu, au Dolbinos et au Dolivar. C'est désenvoûtable. Elle invoque au hasard un Dokachu, un Dolbinos ou un Dolivar."
+  },
+  "4177": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Affaibli"
+    },
+    {
+     "id": "removes",
+     "param": "50 % des PV (1 tour)"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Dorage met l'état Affaibli pour 1 tour ; un personnage qui n'est pas déjà Affaibli perd aussi 50 % de ses PV pour 1 tour. Donnerre repousse de 2 cases en ligne."
+  },
+  "4176": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Puissance"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Coup de Bec Affaiblissant retire de la Puissance à sa cible et minimise ses effets aléatoires pour 1 tour, cumulable. Dotite repousse de 2 cases en cône."
+  },
+  "4178": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "les fait frapper autour d'eux"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Dorémi : chaque Do à 4 cases du Dolivar (Domoizelle, Dostrogo, Dokachu, Dolbinos, Dolivar) frappe en vol de vie tes personnages dans un cercle de 4 cases autour de ce Do, et les repousse de 2 cases."
   }
+ },
+ "bossSummons": {
+  "226": [
+   225,
+   2815,
+   2816,
+   2817,
+   2818
+  ],
+  "4163": [
+   4176,
+   4177,
+   4178
+  ]
  }
 }

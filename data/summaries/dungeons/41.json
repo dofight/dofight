@@ -4,129 +4,137 @@
  "guide": "https://www.dofuspourlesnoobs.com/goulet-du-rasboul.html",
  "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "",
- "bossSummons": {
-  "1071": [
-   1084
-  ]
- },
+ "strategy": "Après Brisskote du Kilibriss, un personnage frappé passe son tour suivant. Glotte du Craqueboule (-50 % de résistances) l'expose ; Pierre qui roule n'amasse pas mousse du Craqueleur double 30 % des dommages qu'il subit.",
  "monsters": {
   "1071": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "l'amener à 14 PA (Hololole)"
+     "param": "200 % de rés. jusqu'à Hololole"
     },
     {
-     "id": "removes",
-     "param": "Résistances autour de soi",
-     "source": "spells"
+     "id": "no_ap_mp_removal",
+     "param": "chaque tentative lui donne 2 PA"
     },
     {
      "id": "buffs_allies",
-     "param": "Puissance, Résistance Neutre",
-     "source": "spells"
+     "param": "Puissance, rés. Neutre"
     },
     {
-     "id": "moves",
-     "param": "échange de place"
+     "id": "removes",
+     "param": "rés. de l'élément frappé"
     },
     {
      "id": "summons",
-     "param": "Rasboul Mineur, chaque tour"
+     "param": "Rasboul Mineur"
+    },
+    {
+     "id": "moves",
+     "param": "échange de positions"
     }
    ],
-   "detail": "L'amener à 14 PA (lui retirer des PA lui en fait gagner, lui en donner aussi) : il lance Hololole, 2 tours où chaque coup lui retire de la résistance dans l'élément du coup et lui en donne dans les autres. Taper toujours le même élément."
+   "detail": "Silf a 200 % de résistance dans tous les éléments. Seul Hololole permet de les baisser. Il ne peut le lancer qu'après avoir gagné des PA : dans les 4 tours après Rasage, chaque tentative de retrait de PA, esquivée ou non, lui en donne 2.",
+   "mechanics": [
+    "gen-41-1071"
+   ],
+   "deductions": [
+    {
+     "text": "Hololole coûte 14 PA, il en a 8 : il faut lui faire gagner 6 PA, soit trois tentatives de retrait de PA, pour qu'il puisse le lancer.",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Le frapper toujours dans le même élément : chaque coup y baisse sa résistance de 50 % et monte celle des trois autres.",
+     "status": "validé"
+    },
+    {
+     "text": "200 % de rés. jusqu'à Hololole",
+     "status": "validé"
+    }
+   ]
   },
   "1084": {
    "tags": [
     {
      "id": "heals",
-     "param": "un allié au CaC, tous ses PV"
+     "param": "un autre monstre, soin complet"
     }
    ],
-   "detail": "Jusqu'à 2 par tour. 75 % de résistances, sauf -75 % dans un élément au hasard. Le garder loin du Rasboul : il lui rendrait tous ses PV."
-  },
-  "1070": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte"
-    }
-   ]
+   "detail": "Le Rasboul Mineur soigne entièrement un autre monstre au contact, Silf compris. Chaque exemplaire résiste à 75 % dans tous les éléments sauf un, tiré au hasard, où il est à -75 %."
   },
   "1019": {
    "tags": [
     {
      "id": "removes",
-     "param": "PO, Soins",
-     "source": "spells"
-    },
-    {
-     "id": "flees"
+     "param": "PO, se cumule"
     }
-   ]
+   ],
+   "detail": "Vrüt vrüt frappe d'autant plus fort que le Bitouf a perdu de PV (10 % de ses PV manquants). Plumeau Cécitant retire 2 à 3 PO (3 tours), jusqu'à deux fois par tour, et se cumule sans limite."
   },
   "1025": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Critique",
-     "source": "spells"
-    },
-    {
      "id": "steals",
-     "param": "PA, PM",
-     "source": "spells"
+     "param": "1 PA et 1 PM"
     }
-   ]
-  },
-  "1069": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "1068": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Soins",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PO, Dommages, PM",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "Pierre qui roule n'amasse pas mousse : pendant 2 tours, chaque dommage que subit sa cible a 70 % de chances de la soigner du même montant ; sinon, ses dommages subis sont doublés (2 tours)."
   },
   "1026": {
    "tags": [
     {
      "id": "removes",
-     "param": "PO, Résistance",
-     "source": "spells"
+     "param": "50 % de rés. à sa cible"
+    },
+    {
+     "id": "removes",
+     "param": "PO autour de soi"
     }
-   ]
+   ],
+   "detail": "Glotte donne à sa cible 200 Puissance et -50 % de résistance dans tous les éléments (1 tour). Rocaille frappe d'autant moins fort que le Craqueboule a perdu de PV (10 % de ses PV actuels)."
+  },
+  "1068": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "PO et Dommages, désenvoûtable"
+    }
+   ],
+   "detail": "Rugissement Mufafesque donne au Mufafah et aux autres monstres à 5 cases 3 PO et 20 Dommages (3 tours), désenvoûtables. Pendant ces 3 tours, un de ces monstres poussé donne 2 PM (1 tour) aux monstres à 5 cases."
+  },
+  "1069": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés, sur 5 tours"
+    }
+   ],
+   "detail": "Cuicui d'Amour soigne un autre monstre, puis encore au début de chacun des tours de ce monstre pendant 5 tours (désenvoûtable). Clapet frappe et repousse sur une ligne de 5 cases."
+  },
+  "1070": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "4 PM, le tour suivant si frappé"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA quand frappé, désenvoûtable"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Après Brisskote, sa cible passe son tour suivant si elle subit des dommages avant la fin du tour. Elle perd aussi 4 PM au début de son tour. Briss Deuniss : un monstre au contact gagne 2 PA chaque fois qu'il est frappé (2 tours)."
   }
+ },
+ "bossSummons": {
+  "1071": [
+   1084
+  ]
  }
 }
