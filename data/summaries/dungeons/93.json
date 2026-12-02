@@ -2,111 +2,189 @@
  "dungeonId": 93,
  "dungeon": "Miausolée du Pounicheur",
  "guide": "https://www.dofuspourlesnoobs.com/miausoleacutee-du-pounicheur.html",
- "status": "draft",
- "strategy": "",
  "roomTags": [],
  "mechanics": [
   "dimension-waves",
   "ecaflipus-modifiers"
  ],
+ "status": "draft",
+ "strategy": "Le Pikbul redirige les dommages qu'il subit vers le personnage qu'il a touché au CaC ; le déplacer y met fin. Qui frappe la Pupuce subit le double des dommages pendant 1 tour. Le Morcac gagne 50 Puissance par coup reçu.",
  "monsters": {
   "4278": {
    "tags": [
     {
      "id": "reflect",
-     "param": "sur toute l'équipe"
+     "param": "toute l'équipe, sauf en Poutrage"
     },
     {
-     "id": "moves",
-     "param": "pousse autour de soi"
+     "id": "kill_condition",
+     "param": "le frapper en état Poutrage"
     },
     {
      "id": "summons",
-     "param": "3 puces invulnérables"
-    }
-   ],
-   "detail": "Renvoie les dégâts tant que ses 3 puces n'ont pas le même état (I, II, III), sauf poisons et coup fatal. Taper une puce depuis sa case de contact monte son état et baisse celui des deux autres."
-  },
-  "4295": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Dommages finaux",
-     "source": "spells"
+     "param": "Tipoune, Tipoude, Tipoutre"
     },
     {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "id": "dispels_you",
+     "param": "en prenant l'état Pourrification"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "4294": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Résistance, cumulable"
-    },
-    {
-     "id": "steals",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "flees"
-    }
-   ]
-  },
-  "4293": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur, Indéplaçable",
-     "source": "spells"
-    },
-    {
-     "id": "poison_ap",
-     "param": "Feu",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "fonce sur sa cible"
+     "param": "repousse de 4 autour de soi"
     }
    ],
-   "detail": "Le taper depuis son contact blesse le personnage sous Ectoparasite. Déjection : poison qui blesse selon les PA utilisés."
+   "detail": "Il renvoie à toute l'équipe 200 % des dommages qu'il subit, sauf en état Poutrage. Il prend cet état quand Tipoune, Tipoude et Tipoutre ont la même Mutation. Frapper l'une d'elles au CaC change leurs Mutations.",
+   "mechanics": [
+    "gen-93-4278"
+   ],
+   "deductions": [
+    {
+     "text": "le frapper en état Poutrage",
+     "status": "validé"
+    },
+    {
+     "text": "Depuis le début : deux coups sur Tipoude et un sur Tipoune, ou deux sur Tipoutre et un sur Tipoude, ou deux sur Tipoune et un sur Tipoutre.",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Frapper les trois une fois chacune ne rapproche pas leurs Mutations : les trois changent ensemble.",
+     "status": "validé"
+    },
+    {
+     "text": "Au début de chaque tour du Pounicheur, une Pougéniture change de Mutation comme si elle était frappée au CaC : l'état Poutrage est alors retiré.",
+     "status": "validé"
+    }
+   ]
   },
-  "4292": {
+  "4279": {
    "tags": [
     {
-     "id": "erodes",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "tout le combat"
     },
     {
      "id": "moves",
-     "param": "échange de place"
+     "param": "repousse de 3 si frappé au CaC"
+    },
+    {
+     "id": "state",
+     "param": "Mutation I au début du combat"
     }
    ],
-   "detail": "Gagne de la Puissance à chaque coup reçu."
+   "detail": "Frappé au CaC, Tipoune passe à l'état Mutation suivant (I, II, III, puis I) et les deux autres Pougénitures au précédent. Tout ce qui est en croix de 1 case autour de lui est repoussé de 3 cases."
+  },
+  "4280": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 3 si frappé au CaC"
+    },
+    {
+     "id": "state",
+     "param": "Mutation II au début du combat"
+    }
+   ],
+   "detail": "Frappé au CaC, Tipoude passe à l'état Mutation suivant (I, II, III, puis I) et les deux autres Pougénitures au précédent. Tout ce qui est en croix de 1 case autour de lui est repoussé de 3 cases."
+  },
+  "4281": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 3 si frappé au CaC"
+    },
+    {
+     "id": "state",
+     "param": "Mutation III au début du combat"
+    }
+   ],
+   "detail": "Frappé au CaC, Tipoutre passe à l'état Mutation suivant (I, II, III, puis I) et les deux autres Pougénitures au précédent. Tout ce qui est en croix de 1 case autour de lui est repoussé de 3 cases."
   },
   "4291": {
    "tags": [
     {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
+     "param": "2 PM, se cumule"
     }
-   ]
+   ],
+   "detail": "Qui la frappe gagne 100 % de Critique et subit le double des dommages pendant 1 tour."
+  },
+  "4292": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place en ligne"
+    },
+    {
+     "id": "erodes",
+     "param": "15 %, se cumule"
+    }
+   ],
+   "detail": "Chaque coup qu'il reçoit lui donne 50 Puissance pour tout le combat. Cela se cumule."
+  },
+  "4293": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "au personnage touché au CaC"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur et Indéplaçable"
+    },
+    {
+     "id": "poison_ap",
+     "param": "Feu"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance vers sa cible"
+    }
+   ],
+   "detail": "Au CaC, il met sa cible en Pesanteur et Indéplaçable, lui retire 200 Fuite et lui redirige les dommages qu'il subit, pendant 1 tour. S'il est déplacé ou échange sa place, ces effets sont retirés."
+  },
+  "4294": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Parasité, un personnage par tour"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Chaque tour, il met un personnage en état Parasité, avec -10 % de résistance dans tous les éléments. Sur un personnage Parasité, Nuée de Tiques vole 2 PO et Ponction Revitalisante devient du vol de vie."
+  },
+  "4295": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM et 50 % de dommages finaux"
+    },
+    {
+     "id": "moves",
+     "param": "pousse de 4"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Il se téléporte, puis retire 2 PM aux personnages à 2 cases ou moins de lui. Démangeaisons retire 50 % de dommages finaux à sa cible pendant 1 tour. Cela se cumule."
   }
+ },
+ "bossSummons": {
+  "4278": [
+   4279,
+   4280,
+   4281
+  ]
  }
 }

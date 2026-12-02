@@ -3,13 +3,17 @@
  "dungeon": "Bibliothèque du Maître Corbac",
  "guide": "https://www.dofuspourlesnoobs.com/bibliotheque-du-maitre-corbac.html",
  "status": "draft",
- "strategy": "Éloigner le Buveur de ses alliés : il leur donne des résistances. Éviter la ligne du Corbac Apprivoisé.",
+ "strategy": "Plusieurs monstres déplacent tes personnages : Parchotage repousse de 5 cases, Bousculade plumeuse attire de 12 cases puis repousse de 12. Leurs boosts sont désenvoûtables. Les Corbacs désenvoûtent leur cible.",
  "monsters": {
   "289": {
    "tags": [
     {
      "id": "reflect",
-     "param": "sous Carapace d'Ailes"
+     "param": "pendant Carapace d'Ailes"
+    },
+    {
+     "id": "team_damage",
+     "param": "en vol de vie, Carapace d'Ailes"
     },
     {
      "id": "summons",
@@ -17,140 +21,133 @@
     },
     {
      "id": "buffs_allies",
-     "param": "Critique",
-     "source": "spells"
+     "param": "Critique, cercle de 2 cases"
     }
    ],
-   "detail": "Le garder à distance. Dès le tour 3 puis tous les 4 tours, Carapace d'Ailes 2 tours : il bouge à peine, renvoie les dégâts, vole de la vie à tous. Ne pas le taper alors : la désenvoûter. Son Corbac désenvoûte et revient s'il est tué."
-  },
-  "4572": {
-   "tags": [
-    {
-     "id": "dodges_melee",
-     "param": "soi et alliés à 5 PO, 1 tour"
-    },
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "Agilité",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Fuite, PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
+   "detail": "Dès le tour 3, tous les 4 tours, il lance Carapace d'Ailes : 2 tours sans PA (il garde 1 PM), il renvoie les dommages et vole de la vie à tes personnages sur toute la carte. Le désenvoûter retire son renvoi, mais lui rend ses PA et PM.",
+   "mechanics": [
+    "gen-3-289"
    ]
   },
-  "825": {
+  "281": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA, PM en zone"
+     "id": "dispels_you",
+     "param": "sa cible"
     },
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Résistances au contact"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "flees"
     }
    ],
-   "detail": "Désenvoûter : Buvette (Résistances)."
+   "detail": "Cri Déstabilisateur désenvoûte sa cible : un de tes personnages ou un monstre."
+  },
+  "4579": {
+   "tags": [
+    {
+     "id": "dispels_you",
+     "param": "sa cible"
+    }
+   ],
+   "detail": "Cri Déstabilisateur désenvoûte sa cible : un de tes personnages ou un monstre."
   },
   "824": {
    "tags": [
     {
      "id": "moves",
-     "param": "attire puis repousse de 12"
-    }
-   ]
-  },
-  "823": {
-   "tags": [
+     "param": "attire puis repousse"
+    },
     {
      "id": "removes",
-     "param": "100 % Résistance d'un élément"
-    },
-    {
-     "id": "steals",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PO",
-     "source": "spells"
+     "param": "Esquive PA et Esquive PM"
     }
    ],
-   "detail": "Désenvoûter le malus de résistance, surtout en Terre ou Air."
+   "detail": "Bousculade plumeuse attire sa cible de 12 cases, puis la repousse de 12 cases. Plumette retire de l'Esquive PA et de l'Esquive PM ; elle se cumule sans limite. Plumeau Déstabilisant le désenvoûte, lui et les monstres en croix de 1 case."
   },
   "4580": {
    "tags": [
     {
      "id": "moves",
-     "param": "attire puis repousse de 12"
+     "param": "attire puis repousse"
+    },
+    {
+     "id": "removes",
+     "param": "Esquive PA et Esquive PM"
     }
-   ]
+   ],
+   "detail": "Bousculade plumeuse attire sa cible de 12 cases, puis la repousse de 12 cases. Plumette retire de l'Esquive PA et de l'Esquive PM ; elle se cumule sans limite. Plumeau Déstabilisant le désenvoûte, lui et les monstres en croix de 1 case."
   },
-  "4579": {
+  "825": {
    "tags": [
     {
-     "id": "dispels_you"
+     "id": "removes",
+     "param": "PA et PM en cercle de 5 cases"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 5 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "résistances, croix de 1 case"
     }
-   ]
+   ],
+   "detail": "Daudoh retire des PA et des PM à tes personnages en cercle de 5 cases et soigne les monstres de la zone. Buvette donne 75 % de résistances à lui et aux monstres en croix de 1 case pendant 2 tours (désenvoûtable)."
   },
   "4578": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA, PM en zone"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Résistances au contact"
+     "param": "PA et PM en cercle de 5 cases"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 5 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "résistances, croix de 1 case"
     }
    ],
-   "detail": "Désenvoûter : Buvette (Résistances)."
+   "detail": "Daudoh retire des PA et des PM à tes personnages en cercle de 5 cases et soigne les monstres de la zone. Buvette donne 75 % de résistances à lui et aux monstres en croix de 1 case pendant 2 tours (désenvoûtable)."
   },
-  "7829": {
+  "823": {
    "tags": [
     {
-     "id": "dispels_you",
-     "source": "spells"
+     "id": "removes",
+     "param": "résistance d'un élément"
+    },
+    {
+     "id": "steals",
+     "param": "PA"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Portée, croix de 1 case"
     }
-   ]
+   ],
+   "detail": "Croassement retire à sa cible 100 % de résistance dans un élément au hasard (Air, Eau, Feu ou Terre) pendant 2 tours. Déplumage vole des PA et retire de l'Esquive PA ; il se cumule sans limite."
+  },
+  "4572": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "Agilité, cumulable"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "esquive au CaC, PM, Fuite"
+    }
+   ],
+   "detail": "Lancenglanté vole de l'Agilité et se cumule sans limite. Sa cible perd 1 PM si elle subit des dommages de poussée dans les 2 tours. Éclaireurs : lui et les monstres en cercle de 5 cases esquivent les coups au CaC pendant 1 tour."
   }
  },
  "bossSummons": {
   "289": [
-   7829
+   281
   ]
  }
 }

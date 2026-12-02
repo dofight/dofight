@@ -776,5 +776,47 @@
    "Les Minogolems et les Murs sont statiques, avec 1 PV."
   ],
   "status": "draft"
+ },
+ "gen-66-3306": {
+  "title": "Peste et Zombis",
+  "gist": "Halouine fait payer les dommages de sa cible à ses voisins et ressuscite les monstres morts, liés à sa vie.",
+  "points": [
+   "Peste Issyde : pendant 2 tours, quand sa cible subit des dommages, 50 % repartent en Air sur les personnages à 1 ou 2 cases autour de la cible.",
+   "Râttirance attire de 5 cases et met en Pesanteur 1 tour (2 tours en coup critique).",
+   "Moissonnage frappe au CaC en vol de vie et repousse de 1 case. Halouine gagne 20 % de Vitalité 3 tours, cumulable 5 fois, désenvoûtable.",
+   "Dès le tour 3, elle ressuscite le dernier monstre mort avec 1 % de ses PV, en état Invulnérable 1 tour (2 tours en coup critique), désenvoûtable.",
+   "Le monstre ressuscité est en état Zombi : quand Halouine est achevée, il l'est aussi.",
+   "Citwouille Explosive frappe en Feu tout le monde en croix de 1 case, monstres compris.",
+   "Désenvoûter son bonus de Vitalité lui retire ces PV et peut l'achever."
+  ],
+  "status": "draft"
+ },
+ "gen-3-289": {
+  "title": "Carapace d'Ailes",
+  "gist": "Tous les 4 tours, il ne lance plus de sorts pendant 2 tours, mais renvoie les dommages et vole de la vie à tes personnages sur toute la carte.",
+  "points": [
+   "Premier lancer au tour 3, puis tous les 4 tours.",
+   "Il perd 12 PA et 5 PM non esquivables pendant 2 tours : plus aucun sort, mais il garde 1 de ses 6 PM.",
+   "Il renvoie 400 dommages à chaque coup reçu pendant 2 tours.",
+   "Au début de son tour, il vole de la vie en Air à tes personnages sur toute la carte ; le double en coup critique.",
+   "La perte de PA et PM et le renvoi sont désenvoûtables : le désenvoûter retire son renvoi, mais lui rend ses PA et PM."
+  ],
+  "status": "draft"
+ },
+ "gen-93-4278": {
+  "title": "Mutations des Pougénitures",
+  "gist": "Le Pounicheur renvoie 200 % des dommages subis à toute l'équipe, sauf en état Poutrage, qu'il prend quand ses trois Pougénitures ont la même Mutation.",
+  "points": [
+   "Au début du combat, il invoque Tipoune (Mutation I), Tipoude (Mutation II) et Tipoutre (Mutation III), invulnérables tout le combat.",
+   "Frappée au CaC, une Pougéniture passe à l'état Mutation suivant (I, II, III, puis I). Les deux autres passent au précédent.",
+   "Ce coup repousse de 3 cases tout ce qui est en croix de 1 case autour de la Pougéniture frappée, le frappeur compris.",
+   "Depuis le début : deux coups sur Tipoude et un sur Tipoune, ou deux sur Tipoutre et un sur Tipoude, ou deux sur Tipoune et un sur Tipoutre.",
+   "Frapper les trois une fois chacune ne rapproche pas leurs Mutations : les trois changent ensemble.",
+   "Quand les trois ont la même Mutation, il prend l'état Poutrage et ne renvoie plus les dommages.",
+   "Dès que leurs Mutations diffèrent à nouveau, l'état Poutrage est retiré.",
+   "Au début de chaque tour du Pounicheur, une Pougéniture change de Mutation comme si elle était frappée au CaC : l'état Poutrage est alors retiré.",
+   "Si ce changement leur donne la même Mutation, le Pounicheur prend l'état Pourrification à la place : les effets de tes personnages durent 1 tour de moins."
+  ],
+  "status": "draft"
  }
 }

@@ -4,101 +4,134 @@
  "guide": "https://www.dofuspourlesnoobs.com/potager-dhalouine.html",
  "guideUpdated": "29/10/2024",
  "status": "draft",
- "strategy": "Ne pas finir son tour dans le glyphe du Cauchemarakne.",
+ "strategy": "Les monstres s'en prennent à tes PM : Torpeur en retire 4 non esquivables, la toile du Cauchemarakne 4, et Pus des Pieds inflige des dommages Air pour chaque PM utilisé. Le Champêtrouille attire et repousse.",
  "monsters": {
   "3306": {
    "tags": [
+    {
+     "id": "team_damage",
+     "param": "via la cible de Peste Issyde"
+    },
     {
      "id": "revives",
      "param": "avec 1 % de leurs PV"
     },
     {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire et repousse"
     },
     {
-     "id": "moves",
-     "param": "attire en ligne, pousse"
+     "id": "inflicts",
+     "param": "Pesanteur"
     }
    ],
-   "detail": "Ressuscite dès le tour 3 un monstre à 1 % PV, Invulnérable 1 tour (désenvoûtable). Peste Issyde : la cible renvoie la moitié des dégâts subis à ses alliés proches. Désenvoûter : son bonus de Vitalité."
+   "detail": "Peste Issyde marque un personnage 2 tours : chaque fois qu'il subit des dommages, 50 % repartent en Air sur les personnages à 1 ou 2 cases autour de lui. Dès le tour 3, Halouine ressuscite le dernier monstre mort.",
+   "mechanics": [
+    "gen-66-3306"
+   ],
+   "deductions": [
+    {
+     "text": "via la cible de Peste Issyde",
+     "status": "validé"
+    },
+    {
+     "text": "Désenvoûter son bonus de Vitalité lui retire ces PV et peut l'achever.",
+     "status": "validé"
+    }
+   ]
   },
   "3307": {
    "tags": [
     {
      "id": "removes",
-     "param": "PM, Fuite, Vitalité",
-     "source": "spells"
+     "param": "4 PM non esquivables"
+    },
+    {
+     "id": "removes",
+     "param": "50 % Vitalité si soigné"
+    },
+    {
+     "id": "removes",
+     "param": "20 Fuite lors d'un tacle"
     }
    ],
-   "detail": "Malheur : si un personnage touché est soigné, tous ceux touchés perdent la moitié de leur Vitalité 2 tours."
+   "detail": "Malheur marque les personnages en croix de 1 case pendant 2 tours : si l'un d'eux reçoit des soins, perte de 50 % de Vitalité 2 tours. Torpeur se cumule 4 fois. Quand un autre personnage frappe sa cible, celle-ci regagne 1 PM."
   },
   "3308": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Résistance"
+     "id": "glyphs",
+     "param": "-4 PM et état Emberlificoté"
     },
     {
      "id": "inflicts",
-     "param": "Affaibli (pas d'arme)"
+     "param": "Affaibli si Emberlificoté"
     },
     {
-     "id": "glyphs",
-     "param": "retire 4 PM en fin de tour"
+     "id": "removes",
+     "param": "10 Esquive PM si Emberlificoté"
+    }
+   ],
+   "detail": "Toile Tisse-Trouille, sur qui y finit son tour : -4 PM et Emberlificoté 2 tours à tes personnages, +2 PM aux monstres. Sur un Emberlificoté, Mort Sûre met Affaibli, -10 % de résistances, cumulable 4 fois. Ne pas finir son tour sur la toile.",
+   "deductions": [
+    {
+     "text": "Ne pas finir son tour sur la toile.",
+     "status": "validé"
     }
    ]
   },
   "3309": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Critique, Résistances Poussée",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire et repousse"
     },
     {
-     "id": "moves",
-     "param": "pousse, attire"
+     "id": "state",
+     "param": "Dingue sur coup critique"
     }
-   ]
+   ],
+   "detail": "Un coup critique de Frappe à Dingues lui donne l'état Dingue 2 tours, désenvoûtable. Dans l'état Dingue, il peut lancer Dinguerie : repousse de 4 cases, -40 Résistances Poussée, et il avance de 3 cases vers sa cible."
   },
   "3310": {
    "tags": [
     {
      "id": "removes",
-     "param": "Puissance",
-     "source": "spells"
+     "param": "Puissance"
     },
     {
      "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
+     "param": "Puissance"
     },
     {
-     "id": "invisible"
+     "id": "invisible",
+     "param": "1 tour"
     }
    ],
-   "detail": "Subterfuge : invisible 1 tour, empoisonne ceux à son contact selon ses PV manquants."
+   "detail": "Vermifuge frappe une ligne de 3 cases : -100 Puissance à tes personnages, +100 aux monstres. Subterfuge le rend invisible 1 tour ; au tour suivant, tes personnages à son CaC subissent en Terre 25 % de ses PV manquants."
   },
   "3311": {
    "tags": [
     {
      "id": "poison_mp",
-     "param": "Air",
-     "source": "spells"
+     "param": "Air"
     },
     {
      "id": "dodges_melee",
-     "param": "50 %, 2 tours"
+     "param": "50 %, 2 tours, désenvoûtable"
     },
     {
      "id": "buffs_allies",
-     "param": "Tacle",
-     "source": "spells"
+     "param": "Tacle"
     }
    ],
-   "detail": "Pus des Pieds : poison qui blesse selon les PM utilisés."
+   "detail": "Pus des Pieds, cumulable 4 fois, 2 tours : à la fin de ses tours, sa cible prend des dommages Air par PM utilisé ; bouger le moins possible. Faux-Fuyant : il esquive 50 % des coups au CaC en reculant de 1 case, donne du Tacle aux monstres.",
+   "deductions": [
+    {
+     "text": "bouger le moins possible",
+     "status": "validé"
+    }
+   ]
   }
  }
 }
