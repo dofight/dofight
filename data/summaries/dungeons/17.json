@@ -4,110 +4,39 @@
  "guide": "https://www.dofuspourlesnoobs.com/terrier-du-wa-wabbit.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "Le Black Wo Wabbit met Pesanteur et attire ; le Tiwobot pousse beaucoup.",
+ "strategy": "Pousser un Wobot ou un Wobot Kiafin, ou échanger de place avec lui, inflige des dommages Feu à qui l'a fait. Tiwobot, Black Wo Wabbit et Wobot Kiafin poussent ou attirent tes personnages.",
  "monsters": {
   "3460": {
    "tags": [
+    {
+     "id": "moves_you",
+     "param": "contre un Wobot Tamponneur"
+    },
     {
      "id": "summons",
      "param": "Wobot Tamponneur"
     },
     {
      "id": "moves",
-     "param": "attire, pousse, échange de place",
-     "source": "spells"
-    }
-   ],
-   "detail": "Les Tamponneurs (150 % rés.) renvoient de 6 cases ce qu'on pousse dessus : poussé entre deux Tamponneurs à 5 cases en ligne, il rebondit jusqu'à sa mort. Ne pas finir son tour à leur contact. +30 % rés. au tour 3 puis tous les 5 tours."
-  },
-  "3474": {
-   "tags": [
-    {
-     "id": "inflicts",
-     "param": "Affaibli",
-     "source": "spells"
+     "param": "attire, repousse"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "3463": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "removes",
-     "param": "PM, PO",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM, PO",
-     "source": "spells"
+     "param": "échange avec un Wobot Tamponneur"
     }
    ],
-   "detail": "Mawtyw : tapé à distance, lui et toutes les entités à 2 cases gagnent 1 PA et des dommages pendant 2 tours."
-  },
-  "3462": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire autour de soi"
-    },
-    {
-     "id": "moves_self",
-     "param": "avance"
-    }
-   ]
-  },
-  "3461": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "3 PM si tapé au CaC"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Cawotte Woyale",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire de 10 cases"
-    }
+   "detail": "Il invoque des Wobots Tamponneurs et change les Cawottes Woyales en Wobots Tamponneurs. Mékawapace lui donne 30 % de résistance dans chaque élément pour 2 tours, au tour 3 puis tous les 5 tours.",
+   "mechanics": [
+    "gen-17-3460"
    ],
-   "detail": "Tapé au CaC, il repousse l'attaquant de 3 cases. Le Wa Wobot change sa Cawotte en Wobot Tamponneur."
-  },
-  "181": {
-   "tags": [
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PM, Résistances Poussée",
-     "source": "spells"
+     "text": "contre un Wobot Tamponneur",
+     "status": "à vérifier"
     },
     {
-     "id": "reflect",
-     "param": "si poussé ou échangé de place"
+     "text": "Coincé en ligne entre deux Tamponneurs à 7 cases ou moins, on rebondit de l'un à l'autre en prenant des dommages de poussée jusqu'à mourir.",
+     "status": "à vérifier"
     }
    ]
   },
@@ -118,14 +47,131 @@
      "param": "entre deux Tamponneurs"
     },
     {
+     "id": "invulnerable",
+     "param": "sauf dommages de poussée"
+    },
+    {
      "id": "moves",
-     "param": "renvoie de 6 cases"
+     "param": "téléporte, repousse de 6 cases"
     }
    ],
-   "detail": "Ne pas finir son tour en ligne entre deux Tamponneurs : renvoyé en boucle, les dégâts de poussée tuent. Ça marche aussi contre le boss : le pousser entre deux Tamponneurs pour l'OS."
+   "detail": "Statique, avec 150 % de résistance dans chaque élément. Qui pousse un personnage ou un monstre contre lui est téléporté de l'autre côté. Ce qui est en croix de 1 case autour de lui est alors repoussé de 6 cases.",
+   "deductions": [
+    {
+     "text": "sauf dommages de poussée",
+     "status": "à vérifier"
+    },
+    {
+     "text": "entre deux Tamponneurs",
+     "status": "validé"
+    }
+   ]
+  },
+  "181": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "2 PM en cercle de 2 cases"
+    }
+   ],
+   "detail": "Pousser le Wobot ou échanger de place avec lui inflige des dommages Feu à qui l'a fait. Wavelot retire 20 Résistances Poussée pour 2 tours à sa cible, un personnage ou un monstre."
+  },
+  "3462": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Fuite, se cumule"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 2 cases vers soi"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 4 cases"
+    }
+   ],
+   "detail": "Pousser le Wobot Kiafin ou échanger de place avec lui inflige des dommages Feu à qui l'a fait. Weuche retire 15 Fuite pour 1 tour à tes personnages en cône de 2 cases. Les lancers se cumulent sans limite."
+  },
+  "3461": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "3 PM à qui le frappe au CaC"
+    },
+    {
+     "id": "moves",
+     "param": "attire, repousse si frappé"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "summons",
+     "param": "Cawotte Woyale, une à la fois"
+    }
+   ],
+   "detail": "Frappé au corps à corps, il repousse de 3 cases celui qui l'a frappé et lui retire 3 PM pour 1 tour. Les coups se cumulent sans limite : le frapper à distance. Aspiwation attire de 10 cases sa cible en ligne et invoque une Cawotte Woyale.",
+   "deductions": [
+    {
+     "text": "le frapper à distance",
+     "status": "validé"
+    },
+    {
+     "text": "une à la fois",
+     "status": "validé"
+    }
+   ]
+  },
+  "3458": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "soigne, Insoignable 2 tours"
+    }
+   ],
+   "detail": "Statique. Son glyphe, en carré de 1 case autour d'elle, agit sur qui commence ou finit son tour dessus : il soigne les monstres et met l'état Insoignable pour 2 tours aux personnages. Le Wa Wobot peut la changer en Wobot Tamponneur."
+  },
+  "3463": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM et PO"
+    },
+    {
+     "id": "removes",
+     "param": "PM et PO"
+    }
+   ],
+   "detail": "Pendant 1 tour après Mawtyw, chaque coup à distance qu'il subit donne 20 Dommages et 1 PA pour 2 tours à tout ce qui est en cercle de 2 cases autour de lui, jusqu'à 3 cumuls."
+  },
+  "3474": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "inflicts",
+     "param": "Affaibli"
+    }
+   ],
+   "detail": "Wetouw du Wabbit le téléporte sur la case visée. Il repousse alors de 2 cases tes personnages en croix de 1 à 2 cases autour de cette case. Coup de Boule met l'état Affaibli à sa cible et la repousse de 1 case."
   }
  },
  "bossSummons": {
+  "3461": [
+   3458
+  ],
   "3460": [
    3459
   ]
