@@ -3,8 +3,6 @@
  "dungeon": "Tertre du long sommeil",
  "guide": "https://www.dofuspourlesnoobs.com/tertre-du-long-sommeil.html",
  "guideUpdated": "28/02/2023",
- "status": "draft",
- "strategy": "Chaque monstre devient invisible à son 1er tour et invoque son Malterego (autres sorts, moins de PV). Tué avant son 1er tour, il n'en invoque pas ; son Malterego mort, il redevient visible et affaibli.",
  "roomTags": [
   {
    "id": "summons",
@@ -15,113 +13,251 @@
    "param": "tant que son Malterego vit"
   }
  ],
+ "status": "draft",
+ "strategy": "À son premier tour, chaque monstre sauf Hell Mina devient invisible et invoque son Malterego. Tuer un Malterego révèle et affaiblit son invocateur ; révéler un monstre tue son Malterego et renforce ce monstre.",
  "monsters": {
   "107": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "jusqu'à 6 de Rage"
+     "param": "jusqu'à l'état Rage d'Hell Mina"
     },
     {
-     "id": "erodes",
-     "source": "spells"
+     "id": "inflicts",
+     "param": "Rage d'un élément au hasard"
+    },
+    {
+     "id": "phase",
+     "param": "en état Rage d'Hell Mina"
+    },
+    {
+     "id": "moves",
+     "param": "pousse, attire"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse, attire",
-     "source": "spells"
+     "param": "se téléporte"
     }
    ],
-   "detail": "À 6 de Rage, vulnérable et bien plus forte : pas avant la mort des monstres.",
+   "detail": "Extermination Iopesque repousse de 6 cases, Bond Maléfique repousse de 3 cases autour de sa case d'arrivée et Fatalité attire de 4 cases. Avec Préjudice, elle gagne 100 Dommages Poussée pendant 3 tours, désenvoûtable.",
    "mechanics": [
-    "hell-mina-rage"
-   ]
-  },
-  "6874": {
-   "tags": [
-    {
-     "id": "glyphs",
-     "param": "-6 PO, frappe en début de tour"
-    }
-   ]
-  },
-  "6873": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Bouclier, Tacle",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    }
-   ]
-  },
-  "6872": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Force",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    }
-   ]
-  },
-  "6871": {
-   "tags": [
-    {
-     "id": "poison_ap",
-     "param": "Neutre, par son Malterego"
-    },
-    {
-     "id": "inflicts",
-     "param": "Insoignable 2 tours"
-    },
-    {
-     "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place"
-    }
+    "gen-139-107"
    ],
-   "detail": "Son Malterego donne 3 PA contre un poison par PA utilisé : en utiliser peu ou tuer le Malterego avant la fin du tour. Pesanteur ou Enraciné empêche son échange de place."
+   "deductions": [
+    {
+     "text": "Garder un sort de dommages de chaque élément : c'est le seul moyen d'éviter les dommages de fin de tour et de faire retirer l'état Invulnérable d'Hell Mina.",
+     "status": "validé"
+    }
+   ]
   },
   "6864": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "id": "invisible",
+     "param": "dès son premier tour"
     },
     {
-     "id": "steals",
-     "param": "Intelligence",
-     "source": "spells"
+     "id": "summons",
+     "param": "Malterego de Malzerb"
+    },
+    {
+     "id": "heals",
+     "param": "les autres monstres"
     },
     {
      "id": "buffs_allies",
-     "param": "Vitalité",
-     "source": "spells"
+     "param": "500 Vitalité à tous les monstres"
+    },
+    {
+     "id": "steals",
+     "param": "Intelligence"
+    },
+    {
+     "id": "flees"
     }
-   ]
+   ],
+   "detail": "Maltruisme soigne les autres monstres en cercle de 2 cases, plus à chaque lancer. Malvéole donne 500 Vitalité à lui et aux autres monstres pendant 2 tours, désenvoûtable. Malumeur vole 20 Intelligence pour tout le combat, cumulable 10 fois."
+  },
+  "6869": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "jusqu'à son premier tour"
+    },
+    {
+     "id": "removes",
+     "param": "1000 Vitalité au tour suivant"
+    }
+   ],
+   "detail": "Maléretour donne à un personnage 500 Vitalité et 2 PM. Au tour suivant, ce personnage perd 1000 Vitalité et subit en fin de tour des dommages Neutre pour chaque PM utilisé. Sa mort révèle et affaiblit Malzerb."
+  },
+  "6871": {
+   "tags": [
+    {
+     "id": "invisible",
+     "param": "dès son premier tour"
+    },
+    {
+     "id": "summons",
+     "param": "Malterego de Maltrio"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable"
+    },
+    {
+     "id": "moves",
+     "param": "téléporte ou échange de place"
+    },
+    {
+     "id": "removes",
+     "param": "PM et PA"
+    }
+   ],
+   "detail": "Malenpoint met un personnage en Insoignable pendant 2 tours et lui inflige des dommages Air au début de ses 2 tours suivants. Malèze retire 2 PM, cumulables d'un lancer à l'autre."
+  },
+  "6875": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "jusqu'à son premier tour"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Maltrio : PA, retrait PA/PM"
+    }
+   ],
+   "detail": "Malergie donne 3 PA à un personnage, qui subit à la fin de son tour des dommages Neutre pour chaque PA utilisé. Malézi donne à Maltrio 1 PA, 50 Retrait PA et 50 Retrait PM. Sa mort révèle et affaiblit Maltrio."
+  },
+  "6872": {
+   "tags": [
+    {
+     "id": "invisible",
+     "param": "dès son premier tour"
+    },
+    {
+     "id": "summons",
+     "param": "Malterego de Malépik"
+    },
+    {
+     "id": "steals",
+     "param": "Force"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    }
+   ],
+   "detail": "Maltitude vole de la Force pour tout le combat, cumulable sans limite. Malibi met un personnage en Pesanteur pendant 1 tour."
+  },
+  "6876": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "jusqu'à son premier tour"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Malépik : critique"
+    },
+    {
+     "id": "removes",
+     "param": "40 Dommages Critiques à l'équipe"
+    }
+   ],
+   "detail": "Malternatif donne à Malépik 30 % de critique et 40 Dommages Critiques, et retire 40 Dommages Critiques à tes personnages. Maluminium donne 30 % de dommages à un personnage, blessé s'il frappe. Sa mort révèle et affaiblit Malépik."
+  },
+  "6873": {
+   "tags": [
+    {
+     "id": "invisible",
+     "param": "dès son premier tour"
+    },
+    {
+     "id": "summons",
+     "param": "Malterego de Malalfa"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
+    },
+    {
+     "id": "erodes",
+     "param": "5, 10, 15, 20 % selon ses PV"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier à son Malterego"
+    }
+   ],
+   "detail": "Malcooliser attire de 3, 4, 5 puis 6 cases et érode de 5, 10, 15 puis 20 % quand les PV de Malalfa passent sous 80, 60 et 40 %. Maléluia frappe en vol de vie en cercle de 2 cases autour de lui."
+  },
+  "6877": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "jusqu'à son premier tour"
+    },
+    {
+     "id": "moves",
+     "param": "attire et échange de place"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Malalfa : 2 PA, 2 PM"
+    }
+   ],
+   "detail": "Malourdissement attire un personnage de 6 cases, échange de place et lui retire 50 Fuite. Pendant 1 tour, chaque soin reçu par ce personnage lui inflige des dommages Neutre. Sa mort révèle et affaiblit Malalfa."
+  },
+  "6874": {
+   "tags": [
+    {
+     "id": "invisible",
+     "param": "dès son premier tour"
+    },
+    {
+     "id": "summons",
+     "param": "Malterego de Malbois"
+    },
+    {
+     "id": "glyphs",
+     "param": "-6 PO, dommages Feu"
+    }
+   ],
+   "detail": "Le Glyphe Maltérant retire 6 PO, cumulables, à un personnage qui reste dans son aura, et inflige des dommages Feu au personnage qui commence son tour dessus. Piège Maléchant pose un piège de dommages Eau."
+  },
+  "6878": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "jusqu'à son premier tour"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Malbois : PA, dommages"
+    }
+   ],
+   "detail": "Malgorithmie donne 100 % de critique à un personnage, qui subit des dommages Neutre à chaque coup critique pendant 1 tour. Malimentation donne à Malbois 1 PA et 30 % de dommages. Sa mort révèle et affaiblit Malbois."
   }
+ },
+ "mechanics": [
+  "gen-139-room"
+ ],
+ "bossSummons": {
+  "6864": [
+   6869
+  ],
+  "6871": [
+   6875
+  ],
+  "6872": [
+   6876
+  ],
+  "6873": [
+   6877
+  ],
+  "6874": [
+   6878
+  ]
  }
 }

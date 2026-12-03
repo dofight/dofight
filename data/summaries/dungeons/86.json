@@ -3,91 +3,155 @@
  "dungeon": "Horologium de XLII",
  "guide": "https://www.dofuspourlesnoobs.com/horologium-de-xlii.html",
  "guideUpdated": "01/10/2022",
- "status": "draft",
- "strategy": "Chaque monstre change d'effet sous 50 % PV : le Trantroa gagne alors de la Vitalité à chaque ligne de dégâts, à finir avec de gros coups à une ligne.",
  "roomTags": [],
  "mechanics": [
   "dimension-waves",
   "xelorium-modifiers"
  ],
+ "status": "draft",
+ "strategy": "Hors XLII, chaque monstre réagit quand il est frappé, autrement au-dessus et en dessous de 50 % de ses PV. Au-dessus, Seith attire qui le frappe ; en dessous, Vindeux fait répercuter les dégâts autour de qui le frappe.",
  "monsters": {
-  "3849": {
+  "3840": {
    "tags": [
     {
-     "id": "dispels_you",
-     "param": "autour de soi"
+     "id": "steals",
+     "param": "4 PM"
     },
     {
      "id": "inflicts",
-     "param": "Pacifiste, à 3 PO"
+     "param": "Insoignable au CaC"
     },
     {
-     "id": "summons",
-     "param": "Auroraire (dégâts selon l'heure)"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place si déplacé"
+     "id": "phase",
+     "param": "Puissance cumulée sous 50 % PV"
     }
    ],
-   "detail": "Son Auroraire règle les dégâts de tous : faibles jusqu'à la 5e heure, forts de la 6e à la 11e ; tuer XLII avant la 12e heure (ils rebaissent). Déplacé, il échange avec un allié : le mettre en Pesanteur. Sa mort supprime l'Auroraire."
+   "detail": "Au-dessus de 50 % de ses PV, chaque coup reçu lui donne 3 % de résistances (tous éléments) pour 2 tours. Sous 50 % de ses PV, l'achever en peu de coups : chaque coup reçu lui donne 50 Puissance pour tout le combat (se cumule).",
+   "deductions": [
+    {
+     "text": "Sous 50 % de ses PV, l'achever en peu de coups : chaque coup reçu lui donne 50 Puissance pour tout le combat",
+     "status": "validé"
+    }
+   ]
   },
-  "3844": {
+  "3841": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PO à qui le frappe"
+     "id": "team_damage",
+     "param": "autour de qui frappe, sous 50 %"
     },
     {
-     "id": "poison_ap",
-     "param": "Air",
-     "source": "spells"
+     "id": "heals",
+     "param": "ses alliés, si frappé > 50 % PV"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "removes",
+     "param": "3 PA"
     }
    ],
-   "detail": "Au-dessus de 50 % PV, retire 2 PO à qui le frappe ; en dessous, gagne PM et Fuite à chaque coup reçu. Pose des poisons à distance."
+   "detail": "Frappé au-dessus de 50 % de ses PV, il soigne les monstres à 2 cases de lui de 10 % de leurs PV max. En dessous, 50 % des dégâts de chaque coup qu'il reçoit sont répercutés sur tous ceux à 2 cases de qui le frappe, tes personnages compris.",
+   "deductions": [
+    {
+     "text": "autour de qui frappe, sous 50 %",
+     "status": "validé"
+    }
+   ]
+  },
+  "3842": {
+   "tags": [],
+   "detail": "Brute Haleine et Poing terne ajoutent 33 % de ses PV manquants aux dégâts. Frappé au-dessus de 50 % de ses PV, il gagne 1 PM et 10 Tacle (désenvoûtables). Sous 50 %, l'achever en peu de coups : chaque coup reçu lui donne 10 % de Vitalité.",
+   "deductions": [
+    {
+     "text": "Sous 50 %, l'achever en peu de coups : chaque coup reçu lui donne 10 % de Vitalité",
+     "status": "validé"
+    }
+   ]
   },
   "3843": {
    "tags": [
     {
      "id": "moves",
-     "param": "attire qui le frappe"
+     "param": "attire de 1 case qui le frappe"
     }
    ],
-   "detail": "Au-dessus de 50 % PV, attire son attaquant de 1 case ; en dessous, gagne des dommages critiques à chaque ligne de dégâts reçue."
+   "detail": "Frappé au-dessus de 50 % de ses PV, il attire de 1 case qui le frappe, où qu'il soit sur la carte. En dessous, chaque coup reçu lui donne 50 Dommages Critiques pour 1 tour."
   },
-  "3842": {
-   "tags": [],
-   "detail": "Sous 50 % PV, chaque ligne de dégâts lui donne de la Vitalité : le finir avec de gros coups à une ligne. Désenvoûter ce bonus peut le tuer. Désenvoûter : bonus de Vitalité."
-  },
-  "3841": {
+  "3844": {
    "tags": [
     {
-     "id": "heals",
-     "param": "ses alliés quand on le frappe"
+     "id": "poison_ap",
+     "param": "Air"
     },
     {
      "id": "removes",
-     "param": "PA"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "2 PO à qui le frappe"
     }
    ],
-   "detail": "Au-dessus de 50 % PV, chaque coup reçu soigne ses alliés autour de lui ; en dessous, la moitié des dégâts infligés est répartie autour de lui, alliés compris."
+   "detail": "Taplaudissement : pendant 2 tours, à la fin de son tour, sa cible subit des dégâts Air pour chaque PA qu'elle a utilisé. Frappé au-dessus de 50 % de ses PV, il retire 2 PO à qui le frappe ; en dessous, il gagne 1 PM et 10 Fuite."
   },
-  "3840": {
+  "3849": {
    "tags": [
     {
-     "id": "steals",
-     "param": "PM"
+     "id": "summons",
+     "param": "Auroraire"
+    },
+    {
+     "id": "phase",
+     "param": "selon l'heure de l'Auroraire"
+    },
+    {
+     "id": "dispels_you",
+     "param": "1 tour, 2 cases autour de soi"
     },
     {
      "id": "inflicts",
-     "param": "Insoignable au CaC"
+     "param": "Pacifiste"
+    },
+    {
+     "id": "moves_self",
+     "param": "avec un monstre, si déplacé"
+    }
+   ],
+   "detail": "Il invoque l'Auroraire : son heure règle les dégâts subis et infligés par les monstres (voir la fiche). Coquetterie raccourcit d'un tour les effets de tes personnages à 2 cases de lui. Souffle démoniaque met sa cible dans l'état Pacifiste.",
+   "mechanics": [
+    "gen-86-3849"
+   ],
+   "deductions": [
+    {
+     "text": "Frapper les monstres à la Dixième et la Onzième heure : ils y subissent x140 et x150 % des dégâts",
+     "status": "validé"
+    },
+    {
+     "text": "Éviter de déplacer XLII",
+     "status": "validé"
     }
    ]
+  },
+  "3850": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "moves",
+     "param": "téléporte qui le frappe"
+    },
+    {
+     "id": "phase",
+     "param": "+1 heure à chaque tour de joueur"
+    }
+   ],
+   "detail": "Son heure règle les dégâts des monstres, subis et infligés. Chaque heure, elle se téléporte sur une case fixe et échange sa place avec qui s'y trouve. Frappée une fois téléfraguée, elle répercute ses dommages aux monstres."
   }
+ },
+ "bossSummons": {
+  "3849": [
+   3850
+  ]
  }
 }

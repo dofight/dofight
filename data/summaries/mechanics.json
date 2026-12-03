@@ -1189,5 +1189,119 @@
    "Phase 2 : Clonabz crée son double (4 PM, 1000 Tacle), qui explose 2 tours après en cercle de 3 cases. Tué, ce double fait subir 20 % de plus au boss 1 tour."
   ],
   "status": "draft"
+ },
+ "gen-139-107": {
+  "title": "Colère d'Hell Mina",
+  "gist": "Chaque personnage a une Rage élémentaire : un sort de dommages de son élément évite ses dommages et cumule la Rage d'Hell Mina, jusqu'à lui ôter Invulnérable.",
+  "points": [
+   "Au début de chaque tour d'Hell Mina, chaque personnage (pas les invocations) reçoit au hasard l'état Rage Feu, Rage Eau, Rage Air ou Rage Terre pour 1 tour.",
+   "Si ce personnage lance un sort de dommages de cet élément pendant son tour, même dans le vide, son état Rage lui est retiré.",
+   "Sinon, à la fin de son tour, il subit des dommages de l'élément de son état Rage.",
+   "À chaque sort lancé ainsi, la Rage d'Hell Mina gagne un cumul (I, II, III, IV, V).",
+   "Au sort suivant le cumul V, Hell Mina passe en état Rage d'Hell Mina : les états Invulnérable et Lourd lui sont retirés.",
+   "Elle gagne alors 3 PM, 40 % de dommages finaux et 50 % de critique pour tout le combat.",
+   "Garder un sort de dommages de chaque élément : c'est le seul moyen d'éviter les dommages de fin de tour et de faire retirer l'état Invulnérable d'Hell Mina."
+  ],
+  "status": "draft"
+ },
+ "gen-139-room": {
+  "title": "Malterego",
+  "gist": "Chaque monstre invisible est lié à son Malterego : la mort du Malterego révèle et affaiblit le monstre, la révélation du monstre le renforce.",
+  "points": [
+   "À son premier tour, chaque monstre sauf Hell Mina devient invisible pour tout le combat et invoque son Malterego.",
+   "Le Malterego est invulnérable jusqu'au début de son premier tour et a 40 % de résistances en moins.",
+   "Quand un Malterego meurt, son invocateur est révélé et perd 3 PM non esquivables, 50 % de dommages finaux et 40 % de résistances.",
+   "Si un monstre est révélé, son Malterego meurt sans cet effet.",
+   "Le monstre révélé gagne 4 PM, 100 % de dommages finaux, 100 % de critique, 80 Tacle et 80 Fuite pour tout le combat.",
+   "Les Malteregos de Maltrio, Malépik, Malalfa et Malbois boostent leur invocateur.",
+   "Tuer les Malteregos plutôt que révéler les monstres : la mort d'un Malterego révèle et affaiblit son invocateur, la révélation renforce le monstre."
+  ],
+  "status": "draft"
+ },
+ "gen-57-2924": {
+  "title": "Obligation",
+  "gist": "L'Obsidiantre est invulnérable tout le combat ; des dommages de poussée retirent l'état Invulnérable pour 3 tours.",
+  "points": [
+   "Début du combat : l'Obsidiantre prend l'état Invulnérable, pour tout le combat.",
+   "Invulnérable, il invoque une Pougnette s'il n'y en a pas déjà une en vie.",
+   "Quand un de tes personnages subit des dommages de poussée collé à l'Obsidiantre, l'état Invulnérable est retiré 3 tours.",
+   "Les monstres collés à ce personnage gagnent alors 50 Dommages pendant 4 tours (désenvoûtable).",
+   "Quand un monstre subit des dommages de poussée, les monstres collés à lui sont soignés et gagnent 50 Dommages pendant 4 tours (désenvoûtable).",
+   "Sans l'état Invulnérable, il peut ressusciter le dernier monstre mort avec 10 % de ses PV, en état Zombi.",
+   "Sans l'état Invulnérable, il peut lancer Scie licate : dommages Terre selon les PV qu'il a perdus, et il échange sa place avec sa cible.",
+   "Au bout des 3 tours, l'état Invulnérable revient."
+  ],
+  "status": "draft"
+ },
+ "gen-94-4264": {
+  "title": "Rouge et Noir",
+  "gist": "Les deux Ush Galesh partagent leurs dommages, et chacun ne subit qu'un genre de dommages selon son état, Rouge ou Noir.",
+  "points": [
+   "Au début du combat, ce Ush Galesh est en état Rouge et l'autre en état Noir.",
+   "En état Rouge, il ne subit que les dommages au CaC : ceux à distance, de poussée, de début et de fin de tour sont annulés.",
+   "En état Noir, il ne subit que les dommages à distance : ceux au CaC, de poussée, de début et de fin de tour sont annulés.",
+   "Frappé au CaC en état Rouge, il passe en état Noir ; frappé à distance en état Noir, il repasse en état Rouge.",
+   "Les dommages subis par l'un sont partagés avec l'autre.",
+   "Au début de son tour, chacun échange l'état Indéplaçable contre l'état Intaclable, ou l'inverse.",
+   "Quand l'un meurt, l'autre meurt aussi.",
+   "Frapper au CaC celui en état Rouge, à distance celui en état Noir : tout autre dommage est annulé."
+  ],
+  "status": "draft"
+ },
+ "gen-94-room": {
+  "title": "Matoumorphose",
+  "gist": "Les cinq chats se passent l'état Matoumorphose d'un tour à l'autre, et celui qui le porte lance une autre version de ses sorts.",
+  "points": [
+   "Dès le 2e tour, puis à chaque tour, un chat prend l'état Matoumorphose et le donne au chat le plus proche ; l'état est retiré aux autres.",
+   "Chakichan : en Matoumorphose, Griffe à un Pouce tue sa cible au CaC.",
+   "Chargus : en Matoumorphose, Vieillissement Prématuré met sa cible en Pacifiste et donne plus de Puissance au Chargus ; son double reçoit aussi l'état.",
+   "Chacrebleu : en Matoumorphose, Fortifichation vole 2 PM ; sans l'état, elle donne au Chacrebleu un bouclier par personnage à son CaC.",
+   "Chakaroze : en Matoumorphose, Miaoulement touche tous ses ennemis à 4 cases de lui et réduit de 1 tour la durée de leurs effets.",
+   "Chasquatch : aucun sort ne change avec l'état."
+  ],
+  "status": "draft"
+ },
+ "gen-132-6388": {
+  "title": "Lueur d'Externam",
+  "gist": "Le Shogun Tofugawa est dans l'état Invulnérable : quand il gagne l'état Lueur d'Externam, donné par Lanterne des Spiritueurs, cet état lui est retiré 2 tours.",
+  "points": [
+   "Au début du combat, il est dans l'état Invulnérable et l'état Intaclable.",
+   "Quand il gagne l'état Lueur d'Externam, l'état Invulnérable lui est retiré 2 tours, puis revient.",
+   "Au même moment, l'état Intaclable lui est retiré 1 tour et il perd 50 % d'Esquive PM.",
+   "Il gagne l'état Brume Spectrale 4 tours : tant qu'il l'a, gagner de nouveau l'état Lueur d'Externam ne retire pas l'état Invulnérable.",
+   "Il invoque un Assaïshin n'importe où sur la carte.",
+   "Lui et les autres monstres deviennent invisibles 2 tours, sauf ceux dans l'état Lueur d'Externam.",
+   "Un monstre qui gagne l'état Lueur d'Externam pendant ces 2 tours redevient visible ; s'il le perd, il redevient invisible.",
+   "Un personnage dans l'état Lueur d'Externam subit environ moitié moins de dommages des sorts des monstres."
+  ],
+  "status": "draft"
+ },
+ "gen-132-6384": {
+  "title": "Tambour Battant",
+  "gist": "Au début de son tour, plus il y a de monstres à 6 cases de lui, plus leur bouclier est grand et plus tes personnages à 6 cases de lui perdent de Fuite.",
+  "points": [
+   "Au début de son tour, il compte les monstres à 6 cases ou moins de lui.",
+   "Aucun : il invoque au hasard un Tsukinochi, une Onabu-Geisha ou un Jiangshi-Nobi, n'importe où sur la carte.",
+   "Bouclier aux monstres à 6 cases, pour 1 à 7 monstres : 200, 225, 250, 275, 300, 325, 350 % de son niveau, 1 tour.",
+   "Fuite retirée à tes personnages à 6 cases, pour 1 à 7 monstres : -30, -35, -40, -45, -50, -55, -60, 1 tour.",
+   "Le bouclier est désenvoûtable."
+  ],
+  "status": "draft"
+ },
+ "gen-86-3849": {
+  "title": "L'horloge de l'Auroraire",
+  "gist": "L'heure de l'Auroraire avance au début du tour de chaque personnage et règle les dégâts subis et infligés par les monstres.",
+  "points": [
+   "Au début du combat, il invoque l'Auroraire : statique, invulnérable et indéplaçable, dans l'état Douzième heure.",
+   "Au début du tour de chaque personnage (pas des invocations), l'heure avance d'une heure : Douzième, Première… Onzième, puis de nouveau Douzième.",
+   "À chaque heure, l'Auroraire se téléporte sur une case fixe de la carte et échange sa place avec qui s'y trouve.",
+   "Dégâts subis par les monstres, de la Douzième heure (puis Première…) à la Onzième : x40, x50, x60, x70, x80, x90, x100, x110, x120, x130, x140, x150 %.",
+   "Dommages finaux des monstres, dans le même ordre : -60, -50, -40, -30, -20, -10, +10, +20, +30, +40, +50, +60 %.",
+   "Frapper les monstres à la Dixième et la Onzième heure : ils y subissent x140 et x150 % des dégâts.",
+   "Frapper l'Auroraire téléporte l'attaquant en symétrie par rapport à elle.",
+   "Frappée une fois téléfraguée, l'Auroraire répercute sur les monstres 100 % des dommages initiaux qu'elle subit, et l'heure avance d'une heure de plus.",
+   "Éviter de déplacer XLII : déplacé, il prend l'état Feinte pour 1 tour et peut alors échanger sa place avec un autre monstre, à toute distance."
+  ],
+  "status": "draft"
  }
 }
