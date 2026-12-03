@@ -21,7 +21,7 @@
      "param": "Craqueleurs, Craqueboule"
     }
    ],
-   "detail": "Il commence à 8 PA. Coeur de Craqueleur lui donne 1 PA de plus à chacun de ses tours, pendant 5 tours. À 12 PA, il peut lancer Pierre Étourdissante : dommages Feu et perte de tous les PA (1 tour) pour toute l'équipe, sur toute la carte.",
+   "detail": "Il commence à 8 PA. Coeur de Craqueleur lui donne 1 PA de plus à chacun de ses tours, pendant 5 tours. À 12 PA, il peut lancer Pierre Étourdissante : dommages Feu et perte de tous les PA (1 tour), non esquivable, pour toute l'équipe.",
    "mechanics": [
     "gen-18-669"
    ],
@@ -52,7 +52,7 @@
      "param": "PA autour de soi, PM à distance"
     }
    ],
-   "detail": "Frappe Sismique, pendant 4 tours : au début de leur tour, tes personnages dans un cercle de 5 cases autour de lui perdent 1 PA, et ses alliés dans ce cercle sont soignés."
+   "detail": "Frappe Sismique, pendant 4 tours : au début de leur tour, tes personnages dans un cercle de 5 cases autour de lui perdent 1 PA, et lui et ses alliés dans ce cercle sont soignés."
   },
   "826": {
    "tags": [
@@ -61,7 +61,7 @@
      "param": "PA autour de soi, PM à distance"
     }
    ],
-   "detail": "Frappe Sismique, pendant 4 tours : au début de leur tour, tes personnages dans un cercle de 5 cases autour de lui perdent 1 PA, et ses alliés dans ce cercle sont soignés."
+   "detail": "Frappe Sismique, pendant 4 tours : au début de leur tour, tes personnages dans un cercle de 5 cases autour de lui perdent 1 PA, et lui et ses alliés dans ce cercle sont soignés."
   },
   "4570": {
    "tags": [
@@ -99,7 +99,7 @@
      "param": "Portée"
     }
    ],
-   "detail": "Plainitude : au début de son tour, il gagne 1 PM pour lui-même et 1 PM de plus par allié. Percussion le téléporte en ligne et repousse sa cible de 2 cases. Pierrade inflige des dommages Feu, puis encore à la fin du tour de sa cible."
+   "detail": "Plainitude : au début de son tour, il gagne 1 PM pour lui-même et 1 PM de plus par autre monstre. Percussion le téléporte en ligne et repousse sa cible de 2 cases. Pierrade inflige des dommages Feu, puis encore à la fin du tour de sa cible."
   },
   "483": {
    "tags": [
@@ -112,10 +112,10 @@
      "param": "PA au CaC"
     }
    ],
-   "detail": "Sous Manteau Tellurique, ne pas rester à côté de lui : chaque coup qu'il subit renvoie des dommages sur les cases voisines. Martèlement lui donne des Dommages pendant 5 tours, qui se cumulent sans limite.",
+   "detail": "Sous Manteau Tellurique, ne pas rester à côté de lui : chaque coup subi renvoie des dommages sur les cases voisines (45 % en critique). Martèlement : Dommages cumulables 5 tours. Motivation Tellurique : 2 PM, puis 4 PA au tour suivant.",
    "deductions": [
     {
-     "text": "Sous Manteau Tellurique, ne pas rester à côté de lui : chaque coup qu'il subit renvoie des dommages sur les cases voisines.",
+     "text": "Sous Manteau Tellurique, ne pas rester à côté de lui : chaque coup subi renvoie des dommages sur les cases voisines (45 % en critique).",
      "status": "validé"
     }
    ]

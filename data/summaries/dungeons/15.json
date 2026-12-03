@@ -71,7 +71,7 @@
      "param": "jusqu'à 9 PO"
     }
    ],
-   "detail": "Déchirement Intestinal coûte 1 PA et retire 2 PA pour 1 tour, une fois par cible. Désenvoutement Canin retire les envoûtements d'un personnage ou d'un monstre, jusqu'à 9 PO."
+   "detail": "Déchirement Intestinal coûte 1 PA et retire 2 PA pour 1 tour (3 en coup critique), une fois par cible. Désenvoutement Canin retire les envoûtements d'un personnage ou d'un monstre, jusqu'à 9 PO."
   },
   "4866": {
    "tags": [
@@ -85,14 +85,14 @@
     },
     {
      "id": "no_ap_mp_removal",
-     "param": "gagne 2 PM si on lui en retire"
+     "param": "gagne 2 PM à chaque tentative"
     },
     {
      "id": "state",
      "param": "Inébranlable"
     }
    ],
-   "detail": "Riffes retire 20 % de PV à sa cible pour 2 tours, puis aux personnages en croix de 1 case, à la fin du tour de la cible. Baïkeur se cumule sans limite, désenvoûtable : il subit moins de dommages à distance et reçoit x50 % de soins."
+   "detail": "Riffes retire 20 % de PV à sa cible pour 2 tours, puis à la fin du tour de celle-ci à ceux en croix de 1 case autour d'elle. Baïkeur se cumule sans limite, désenvoûtable : il subit moins de dommages à distance et reçoit x50 % de soins."
   },
   "4867": {
    "tags": [
@@ -111,7 +111,7 @@
     },
     {
      "id": "moves_self",
-     "param": "avance de 5 cases en ligne"
+     "param": "avance de 5 cases vers sa cible"
     },
     {
      "id": "removes",

@@ -17,11 +17,11 @@
      "param": "PV au CaC"
     }
    ],
-   "detail": "Dès le tour 2, il peut lancer Bunshin : il crée des illusions, puis son tour se termine. Kikoha retire 1 PM à sa cible, une fois par cible et par tour. Bushido vole de la vie au CaC, en ligne.",
+   "detail": "Dès le tour 2, il peut lancer Bunshin : il crée des illusions, puis son tour se termine. Kikoha retire 1 PM non esquivable à sa cible, une fois par cible et par tour. Bushido vole de la vie au CaC, en ligne.",
    "deductions": [
     {
      "text": "les pousser contre un obstacle les blesse davantage",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -41,7 +41,7 @@
     },
     {
      "id": "moves",
-     "param": "pousse en ligne, alliés compris"
+     "param": "pousse toute la ligne"
     },
     {
      "id": "removes",
@@ -71,7 +71,7 @@
      "param": "pousse de 5 cases au CaC"
     }
    ],
-   "detail": "Disruption : pendant 2 tours, sa cible renvoie des dommages chaque fois qu'elle est frappée. Embrochement pousse de 5 cases au CaC, alliés compris."
+   "detail": "Disruption : pendant 2 tours, sa cible renvoie 15 dommages. Embrochement pousse de 5 cases au CaC, monstres compris."
   },
   "110": {
    "tags": [
@@ -93,10 +93,10 @@
     },
     {
      "id": "moves_self",
-     "param": "avance de 2 cases"
+     "param": "avance de 2 cases vers sa cible"
     }
    ],
-   "detail": "Élancé de Couteau retire de la Fuite et de la Résistance Eau (cumulable 5 fois), puis il avance de 2 cases. Curare frappe en Eau. Pendant 3 tours, sa cible subit des dommages Eau au début de son tour (cumulable 3 fois).",
+   "detail": "Élancé de Couteau retire de la Fuite et de la Résistance Eau (cumulable 5 fois), puis il avance de 2 cases vers sa cible. Curare frappe en Eau. Pendant 3 tours, sa cible subit des dommages Eau au début de son tour (cumulable 3 fois).",
    "deductions": [
     {
      "text": "Fuite et Résistance Eau, cumul",

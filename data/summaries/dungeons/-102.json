@@ -46,7 +46,7 @@
     },
     {
      "id": "moves_self",
-     "param": "avance de 4 cases"
+     "param": "avance de 4 cases vers sa cible"
     }
    ],
    "detail": "Sur un personnage en état Tyrannisé (donné par Grozilla Somnambule), Météore ajoute des dommages de 50 % de ses PV actuels. Apocalypse demande l'état Apocalypse, qu'aucun monstre de ce combat ne lui donne.",

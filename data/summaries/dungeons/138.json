@@ -89,7 +89,7 @@
      "param": "PO"
     }
    ],
-   "detail": "Flatuosité donne du tacle, cumulable, à ses alliés au contact du personnage visé. Tir de Gobaliste touche tout ce qui est sur sa ligne de 2 cases, ses alliés compris."
+   "detail": "Flatuosité donne du tacle, cumulable, à ses alliés au contact du personnage visé. Tir de Gobaliste touche tout ce qui est sur 3 cases en ligne, la case visée et 2 derrière, ses alliés compris."
   },
   "6902": {
    "tags": [

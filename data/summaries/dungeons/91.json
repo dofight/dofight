@@ -40,7 +40,7 @@
      "param": "200 Puissance"
     }
    ],
-   "detail": "Au début de son tour, il vise un personnage ou une invocation sans l'état Maudit, et tous ceux en état Maudit. Il vole des PV Eau à ceux au-dessus de 30 % de leurs PV. Ceux sous 30 % sont tués et remplacés par un pirate au hasard.",
+   "detail": "Au début de son tour, il vise un personnage ou une invocation sans l'état Maudit, et tous ceux en état Maudit. Il vole des PV Eau à ceux qui ont au moins 30 % de leurs PV. Ceux sous 30 % sont tués et remplacés par un pirate au hasard.",
    "mechanics": [
     "gen-91-230"
    ],
@@ -131,7 +131,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Cocktail Rhumotov tue un personnage téléfragué dans son cercle de 1 case. Il pose un glyphe pour 2 tours, qui frappe en Feu qui commence son tour dessus. Il gagne 100 Intelligence ; Crachat de Rhum les lui retire."
+   "detail": "Cocktail Rhumotov tue un personnage téléfragué dans son cercle de 1 case. Il pose un glyphe pour 2 tours, qui frappe en Feu qui commence son tour dessus. Il cumule 100 Intelligence par tour ; Crachat de Rhum les lui retire."
   }
  }
 }

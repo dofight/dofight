@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/antre-du-dragon-cochon.html",
  "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "Les monstres retirent des PA et le Don Dorgan baisse l'Esquive PA de tes personnages. Le Cochon de Farle empoisonne les PA : chaque PA utilisé coûte des PV à la fin du tour. Le Don Duss Ang soigne les monstres proches.",
+ "strategy": "Étourderie Mortelle du Dragon Cochon : 2 tours où chaque PA utilisé coûte 200 dommages Neutre. Les monstres retirent des PA, le Don Dorgan l'Esquive PA. Le Cochon de Farle empoisonne les PA, le Don Duss Ang soigne.",
  "monsters": {
   "113": {
    "tags": [
@@ -22,7 +22,7 @@
     },
     {
      "id": "moves",
-     "param": "repousse de 6 cases"
+     "param": "repousse de 6 cases au CaC"
     }
    ],
    "detail": "Étourderie Mortelle touche tes personnages sur toute la carte. Pendant 2 tours, chaque personnage subit à la fin de son propre tour des dommages Neutre pour chaque PA qu'il a utilisé. Utiliser le moins de PA possible : chacun coûte des PV.",
@@ -72,6 +72,10 @@
     {
      "id": "buffs_allies",
      "param": "PM et portée, désenvoûtable"
+    },
+    {
+     "id": "removes",
+     "param": "2 PM, 2 tours après"
     }
    ],
    "detail": "Flèche Douloureuse vise un personnage ou un autre monstre : 2 tours en état Affaibli, et 2 tours où chaque dommage subi en ajoute du même élément. Exhalation Porcine donne des PM et de la portée aux monstres en cercle de 2 cases."
@@ -80,7 +84,7 @@
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés"
+     "param": "ses alliés"
     },
     {
      "id": "moves",
@@ -89,9 +93,13 @@
     {
      "id": "steals",
      "param": "PV au CaC"
+    },
+    {
+     "id": "removes",
+     "param": "Critique au CaC"
     }
    ],
-   "detail": "Perfusion le soigne, ainsi que les autres monstres en cercle de 3 cases autour de lui, et lui inflige des dommages Neutre. Tire-Bouffon attire de 3 cases, en ligne, un personnage ou un autre monstre."
+   "detail": "Perfusion soigne les autres monstres en cercle de 3 cases autour de lui, et lui inflige des dommages Neutre. Tire-Bouffon attire de 3 cases, en ligne, un personnage ou un autre monstre."
   },
   "601": {
    "tags": [

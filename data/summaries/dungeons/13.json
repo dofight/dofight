@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-bworks.html",
  "guideUpdated": "22/04/2025",
  "status": "draft",
- "strategy": "Le Bwork Mage repousse de 5 cases au CaC, un allié comme un ennemi. La Soufflette du Bwork repousse de 1 case tous ceux qui entourent la case visée. Le Trooll Apprivoisé retire des PA et des PM.",
+ "strategy": "Le Bwork Mage repousse de 5 cases au CaC, un monstre comme un de tes personnages. La Soufflette du Bwork repousse de 1 case tous ceux qui entourent la case visée. Le Trooll Apprivoisé retire des PA et des PM.",
  "monsters": {
   "792": {
    "tags": [
@@ -17,7 +17,7 @@
      "param": "les frappe"
     }
    ],
-   "detail": "Rage et Charge lui donnent des Dommages pendant 3 et 5 tours, cumulables et désenvoûtables. Reconstitution Bwork rend 50 % des PV max, à elle ou à un allié. Mot Croisé soigne ses alliés et frappe ses ennemis."
+   "detail": "Rage et Charge lui donnent des Dommages pendant 3 et 5 tours, cumulables et désenvoûtables. Reconstitution Bwork rend 50 % des PV max, à elle ou à un autre monstre. Mot Croisé soigne ses alliés et frappe ses ennemis."
   },
   "53": {
    "tags": [
@@ -35,7 +35,7 @@
    "tags": [
     {
      "id": "inflicts",
-     "param": "Insoignable, 2 tours"
+     "param": "Insoignable, 1 tour"
     },
     {
      "id": "erodes",
@@ -43,10 +43,10 @@
     },
     {
      "id": "dodges_melee",
-     "param": "après un coup d'arme"
+     "param": "1 tour, en reculant"
     }
    ],
-   "detail": "Maléfice met en état Insoignable et donne 20 % d'Érosion pendant 2 tours, en croix autour de la case visée. Béco Maléfique retire du Tacle et vole de l'Air aux invocations. Frappé à l'arme, il esquive tout coup 1 tour en reculant."
+   "detail": "Maléfice met en état Insoignable et donne 20 % d'Érosion pendant 1 tour, en croix autour de la case visée. Béco Maléfique retire du Tacle et vole de la vie aux invocations. Punksnotdède : il esquive les coups au CaC 1 tour en reculant."
   },
   "74": {
    "tags": [
@@ -55,7 +55,7 @@
      "param": "Dommages et Puissance Sorts"
     }
    ],
-   "detail": "Pendant 3 tours, Maîtrise des Armes de Jet donne des Dommages et Projectile Puissant de la Puissance Sorts, à lui ou à sa cible, alliée ou ennemie."
+   "detail": "Pendant 3 tours, Maîtrise des Armes de Jet donne des Dommages et Projectile Puissant de la Puissance Sorts, à lui ou à un autre monstre."
   },
   "791": {
    "tags": [
@@ -65,14 +65,14 @@
     },
     {
      "id": "no_ap_mp_removal",
-     "param": "lui donne PM ou PA"
+     "param": "chaque tentative : +1 PM ou PA"
     },
     {
      "id": "state",
      "param": "Indéplaçable si poussé"
     }
    ],
-   "detail": "Vindication Troollesque, 4 tours : un retrait de PA lui donne 1 PM, un retrait de PM 1 PA ; poussé, il prend l'état Indéplaçable et 200 Puissance au tour suivant. Absorption Troollesque, 2 tours : frappé en Terre ou Neutre, il gagne 1 PM."
+   "detail": "Vindication, 4 tours : tout retrait de PA, même esquivé, lui donne 1 PM, de PM 1 PA ; poussé, il prend l'état Indéplaçable et 200 Puissance au tour suivant. Absorption, 2 tours : frappé en Terre ou Neutre, il se soigne de 100 et gagne 1 PM."
   },
   "876": {
    "tags": [
@@ -102,7 +102,7 @@
      "param": "Soins, cumulable"
     }
    ],
-   "detail": "Elle ressuscite le dernier allié mort avec tous ses PV, dans l'état Zombi : si elle meurt, il meurt aussi. Hédite te désenvoûte et frappe d'autant plus qu'il lui manque de PV."
+   "detail": "Elle ressuscite le dernier monstre mort avec tous ses PV, dans l'état Zombi : si elle meurt, il meurt aussi. Hédite te désenvoûte et frappe d'autant plus qu'il lui manque de PV."
   }
  },
  "bossSummons": {

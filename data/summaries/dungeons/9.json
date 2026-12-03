@@ -17,6 +17,10 @@
      "param": "PA et Puissance"
     },
     {
+     "id": "heals",
+     "param": "soi-même, dès le tour 4"
+    },
+    {
      "id": "summons",
      "param": "Arakne Majeure"
     }
@@ -83,14 +87,14 @@
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "si poussés ou PM retirés"
+     "param": "si poussés ou retrait PM tenté"
     },
     {
      "id": "removes",
      "param": "PA au CaC, PM jusqu'à 2 PO"
     }
    ],
-   "detail": "Écorce agressive, désenvoûtable : lui et les monstres en croix de 1 case autour de lui gagnent des Dommages pour 2 tours chaque fois qu'ils sont poussés ou perdent des PM. Abrakage lui donne de la Puissance et se cumule sans limite."
+   "detail": "Écorce agressive, désenvoûtable : lui et ses alliés en croix de 1 case gagnent des Dommages, 2 tours, chaque fois qu'ils sont poussés ou visés par un retrait de PM, même esquivé. Abrakage lui donne de la Puissance et se cumule sans limite."
   },
   "651": {
    "tags": [
@@ -149,7 +153,7 @@
      "param": "attire vers le Sacrifice"
     }
    ],
-   "detail": "Sacrifice Douloureux, au corps à corps : sous 50 % de ses PV, il tue sa cible et se tue ; au-dessus, il frappe en Eau. Attraction champêtre attire sa cible de 2 cases ; elle subit des dommages Eau au début de son tour, pendant 3 tours.",
+   "detail": "Sacrifice Douloureux, au corps à corps : sous 50 % de ses PV, il tue sa cible et se tue ; sinon, il frappe en Eau. Attraction champêtre attire sa cible de 2 cases ; elle subit des dommages Eau au début de son tour, pendant 3 tours.",
    "deductions": [
     {
      "text": "attire vers le Sacrifice",

@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/crypte-de-kardorim.html",
  "guideUpdated": "04/11/2024",
  "status": "draft",
- "strategy": "Pas de mécanique propre au donjon. Le Sergent Chafer donne de la Puissance et le Chafer Piquier des Dommages à tous leurs alliés, sur toute la carte. Le Chafer Furtif peut se rendre invisible un tour sur trois.",
+ "strategy": "Pas de mécanique propre au donjon. Le Sergent Chafer donne de la Puissance et le Chafer Piquier des Dommages à tous les autres monstres de la carte. Le Chafer Furtif peut se rendre invisible un tour sur trois.",
  "monsters": {
   "4046": {
    "tags": []
@@ -28,7 +28,7 @@
      "param": "Dommages, toute la carte"
     }
    ],
-   "detail": "Une fois tous les 3 tours, il peut donner des Dommages pour 1 tour à tous ses alliés, où qu'ils soient. Le bonus est désenvoûtable."
+   "detail": "Une fois tous les 3 tours, il peut donner des Dommages pour 1 tour aux autres monstres, où qu'ils soient, pas à lui-même. Le bonus est désenvoûtable."
   },
   "4050": {
    "tags": [
@@ -37,7 +37,7 @@
      "param": "Puissance, toute la carte"
     }
    ],
-   "detail": "Une fois tous les 3 tours, il peut donner de la Puissance pour 2 tours à tous ses alliés, où qu'ils soient. Le bonus est désenvoûtable."
+   "detail": "Une fois tous les 3 tours, il peut donner de la Puissance pour 2 tours aux autres monstres, où qu'ils soient, pas à lui-même. Le bonus est désenvoûtable."
   },
   "4051": {
    "tags": [
@@ -59,7 +59,7 @@
      "param": "pousse de 2 cases"
     }
    ],
-   "detail": "Son Embrochement frappe au corps à corps et repousse sa cible de 2 cases, un allié comme un ennemi."
+   "detail": "Son Embrochement frappe au corps à corps et repousse sa cible de 2 cases, un autre monstre comme un personnage."
   }
  },
  "bossSummons": {

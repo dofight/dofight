@@ -101,7 +101,7 @@
      "param": "repousse"
     }
    ],
-   "detail": "Décharge et Décharge Magistrale repoussent leur cible de 2 et de 3 cases ; Décharge Magistrale retire aussi de l'Esquive PA. Libération Koalak repousse de 3 cases tout ce qui est en croix de 1 case autour de lui, personnages et monstres."
+   "detail": "Décharge repousse de 2 cases ; Décharge Magistrale, lancée s'il a gagné des PA, repousse de 3 cases et retire de l'Esquive PA. Libération Koalak repousse de 3 cases tout ce qui est en croix de 1 case autour de lui, personnages et monstres."
   },
   "751": {
    "tags": [

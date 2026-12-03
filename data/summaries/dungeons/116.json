@@ -97,7 +97,7 @@
      "param": "pousse de 2 cases"
     }
    ],
-   "detail": "Au début du combat, puis tous les 2 tours, il invoque un Dragoeuf au hasard : Calcaire, Ardoise, Argile ou Charbon. Somatotropine donne à un autre monstre 2 PA, 2 PM, 15 % Vitalité et 200 Puissance pour 2 tours ; elle se cumule sans limite.",
+   "detail": "Il invoque 2 Dragoeufs à son 1er tour, puis 1 tous les 2 tours, au hasard : Calcaire, Ardoise, Argile ou Charbon. Somatotropine donne à un autre monstre 2 PA, 2 PM, 15 % Vitalité et 200 Puissance pour 2 tours ; elle se cumule sans limite.",
    "deductions": [
     {
      "text": "Les tuer tôt : en état Intrépide, ils ont 9 PA et 5 PM.",

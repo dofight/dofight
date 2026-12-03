@@ -96,7 +96,7 @@
      "param": "PM, dommages finaux, résistances"
     }
    ],
-   "detail": "Céléwité donne 2 PM à Wadulant et aux monstres proches. Secouwiste soigne les monstres collés à sa cible, autant que les dommages infligés. Œufowie donne à un monstre des dommages finaux s'il a plus de 50 % de ses PV, des résistances sinon."
+   "detail": "Céléwité donne 2 PM aux monstres proches. Secouwiste soigne les monstres collés à sa cible, autant que les dommages infligés. Œufowie donne à un monstre des dommages finaux s'il a au moins 50 % de ses PV, des résistances sinon."
   }
  }
 }

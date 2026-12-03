@@ -27,8 +27,8 @@
      "status": "validé"
     },
     {
-     "text": "Le Tonneau n'a pas de PM. Il gagne 1 PA par tour (Motivation Naturelle) et ne peut lancer Rhum Fourbe (4 PA) qu'après quelques tours.",
-     "status": "validé"
+     "text": "Le Tonneau n'a pas de PM. Il gagne 1 PA par tour (Motivation Naturelle) et ne lance Rhum Fourbe (4 PA) qu'après avoir gagné au moins 2 PA.",
+     "status": "à vérifier"
     },
     {
      "text": "Si Gourlo est collé au Tonneau quand celui-ci lance Rhum Fourbe, il tombe à 0 % dans cet élément pendant 3 tours : la fenêtre pour le frapper dans cet élément.",
@@ -48,7 +48,7 @@
     },
     {
      "id": "heals",
-     "param": "soi et ses alliés en croix"
+     "param": "ses alliés en croix"
     },
     {
      "id": "buffs_allies",
@@ -116,7 +116,7 @@
      "param": "PM au CaC, cumulable"
     }
    ],
-   "detail": "Crochet retire 1 PM à sa cible au début de chacun de ses 2 prochains tours. Il se cumule sans limite. Glouto Rhum retire Agilité et Esquive PM en zone."
+   "detail": "Crochet retire 1 PM (2 en coup critique) à sa cible au début de chacun de ses 2 prochains tours. Il se cumule sans limite. Glouto Rhum retire Agilité et Esquive PM en zone."
   },
   "1049": {
    "tags": [

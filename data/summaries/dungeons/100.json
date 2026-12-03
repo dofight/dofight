@@ -21,7 +21,7 @@
      "param": "PM et Puissance, se cumulent"
     }
    ],
-   "detail": "Creuse sable le rend invisible 2 tours et pose autour de lui l'aura Sable mouvant (carré de 1 case) : -2 PM et -20 % de Vitalité 2 tours. Dard Empoisonné : 3 tours, au début de son tour, sa cible subit des dommages Eau et perd 50 Puissance."
+   "detail": "Creuse sable le rend invisible 2 tours et pose autour de lui l'aura Sable mouvant (carré de 1 case) : -2 PM non esquivables, -20 % Vitalité 2 tours. Dard Empoisonné : 3 tours, sa cible subit des dommages Eau par tour et perd 50 Puissance."
   },
   "4616": {
    "tags": [
@@ -44,10 +44,10 @@
     },
     {
      "id": "moves_self",
-     "param": "avance de 2 cases"
+     "param": "avance de 2 cases vers sa cible"
     }
    ],
-   "detail": "Lance-boulettes ne touche que les monstres : dommages Feu et l'état Affaibli (désenvoûtable), en cercle de 2 cases. Pique rate retire 3 PM en ligne de 3 cases. Durcissement le fait avancer de 2 cases et retire 3 PA à sa cible."
+   "detail": "Lance-boulettes ne touche que les monstres : dommages Feu et l'état Affaibli (désenvoûtable), en cercle de 2 cases. Pique rate retire 3 PM en ligne de 4 cases. Durcissement le fait avancer de 2 cases vers sa cible et lui retire 3 PA."
   },
   "4619": {
    "tags": [

@@ -166,37 +166,53 @@
    "tags": [
     {
      "id": "heals",
-     "param": "sa cible au CaC"
+     "param": "un monstre au CaC"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Agilité, PA en critique"
     }
    ],
-   "detail": "Biblopiment soigne sa cible au corps à corps et lui donne de l'Agilité pendant 5 tours, cumulable."
+   "detail": "Biblopiment soigne un monstre au corps à corps et lui donne de l'Agilité pendant 5 tours, cumulable. Sur un coup critique, il lui donne aussi 2 PA pendant 5 tours."
   },
   "278": {
    "tags": [
     {
      "id": "heals",
-     "param": "sa cible au CaC"
+     "param": "un monstre au CaC"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Agilité, PA en critique"
     }
    ],
-   "detail": "Biblopiment soigne sa cible au corps à corps et lui donne de l'Agilité pendant 5 tours, cumulable."
+   "detail": "Biblopiment soigne un monstre au corps à corps et lui donne de l'Agilité pendant 5 tours, cumulable. Sur un coup critique, il lui donne aussi 2 PA pendant 5 tours."
   },
   "279": {
    "tags": [
     {
      "id": "heals",
-     "param": "sa cible au CaC"
+     "param": "un monstre au CaC"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Agilité, PA en critique"
     }
    ],
-   "detail": "Biblopiment soigne sa cible au corps à corps et lui donne de l'Agilité pendant 5 tours, cumulable."
+   "detail": "Biblopiment soigne un monstre au corps à corps et lui donne de l'Agilité pendant 5 tours, cumulable. Sur un coup critique, il lui donne aussi 2 PA pendant 5 tours."
   },
   "280": {
    "tags": [
     {
      "id": "heals",
-     "param": "sa cible au CaC"
+     "param": "un monstre au CaC"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Agilité, PA en critique"
     }
    ],
-   "detail": "Biblopiment soigne sa cible au corps à corps et lui donne de l'Agilité pendant 5 tours, cumulable."
+   "detail": "Biblopiment soigne un monstre au corps à corps et lui donne de l'Agilité pendant 5 tours, cumulable. Sur un coup critique, il lui donne aussi 2 PA pendant 5 tours."
   },
   "1181": {
    "tags": [
@@ -244,14 +260,14 @@
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés autour"
+     "param": "ses alliés autour"
     },
     {
      "id": "buffs_allies",
      "param": "PM et Esquive PM"
     }
    ],
-   "detail": "Ses sorts agissent autour de lui (3 cases). Blopzone vole des PV Feu à ses ennemis et lui donne 1 PM avec ses alliés. Blopsoin les soigne, Blopium leur donne 10 Esquive PM et dévoile les entités invisibles."
+   "detail": "Ses sorts agissent autour de lui (3 cases). Blopzone vole des PV Feu à ses ennemis et donne 1 PM à ses alliés. Blopsoin les soigne, Blopium leur donne 10 Esquive PM et dévoile les entités invisibles."
   }
  },
  "bossSummons": {

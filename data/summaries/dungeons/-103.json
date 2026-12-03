@@ -46,7 +46,7 @@
     },
     {
      "id": "moves_self",
-     "param": "avance de 4 cases"
+     "param": "avance de 4 cases vers sa cible"
     }
    ],
    "detail": "Météore met l'état Météoroïde et retire l'état Tyrannisé. Sur un personnage en état Tyrannisé, il retire aussi 50 % de ses PV actuels.",
@@ -105,7 +105,7 @@
     },
     {
      "id": "removes",
-     "param": "2 à 3 PA, à distance"
+     "param": "2 à 4 PA, à distance"
     }
    ],
    "detail": "Noyade, au CaC, retire tous ses PA à sa cible pour 1 tour et lui donne l'état Intaclable. Hydrophilie : pendant 2 tours, sa cible perd de l'Esquive PA à chaque coup subi hors Eau. Le sort se cumule sans limite."
@@ -117,7 +117,7 @@
      "param": "échange de place"
     }
    ],
-   "detail": "Ouragan Renversant échange sa place avec sa cible, qui devient invisible 1 tour. Fuite de Gaz : pendant 2 tours, s'il est taclé, lui et ses alliés gagnent de la Fuite sur toute la carte (désenvoûtable)."
+   "detail": "Ouragan Renversant échange sa place avec sa cible, qui devient invisible 1 tour. Fuite de Gaz : pendant 2 tours, lui et ses alliés, sur toute la carte, gagnent de la Fuite quand ils sont taclés (désenvoûtable)."
   },
   "3145": {
    "tags": [

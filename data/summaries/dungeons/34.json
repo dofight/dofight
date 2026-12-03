@@ -42,7 +42,7 @@
      "param": "Pesanteur autour de soi"
     }
    ],
-   "detail": "Une fois par tour, Enchevêtrement retire tous les PM aux personnages à son contact et les met en Pesanteur. Il n'a qu'1 PM."
+   "detail": "Une fois par tour, Enchevêtrement retire tous les PM, sans esquive possible, aux personnages à son contact et les met en Pesanteur. Il n'a qu'1 PM."
   },
   "111": {
    "tags": [
@@ -56,10 +56,14 @@
     },
     {
      "id": "dodges_melee",
-     "param": "après un coup d'arme subi"
+     "param": "en reculant d'une case"
+    },
+    {
+     "id": "removes",
+     "param": "Tacle, se cumule"
     }
    ],
-   "detail": "Après Punksnotdède, s'il subit un coup d'arme, il esquive tous les coups en reculant d'une case, pendant 1 tour. Le désenvoûter lui retire cet effet.",
+   "detail": "Punksnotdède lui fait esquiver tous les coups au corps à corps en reculant d'une case, pendant 1 tour. Le désenvoûter lui retire cet effet. Béco Maléfique retire 10 Tacle pendant 1 tour, et ce retrait se cumule.",
    "deductions": [
     {
      "text": "Le désenvoûter lui retire cet effet",
@@ -102,6 +106,10 @@
     {
      "id": "state",
      "param": "Rancune à la mort d'un monstre"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance, se cumule"
     }
    ],
    "detail": "Au début du combat, il perd 65 % de résistance dans 3 éléments au hasard. Chaque monstre mort lui donne l'état Rancune et 2 PM. En état Rancune, il peut lancer Couteau, qui retire ces effets : il retrouve toutes ses résistances.",

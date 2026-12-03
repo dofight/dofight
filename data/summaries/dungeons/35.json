@@ -9,6 +9,10 @@
   "3100": {
    "tags": [
     {
+     "id": "reflect",
+     "param": "vers le personnage touché"
+    },
+    {
      "id": "removes",
      "param": "PA ou PM au personnage soigné"
     },
@@ -21,14 +25,14 @@
      "param": "PM au CaC"
     }
    ],
-   "detail": "Dans son combat, un personnage soigné perd 1 PA ou 1 PM (1 tour). Un personnage désenvoûté a ses effets aléatoires minimisés (1 tour). Exhalation Toxique retire 30 % de résistances dans tous les éléments (2 tours).",
+   "detail": "Dans son combat, un personnage soigné perd 1 PA ou 1 PM (1 tour). Un personnage désenvoûté a ses effets aléatoires minimisés (1 tour). Exhalation Toxique : qui est touché encaisse ensuite les dommages des monstres à 3 cases (2 tours).",
    "mechanics": [
     "gen-35-3100"
    ],
    "deductions": [
     {
      "text": "Soigner et se désenvoûter le moins possible : chaque soin coûte 1 PA ou 1 PM, chaque désenvoûtement minimise les effets aléatoires.",
-     "status": "à vérifier"
+     "status": "validé"
     },
     {
      "text": "Le Croc Gland désenvoûte sa cible : dans ce combat, ses effets aléatoires sont alors minimisés.",
@@ -36,7 +40,7 @@
     },
     {
      "text": "il peut le lancer sur plusieurs personnages à son contact",
-     "status": "à vérifier"
+     "status": "validé"
     },
     {
      "text": "ne pas rester à son contact",
@@ -51,11 +55,11 @@
      "param": "caractéristiques en zone"
     }
    ],
-   "detail": "Altération retire Force, Agilité, Chance et Intelligence (5 tours) aux personnages dans un cercle de 5 cases autour de la case visée. Les retraits de plusieurs Scorbutes s'additionnent.",
+   "detail": "Altération retire Force, Agilité, Chance et Intelligence (5 tours) aux personnages dans un cercle de 5 cases autour de la case visée. Les retraits de plusieurs Scorbutes s'additionnent. Poisons : Feu 4 tours (15 PO), Neutre 3 tours (CaC).",
    "deductions": [
     {
      "text": "Les retraits de plusieurs Scorbutes s'additionnent.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -69,7 +73,7 @@
      "id": "dispels_you"
     }
    ],
-   "detail": "Déchirement Intestinal retire 2 PA (1 tour) au CaC pour 1 PA. Désenvoutement Canin enlève les envoûtements de sa cible. Dans le combat de Nelween, un personnage désenvoûté a ses effets aléatoires minimisés."
+   "detail": "Déchirement Intestinal retire 2 PA (3 en coup critique) (1 tour) au CaC pour 1 PA. Désenvoutement Canin enlève les envoûtements de sa cible. Dans le combat de Nelween, un personnage désenvoûté a ses effets aléatoires minimisés."
   },
   "300": {
    "tags": [
@@ -104,7 +108,7 @@
      "param": "recule de 2 cases"
     }
    ],
-   "detail": "Bâillement donne 2 PM et 4 PO (4 tours) à lui et à ses alliés à 4 cases. Ce bonus est désenvoûtable. Catubodua frappe et le fait reculer de 2 cases."
+   "detail": "Bâillement donne 2 PM et 4 PO (4 tours) à lui et à ses alliés à 4 cases. Ce bonus est désenvoûtable. Catubodua frappe et le fait reculer de 2 cases, en s'éloignant de sa cible."
   }
  }
 }

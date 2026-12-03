@@ -30,7 +30,8 @@
      "id": "moves",
      "param": "attire de 3 cases en ligne"
     }
-   ]
+   ],
+   "detail": "Fuyez ! Pauvres fous ! retire 40 Puissance pour 1 tour à tes personnages en croix autour de lui."
   },
   "4821": {
    "tags": [
@@ -48,7 +49,7 @@
      "param": "PA et PM au CaC"
     }
    ],
-   "detail": "Rose Épineuse retire 1 PA et 1 PM à sa cible, jusqu'à 2 fois par tour, sur des cibles différentes."
+   "detail": "Rose Épineuse retire 1 PA et 1 PM à sa cible, jusqu'à 2 fois par tour, sur des cibles différentes. Pétale Empoisonné empoisonne sa cible : 10 dommages Terre au début de chacun de ses tours, pendant 3 tours."
   },
   "79": {
    "tags": [

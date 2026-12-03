@@ -16,10 +16,14 @@
      "param": "échange de place, repousse de 3"
     },
     {
+     "id": "removes",
+     "param": "Tacle"
+    },
+    {
      "id": "flees"
     }
    ],
-   "detail": "Au début de son tour, il échange de place avec ce qui est en croix de 1 case autour de lui, sauf si lui ou sa cible est en état Enraciné. Il frappe en Feu en croix de 1 case s'il est en état Enraciné ou Pesanteur, ou si sa cible l'est."
+   "detail": "Au début de son tour, il échange de place avec un personnage en croix de 1 case, sauf si l'un d'eux est Enraciné ; il y frappe en Feu si l'un est Enraciné ou Pesanteur. Vinriktus : sa cible échange avec un de tes personnages, où qu'il soit."
   },
   "4861": {
    "tags": [
@@ -58,7 +62,7 @@
     },
     {
      "id": "erodes",
-     "param": "20 % autour de soi"
+     "param": "20 à 30 % autour de soi"
     },
     {
      "id": "removes",

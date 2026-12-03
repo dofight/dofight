@@ -58,7 +58,7 @@
      "param": "avance de 3 cases"
     }
    ],
-   "detail": "Ralliement de Guerre attire ses alliés d'une case, sur toute la carte, et retire 15 % de Fuite à sa cible pendant 1 tour. Fureur du Bouftou : il avance de 3 cases, puis frappe."
+   "detail": "Ralliement de Guerre attire ses alliés d'une case, sur toute la carte, et retire 15 % de Fuite à sa cible pendant 1 tour. Fureur du Bouftou : il avance de 3 cases vers sa cible, puis frappe."
   },
   "4822": {
    "tags": [
