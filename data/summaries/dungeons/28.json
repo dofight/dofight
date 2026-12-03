@@ -4,77 +4,109 @@
  "guide": "https://www.dofuspourlesnoobs.com/canopeacutee-du-kimbo.html",
  "guideUpdated": "22/04/2025",
  "status": "draft",
- "strategy": "Placement critique : commencer son tour sur une Bave du Kaskargo tue. Le Kaskargo et le Bitouf Aérien échangent ou poussent pour t'y mettre.",
- "bossSummons": {
-  "1045": [
-   1088
-  ]
- },
+ "strategy": "Le Kaskargo pose avec Bave un glyphe qui tue le personnage qui y commence son tour, et échange sa place avec un personnage. Poolay et Abrakleur Clair boostent un autre monstre quand il est frappé (désenvoûtable).",
  "monsters": {
   "1045": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "hors glyphe du Disciple"
+     "param": "sauf en début de tour sur glyphe"
     },
     {
      "id": "summons",
      "param": "Disciple du Kimbo"
     },
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "state",
+     "param": "Glyphe pair ou impair si frappé"
     },
     {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "id": "moves",
+     "param": "repousse de 2 cases"
     }
    ],
-   "detail": "400 % de résistances partout.",
+   "detail": "Ses 400 % de résistances le protègent. Frappé en Feu ou Air, il prend l'état Glyphe pair ; en Terre ou Eau, l'état Glyphe impair. Il donne cet état au Disciple, qui pose alors un glyphe qui tue tes personnages, sur une case sur deux.",
    "mechanics": [
-    "kimbo-glyphs"
+    "gen-28-1045"
+   ],
+   "deductions": [
+    {
+     "text": "sauf en début de tour sur glyphe",
+     "status": "validé"
+    },
+    {
+     "text": "Le Kimbo ne perd ses résistances que s'il commence son tour sur le glyphe, et seulement dans les éléments qui ont donné l'état.",
+     "status": "validé"
+    },
+    {
+     "text": "Une poussée de 3 cases ou un échange de place (Bitouf Aérien, Kaskargo) peut mettre un personnage sur une case du glyphe.",
+     "status": "validé"
+    }
    ]
   },
   "1088": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "CaC, début de tour sur glyphe"
-    },
-    {
-     "id": "invulnerable",
-     "param": "ne peut pas être tué"
+     "param": "pose du glyphe, croix de 1 case"
     },
     {
      "id": "glyphs",
-     "param": "début de tour, avant de bouger"
+     "param": "qui tuent tes personnages"
+    },
+    {
+     "id": "invulnerable",
+     "param": "800 % de résistances"
     },
     {
      "id": "moves",
      "param": "repousse de 3 cases"
-    }
-   ],
-   "detail": "Après ses glyphes, il bouge d'1 case : les cases sans glyphe en auront au tour suivant. Le repousser d'un nombre impair de cases, ou finir son tour sur une case glyphée (si on garde le même duo d'éléments)."
-  },
-  "1047": {
-   "tags": [
-    {
-     "id": "dispels_you",
-     "param": "au CaC"
     },
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "id": "flees"
+    }
+   ],
+   "detail": "Il ne pose son glyphe que dans l'état Glyphe pair ou Glyphe impair, donné par le Kimbo. Il a 0 PM, mais gagne 1 PM et 9000 Agilité en posant le glyphe.",
+   "deductions": [
+    {
+     "text": "800 % de résistances",
+     "status": "validé"
+    }
+   ]
+  },
+  "1020": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 3, échange de place"
     },
     {
      "id": "buffs_allies",
-     "param": "Puissance, répété si frappé"
+     "param": "+2 PM, toute la carte"
     }
    ],
-   "detail": "Éviter de frapper un monstre sous Radicelle : le boost se répète à chaque coup."
+   "detail": "Envolupté : lui et les autres monstres, sur toute la carte, gagnent 2 PM pendant 1 tour (désenvoûtable)."
+  },
+  "1043": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "Poolay frit : jusqu'à son tour"
+    },
+    {
+     "id": "removes",
+     "param": "PA et PM pendant 5 tours"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages si frappé, cumulable"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 2 cases"
+    }
+   ],
+   "detail": "Après Poolay frit, il est invulnérable jusqu'à son tour suivant, puis subit 150 % des dommages pendant 1 tour. Haleine de vers retire 1 PA et 1 PM au début de chacun des 5 tours suivants de sa cible."
   },
   "1044": {
    "tags": [
@@ -83,49 +115,60 @@
      "param": "début de tour sur sa Bave"
     },
     {
+     "id": "moves_you",
+     "param": "échange de place, sur sa Bave"
+    },
+    {
      "id": "removes",
      "param": "PM et Fuite autour de soi"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place vers sa Bave"
-    },
-    {
-     "id": "glyphs",
-     "param": "Bave, 2 par tour"
     }
    ],
-   "detail": "Il pose sa Bave puis échange de place pour y mettre un ennemi : le déplacer avant son tour. Relance tous les 3 tours, pas au tour 1. Un personnage Enraciné ou en Pesanteur ne peut pas être échangé."
-  },
-  "1020": {
-   "tags": [
+   "detail": "Bave le téléporte et pose un glyphe qui tue le personnage qui y commence son tour. Les Baves se cumulent. Après un échange de place, il peut lancer Mucus : -2 PM et -40 Fuite en croix de 1 case autour de lui.",
+   "deductions": [
     {
-     "id": "moves",
-     "param": "pousse de 3, échange de place"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
+     "text": "échange de place, sur sa Bave",
+     "status": "validé"
     }
-   ],
-   "detail": "Peut pousser ou échanger un personnage sur une Bave du Kaskargo ou un glyphe du Disciple."
+   ]
   },
   "1046": {
-   "tags": []
-  },
-  "1043": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA, PM, PO"
+     "param": "Esquive PA/PM, toute l'équipe"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages",
-     "source": "spells"
+     "param": "dommages de glyphe/poison x10 %"
     }
-   ]
+   ],
+   "detail": "Meurtrissure frappe tous les personnages sur sa ligne, sans limite de portée. Protection Feuillue : lui et les monstres à 2 cases ou moins ne subissent que 10 % des dommages de glyphe et de début ou fin de tour (désenvoûtable)."
+  },
+  "1047": {
+   "tags": [
+    {
+     "id": "dispels_you",
+     "param": "au CaC"
+    },
+    {
+     "id": "inflicts",
+     "param": "70 % soigné, sinon dommages x2"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Puissance si frappé, cumulable"
+    }
+   ],
+   "detail": "Pédoncule perfide : pendant 2 tours, chaque dommage que subit sa cible a 70 % de chances de la soigner d'autant, sinon il est doublé. Radicelle : un autre monstre gagne Puissance et Dommages chaque fois qu'il est frappé (désenvoûtable)."
   }
+ },
+ "bossSummons": {
+  "1045": [
+   1088
+  ]
  }
 }

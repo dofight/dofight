@@ -4,105 +4,131 @@
  "guide": "https://www.dofuspourlesnoobs.com/taniegravere-givrefoux.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "La plupart des monstres tapent au CaC ou à courte portée : rester à distance. La Kami ne tape qu'en diagonale : rester en ligne avec elle.",
+ "strategy": "Le Maho Givrefoux attire de 3 cases. Au CaC, le Yomi Givrefoux retire 10 PM non esquivables et le Soryo Givrefoux 4 PA. Le Kami Givrefoux donne +500 dans une caractéristique aux monstres comme à tes personnages.",
  "monsters": {
-  "3234": {
-   "tags": [
-    {
-     "id": "one_shot",
-     "param": "au CaC (Progéniture)"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi"
-    },
-    {
-     "id": "erodes"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Dommages, PM à chaque mort"
-    }
-   ],
-   "detail": "Ne tape qu'en diagonale : rester en ligne avec elle. Chaque monstre tué donne 1 PM à tous les monstres et beaucoup de dommages à Fuji et au Tengu pour 1 tour. Remplace une cible tuée au CaC par un monstre."
-  },
   "2967": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "Yomi en ligne, Yokaï diagonale"
+     "param": "sauf en Floutage et Fulguration"
     },
     {
      "id": "one_shot",
-     "param": "au CaC en Fulguration seule"
+     "param": "au CaC s'il n'a que Fulguration"
     },
     {
      "id": "erodes",
-     "param": "tous, s'il n'a que Floutage"
+     "param": "toute l'équipe en Floutage seul"
     },
     {
      "id": "summons",
-     "param": "Yomi ou Yokaï, tous les 3 tours"
+     "param": "Yokaï et Yomi Givrefoux"
     },
     {
      "id": "moves",
-     "param": "attire en ligne sans vue"
+     "param": "attire de 3 cases"
     }
    ],
-   "detail": "Le même tour : taper à l'arme le Yomi aligné avec lui (Fulguration) et pousser ou attirer le Yokaï dans sa diagonale (Floutage). Avec les deux états, il perd l'invulnérabilité 4 tours."
-  },
-  "2982": {
-   "tags": [],
-   "detail": "Ne tape qu'en diagonale : rester en ligne avec elle."
-  },
-  "2891": {
-   "tags": [
+   "detail": "Avec les états Floutage et Fulguration, il peut lancer Toison givrée : l'état Invulnérable est retiré pendant 4 tours. L'état Floutage est donné par le Yokaï Givrefoux déplacé, l'état Fulguration par le Yomi Givrefoux frappé à l'arme.",
+   "mechanics": [
+    "gen-58-2967"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PM"
-    },
-    {
-     "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "erodes",
-     "param": "en ligne si frappé à l'arme"
-    }
-   ]
-  },
-  "2890": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "dégâts subis x2, ou soin (50 %)"
-    }
-   ]
-  },
-  "2889": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Tacle, Fuite"
-    },
-    {
-     "id": "moves",
-     "param": "attire"
+     "text": "Lui donner les états Floutage et Fulguration au même tour : avec un seul des deux, il peut éroder toute l'équipe ou tuer au CaC.",
+     "status": "validé"
     }
    ]
   },
   "2888": {
    "tags": [
     {
+     "id": "state",
+     "param": "Floutage au Tengu si déplacé"
+    },
+    {
+     "id": "inflicts",
+     "param": "Affaibli si déplacé"
+    },
+    {
      "id": "moves_self",
      "param": "se téléporte"
     }
    ],
-   "detail": "Poussé ou attiré, il rend Affaiblis (pas d'arme) les personnages dans sa diagonale."
+   "detail": "Quand il est déplacé, tes personnages dans ses diagonales prennent l'état Affaibli. S'il est déplacé dans une diagonale du Tengu Givrefoux, celui-ci prend l'état Floutage. Fourre-tout frappe selon les PV qu'il a perdus."
+  },
+  "2891": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "10 PM non esquivables au CaC"
+    },
+    {
+     "id": "state",
+     "param": "Fulguration en ligne si arme"
+    },
+    {
+     "id": "erodes",
+     "param": "en ligne, si frappé à l'arme"
+    }
+   ],
+   "detail": "Quand il subit des dommages d'arme, tout ce qui est en ligne avec lui prend l'état Fulguration (2 tours), le Tengu Givrefoux compris. Tes personnages en ligne subissent aussi 20 % d'érosion (1 tour), et il gagne 6 PO."
+  },
+  "2889": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 3 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Tacle et Fuite autour de soi"
+    }
+   ],
+   "detail": "Fournée donne Tacle et Fuite (3 tours) à lui et aux autres monstres en croix de 1 case autour de lui. Elle se cumule sans limite et est désenvoûtable. Fourapin frappe en vol de vie tout ce qui est dans sa zone, monstres compris."
+  },
+  "2890": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "4 PA au CaC (8 en coup critique)"
+    }
+   ],
+   "detail": "Fourniture (2 tours, désenvoûtable), sur lui et les autres monstres en croix de 1 case : à chaque dommage subi, une chance sur deux d'être soigné du montant (x2 en coup critique), sinon dommages subis x2 (x4 en coup critique, 1 tour)."
+  },
+  "2982": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "+500 carac, personnages compris"
+    }
+   ],
+   "detail": "Foulette donne +500 dans une caractéristique au hasard (Force, Chance, Intelligence ou Agilité) aux monstres et à tes personnages (2 tours). Pendant 1 tour après Foux de la fortune, chaque coup qu'il subit lui retire 20 % de ses PV actuels."
+  },
+  "3234": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "au CaC, 1 fois par tour"
+    },
+    {
+     "id": "no_summon",
+     "param": "tuées et changées en Givrefoux"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "à chaque mort d'un monstre"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "erodes",
+     "param": "20 % en ligne"
+    }
+   ],
+   "detail": "Au CaC, Progéniture tue le personnage ou l'invocation visé et met à sa place un Givrefoux au hasard. À chaque mort d'un monstre, le Tengu Givrefoux et elle gagnent 1000 dommages (1 tour). Lait Maternel donne 200 dommages, désenvoûtables."
   }
  }
 }

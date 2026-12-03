@@ -1114,5 +1114,80 @@
    "La mort de la quatrième Pépite tue le Croqueleur."
   ],
   "status": "draft"
+ },
+ "gen-28-1045": {
+  "title": "Glyphes pair et impair",
+  "gist": "L'élément des dommages que subit le Kimbo choisit les cases où le Disciple pose un glyphe qui tue tes personnages et ouvre les résistances des monstres.",
+  "points": [
+   "Le Kimbo a 400 % de résistance dans tous les éléments. Il invoque un Disciple du Kimbo, un seul à la fois.",
+   "Frappé en Feu ou Air, il prend l'état Glyphe pair (1 tour) ; frappé en Terre ou Eau, l'état Glyphe impair (1 tour).",
+   "Dans cet état, il donne le même état au Disciple, qui gagne aussi 500 Agilité.",
+   "Le Disciple pose alors un glyphe sur une case sur deux de toute la carte, à distance paire (Glyphe pair) ou impaire (Glyphe impair) de lui, pour 1 tour.",
+   "Un personnage qui commence son tour sur ce glyphe meurt.",
+   "Un monstre qui y commence son tour : Glyphe pair, -400 % de résistance Feu et Air et +800 % Terre et Eau ; Glyphe impair, l'inverse.",
+   "Le Kimbo ne perd ses résistances que s'il commence son tour sur le glyphe, et seulement dans les éléments qui ont donné l'état.",
+   "En posant le glyphe, le Disciple tue les personnages en croix de 1 case autour de lui et repousse de 3 cases personnages et monstres en croix de 2 cases.",
+   "Une poussée de 3 cases ou un échange de place (Bitouf Aérien, Kaskargo) peut mettre un personnage sur une case du glyphe."
+  ],
+  "status": "draft"
+ },
+ "gen-53-827": {
+  "title": "Motivatos et Kitos",
+  "gist": "Le Minotot gagne des PA tour après tour jusqu'à pouvoir lancer Kitos, qui soigne tous les monstres sur toute la carte.",
+  "points": [
+   "Il commence avec 10 PA ; Kitos en coûte 15.",
+   "Motivatos, une fois par tour : il gagne 1 PA pendant 6 tours ; se cumule et est désenvoûtable.",
+   "Le Recueillement du Scaratos lui donne aussi 1 à 2 PA pendant 6 tours, s'il est à 2 cases du Scaratos.",
+   "À 15 PA, il peut lancer Kitos : pendant 3 tours, chaque monstre de la carte est soigné au début de son tour ; se cumule et est désenvoûtable.",
+   "Le désenvoûter retire ces PA : il ne peut alors plus lancer Kitos."
+  ],
+  "status": "draft"
+ },
+ "gen-53-3740": {
+  "title": "Labyrinthe",
+  "gist": "Le Minogolem séculaire meurt quand son glyphe Labyrinthe est déclenché ; il change de place et invoque des Murs.",
+  "points": [
+   "Au début du combat, il invoque les Minogolems de sel, d'or et de sang et pose le glyphe Labyrinthe, sur des cases fixes de la carte.",
+   "Qui touche le glyphe Labyrinthe lance Sortie, et Sortie tue le Minogolem séculaire.",
+   "De son tour 2 à son tour 5, il prend chaque tour l'état Sang, Sel ou Or pour 1 tour, dans un ordre au hasard ; puis il recommence tous les 4 tours.",
+   "Remplacement, dès son tour 2 : il échange sa place avec le Minogolem de la couleur de son état.",
+   "Mur, dès son tour 2 : il invoque des Murs statiques sur la case visée et celle derrière, n'importe où sur la carte."
+  ],
+  "status": "draft"
+ },
+ "gen-58-2967": {
+  "title": "Retirer l'état Invulnérable",
+  "gist": "Le Tengu Givrefoux a l'état Invulnérable tant qu'il n'a pas à la fois les états Floutage et Fulguration, donnés par ses invocations.",
+  "points": [
+   "Il a l'état Invulnérable tout le combat. Invulnérable, il peut lancer Malice glacée (10 % d'érosion et vol de vie Eau au CaC).",
+   "À partir de son tour 2 (relance 3 tours), il invoque un Yokaï Givrefoux ou un Yomi Givrefoux, celui des deux qui manque.",
+   "Quand le Yokaï Givrefoux est déplacé dans une diagonale du Tengu Givrefoux, celui-ci prend l'état Floutage (2 tours).",
+   "Quand le Yomi Givrefoux subit des dommages d'arme, tout ce qui est en ligne avec lui prend l'état Fulguration (2 tours), le Tengu Givrefoux compris.",
+   "Avec les états Floutage et Fulguration à la fois, il peut lancer Toison givrée : l'état Invulnérable est retiré pendant 4 tours, puis il revient.",
+   "Sans l'état Invulnérable, il peut lancer Farce au CaC (dommages Air selon ses PV perdus, et Terre).",
+   "Avec l'état Floutage seul, il peut lancer Torgnole givrée : 30 % d'érosion à tes personnages sur toute la carte (1 tour).",
+   "Avec l'état Fulguration seul, il peut lancer Mornifle : il tue le personnage ou l'invocation visé au CaC (relance 3 tours).",
+   "Lui donner les états Floutage et Fulguration au même tour : avec un seul des deux, il peut éroder toute l'équipe ou tuer au CaC."
+  ],
+  "status": "draft"
+ },
+ "gen-163-8052": {
+  "title": "Zœuf'd",
+  "gist": "Le Supervizœuf est invulnérable jusqu'à ce que quatre Zœufs tués aient explosé sur lui ; il passe alors en phase 2.",
+  "points": [
+   "Chaque monstre du donjon a un état de saison : Naissance, Chasse ou Repos. Cet état fixe le délai d'éclosion des Zœufs et ce que fait leur explosion.",
+   "Balebz, Toubibz, Kamikabz et Quadrabz invoquent chacun un Zœuf statique (1700 PV).",
+   "Le Zœuf prend l'état Prêt à éclore ! à son 2e tour en Chasse, 3e en Naissance, 4e en Repos. Au tour de son invocateur, il éclot à l'état Bébé.",
+   "Dès son 2e tour, le sort Bzovolution du Supervizœuf fait éclore un Zœuf tout de suite.",
+   "Un Zœuf tué explose sur tous ceux de sa zone : celui de Balebz échange de place avec le plus proche, les autres touchent autour d'eux.",
+   "Si le Supervizœuf est dans cette zone (s'il est le plus proche, pour le Zœuf de Balebz), il gagne un cumul de Zœuf'd (I à IV).",
+   "À l'état Zœuf'd IV, l'état Invulnérable lui est retiré pour tout le combat : c'est la phase 2.",
+   "Phase 2 : au début de son tour, il se téléporte au contact du personnage le plus proche. Il gagne 10 % de dommages finaux et 20 % de Critique.",
+   "Phase 2 : l'état Pesanteur lui est retiré dès qu'il le reçoit. Il n'invoque plus de monstres.",
+   "Phase 2 : Bzélan attire de 2 cases vers lui, Abzlation retire 1 PO, Carapabz lui donne un bouclier de plus.",
+   "Phase 2 : Bzovolution se relance à chaque tour et réduit d'un tour la relance des sorts qui invoquent les Zœufs.",
+   "Phase 2 : Clonabz crée son double (4 PM, 1000 Tacle), qui explose 2 tours après en cercle de 3 cases. Tué, ce double fait subir 20 % de plus au boss 1 tour."
+  ],
+  "status": "draft"
  }
 }
