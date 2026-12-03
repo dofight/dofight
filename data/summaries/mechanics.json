@@ -1303,5 +1303,21 @@
    "Éviter de déplacer XLII : déplacé, il prend l'état Feinte pour 1 tour et peut alors échanger sa place avec un autre monstre, à toute distance."
   ],
   "status": "draft"
+ },
+ "gen-75-3556": {
+  "title": "Phéromones bestiales",
+  "gist": "Il renforce les monstres près de tes personnages ; chaque mort d'un monstre affaiblit tes personnages, la sienne renforce les autres, jusqu'à la fin du combat.",
+  "points": [
+   "Au début et à la fin du tour de chacun de tes personnages, les monstres à 2 cases ou moins gagnent 10 % Critique et 100 Puissance (1 tour, désenvoûtable).",
+   "Rester à plus de 2 cases des monstres au début et à la fin de ton tour : sinon ils gagnent Critique et Puissance.",
+   "Au début de son tour, il dévoile tes personnages invisibles, sur toute la carte.",
+   "Dès son tour 2, puis tous les 2 tours : 3 PA à tous les monstres, et des sorts du Kanihilan, du Kaniblou et de l'Orfélin renforcés (1 tour, désenvoûtable).",
+   "Dès son tour 3, puis tous les 2 tours : il tue une invocation de tes personnages, jusqu'à 8 PO.",
+   "À chaque mort d'un monstre, tes personnages perdent 50 Puissance et 10 % de résistances, cumulés jusqu'à la fin du combat.",
+   "À sa mort, les autres monstres gagnent 2 PM, 200 Puissance et 10 % de résistances jusqu'à la fin du combat.",
+   "Rugissement matriarcal frappe tes personnages à 3 cases ou moins de lui à 5 % de ses PV actuels, et donne 2 PM et 20 Tacle aux monstres proches (2 tours).",
+   "Chachyène cinglante retire 20 % de résistance Eau à tes personnages en croix de 1 case autour du point visé, jusqu'à 8 PO (2 tours)."
+  ],
+  "status": "draft"
  }
 }
