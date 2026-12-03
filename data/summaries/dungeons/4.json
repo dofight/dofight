@@ -84,9 +84,13 @@
     {
      "id": "removes",
      "param": "Résistance Eau, se cumule"
+    },
+    {
+     "id": "heals",
+     "param": "soi ou un autre monstre"
     }
    ],
-   "detail": "Boulette retire de la Résistance Eau à sa cible pendant 5 tours, une fois par cible et par tour ; les cumuls s'ajoutent. Venin Déstabilisateur retire 1 PA, 1 PM et 1 PO."
+   "detail": "Boulette retire de la Résistance Eau à sa cible pendant 5 tours, une fois par cible et par tour ; les cumuls s'ajoutent. Venin Déstabilisateur retire 1 PA, 1 PM et 1 PO. Sonnette (relance 3 tours) le soigne, lui ou un autre monstre."
   },
   "830": {
    "tags": [
@@ -146,7 +150,7 @@
      "param": "repousse autour de soi"
     }
    ],
-   "detail": "Souffle Étourdissant, au CaC : sa cible perd de la Puissance pendant 3 tours, et 2 à 3 PM au début de chacun de ses tours, pendant 3 tours. Souffle Libératoire repousse de 3 cases tout ce qui est en croix de 1 case."
+   "detail": "Souffle Étourdissant, au CaC : sa cible perd de la Puissance pendant 3 tours, et 2 à 3 PM au début de chacun de ses tours, pendant 3 tours. Souffle Libératoire repousse de 3 cases tout ce qui est en croix de 1 case autour de lui."
   },
   "3740": {
    "tags": [

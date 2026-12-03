@@ -28,7 +28,7 @@
     },
     {
      "text": "Le Tonneau n'a pas de PM. Il gagne 1 PA par tour (Motivation Naturelle) et ne lance Rhum Fourbe (4 PA) qu'après avoir gagné au moins 2 PA.",
-     "status": "à vérifier"
+     "status": "validé"
     },
     {
      "text": "Si Gourlo est collé au Tonneau quand celui-ci lance Rhum Fourbe, il tombe à 0 % dans cet élément pendant 3 tours : la fenêtre pour le frapper dans cet élément.",
@@ -107,7 +107,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Canon Tournoyant repousse de 2 cases ceux à son contact et leur retire 25 % de résistance à tous les éléments pendant 1 tour, cumulable 2 fois. Gros Boulet Pirate repousse aussi de 2 cases, à toute distance en ligne."
+   "detail": "Canon Tournoyant repousse de 2 cases (3 en coup critique) ceux à son contact et leur retire 25 % de résistance à tous les éléments pendant 1 tour, cumulable 2 fois. Gros Boulet Pirate repousse autant, à toute distance en ligne."
   },
   "1048": {
    "tags": [

@@ -46,7 +46,7 @@
      "param": "1 tour, en reculant"
     }
    ],
-   "detail": "Maléfice met en état Insoignable et donne 20 % d'Érosion pendant 1 tour, en croix autour de la case visée. Béco Maléfique retire du Tacle et vole de la vie aux invocations. Punksnotdède : il esquive les coups au CaC 1 tour en reculant."
+   "detail": "Maléfice met en état Insoignable et donne 20 % d'Érosion pendant 1 tour, en croix autour de la case visée. Béco Maléfique retire du Tacle, vole des PV aux invocations statiques. Punksnotdède : il esquive les coups au CaC 1 tour en reculant."
   },
   "74": {
    "tags": [

@@ -28,7 +28,7 @@
      "param": "son Bouftou des cavernes"
     }
    ],
-   "detail": "À partir du tour 2, Souffle du Koulosse, lancé en ligne, retire tous les PA de sa cible pendant 1 tour, jusqu'à trois personnages par tour, et tue l'invocation qu'il cible. Appel du Koulosse attire un personnage ou un autre monstre."
+   "detail": "Dès le tour 2, Souffle du Koulosse (en ligne, 3 cibles par tour) retire tous les PA pour 1 tour et tue l'invocation visée ; blessée dans le tour, sa cible gagne +10 aux dommages 2 tours. Appel du Koulosse attire un personnage ou un monstre."
   },
   "671": {
    "tags": [
@@ -182,7 +182,7 @@
      "param": "PM"
     }
    ],
-   "detail": "Blyphe Koalak pose sous sa cible un glyphe de 3 tours ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Eau. Ses glyphes se cumulent sans limite."
+   "detail": "Blyphe Koalak pose un glyphe de 3 tours sur la case visée ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Eau. Ses glyphes se cumulent sans limite."
   },
   "3367": {
    "tags": [
@@ -195,7 +195,7 @@
      "param": "PM"
     }
    ],
-   "detail": "Blyphe Koalak pose sous sa cible un glyphe de 3 tours ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Air. Ses glyphes se cumulent sans limite."
+   "detail": "Blyphe Koalak pose un glyphe de 3 tours sur la case visée ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Air. Ses glyphes se cumulent sans limite."
   },
   "3368": {
    "tags": [
@@ -208,7 +208,7 @@
      "param": "PM"
     }
    ],
-   "detail": "Blyphe Koalak pose sous sa cible un glyphe de 3 tours ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Feu. Ses glyphes se cumulent sans limite."
+   "detail": "Blyphe Koalak pose un glyphe de 3 tours sur la case visée ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Feu. Ses glyphes se cumulent sans limite."
   },
   "3369": {
    "tags": [
@@ -221,7 +221,7 @@
      "param": "PM"
     }
    ],
-   "detail": "Blyphe Koalak pose sous sa cible un glyphe de 3 tours ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Terre. Ses glyphes se cumulent sans limite."
+   "detail": "Blyphe Koalak pose un glyphe de 3 tours sur la case visée ; un personnage ou une invocation qui y finit son tour perd 30 % de résistances (tous éléments) pendant 2 tours et subit des dommages Terre. Ses glyphes se cumulent sans limite."
   },
   "755": {
    "tags": [

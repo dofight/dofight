@@ -45,7 +45,7 @@
      "param": "avance de 4 cases"
     }
    ],
-   "detail": "Plaquage : il avance de 4 cases en ligne vers la case visée, puis frappe ses ennemis en croix autour de cette case."
+   "detail": "Plaquage : il avance de 4 cases en ligne vers la case visée, puis frappe ses ennemis en croix autour de lui."
   },
   "7195": {
    "tags": [

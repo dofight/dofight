@@ -52,7 +52,7 @@
      "param": "PA autour de soi, PM à distance"
     }
    ],
-   "detail": "Frappe Sismique, pendant 4 tours : au début de leur tour, tes personnages dans un cercle de 5 cases autour de lui perdent 1 PA, et lui et ses alliés dans ce cercle sont soignés."
+   "detail": "Frappe Sismique, pendant 4 tours : tes personnages dans un cercle de 5 cases autour de lui quand il la lance perdent 1 PA au début de chacun de leurs tours, et lui et ses alliés dans ce cercle sont soignés."
   },
   "826": {
    "tags": [
@@ -61,7 +61,7 @@
      "param": "PA autour de soi, PM à distance"
     }
    ],
-   "detail": "Frappe Sismique, pendant 4 tours : au début de leur tour, tes personnages dans un cercle de 5 cases autour de lui perdent 1 PA, et lui et ses alliés dans ce cercle sont soignés."
+   "detail": "Frappe Sismique, pendant 4 tours : tes personnages dans un cercle de 5 cases autour de lui quand il la lance perdent 1 PA au début de chacun de leurs tours, et lui et ses alliés dans ce cercle sont soignés."
   },
   "4570": {
    "tags": [

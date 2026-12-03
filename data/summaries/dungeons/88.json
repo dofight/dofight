@@ -60,7 +60,7 @@
      "param": "attire de 3 cases, en ligne"
     }
    ],
-   "detail": "Badigeonnage de cérumen pose un glyphe pour 2 tours : qui y commence son tour perd 2 PM et 10 Fuite, et subit des dégâts Terre. Attrape coton-tige attire de 3 cases. Il peut t'attirer dans son glyphe, posé à 2 PO de lui.",
+   "detail": "Son glyphe (2 tours) retire 2 PM et 10 Fuite à qui y commence son tour, et inflige des dégâts Terre. Attrape coton-tige attire de 3 cases et retire 10 Esquive PM (1 tour, cumulable). Il peut t'attirer dans son glyphe, posé à 2 PO de lui.",
    "deductions": [
     {
      "text": "Il peut t'attirer dans son glyphe, posé à 2 PO de lui.",

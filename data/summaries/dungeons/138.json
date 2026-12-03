@@ -39,7 +39,7 @@
     },
     {
      "text": "Un monstre taclé n'utilise pas ses PM, donc ne le donne pas.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -56,7 +56,7 @@
    "tags": [
     {
      "id": "moves",
-     "param": "pousse de 2 cases"
+     "param": "pousse de 2 cases, 3 en critique"
     }
    ],
    "detail": "Ses deux sorts peuvent aussi toucher ses alliés. Impact Maladroit les pousse aussi."

@@ -88,7 +88,7 @@
    "tags": [
     {
      "id": "moves",
-     "param": "repousse de 2 cases"
+     "param": "repousse de 2 à 3 cases"
     },
     {
      "id": "removes",
@@ -98,7 +98,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Canon Tournoyant repousse de 2 cases et retire 25 % de résistance à tous les éléments pour 1 tour, en cercle de 1 case autour de lui. Il se cumule 2 fois. Gros Boulet Pirate repousse de 2 cases, en ligne."
+   "detail": "Canon Tournoyant repousse de 2 cases et retire 25 % de résistance à tous les éléments pour 1 tour, en cercle de 1 case autour de lui. Il se cumule 2 fois. Gros Boulet Pirate repousse de 2 cases, en ligne. En critique, 3 cases."
   },
   "4160": {
    "tags": [
@@ -125,7 +125,7 @@
     },
     {
      "id": "dispels_you",
-     "param": "durée des effets -1"
+     "param": "-1 tour à tous tes effets"
     },
     {
      "id": "flees"

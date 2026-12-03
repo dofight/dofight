@@ -99,7 +99,7 @@
      "param": "Critique au CaC"
     }
    ],
-   "detail": "Perfusion soigne les autres monstres en cercle de 3 cases autour de lui, et lui inflige des dommages Neutre. Tire-Bouffon attire de 3 cases, en ligne, un personnage ou un autre monstre."
+   "detail": "Perfusion soigne les autres monstres en cercle de 3 cases autour de lui, et lui inflige des dommages Neutre. Tire-Bouffon attire de 3 cases (5 en coup critique), en ligne, un personnage ou un autre monstre."
   },
   "601": {
    "tags": [

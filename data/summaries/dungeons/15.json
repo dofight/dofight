@@ -92,7 +92,7 @@
      "param": "Inébranlable"
     }
    ],
-   "detail": "Riffes retire 20 % de PV à sa cible pour 2 tours, puis à la fin du tour de celle-ci à ceux en croix de 1 case autour d'elle. Baïkeur se cumule sans limite, désenvoûtable : il subit moins de dommages à distance et reçoit x50 % de soins."
+   "detail": "Riffes retire 20 % de PV max à sa cible pour 2 tours, puis à la fin du tour de celle-ci à ceux en croix de 1 case autour d'elle. Baïkeur se cumule sans limite, désenvoûtable : il subit moins de dommages à distance et reçoit x50 % de soins."
   },
   "4867": {
    "tags": [
@@ -101,7 +101,7 @@
      "param": "PM en cercle de 2 cases"
     }
    ],
-   "detail": "Dents Longues : pendant 2 tours, sa cible subit x115 % de dommages à chaque coup reçu. Faim de Mulou retire 2 PM en cercle de 2 cases et se cumule sans limite. Grand Méchant : il subit x85 % de dommages pendant 2 tours, désenvoûtable."
+   "detail": "Dents Longues : 2 tours, sa cible subit x115 % de dommages. Faim de Mulou retire 2 PM en cercle de 2 cases et se cumule sans limite. Grand Méchant, 2 tours : il subit x85 % de dommages (désenvoûtable) et en tire jusqu'à 100 Puissance."
   },
   "4868": {
    "tags": [

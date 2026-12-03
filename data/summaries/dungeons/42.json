@@ -14,6 +14,10 @@
     {
      "id": "dispels_you",
      "param": "si sa cible est soignée"
+    },
+    {
+     "id": "removes",
+     "param": "Esquive PA et PM au contact"
     }
    ],
    "detail": "Rascasse (2 tours) : chaque élément subi lui donne 50 % de résistance à cet élément, 2 tours, sans limite, désenvoûtable. Peste Blanche : soigner le personnage ciblé dans les 4 tours le désenvoûte. Ravage : +50 % Critique 1 tour, cumulable."
@@ -43,9 +47,13 @@
     {
      "id": "dispels_you",
      "param": "réduit la durée de tes effets"
+    },
+    {
+     "id": "removes",
+     "param": "10 % résistances et Critique"
     }
    ],
-   "detail": "Collapserat retire 1 PA (2 en critique) pendant 2 tours à tes personnages en cercle de 2 cases. Se cumule sans limite. Freinerat réduit de 1 tour la durée des effets du personnage ciblé."
+   "detail": "Collapserat retire 1 PA (2 en critique) pendant 2 tours à tes personnages en cercle de 2 cases. Se cumule sans limite. Freinerat réduit de 1 tour la durée de tous les effets du personnage ciblé, bonus et malus, et lui retire 10 Fuite."
   },
   "941": {
    "tags": [
@@ -71,7 +79,7 @@
      "param": "Bouclier de 50 % de ses PV max"
     }
    ],
-   "detail": "Au début du combat, il prend un bouclier de 50 % de ses PV max. Dans 3 tours, il perd 50 % de résistance dans tous les éléments pendant 2 tours. Stabiliserat retire 40 Tacle au personnage ciblé."
+   "detail": "Au début du combat, il prend un bouclier de 50 % de ses PV max. Dans 3 tours, il perd 50 % de résistance dans tous les éléments pendant 2 tours. Stabiliserat retire 40 Tacle au personnage ciblé. Déchiquetterat tape en carré autour de lui."
   },
   "6743": {
    "tags": [],

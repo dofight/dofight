@@ -52,11 +52,11 @@
      "param": "Résistance Poussée"
     }
    ],
-   "detail": "Hel : à la fin de son tour, le personnage visé perd des PV pour chaque PM utilisé. Un glyphe Helheim est posé sous lui : quiconque y finit son tour se fait voler de la vie. Do Fus Rah ! pousse de 5 cases tous ceux de la ligne.",
+   "detail": "Hel : à la fin de son tour, le personnage visé perd des PV pour chaque PM utilisé. Un glyphe Helheim est posé sous lui : tout personnage qui y finit son tour se fait voler de la vie. Do Fus Rah ! pousse de 5 cases tous ceux de la ligne.",
    "deductions": [
     {
-     "text": "Hel : à la fin de son tour, le personnage visé perd des PV pour chaque PM utilisé. Un glyphe Helheim est posé sous lui : quiconque y finit son tour se fait voler de la vie.",
-     "status": "validé"
+     "text": "Hel : à la fin de son tour, le personnage visé perd des PV pour chaque PM utilisé. Un glyphe Helheim est posé sous lui : tout personnage qui y finit son tour se fait voler de la vie.",
+     "status": "à vérifier"
     }
    ]
   },

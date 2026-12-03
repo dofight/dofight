@@ -52,7 +52,7 @@
      "param": "monstres ; tous près après Tact"
     }
    ],
-   "detail": "Renflouage soigne un autre monstre de 10 % de ses PV max ; Pondération, les monstres en croix de 1 case autour de la case visée. Après Tact, pendant 1 tour, chaque coup reçu soigne tous ceux à 1 ou 2 cases de lui, tes personnages compris."
+   "detail": "Renflouage soigne un autre monstre de 10 % de ses PV max ; Pondération, les monstres sur les 4 cases qui touchent la case visée. Après Tact, pendant 1 tour, chaque coup reçu soigne tous ceux à 1 ou 2 cases de lui, tes personnages compris."
   },
   "3664": {
    "tags": [

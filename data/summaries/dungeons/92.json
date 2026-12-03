@@ -173,14 +173,14 @@
     },
     {
      "id": "removes",
-     "param": "50 % des PV (1 tour)"
+     "param": "50 % des PV max (1 tour)"
     },
     {
      "id": "moves",
      "param": "repousse de 2 cases"
     }
    ],
-   "detail": "Dorage met l'état Affaibli pour 1 tour ; un personnage qui n'est pas déjà Affaibli perd aussi 50 % de ses PV pour 1 tour. Donnerre repousse de 2 cases en ligne."
+   "detail": "Dorage met l'état Affaibli pour 1 tour ; un personnage qui n'est pas déjà Affaibli perd aussi 50 % de ses PV max pour 1 tour. Donnerre repousse de 2 cases en ligne."
   },
   "4176": {
    "tags": [

@@ -27,6 +27,12 @@
    "detail": "Dès le tour 3, tous les 4 tours, il lance Carapace d'Ailes : 2 tours sans PA (il garde 1 PM), il renvoie les dommages et vole de la vie à tes personnages sur toute la carte. Le désenvoûter retire son renvoi, mais lui rend ses PA et PM.",
    "mechanics": [
     "gen-3-289"
+   ],
+   "deductions": [
+    {
+     "text": "le tenir à distance",
+     "status": "à vérifier"
+    }
    ]
   },
   "281": {
@@ -91,7 +97,13 @@
      "param": "résistances, croix de 1 case"
     }
    ],
-   "detail": "Daudoh retire des PA et des PM à tes personnages en cercle de 5 cases et soigne les monstres de la zone. Buvette donne 75 % de résistances à lui et aux monstres en croix de 1 case pendant 2 tours (désenvoûtable)."
+   "detail": "Daudoh retire des PA et des PM à tes personnages en cercle de 5 cases et soigne les monstres de la zone. Buvette donne 75 % de résistances à lui et aux monstres en croix de 1 case pendant 2 tours (désenvoûtable) : l'écarter des monstres.",
+   "deductions": [
+    {
+     "text": "l'écarter des monstres",
+     "status": "à vérifier"
+    }
+   ]
   },
   "4578": {
    "tags": [
@@ -108,7 +120,13 @@
      "param": "résistances, croix de 1 case"
     }
    ],
-   "detail": "Daudoh retire des PA et des PM à tes personnages en cercle de 5 cases et soigne les monstres de la zone. Buvette donne 75 % de résistances à lui et aux monstres en croix de 1 case pendant 2 tours (désenvoûtable)."
+   "detail": "Daudoh retire des PA et des PM à tes personnages en cercle de 5 cases et soigne les monstres de la zone. Buvette donne 75 % de résistances à lui et aux monstres en croix de 1 case pendant 2 tours (désenvoûtable) : l'écarter des monstres.",
+   "deductions": [
+    {
+     "text": "l'écarter des monstres",
+     "status": "à vérifier"
+    }
+   ]
   },
   "823": {
    "tags": [

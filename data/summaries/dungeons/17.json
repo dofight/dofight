@@ -131,7 +131,7 @@
      "param": "soigne, Insoignable 2 tours"
     }
    ],
-   "detail": "Statique. Son glyphe, en carré de 1 case autour d'elle, agit sur qui commence ou finit son tour dessus : il soigne les monstres et met l'état Insoignable pour 2 tours aux personnages. Le Wa Wobot peut la changer en Wobot Tamponneur."
+   "detail": "Statique. Son glyphe agit sur qui commence ou finit son tour dessus : il soigne les monstres et met l'état Insoignable pour 2 tours aux personnages. Le Wa Wobot peut la changer en Wobot Tamponneur."
   },
   "3463": {
    "tags": [
@@ -148,7 +148,7 @@
      "param": "PM et PO"
     }
    ],
-   "detail": "Pendant 1 tour après Mawtyw, chaque coup à distance qu'il subit donne 20 Dommages et 1 PA pour 2 tours à tout ce qui est en cercle de 2 cases autour de lui, jusqu'à 3 cumuls."
+   "detail": "Pendant 1 tour après Mawtyw, chaque coup à distance qu'il subit donne +20 aux dommages infligés et +1 PA pour 2 tours à tout ce qui est en cercle de 2 cases autour de lui, jusqu'à 3 cumuls."
   },
   "3474": {
    "tags": [

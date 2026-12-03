@@ -29,7 +29,7 @@
      "param": "attire en croix"
     }
    ],
-   "detail": "Bouboule met sa cible en état Maudit. Pendant 1 tour, tout dommage subi par la Poupée Aycetroy est renvoyé à 100 % aux personnages en état Maudit. À la mort de la Poupée, il peut en invoquer une autre.",
+   "detail": "Bouboule met sa cible en état Maudit. Pendant 1 tour, les personnages en état Maudit subissent aussi 100 % des dommages que subit la Poupée Aycetroy. À la mort de la Poupée, il peut en invoquer une autre.",
    "mechanics": [
     "gen-27-2960"
    ],

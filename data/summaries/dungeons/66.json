@@ -25,7 +25,7 @@
      "param": "Pesanteur"
     }
    ],
-   "detail": "Peste Issyde marque un personnage 2 tours : chaque fois qu'il subit des dommages, 50 % repartent en Air sur les personnages à 1 ou 2 cases autour de lui. Dès le tour 3, Halouine ressuscite le dernier monstre mort.",
+   "detail": "Peste Issyde marque un personnage 2 tours : chaque fois qu'il subit des dommages, les personnages à 1 ou 2 cases autour de lui en subissent aussi 50 %, en Air. Dès le tour 3, Halouine ressuscite le dernier monstre mort.",
    "mechanics": [
     "gen-66-3306"
    ],
@@ -91,7 +91,7 @@
      "param": "Dingue sur coup critique"
     }
    ],
-   "detail": "Un coup critique de Frappe à Dingues lui donne l'état Dingue 2 tours, désenvoûtable. Dans l'état Dingue, il peut lancer Dinguerie : repousse de 4 cases, -40 Résistances Poussée, et il avance de 3 cases vers sa cible."
+   "detail": "Un coup critique de Frappe à Dingues lui donne l'état Dingue 2 tours, désenvoûtable. Dans l'état Dingue, il peut lancer Dinguerie : repousse de 4 cases (5 en coup critique), -40 Résistances Poussée, et il avance de 3 cases vers sa cible."
   },
   "3310": {
    "tags": [

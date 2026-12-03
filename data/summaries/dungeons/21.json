@@ -28,7 +28,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Une fois par tour, Tchaiste inflige des dommages Terre égaux à la moitié des PV perdus par le Coffre à toute l'équipe, sauf à moins de 4 cases de lui, et donne 30 Dommages pour 1 tour à lui-même et à ses alliés. Avidité vole 4 PA et des PV.",
+   "detail": "Une fois par tour, Tchaiste inflige des dommages Terre égaux à la moitié des PV perdus par le Coffre à toute l'équipe et donne 30 Dommages (1 tour) à lui et ses alliés, les deux sauf à moins de 4 cases de lui. Avidité vole 4 PA et des PV.",
    "deductions": [
     {
      "text": "Tchaiste, une fois très entamé",

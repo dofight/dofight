@@ -64,7 +64,7 @@
     },
     {
      "id": "moves",
-     "param": "pousse de 6 cases"
+     "param": "pousse de 6 cases, 8 en critique"
     }
    ],
    "detail": "Invoqué par Papa Nowel quand il prend l'état Séparé. Empaquetage te met dans l'état Affaibli et te retire 4 PA non esquivables pour 2 tours, puis 1 PM au début de chacun de tes 2 tours suivants."
@@ -107,7 +107,7 @@
      "param": "+150 Puissance, toute la carte"
     }
    ],
-   "detail": "Cadeau puissant donne 150 Puissance aux autres monstres sur toute la carte, pour 1 tour, à chaque tour ; désenvoûtable. Selon l'exemplaire, il résiste à 70 % dans tous les éléments, ou pas du tout."
+   "detail": "Cadeau puissant donne 150 Puissance aux autres monstres sur toute la carte, pour 1 tour, à chaque tour ; désenvoûtable. Il résiste à 70 % dans tous les éléments."
   },
   "2622": {
    "tags": [

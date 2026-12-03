@@ -143,7 +143,7 @@
      "param": "se téléporte"
     }
    ],
-   "detail": "Fange retire de la Fuite à sa cible, et il gagne du Tacle. Le sort se cumule sans limite. Rebond punitif : il se téléporte sur la case visée et frappe tes personnages en croix de 1 case autour de lui."
+   "detail": "Fange retire de la Fuite à sa cible, et il gagne du Tacle. Le sort se cumule sans limite. Rebond punitif : il se téléporte sur la case visée et frappe tes personnages en croix de 1 case autour de la case visée, sans cette case."
   },
   "3147": {
    "tags": [

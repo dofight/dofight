@@ -67,7 +67,7 @@
    "deductions": [
     {
      "text": "Le désenvoûter lui retire cet effet",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -135,7 +135,7 @@
      "param": "1 tour"
     }
    ],
-   "detail": "Invisible, il est en état Pacifiste et subit moins de dommages, pendant 1 tour. Caresse Effrayante soigne un monstre à son contact et repousse les personnages autour de ce monstre."
+   "detail": "Invisible, il est en état Pacifiste et subit moins de dommages, pendant 1 tour. Caresse Effrayante soigne un monstre à son contact et repousse les personnages à son propre contact."
   }
  },
  "bossSummons": {
