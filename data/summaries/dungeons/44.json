@@ -2,177 +2,97 @@
  "dungeonId": 44,
  "dungeon": "Repaire de Sphincter Cell",
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-rats-du-chacircteau-damakna.html",
- "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "guideUpdated": "?",
+ "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "",
- "bossSummons": {
-  "943": [
-   944,
-   945,
-   946,
-   947
-  ]
- },
+ "strategy": "Le Rat Masseur et le Rat Colleur repoussent de 2 cases au CaC. Le Rat Caille (PM) et le Rat Botteur (Dommages) boostent tous les monstres sur toute la carte : ces boosts sont désenvoûtables.",
  "monsters": {
   "943": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "sauf tortue collée (-200 %)"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "param": "sauf après un Kawabunga"
     },
     {
      "id": "summons",
-     "param": "tortues (faiblesse d'élément)"
+     "param": "4 invocations, une au hasard"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
     }
    ],
-   "detail": "Le mettre en Pesanteur et à 0 PM pour qu'il ne bondisse pas loin des tortues collées à lui.",
+   "detail": "Résistances à 200 % dans tous les éléments. Le Kawabunga d'une invocation donne -200 % de résistance dans son élément (3 tours) en croix de 1 case autour d'elle, Sphincter Cell compris : il n'est vulnérable que dans cet élément.",
    "mechanics": [
-    "sphincter-turtles"
+    "gen-44-943"
+   ],
+   "deductions": [
+    {
+     "text": "sauf après un Kawabunga",
+     "status": "validé"
+    },
+    {
+     "text": "il n'est vulnérable que dans cet élément",
+     "status": "validé"
+    }
    ]
   },
   "944": {
    "tags": [
     {
      "id": "removes",
-     "param": "200 % Rés. à son contact"
+     "param": "-200 % rés. Eau autour de soi"
     }
-   ]
+   ],
+   "detail": "Kawabunga : -200 % de résistance Eau (3 tours) en croix de 1 case autour d'elle, personnages et monstres, Sphincter Cell compris. Elle gagne 600 Vitalité."
   },
   "945": {
    "tags": [
     {
      "id": "removes",
-     "param": "200 % Rés. à son contact"
+     "param": "-200 % rés. Air autour de soi"
     }
-   ]
+   ],
+   "detail": "Kawabunga : -200 % de résistance Air (3 tours) en croix de 1 case autour d'elle, personnages et monstres, Sphincter Cell compris. Elle gagne 600 Vitalité."
   },
   "946": {
    "tags": [
     {
      "id": "removes",
-     "param": "200 % Rés. à son contact"
+     "param": "-200 % rés. Terre autour de soi"
     }
-   ]
+   ],
+   "detail": "Kawabunga : -200 % de résistance Terre (3 tours) en croix de 1 case autour d'elle, personnages et monstres, Sphincter Cell compris. Elle gagne 600 Vitalité."
   },
   "947": {
    "tags": [
     {
      "id": "removes",
-     "param": "200 % Rés. à son contact"
+     "param": "-200 % rés. Feu autour de soi"
     }
-   ]
+   ],
+   "detail": "Kawabunga : -200 % de résistance Feu (3 tours) en croix de 1 case autour d'elle, personnages et monstres, Sphincter Cell compris. Elle gagne 600 Vitalité."
   },
-  "3352": {
+  "939": {
    "tags": [
     {
-     "id": "inflicts",
-     "param": "Affaibli (pas de CaC)"
+     "id": "one_shot",
+     "param": "Terre ou Neutre après Kackitu"
     },
     {
-     "id": "buffs_allies",
-     "param": "Dommages",
-     "source": "spells"
-    }
-   ]
-  },
-  "3351": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
-    }
-   ]
-  },
-  "3350": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Résistance Feu, Résistance Terre",
-     "source": "spells"
-    }
-   ]
-  },
-  "3349": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Retrait PM",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "si soigné après Peste Noire"
     },
-    {
-     "id": "poison_mp",
-     "param": "Air",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA",
-     "source": "spells"
-    }
-   ]
-  },
-  "3348": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "3347": {
-   "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "ses alliés frappés Terre/Neutre"
     }
-   ]
-  },
-  "3346": {
-   "tags": []
-  },
-  "3345": {
-   "tags": [
+   ],
+   "detail": "Kackitu : pendant 1 tour, un personnage en croix de 1 case autour de lui meurt s'il subit des dommages Terre ou Neutre. Peste Noire : si sa cible est soignée dans les 6 tours, elle subit des dommages Air : 50 % des PV actuels du Rat Noir.",
+   "deductions": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PA, Intelligence, Agilité, Force"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM, Force",
-     "source": "spells"
+     "text": "si soigné après Peste Noire",
+     "status": "validé"
     }
    ]
   },
@@ -180,28 +100,116 @@
    "tags": [
     {
      "id": "dispels_you",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "50 % Rés. à l'élément reçu"
+     "param": "si sa cible est soignée"
     }
    ],
-   "detail": "Sous Rascasse (2 tours), chaque coup lui donne 50 % de résistance dans l'élément reçu : le désenvoûter. Soigner une cible sous Peste Blanche la désenvoûte."
+   "detail": "Rascasse : pendant 2 tours, chaque élément qui le frappe lui donne +50 % de résistance dans cet élément (2 tours), cumulable sans limite et désenvoûtable. Peste Blanche : si sa cible est soignée dans les 4 tours, elle est désenvoûtée."
   },
-  "939": {
+  "3345": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "Kackitu puis dégâts Terre/Neutre"
+     "id": "buffs_allies",
+     "param": "PM, Force, soin, -dommages reçus"
+    },
+    {
+     "id": "removes",
+     "param": "PA et caractéristiques"
+    },
+    {
+     "id": "dispels_you"
+    }
+   ],
+   "detail": "Poils Terrestres : pendant 4 tours, chaque dommage Terre ou Neutre qu'il subit réduit les dommages qu'il reçoit (4 tours), cumulable et désenvoûtable."
+  },
+  "3346": {
+   "tags": [],
+   "detail": "Ratiboisement : pendant 2 tours, sa cible subit 10 % de dommages en plus quand elle est touchée."
+  },
+  "3347": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "pousse de 2 cases"
     },
     {
      "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "param": "soi et ses alliés"
     }
    ],
-   "detail": "Protéger des dégâts Terre et Neutre les personnages sous Kackitu. Ne pas soigner un personnage sous Peste Noire. Ne pas frapper en Terre ou Neutre un monstre sous Kackisoigne."
+   "detail": "Rafistolage : le personnage touché donne 10 % de ses propres PV, et les monstres dans un cercle de 3 cases autour de lui sont soignés d'autant. Ravin repousse aussi les monstres pris dans sa ligne de 4 cases."
+  },
+  "3348": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "pousse de 2 cases"
+    },
+    {
+     "id": "steals",
+     "param": "PA autour de sa cible"
+    },
+    {
+     "id": "removes",
+     "param": "PO"
+    }
+   ],
+   "detail": "Ravin repousse aussi les monstres pris dans sa ligne de 4 cases. Rapace vole 1 PA à chaque lancer, cumulable sans limite."
+  },
+  "3349": {
+   "tags": [
+    {
+     "id": "poison_mp",
+     "param": "Air"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA"
+    }
+   ],
+   "detail": "Ratatouille : pendant 2 tours, chaque personnage touché subit des dommages Air à la fin de son tour pour chaque PM utilisé. Chacun perd aussi 5 en Retrait PM (4 tours)."
+  },
+  "3350": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "rés. Feu ou Terre autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "Fuite"
+    }
+   ],
+   "detail": "Radical : -70 % de résistance Feu ou Terre (au hasard, 3 tours) en croix de 1 case autour de lui, cumulable sans limite. Ratatinage tape en Terre ou Feu. Raclette : pendant 2 tours, dommages Feu au début du tour de chaque personnage touché."
+  },
+  "3351": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "PM, toute la carte"
+    }
+   ],
+   "detail": "Racket : pendant 3 tours, les dommages qu'il subit à distance lui donnent de la Force (jusqu'à 100, 5 tours)."
+  },
+  "3352": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, toute la carte"
+    },
+    {
+     "id": "inflicts",
+     "param": "Affaibli"
+    }
+   ],
+   "detail": "Rabotage peut aussi toucher un autre monstre."
   }
+ },
+ "bossSummons": {
+  "943": [
+   944,
+   945,
+   946,
+   947
+  ]
  }
 }

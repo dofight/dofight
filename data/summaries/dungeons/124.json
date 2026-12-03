@@ -4,133 +4,281 @@
  "guide": "https://www.dofuspourlesnoobs.com/fabrique-de-foux-d-artifice.html",
  "guideUpdated": "05/10/2026",
  "status": "draft",
- "strategy": "",
+ "strategy": "Les glyphes des monstres se cumulent : ils retirent PA, PM ou PO à tes personnages ou les érodent, et boostent les monstres qui y sont. Chaque monstre met tes personnages dans un état qu'un autre monstre exploite.",
  "monsters": {
   "6249": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "si tous les feux se rallument"
+     "param": "l'équipe si aucun Feu éteint"
+    },
+    {
+     "id": "one_shot",
+     "param": "resté au CaC entre ses tours"
     },
     {
      "id": "invulnerable",
-     "param": "éteindre les 8 feux"
+     "param": "jusqu'à tous les Feux éteints"
     },
     {
-     "id": "removes",
-     "param": "PA, PM, PO, Fuite",
-     "source": "spells"
-    },
-    {
-     "id": "glyphs",
-     "param": "bleu : permet d'éteindre un feu"
+     "id": "phase",
+     "param": "sans l'état Invulnérable"
     },
     {
      "id": "summons",
-     "param": "Lanterne bombe (invulnérable)"
+     "param": "Feux, Tonneaux, Lanternes"
     },
     {
      "id": "invisible",
-     "param": "une fois les 8 feux éteints"
+     "param": "avec Pétards volants"
     }
    ],
-   "detail": "Les 8 feux éteints, tous les ennemis deviennent vulnérables et le Founoroshi invisible. Un feu se rallume après 8 tours : si tous les feux se rallument, toute l'équipe meurt.",
+   "detail": "Lui et les autres monstres sont en état Invulnérable jusqu'à ce que tous les Feux de Bengale aient été éteints. Si aucun Feu de Bengale n'est éteint à la fin de son tour, il tue toute l'équipe.",
    "mechanics": [
-    "founoroshi-fires"
-   ]
-  },
-  "6255": {
-   "tags": [
+    "gen-124-6249"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PM, PO",
-     "source": "spells"
+     "text": "Garder un personnage en Extinction des feux loin des monstres jusqu'au Feu de Bengale : il subit x120 % de dommages.",
+     "status": "validé"
     },
     {
-     "id": "glyphs",
-     "param": "retire des PM"
+     "text": "resté au CaC entre ses tours",
+     "status": "à vérifier"
     }
    ]
   },
-  "6254": {
+  "6248": {
    "tags": [
     {
-     "id": "glyphs",
-     "param": "érosion, dommages aux alliés"
+     "id": "invulnerable",
+     "param": "tout le combat"
     },
     {
-     "id": "buffs_allies",
-     "param": "Bouclier",
-     "source": "spells"
+     "id": "glyphs",
+     "param": "qui l'éteint : -10 % résistances"
     }
-   ]
+   ],
+   "detail": "Statique, 1 PV. Un personnage en état Extinction des feux qui entre dans son glyphe l'éteint pour 8 tours. Il perd l'état et prend -10 % de résistances pendant 4 tours. Le glyphe revient au bout de 8 tours."
   },
-  "6253": {
+  "6309": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "moves",
+     "param": "repousse ou attire qui le frappe"
     },
     {
      "id": "glyphs",
-     "param": "retire 6 PO"
+     "param": "Extincteur : Extinction des feux"
     }
-   ]
+   ],
+   "detail": "Statique. Frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux. Frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
   },
-  "6252": {
+  "6310": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "tout le combat"
     },
     {
-     "id": "buffs_allies",
-     "param": "PM, Fuite",
-     "source": "spells"
+     "id": "moves",
+     "param": "repousse ou attire qui le frappe"
     },
     {
      "id": "glyphs",
-     "param": "frappe Feu en fin de tour"
+     "param": "Extincteur : Extinction des feux"
     }
-   ]
+   ],
+   "detail": "Statique. Frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux. Frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
+  },
+  "6311": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "moves",
+     "param": "repousse ou attire qui le frappe"
+    },
+    {
+     "id": "glyphs",
+     "param": "Extincteur : Extinction des feux"
+    }
+   ],
+   "detail": "Statique. Frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux. Frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
+  },
+  "6312": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "moves",
+     "param": "repousse ou attire qui le frappe"
+    },
+    {
+     "id": "glyphs",
+     "param": "Extincteur : Extinction des feux"
+    }
+   ],
+   "detail": "Statique. Frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux. Frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
+  },
+  "6265": {
+   "tags": [],
+   "detail": "Elle se tue à la fin de son deuxième tour et inflige alors des dommages Terre en cercle de 2 cases autour d'elle."
+  },
+  "6266": {
+   "tags": [],
+   "detail": "Elle se tue à la fin de son deuxième tour et inflige alors des dommages Feu en cercle de 2 cases autour d'elle."
   },
   "6251": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Dommages finaux",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "tant que le Founoroshi l'est"
     },
     {
      "id": "glyphs",
-     "param": "retire des PA"
+     "param": "-3 PA, se cumule"
+    },
+    {
+     "id": "inflicts",
+     "param": "Foux d'Artifice"
     },
     {
      "id": "buffs_allies",
-     "param": "PO",
-     "source": "spells"
+     "param": "PA et PO"
+    },
+    {
+     "id": "moves",
+     "param": "repousse au CaC"
     }
-   ]
+   ],
+   "detail": "Un personnage en état Foux d'Artifice qui finit son tour sur la Fusée incendiaire de la Rouquette touche aussi tes personnages à 2 cases de lui. À bout portant retire 30 % de dommages finaux (1 tour) à un personnage en état Pétartifice."
   },
-  "6265": {
-   "tags": [],
-   "detail": "Explose à la fin de son tour au contact d'un de tes personnages : faibles dégâts Terre."
+  "6252": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tant que le Founoroshi l'est"
+    },
+    {
+     "id": "reflect",
+     "param": "autour de soi, Échec critique"
+    },
+    {
+     "id": "team_damage",
+     "param": "Fusée sur Foux d'Artifice"
+    },
+    {
+     "id": "glyphs",
+     "param": "dommages Feu en fin de tour"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "inflicts",
+     "param": "Rouquartifice"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM et Fuite"
+    }
+   ],
+   "detail": "Échec critique : pendant 2 tours, elle renvoie 50 % des dommages qu'elle subit à tes personnages à 2 cases d'elle. Un personnage en état Foux d'Artifice qui finit son tour sur sa Fusée incendiaire touche aussi ceux à 2 cases de lui."
   },
-  "6266": {
-   "tags": []
+  "6253": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tant que le Founoroshi l'est"
+    },
+    {
+     "id": "glyphs",
+     "param": "-6 PO, se cumule"
+    },
+    {
+     "id": "removes",
+     "param": "PM en état Rouquartifice"
+    },
+    {
+     "id": "inflicts",
+     "param": "Boumbartifice"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Fuite"
+    }
+   ],
+   "detail": "Feu d'artifice : pendant 2 tours, il se met en Pesanteur et perd 3 PM. Son Obus aveuglant gagne alors 6 PO, ne demande plus de ligne de vue et se lance deux fois par tour."
+  },
+  "6254": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tant que le Founoroshi l'est"
+    },
+    {
+     "id": "erodes",
+     "param": "30 %, glyphe qui se cumule"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pétartifice"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "dommages, bouclier"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "le booste (Poudre énervante)"
+    }
+   ],
+   "detail": "Dans son glyphe Pétard, un personnage en état Boumbartifice subit x120 % de dommages pendant 2 tours. Phosphore : les monstres autour de lui subissent 30 % de dommages en moins à distance pendant 1 tour."
+  },
+  "6255": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tant que le Founoroshi l'est"
+    },
+    {
+     "id": "glyphs",
+     "param": "-2 PM, se cumule"
+    },
+    {
+     "id": "removes",
+     "param": "PM et PO"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "état Boumboule"
+    }
+   ],
+   "detail": "Les monstres dans son glyphe Boumboule prennent l'état Boumboule tant qu'il vit : ils ne peuvent être ni poussés, ni attirés, ni portés. Acroboule frappe autour de lui au début de ses 2 tours suivants."
   }
  },
+ "mechanics": [
+  "gen-124-room"
+ ],
  "bossSummons": {
   "6249": [
+   6248,
    6265,
-   6266
+   6266,
+   6309,
+   6310,
+   6311,
+   6312
   ]
  }
 }
