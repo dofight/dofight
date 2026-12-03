@@ -54,7 +54,7 @@
      "param": "partage les dommages"
     }
    ],
-   "detail": "Empressement : pendant 2 tours, les monstres en croix autour de la case visée partagent entre eux les dommages que l'un d'eux subit."
+   "detail": "Empressement : pendant 2 tours, lui et ses alliés en croix autour de la case visée partagent entre eux les dommages que l'un d'eux subit."
   },
   "7196": {
    "tags": [

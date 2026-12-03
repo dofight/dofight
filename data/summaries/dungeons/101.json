@@ -47,7 +47,7 @@
      "param": "PA et Puissance"
     }
    ],
-   "detail": "Cacteau met en état Insoignable ; sous Tactique B en état Pacifiste, sous C Affaibli, sous D Intacleur. Ispores dévoile les invisibles autour de lui ; sous Tactique C il retire de la Puissance, sous D des résistances."
+   "detail": "Cacteau met en état Insoignable ; sous B Pacifiste, sous C Affaibli, sous D Intacleur. Ispores dévoile les invisibles et minimise les effets aléatoires ; il retire sous B du Retrait PA et PM, sous C de la Puissance, sous D des résistances."
   },
   "4605": {
    "tags": [
@@ -56,7 +56,7 @@
      "param": "arme, en carré autour de soi"
     }
    ],
-   "detail": "Bonussocac : frappé à l'arme, il renvoie 30 % des dommages aux personnages en carré de 1 case autour de lui. Pixor : frappé ou visé par un retrait de PA ou PM, il renvoie les sorts 1 tour. Cactanus : sa cible subit 15 % de dommages en plus."
+   "detail": "Bonussocac : frappé à l'arme, il gagne 30 Puissance et renvoie 30 % des dommages en carré de 1 case autour de lui. Pixor : frappé ou visé par un retrait PA/PM, il renvoie les sorts 1 tour. Cactanus : sa cible subit 15 % de dommages en plus."
   },
   "4606": {
    "tags": [
@@ -70,7 +70,11 @@
     },
     {
      "id": "moves_self",
-     "param": "avance, se téléporte"
+     "param": "avance, recule, se téléporte"
+    },
+    {
+     "id": "removes",
+     "param": "1 PM"
     }
    ],
    "detail": "Mouerté érode sa cible ; sous un état Tactique, l'érosion touche en croix de 1 case. Percépine le fait avancer de 4 cases vers sa cible et se téléporter en symétrique. Camocacterre le rend invisible 2 tours (désenvoûtable)."
@@ -99,7 +103,7 @@
      "param": "Pesanteur, Indéplaçable sous B"
     }
    ],
-   "detail": "Sans Tactique ou sous A, Maracac repousse d'1 case en croix autour de sa cible et Salsa retire 2 PA et 2 PM. Sous Tactique B, Maracac met en états Pesanteur et Indéplaçable ; sous D, en Confusion. Joropo réduit les dommages qu'il subit."
+   "detail": "Sans Tactique ou sous A, Maracac repousse d'1 case ceux en croix autour de sa cible, loin d'elle ; Salsa retire 2 PA, 2 PM. Sous B : Pesanteur, Indéplaçable, -4 Portée ; C : -300 Puissance ; D : Confusion. Joropo réduit ses dommages subis."
   }
  }
 }

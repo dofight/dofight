@@ -19,7 +19,7 @@
     },
     {
      "id": "steals",
-     "param": "2 PM"
+     "param": "vie dans 4 éléments et 2 PM"
     }
    ],
    "detail": "Blopagation met tes personnages dans l'état Insoignable sur toute la carte pour 1 tour. Blopacification donne +50 Dommages et +2 PM aux autres monstres pour 2 tours ; désenvoûtable, se cumule sans limite.",
@@ -39,7 +39,7 @@
     },
     {
      "id": "steals",
-     "param": "1 PM"
+     "param": "vie Air et 1 PM"
     }
    ],
    "detail": "Blotection donne à un monstre 100 % de résistance Air pour 3 tours ; désenvoûtable, se cumule sans limite. Il invoque au hasard un des 4 Biblops ou 4 Blops, un Blopignon, un Tronkoblop, un Gloutoblop. Le Gloutoblop tue sa cible à 1 case."
@@ -56,7 +56,7 @@
     },
     {
      "id": "steals",
-     "param": "1 PM"
+     "param": "vie Feu et 1 PM"
     }
    ],
    "detail": "Blotection donne à un monstre 100 % de résistance Feu pour 3 tours ; désenvoûtable, se cumule sans limite. Il invoque au hasard un des 4 Biblops ou 4 Blops, un Blopignon, un Tronkoblop, un Gloutoblop. Le Gloutoblop tue sa cible à 1 case."
@@ -73,7 +73,7 @@
     },
     {
      "id": "steals",
-     "param": "1 PM"
+     "param": "vie Eau et 1 PM"
     }
    ],
    "detail": "Blotection donne à un monstre 100 % de résistance Eau pour 3 tours ; désenvoûtable, se cumule sans limite. Il invoque au hasard un des 4 Biblops ou 4 Blops, un Blopignon, un Tronkoblop, un Gloutoblop. Le Gloutoblop tue sa cible à 1 case."
@@ -90,7 +90,7 @@
     },
     {
      "id": "steals",
-     "param": "1 PM"
+     "param": "vie Terre et 1 PM"
     }
    ],
    "detail": "Blotection donne à un monstre 100 % de résistance Terre pour 3 tours ; désenvoûtable, se cumule sans limite. Il invoque au hasard un des 4 Biblops ou 4 Blops, un Blopignon, un Tronkoblop, un Gloutoblop. Le Gloutoblop tue sa cible à 1 case."

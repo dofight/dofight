@@ -13,7 +13,7 @@
   "gen-116-room"
  ],
  "status": "draft",
- "strategy": "Les Dragoeufs, sauf l'Albâtre, passent de l'état Timide à l'état Audacieux, puis à l'état Intrépide, 2 ou 3 tours par étape : plus de PA, de PM et de Puissance. Les tuer tôt : en état Intrépide, ils ont 9 PA et 5 PM.",
+ "strategy": "Les Dragoeufs, sauf l'Albâtre, passent en état Audacieux à leur 1er tour, puis en état Intrépide 2 ou 3 tours plus tard : plus de PA, de PM et de Puissance. Les tuer tôt : en état Intrépide, ils ont 9 PA et 5 PM.",
  "monsters": {
   "76": {
    "tags": [

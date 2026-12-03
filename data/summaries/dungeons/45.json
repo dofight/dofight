@@ -31,7 +31,7 @@
    "tags": [
     {
      "id": "phase",
-     "param": "adulte au bout de 2 tours"
+     "param": "adulte à son tour 3"
     },
     {
      "id": "removes",
@@ -54,7 +54,7 @@
      "param": "Flammèche Terre, une fois adulte"
     }
    ],
-   "detail": "Il a d'abord l'état Scarafeuille Immature : il soigne, empoisonne et donne 2 PM à lui et à ses alliés. L'état est retiré 2 tours plus tard : il gagne PA, PM et Vitalité, et peut retirer 10 PM, se rendre invisible et invoquer.",
+   "detail": "Il a d'abord l'état Scarafeuille Immature : il soigne, empoisonne et donne 2 PM à lui et à ses alliés. L'état est retiré au début de son tour 3 : il gagne PA, PM et Vitalité, et peut retirer 10 PM, se rendre invisible et invoquer.",
    "mechanics": [
     "gen-45-798"
    ],
@@ -77,7 +77,7 @@
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages des Flammèches"
+     "param": "Dommages d'une Flammèche"
     }
    ],
    "detail": "Tous les 2 tours, Scarimmo retire 10 PM à sa cible pour 1 tour. À partir du tour 2, tous les 4 tours, il se rend invisible pour 1 tour avec ses alliés à 2 cases."
@@ -90,7 +90,7 @@
     },
     {
      "id": "buffs_allies",
-     "param": "Vitalité des Flammèches"
+     "param": "Vitalité d'une Flammèche"
     }
    ]
   },
@@ -102,7 +102,7 @@
     },
     {
      "id": "buffs_allies",
-     "param": "Critique des Flammèches"
+     "param": "Critique d'une Flammèche"
     }
    ]
   },
@@ -114,7 +114,7 @@
     },
     {
      "id": "buffs_allies",
-     "param": "PM des Flammèches"
+     "param": "PM d'une Flammèche"
     }
    ]
   },
@@ -126,7 +126,7 @@
     },
     {
      "id": "buffs_allies",
-     "param": "Portée des Flammèches"
+     "param": "Portée d'une Flammèche"
     }
    ]
   },

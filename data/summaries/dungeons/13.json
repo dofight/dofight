@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-bworks.html",
  "guideUpdated": "22/04/2025",
  "status": "draft",
- "strategy": "Le Bwork Mage repousse de 5 cases au CaC, un monstre comme un de tes personnages. La Soufflette du Bwork repousse de 1 case tous ceux qui entourent la case visée. Le Trooll Apprivoisé retire des PA et des PM.",
+ "strategy": "Le Bwork Mage repousse de 5 cases au CaC, un monstre comme un de tes personnages. La Soufflette du Bwork repousse de 1 case, loin de la case visée, tous ceux qui l'entourent. Le Trooll Apprivoisé retire des PA et des PM.",
  "monsters": {
   "792": {
    "tags": [
@@ -81,7 +81,7 @@
      "param": "repousse de 1 case"
     }
    ],
-   "detail": "Soufflette repousse de 1 case tous ceux qui entourent la case visée, ses alliés compris. Rage lui donne des Dommages pendant 3 tours, cumulables et désenvoûtables."
+   "detail": "Soufflette repousse de 1 case, loin de la case visée, tous ceux qui l'entourent, ses alliés compris. Rage lui donne des Dommages pendant 3 tours, cumulables et désenvoûtables."
   },
   "2680": {
    "tags": [

@@ -18,11 +18,11 @@
      "param": "Fuite autour de soi, cumulable"
     }
    ],
-   "detail": "Le Sapik n'a aucun PM : il ne se déplace pas. Il invoque un Kipik par tour. Câlin Kipik frappe autour de lui et retire de la Fuite, cumulable. Enguirlandage retire du Critique à distance. Le Kitsou nakwatus en état Dégel peut le soigner.",
+   "detail": "Sans PM, il ne bouge que si le Kitsou nakwatus en état Gelé lui en donne ; en Dégel, celui-ci le soigne. Il invoque un Kipik par tour. Câlin Kipik frappe autour de lui. Enguirlandage retire du Critique à distance. Ses alliés le boostent.",
    "deductions": [
     {
-     "text": "Le Sapik n'a aucun PM : il ne se déplace pas.",
-     "status": "validé"
+     "text": "Sans PM, il ne bouge que si le Kitsou nakwatus en état Gelé lui en donne.",
+     "status": "à vérifier"
     }
    ]
   },

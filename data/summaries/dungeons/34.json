@@ -29,7 +29,7 @@
      "param": "Ashi-magari"
     }
    ],
-   "detail": "Il ressuscite le dernier monstre mort avec 100 % de ses PV, en état Zombi : si Boostache est achevé, ses Zombis le sont aussi. Frayeurs repousse de 3 cases autour de lui. Chaque personnage touché perd 2 PA au début de ses 2 tours suivants."
+   "detail": "Il ressuscite le dernier monstre mort, hors invocations, avec 100 % de ses PV, en état Zombi : achevé si Boostache l'est. Frayeurs repousse de 3 cases autour de lui. Chaque personnage touché perd 2 PA au début de ses 2 tours suivants."
   },
   "2976": {
    "tags": [

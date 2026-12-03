@@ -52,7 +52,7 @@
      "param": "PA, portée, Résistance Poussée"
     }
    ],
-   "detail": "Son aura couvre la carte à partir de 4 cases de lui : un personnage qui y commence son tour perd 4 PA. Avec l'état Gorgouillis, Lourde Coopération, à toute portée, échange sa place avec sa cible et repousse autour de la case visée.",
+   "detail": "Son aura couvre la carte à partir de 4 cases de lui : un personnage qui y commence son tour perd 4 PA. Avec l'état Gorgouillis, Lourde Coopération, à toute portée, échange sa place avec sa cible et repousse loin de la case visée.",
    "mechanics": [
     "gen-6-3137"
    ],

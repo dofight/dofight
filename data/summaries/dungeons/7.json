@@ -9,6 +9,9 @@
    "param": "Coquille, tous les 4 tours"
   }
  ],
+ "mechanics": [
+  "gen-7-room"
+ ],
  "status": "draft",
  "strategy": "Chaque monstre sans l'état Coquille en vie invoque une Coquille. Tuée, elle explose en cercle de 8 cases. À Passe Khal 0, elle meurt seule, sans exploser : la laisser expirer ou la tuer loin de tes personnages.",
  "monsters": {
@@ -28,7 +31,7 @@
     },
     {
      "id": "buffs_allies",
-     "param": "PA autour de soi"
+     "param": "PA autour de soi, Puissance"
     }
    ],
    "detail": "Les Coquilles lui donnent deux fois plus qu'aux autres monstres. Pied Tinement lui donne de la Puissance pour chaque personnage à 5 cases ou moins de lui : rester plus loin limite ce bonus.",
@@ -183,9 +186,6 @@
    "detail": "Elle donne à chacun de ses tours un bouclier désenvoûtable aux monstres, double sur Crocabulia. Tuée, elle explose en cercle de 8 cases : dommages Eau, et tes personnages subissent x120 % de dommages."
   }
  },
- "mechanics": [
-  "gen-7-room"
- ],
  "bossSummons": {
   "5805": [
    5815,

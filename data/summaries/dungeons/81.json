@@ -118,7 +118,7 @@
      "param": "PO, se cumule"
     }
    ],
-   "detail": "À la fin de chacun de ses tours, il pose un piège en anneau à exactement 2 cases de lui. Ce piège repousse tes personnages de 2 cases. Décharge en salle touche toute sa ligne, puis ceux à 2 cases ou moins de chaque personnage touché.",
+   "detail": "À chaque fin de tour, il pose un piège en anneau à exactement 2 cases de lui, qui repousse tes personnages de 2 cases vers l'extérieur. Décharge en salle touche toute sa ligne, puis ceux à 2 cases ou moins de chaque personnage touché.",
    "deductions": [
     {
      "text": "Décharge en salle touche toute sa ligne, puis ceux à 2 cases ou moins de chaque personnage touché",

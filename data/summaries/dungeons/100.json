@@ -68,7 +68,7 @@
      "param": "Puissance autour de soi"
     }
    ],
-   "detail": "Un second Mort sûre tue une cible déjà touchée par le premier. Au début du prochain tour de sa cible, celle-ci prend l'état Vulnérable et le Léolhyène l'état Rancune. Hyaignement : dommages Feu par PA utilisé ; un soin l'enlève."
+   "detail": "Un second Mort sûre tue une cible déjà touchée par le premier. Un tour plus tard, au début du tour de sa cible, celle-ci prend l'état Vulnérable et le Léolhyène l'état Rancune. Hyaignement : dommages Feu par PA utilisé ; un soin l'enlève."
   },
   "4620": {
    "tags": [

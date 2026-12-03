@@ -49,7 +49,7 @@
      "param": "avance de 4 cases vers sa cible"
     }
    ],
-   "detail": "Météore met l'état Météoroïde et retire l'état Tyrannisé. Sur un personnage en état Tyrannisé, il retire aussi 50 % de ses PV actuels.",
+   "detail": "Météore met l'état Météoroïde et retire l'état Tyrannisé. Sur un personnage en état Tyrannisé, il retire aussi 50 % de ses PV actuels. En coup critique (10 %), Immaturation invoque une Krokille Novice au lieu d'une Juvénile.",
    "mechanics": [
     "gen--103-3297"
    ]

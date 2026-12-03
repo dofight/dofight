@@ -184,7 +184,7 @@
      "param": "au CaC"
     }
    ],
-   "detail": "Sa mort retire au Skeunk la réduction des dommages subis du Chant de Diamantine. À partir du tour 2, elle invoque une Poupée Mortelle, qui tue au CaC."
+   "detail": "Sa mort retire au Skeunk la réduction des dommages subis du Chant de Diamantine. À partir du tour 2, elle invoque une Poupée Mortelle, qui tue au CaC. Bond Étincelant met ceux autour d'elle en état Affaibli, -20 % de résistances (1 tour)."
   },
   "682": {
    "tags": [
@@ -200,6 +200,10 @@
     {
      "id": "buffs_allies",
      "param": "PA"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés autour de soi"
     }
    ],
    "detail": "Il donne des PA à un autre monstre, sauf à la Poupée Affamée."

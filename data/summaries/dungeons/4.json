@@ -60,6 +60,10 @@
     {
      "text": "Lui retirer des PA retarde Kitos : il ne peut le lancer qu'à 15 PA.",
      "status": "validé"
+    },
+    {
+     "text": "Le Recueillement du Scaratos lui donne 1 à 2 PA (6 tours) s'il est à 2 cases : Kitos arrive plus tôt.",
+     "status": "à vérifier"
     }
    ]
   },

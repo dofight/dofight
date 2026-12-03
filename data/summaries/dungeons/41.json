@@ -77,7 +77,7 @@
      "param": "1 PA et 1 PM"
     }
    ],
-   "detail": "Pierre qui roule n'amasse pas mousse : pendant 2 tours, chaque dommage que subit sa cible a 70 % de chances de la soigner du même montant ; sinon, ses dommages subis sont doublés (2 tours)."
+   "detail": "Pierre qui roule n'amasse pas mousse : pendant 2 tours, chaque dommage que subit sa cible a 70 % de chances de la soigner d'autant ; sinon, ses dommages subis sont doublés (2 tours). En coup critique (5 %) : soin doublé, dommages subis x4."
   },
   "1026": {
    "tags": [

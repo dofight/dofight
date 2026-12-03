@@ -153,7 +153,7 @@
      "param": "attire vers le Sacrifice"
     }
    ],
-   "detail": "Sacrifice Douloureux, au corps à corps : sous 50 % de ses PV, il tue sa cible et se tue ; sinon, il frappe en Eau. Attraction champêtre attire sa cible de 2 cases ; elle subit des dommages Eau au début de son tour, pendant 3 tours.",
+   "detail": "Sacrifice Douloureux, au CaC : sous 50 % de ses PV, il tue sa cible (hors invocations) et se tue ; sinon, il frappe en Eau. Attraction champêtre attire sa cible de 2 cases ; elle subit des dommages Eau au début de son tour, pendant 3 tours.",
    "deductions": [
     {
      "text": "attire vers le Sacrifice",
