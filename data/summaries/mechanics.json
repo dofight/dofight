@@ -819,5 +819,94 @@
    "L'Ouroboulos peut lui donner 10 % de résistances avec Carapassable."
   ],
   "status": "draft"
+ },
+ "gen-7-room": {
+  "title": "Coquilles",
+  "gist": "Les monstres invoquent des Coquilles. Chaque Coquille booste les monstres à chacun de ses tours et, tuée, explose sur tes personnages.",
+  "points": [
+   "Au début de son tour, un monstre sans l'état Coquille en vie invoque une Coquille au hasard : Soigneuse, Brutale, Véloce ou Protectrice.",
+   "La Coquille donne l'état Coquille en vie à tous les monstres (4 tours). L'état reste après sa mort : pas de nouvelle Coquille avant sa fin.",
+   "À chacun de ses tours, elle booste tous les monstres, Crocabulia deux fois plus. Les bonus de PM et de Dommages finaux ne se cumulent pas.",
+   "Soigneuse : soigne les monstres de 10 % de leurs PV max, Crocabulia de 20 %.",
+   "Brutale : +10 % Dommages finaux aux monstres, +20 % à Crocabulia (4 tours).",
+   "Véloce : +2 PM aux monstres, +4 PM à Crocabulia (4 tours).",
+   "Protectrice : bouclier désenvoûtable sur les monstres (1 tour), double sur Crocabulia.",
+   "Elle prend l'état Passe Khal 4 et en perd un cumul au début de chacun de ses tours. À Passe Khal 0, elle meurt seule, sans exploser.",
+   "Tuée avant, elle explose en cercle de 8 cases autour d'elle : dommages sur tes personnages, plus élevés à Passe Khal 2 à 4 qu'à 1.",
+   "Malus de l'explosion : Soigneuse, état Insoignable (autant de tours que son Passe Khal) ; Brutale, -20 % Dommages finaux (2 tours, 1 à Passe Khal 1).",
+   "Véloce, -4 PM (2 tours, 1 à Passe Khal 1) ; Protectrice, tes personnages subissent x120 % de dommages (autant de tours que son Passe Khal)."
+  ],
+  "status": "draft"
+ },
+ "gen-46-780": {
+  "title": "Chant Poupesque",
+  "gist": "Quatre poupées du combat donnent chacune un bonus au Skeunk, perdu à la mort de celle qui le donne.",
+  "points": [
+   "Au début du combat, il reçoit les quatre Chants.",
+   "Chant de Rubise : +15 % de soins finaux. Perdu à la mort de Rubise.",
+   "Chant de Diamantine : il ne subit que 90 % des dommages. Perdu à la mort de Diamantine.",
+   "Chant d'Émeraude : +2 PM. Perdu à la mort d'Émeraude.",
+   "Chant de Saphira : +2 PA. Perdu à la mort de Saphira."
+  ],
+  "status": "draft"
+ },
+ "gen-49-1188": {
+  "title": "Les Blops Royaux",
+  "gist": "Quatre Blops Royaux, chacun lié à un élément, protègent les monstres et invoquent des Blops au hasard, parfois un Gloutoblop qui tue.",
+  "points": [
+   "Les Blops Royaux Coco (Air), Griotte (Feu), Indigo (Eau) et Reinette (Terre) ont 94 % de résistance dans leur élément.",
+   "Blotection donne à un monstre 100 % de résistance dans l'élément du Blop Royal pour 3 tours ; désenvoûtable, se cumule sans limite.",
+   "Les quatre Blotections se cumulent : un monstre peut résister à 100 % dans plusieurs éléments à la fois.",
+   "Blovocation invoque au hasard une créature parmi 11 : un des 4 Biblops, un des 4 Blops, un Blopignon, un Tronkoblop ou un Gloutoblop (1 chance sur 11 chacune).",
+   "Le Gloutoblop tue sa cible à 1 case : un personnage, une invocation ou un monstre, sauf les Blops Royaux, le Blop Multicolore Royal et les Gloutoblops.",
+   "Le Blop Multicolore Royal met tes personnages dans l'état Insoignable sur toute la carte, et donne des Dommages et des PM aux autres monstres."
+  ],
+  "status": "draft"
+ },
+ "gen-80-3618": {
+  "title": "Les PA de la Haute Truche",
+  "gist": "La Haute Truche gagne des PA pour pouvoir lancer Tête dans le sable, et réagit à chaque façon de la frapper.",
+  "points": [
+   "À la fin de chacun de ses tours, il gagne 1 PA pour son tour suivant (se cumule sans limite, désenvoûtable).",
+   "Collé à un monstre qui déclenche Struthio, il gagne lui aussi 1 PA (2 tours, désenvoûtable).",
+   "Avec 12 PA, il peut lancer Tête dans le sable : dommages Terre, -3 PM non esquivables et l'état Pesanteur sur toute l'équipe.",
+   "Frappé à l'arme, il prend l'état Invulnérable pour 2 tours ; les autres monstres gagnent 200 Puissance et perdent 20 % de résistances (1 tour, désenvoûtable).",
+   "Frappé au CaC, il gagne -15 dommages reçus à chaque coup (se cumule sans limite).",
+   "Poussé, il gagne 100 Puissance (1 tour).",
+   "Flatulences buccales : dommages Air, -200 Puissance en cercle de 2 cases. Au début du tour suivant de chaque personnage touché, dommages Air et 20 % d'érosion.",
+   "Le Truchon peut lui donner 20 % de résistances et un bouclier de 10 % de ses PV max ; la Truchtine peut le soigner.",
+   "À sa mort, les autres monstres gagnent 2 PA pour tout le combat."
+  ],
+  "status": "draft"
+ },
+ "gen-81-3753": {
+  "title": "Soins et retours en arrière",
+  "gist": "Le Capitaine Ekarlatte soigne qui le frappe, revient en arrière à chaque coup et renvoie tes personnages à leur case de début de combat.",
+  "points": [
+   "Chaque coup qu'il subit soigne celui qui frappe de 100 % des dommages infligés ; ses PV baissent quand même.",
+   "Chaque coup le téléporte à sa position précédente. Si une entité s'y trouve (téléfrag), il se soigne de 15 % de ses PV max.",
+   "Case départ : il se téléporte en symétrique, renvoie le personnage visé à sa case de début de combat et lui retire 6 PA (1 tour). Les retraits se cumulent.",
+   "Dansorcellement, 2 fois par tour : il échange sa place avec un personnage, lui retire 4 PM (1 tour) et le met en Pesanteur.",
+   "Tourbilaule attire tes personnages vers lui : de 6 cases à 4 cases ou moins, de 3 cases à 5 cases, de 1 case jusqu'à 11 cases.",
+   "Enfumage : il se téléporte et retire 100 Puissance (1 tour) à tes personnages à 2 cases ou moins de sa case d'arrivée."
+  ],
+  "status": "draft"
+ },
+ "gen-101-4609": {
+  "title": "Tactiques d'El Piko",
+  "gist": "À chaque tour, El Piko donne à lui et aux autres monstres un état Tactique au hasard, qui change leurs sorts et l'élément des dommages de son passif.",
+  "points": [
+   "Au début de son tour, les états Tactique sont retirés, puis lui et tous les autres monstres reçoivent l'un d'eux au hasard pour 1 tour.",
+   "Tactique A (11 %) : +10 % de résistances à tous les monstres ; son passif tape en Terre.",
+   "Tactique B (28 %) : +25 Tacle et Fuite à tous les monstres ; son passif tape en Feu.",
+   "Tactique C (33 %) : +25 Esquive PA et PM à tous les monstres ; son passif tape en Air.",
+   "Tactique D (28 %) : +100 Puissance à tous les monstres ; son passif tape en Eau.",
+   "À la fin du tour de chaque personnage, les personnages en croix de 1 case autour de lui (pas lui-même) subissent les dommages du passif.",
+   "Sous un état Tactique, les sorts des monstres changent d'élément et d'effet, et la plupart de leurs dommages volent de la vie.",
+   "Ses sorts Pikak, Piképik et Bamba n'agissent que sous un état Tactique : leur élément et ce qu'ils volent en dépendent.",
+   "Les vols de Pikak et de Bamba durent 2 tours et se cumulent sans limite d'un lancer à l'autre.",
+   "L'état Tactique reste après la mort d'El Piko jusqu'à la fin de sa durée ; ensuite les monstres lancent leurs sorts de base."
+  ],
+  "status": "draft"
  }
 }

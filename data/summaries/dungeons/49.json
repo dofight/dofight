@@ -2,130 +2,270 @@
  "dungeonId": 49,
  "dungeon": "Antre du Blop Multicolore Royal",
  "guide": "https://www.dofuspourlesnoobs.com/antre-du-blop-multicolore-royal.html",
- "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "guideUpdated": "?",
+ "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "",
+ "strategy": "Les Blopignons touchent tes personnages à exactement 2 cases d'eux, puis leur infligent des dommages Terre pour chaque PM utilisé. Les Tronkoblops soignent les monstres autour d'eux et dévoilent les invisibles.",
  "monsters": {
   "1188": {
    "tags": [
     {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
      "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
+     "param": "Insoignable, toute la carte"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages et PM aux Blops royaux"
+     "param": "Dommages et PM, toute la carte"
+    },
+    {
+     "id": "steals",
+     "param": "2 PM"
     }
    ],
-   "detail": "Rend toute l'équipe Insoignable 1 tour (tous les 3 tours) : ne pas compter sur les soins. Frappe jusqu'à 4 PO dans les 4 éléments en volant vie et PM."
-  },
-  "1187": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "un Blop"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "100 % Résistance Terre"
-    }
-   ]
-  },
-  "1186": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "un Blop"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "100 % Résistance Eau"
-    }
-   ]
-  },
-  "1185": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "un Blop"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "100 % Résistance Feu"
-    }
+   "detail": "Blopagation met tes personnages dans l'état Insoignable sur toute la carte pour 1 tour. Blopacification donne +50 Dommages et +2 PM aux autres monstres pour 2 tours ; désenvoûtable, se cumule sans limite.",
+   "mechanics": [
+    "gen-49-1188"
    ]
   },
   "1184": {
    "tags": [
     {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
      "id": "summons",
-     "param": "un Blop"
+     "param": "Blops au hasard, dont Gloutoblop"
     },
     {
      "id": "buffs_allies",
      "param": "100 % Résistance Air"
+    },
+    {
+     "id": "steals",
+     "param": "1 PM"
     }
-   ]
+   ],
+   "detail": "Blotection donne à un monstre 100 % de résistance Air pour 3 tours ; désenvoûtable, se cumule sans limite. Il invoque au hasard un des 4 Biblops ou 4 Blops, un Blopignon, un Tronkoblop, un Gloutoblop. Le Gloutoblop tue sa cible à 1 case."
+  },
+  "1185": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Blops au hasard, dont Gloutoblop"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "100 % Résistance Feu"
+    },
+    {
+     "id": "steals",
+     "param": "1 PM"
+    }
+   ],
+   "detail": "Blotection donne à un monstre 100 % de résistance Feu pour 3 tours ; désenvoûtable, se cumule sans limite. Il invoque au hasard un des 4 Biblops ou 4 Blops, un Blopignon, un Tronkoblop, un Gloutoblop. Le Gloutoblop tue sa cible à 1 case."
+  },
+  "1186": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Blops au hasard, dont Gloutoblop"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "100 % Résistance Eau"
+    },
+    {
+     "id": "steals",
+     "param": "1 PM"
+    }
+   ],
+   "detail": "Blotection donne à un monstre 100 % de résistance Eau pour 3 tours ; désenvoûtable, se cumule sans limite. Il invoque au hasard un des 4 Biblops ou 4 Blops, un Blopignon, un Tronkoblop, un Gloutoblop. Le Gloutoblop tue sa cible à 1 case."
+  },
+  "1187": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Blops au hasard, dont Gloutoblop"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "100 % Résistance Terre"
+    },
+    {
+     "id": "steals",
+     "param": "1 PM"
+    }
+   ],
+   "detail": "Blotection donne à un monstre 100 % de résistance Terre pour 3 tours ; désenvoûtable, se cumule sans limite. Il invoque au hasard un des 4 Biblops ou 4 Blops, un Blopignon, un Tronkoblop, un Gloutoblop. Le Gloutoblop tue sa cible à 1 case."
+  },
+  "1182": {
+   "tags": [
+    {
+     "id": "poison_mp",
+     "param": "Terre"
+    },
+    {
+     "id": "removes",
+     "param": "4 PO"
+    },
+    {
+     "id": "steals",
+     "param": "PM"
+    }
+   ],
+   "detail": "Bloprojection touche tes personnages à exactement 2 cases de lui. Chacun d'eux subit, à la fin de son tour suivant, des dommages Terre pour chaque PM utilisé. Blopiction retire 4 PO pour 3 tours."
   },
   "1183": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
+     "param": "ses alliés autour de soi"
     },
     {
      "id": "buffs_allies",
-     "param": "PM, Esquive PM",
-     "source": "spells"
+     "param": "PM et Esquive PM"
     }
-   ]
+   ],
+   "detail": "Blopsoin soigne les autres monstres dans un cercle de 3 cases autour de lui. Blopium dévoile les invisibles dans un cercle de 3 cases autour de lui. Blopzone le soigne des dommages qu'il inflige."
   },
-  "1182": {
+  "278": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
+     "id": "heals",
+     "param": "un autre monstre à 1 case"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Agilité, +2 PA en critique"
+    }
+   ],
+   "detail": "Biblopiment soigne un autre monstre à 1 case et lui donne +10 Agilité pour 5 tours, +2 PA en coup critique ; désenvoûtable, se cumule sans limite. Bibloperie touche sa cible, un personnage ou un monstre."
+  },
+  "279": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "un autre monstre à 1 case"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Agilité, +2 PA en critique"
+    }
+   ],
+   "detail": "Biblopiment soigne un autre monstre à 1 case et lui donne +10 Agilité pour 5 tours, +2 PA en coup critique ; désenvoûtable, se cumule sans limite. Bibloperie touche sa cible, un personnage ou un monstre."
+  },
+  "277": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "un autre monstre à 1 case"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Agilité, +2 PA en critique"
+    }
+   ],
+   "detail": "Biblopiment soigne un autre monstre à 1 case et lui donne +10 Agilité pour 5 tours, +2 PA en coup critique ; désenvoûtable, se cumule sans limite. Bibloperie touche sa cible, un personnage ou un monstre."
+  },
+  "280": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "un autre monstre à 1 case"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Agilité, +2 PA en critique"
+    }
+   ],
+   "detail": "Biblopiment soigne un autre monstre à 1 case et lui donne +10 Agilité pour 5 tours, +2 PA en coup critique ; désenvoûtable, se cumule sans limite. Bibloperie touche sa cible, un personnage ou un monstre."
+  },
+  "273": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "-1 PM et dommages Air"
+    },
+    {
+     "id": "summons",
+     "param": "Biblop Coco, Blop Coco"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Le glyphe de Blyphe (croix de 1 case) touche qui finit son tour dessus : dommages Air et -1 PM. Cache Biblop rend invisibles 2 tours les invocations de son camp (cercle de 5 cases). Il n'invoque un Blop Coco qu'après avoir gagné 1 PA."
+  },
+  "275": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "-1 PM et dommages Feu"
+    },
+    {
+     "id": "summons",
+     "param": "Biblop Griotte, Blop Griotte"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Le glyphe de Blyphe (croix de 1 case) touche qui finit son tour dessus : dommages Feu et -1 PM. Cache Biblop rend invisibles 2 tours les invocations de son camp (cercle de 5 cases). Il n'invoque un Blop Griotte qu'après avoir gagné 1 PA."
+  },
+  "274": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "-1 PM et dommages Eau"
+    },
+    {
+     "id": "summons",
+     "param": "Biblop Indigo, Blop Indigo"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Le glyphe de Blyphe (croix de 1 case) touche qui finit son tour dessus : dommages Eau et -1 PM. Cache Biblop rend invisibles 2 tours les invocations de son camp (cercle de 5 cases). Il n'invoque un Blop Indigo qu'après avoir gagné 1 PA."
+  },
+  "276": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "-1 PM et dommages Terre"
+    },
+    {
+     "id": "summons",
+     "param": "Biblop Reinette, Blop Reinette"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Le glyphe de Blyphe (croix de 1 case) touche qui finit son tour dessus : dommages Terre et -1 PM. Cache Biblop rend invisibles 2 tours les invocations de son camp (cercle de 5 cases). Il n'invoque un Blop Reinette qu'après avoir gagné 1 PA."
+  },
+  "1181": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "sa cible à 1 case"
     },
     {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "poison_mp",
-     "param": "Terre",
-     "source": "spells"
+     "param": "200 Vitalité et 2 PM"
     }
-   ]
+   ],
+   "detail": "Gloutage tue sa cible à 1 case : un personnage, une invocation ou un monstre, sauf les Blops Royaux, le Blop Multicolore Royal et les Gloutoblops. Il lui vole aussi 200 Vitalité et 2 PM pour 4 tours ; se cumule sans limite."
   }
+ },
+ "bossSummons": {
+  "1184": [
+   273,
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   1181
+  ]
  }
 }

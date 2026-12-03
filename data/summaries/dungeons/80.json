@@ -2,121 +2,149 @@
  "dungeonId": 80,
  "dungeon": "Volière de la Haute Truche",
  "guide": "https://www.dofuspourlesnoobs.com/voliegravere-de-la-haute-truche.html",
- "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "guideUpdated": "?",
+ "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "",
+ "strategy": "Poussé, un monstre gagne 100 Puissance (1 tour). Sauf la Haute Truche, chacun a un déclencheur qui donne 1 PA à lui et aux monstres collés (se cumule sans limite) : à 2 PA de plus, il peut lancer son sort à 11 ou 12 PA.",
  "monsters": {
   "3618": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "2 tours si frappé à l'arme CaC"
+     "param": "2 tours après un coup d'arme"
     },
     {
-     "id": "removes",
-     "param": "PM, Résistance, Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
+     "id": "melee_resist",
+     "param": "se cumule à chaque coup au CaC"
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "Pesanteur et -3 PM à l'équipe"
+    },
+    {
+     "id": "erodes",
+     "param": "au début de ton tour"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "2 PA à sa mort, tout le combat"
     }
    ],
-   "detail": "Les dégâts d'arme la rendent invulnérable : la frapper avec des sorts. Ne pas grouper l'équipe dans ses zones (retrait de Puissance, érosion)."
+   "detail": "Le frapper avec des sorts : frappé à l'arme, il prend l'état Invulnérable pour 2 tours. À sa mort, les autres monstres gagnent 2 PA pour tout le combat : assez pour lancer leur sort à 11 ou 12 PA sans autre gain.",
+   "mechanics": [
+    "gen-80-3618"
+   ],
+   "deductions": [
+    {
+     "text": "Le frapper avec des sorts : frappé à l'arme, il prend l'état Invulnérable pour 2 tours.",
+     "status": "validé"
+    },
+    {
+     "text": "À sa mort, les autres monstres gagnent 2 PA pour tout le combat : assez pour lancer leur sort à 11 ou 12 PA sans autre gain.",
+     "status": "validé"
+    }
+   ]
   },
   "3619": {
    "tags": [
     {
-     "id": "moves_self",
-     "param": "avance",
-     "source": "spells"
+     "id": "reflect",
+     "param": "à 2 cases des monstres, 2 tours"
+    },
+    {
+     "id": "team_damage",
+     "param": "dégâts partagés à 2 cases"
+    },
+    {
+     "id": "no_summon",
+     "param": "tue au CaC, sauf les statiques"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "retrait PM : 1 PA autour de soi"
     }
-   ]
+   ],
+   "detail": "Avec 12 PA, il peut lancer Dommages collatéraux (2 tours). Quand un monstre est frappé, tes personnages à 2 cases de ce monstre subissent les mêmes dommages. Quand un personnage est frappé, ceux à 2 cases de lui aussi."
   },
   "3620": {
    "tags": [
     {
      "id": "removes",
-     "param": "PM, Fuite, Tacle, Résistance",
-     "source": "spells"
+     "param": "100 % résistances à l'équipe"
+    },
+    {
+     "id": "removes",
+     "param": "PM si frappé, PA en croix"
     },
     {
      "id": "erodes",
-     "source": "spells"
+     "param": "30 %, 2 tours"
     },
     {
      "id": "inflicts",
-     "param": "Affaibli",
-     "source": "spells"
+     "param": "Affaibli"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "1 PA si frappé à distance"
     }
-   ]
+   ],
+   "detail": "Avec 12 PA, il peut lancer Diarrhée affaiblissante : -100 % de résistances à toute l'équipe pour 1 tour. Indigestion contagieuse retire 2 PM à sa cible à chaque coup reçu, et 2 PA aux personnages collés à elle à la fin du tour de la cible."
   },
   "3621": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Rés. Poussée autour de soi",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire de 3 cases en croix"
     },
     {
      "id": "steals",
-     "param": "Force",
-     "source": "spells"
+     "param": "Force"
     },
     {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "id": "buffs_allies",
+     "param": "1 PA si frappé à l'arme"
     }
-   ]
+   ],
+   "detail": "Avec 11 PA, il peut lancer Bouffée de chaleur au CaC : dommages Feu de 40 % des PV actuels de sa cible plus 20 % de ses PV érodés, puis à nouveau au début de chacun des 3 tours suivants de la cible."
   },
   "3622": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
      "id": "removes",
-     "param": "PO, Retrait PA, Retrait PM",
-     "source": "spells"
+     "param": "10 PO à l'équipe"
     },
     {
-     "id": "buffs_allies",
-     "param": "PO",
-     "source": "spells"
+     "id": "heals",
+     "param": "ses alliés"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "retrait PO : 1 PA autour de soi"
     }
-   ]
+   ],
+   "detail": "Avec 11 PA, il peut lancer Myopie : toute l'équipe perd 10 PO, 100 Retrait PA et 100 Retrait PM pour 1 tour. Rondelle réparatrice soigne un autre monstre et lui donne 4 PO (désenvoûtable)."
   },
   "3623": {
    "tags": [
     {
+     "id": "invulnerable",
+     "param": "1 tour, par Survie de l'espèce"
+    },
+    {
      "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "param": "PA en croix de 1 case"
     },
     {
      "id": "buffs_allies",
-     "param": "Invulnérabilité, PM, Crit., Rés."
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "1 PA si frappé au CaC"
     }
-   ]
+   ],
+   "detail": "Sans l'état Invulnérable et avec 12 PA, il peut lancer Survie de l'espèce : chaque Truchon prend l'état Invulnérable pour 1 tour ; les autres monstres gagnent 20 % de résistances et un bouclier de 10 % de leurs PV max."
   }
  }
 }

@@ -2,140 +2,127 @@
  "dungeonId": 50,
  "dungeon": "Tofulailler Royal",
  "guide": "https://www.dofuspourlesnoobs.com/tofulailler-royal.html",
- "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "guideUpdated": "?",
+ "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "Le Tofutoflamme rend ses alliés invisibles.",
+ "strategy": "Les Tofubines et le Tofu Dodu donnent des PA aux monstres autour d'eux : des bonus désenvoûtables, cumulables sans limite. À partir du tour 2, le Tofutoflamme peut se rendre invisible avec les monstres autour de lui.",
  "monsters": {
   "382": {
    "tags": [
     {
-     "id": "summons",
-     "param": "Tofuzmo",
-     "source": "spells"
+     "id": "removes",
+     "param": "PA et Vitalité"
     },
     {
-     "id": "removes",
-     "param": "PA, Vitalité",
-     "source": "spells"
+     "id": "summons",
+     "param": "Tofuzmo"
     }
    ],
-   "detail": "Avec 30 PM, il atteint toute l'équipe et tape au CaC et en zone autour de lui en retirant de la Vitalité."
+   "detail": "Il a 30 PM. Écrasement Royal (1 par tour) retire PA et Vitalité à tes personnages en cercle de 2 cases autour de la case visée, cumulable d'un tour à l'autre. Il invoque un Tofuzmo. Les Vilains Petits Tofus et les Tofubines le soignent."
   },
-  "5221": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "poison_ap",
-     "param": "Feu",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA",
-     "source": "spells"
-    }
-   ]
-  },
-  "3302": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA, Agilité",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Vitalité, PA, Agilité",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    }
-   ]
-  },
-  "3301": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "poison_ap",
-     "param": "Feu",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA",
-     "source": "spells"
-    }
-   ]
+  "98": {
+   "tags": []
   },
   "807": {
    "tags": [
     {
      "id": "removes",
-     "param": "PO",
-     "source": "spells"
+     "param": "PO"
     }
-   ]
-  },
-  "3300": {
-   "tags": [
-    {
-     "id": "invisible",
-     "param": "soi et ses alliés"
-    }
-   ]
-  },
-  "5220": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "Agilité",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "Plumeau Aveuglant retire de la PO pendant 3 tours à deux personnages différents par tour (une fois chacun), cumulable sans limite d'un tour à l'autre. Coup de Bec Magistral frappe en ligne de 9 cases : la case visée et les 8 derrière."
   },
   "3299": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "param": "soi et ses alliés"
     },
     {
      "id": "steals",
-     "param": "Agilité",
-     "source": "spells"
+     "param": "Agilité"
     }
-   ]
+   ],
+   "detail": "Mot de Jeunesse soigne lui ou un autre monstre de 10 % des PV max du monstre soigné. Il réduit aussi d'un tour la durée de tous les effets sur ce monstre, ceux de tes personnages compris. Vilain Béco vole de l'Agilité."
   },
-  "98": {
+  "5220": {
    "tags": [
     {
-     "id": "buffs_allies",
-     "param": "Fuite",
-     "source": "spells"
+     "id": "heals",
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "steals",
+     "param": "Agilité"
     }
-   ]
+   ],
+   "detail": "Mot de Jeunesse soigne lui ou un autre monstre de 10 % des PV max du monstre soigné. Il réduit aussi d'un tour la durée de tous les effets sur ce monstre, ceux de tes personnages compris. Vilain Béco vole de l'Agilité."
+  },
+  "3300": {
+   "tags": [
+    {
+     "id": "reflect"
+    },
+    {
+     "id": "invisible",
+     "param": "soi et ses alliés"
+    }
+   ],
+   "detail": "Dès le tour 2 puis tous les 4 tours, Disparition groupée peut le rendre invisible 2 tours avec les monstres à 2 cases de lui (désenvoûtable). Béco Ardent brûle le personnage visé pendant 3 tours. Il renvoie 14 dommages à qui le frappe."
+  },
+  "3301": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "Feu"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    }
+   ],
+   "detail": "Graine Toxique : à la fin de ses 5 tours suivants, le personnage visé subit des dommages Feu par PA utilisé, cumulable sans limite. Picota soigne lui et les monstres en cercle de 2 cases autour de lui et leur donne des PA (désenvoûtable)."
+  },
+  "5221": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "Feu"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    }
+   ],
+   "detail": "Graine Toxique : à la fin de ses 5 tours suivants, le personnage visé subit des dommages Feu par PA utilisé, cumulable sans limite. Picota soigne lui et les monstres en cercle de 2 cases autour de lui et leur donne des PA (désenvoûtable)."
+  },
+  "3302": {
+   "tags": [
+    {
+     "id": "erodes"
+    },
+    {
+     "id": "removes",
+     "param": "PA et Agilité en zone"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA, Vitalité et Agilité"
+    },
+    {
+     "id": "moves",
+     "param": "repousse autour de soi"
+    }
+   ],
+   "detail": "Malédiction du Tofulailler Royal érode et retire de l'Agilité à tes personnages à 3 cases de la case visée, puis 1 PA au début de leurs 2 tours. Bénédiction du Tofulailler Royal booste les monstres à 3 cases de lui, désenvoûtable."
   }
  }
 }

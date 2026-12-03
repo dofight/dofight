@@ -4,109 +4,102 @@
  "guide": "https://www.dofuspourlesnoobs.com/caverne-d-el-piko.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "Jouer à distance, beaucoup de sorts se lancent au CaC. Les Lévitos retirent PA et PM et gênent tout le combat.",
+ "strategy": "Le Cactana renvoie les dommages d'arme autour de lui et peut renvoyer les sorts. Sans Tactique ou sous A, le Lévito repousse et retire PA et PM. Le Cactoblongo érode sans limite de cumul et se rend invisible.",
  "monsters": {
   "4609": {
    "tags": [
     {
      "id": "reflect",
-     "param": "à chaque ligne de dégâts"
+     "param": "dommages fixes à chaque coup"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "un état Tactique à chaque tour"
     },
     {
      "id": "steals",
-     "param": "PA, PM, PO, Vitalité, caract."
-    },
-    {
-     "id": "state",
-     "param": "Tactique : élément et bonus"
+     "param": "caractéristiques, PA, PM, Portée"
     }
    ],
-   "detail": "Guerillero (tout le combat) : un personnage qui finit son tour blesse les alliés collés à lui."
+   "detail": "À chaque tour, lui et les autres monstres prennent un état Tactique tiré au hasard. Quand un personnage finit son tour, ceux en croix de 1 case autour de lui sont touchés : ne pas finir son tour collé à un autre personnage.",
+   "mechanics": [
+    "gen-101-4609"
+   ],
+   "deductions": [
+    {
+     "text": "ne pas finir son tour collé à un autre personnage",
+     "status": "validé"
+    }
+   ]
   },
-  "4608": {
+  "4604": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA, PM, PO, Puissance"
+     "id": "poison_ap",
+     "param": "Feu, ou selon la Tactique"
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur, Indéplaçable",
-     "source": "spells"
+     "param": "Insoignable ou selon la Tactique"
     },
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "buffs_allies",
+     "param": "PA et Puissance"
     }
-   ]
-  },
-  "4607": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PV max (désenvoûtable)"
-    }
-   ]
-  },
-  "4606": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "avance, se téléporte",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "invisible",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "Cacteau met en état Insoignable ; sous Tactique B en état Pacifiste, sous C Affaibli, sous D Intacleur. Ispores dévoile les invisibles autour de lui ; sous Tactique C il retire de la Puissance, sous D des résistances."
   },
   "4605": {
    "tags": [
     {
      "id": "reflect",
-     "param": "tous les sorts pendant 1 tour"
+     "param": "arme, en carré autour de soi"
     }
    ],
-   "detail": "Taper avec une arme au CaC le booste en puissance et renvoie une partie des dégâts autour de lui. Désenvoûter : Pixor (renvoi des sorts)."
+   "detail": "Bonussocac : frappé à l'arme, il renvoie 30 % des dommages aux personnages en carré de 1 case autour de lui. Pixor : frappé ou visé par un retrait de PA ou PM, il renvoie les sorts 1 tour. Cactanus : sa cible subit 15 % de dommages en plus."
   },
-  "4604": {
+  "4606": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "se cumule sans limite"
+    },
+    {
+     "id": "invisible",
+     "param": "2 tours"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance, se téléporte"
+    }
+   ],
+   "detail": "Mouerté érode sa cible ; sous un état Tactique, l'érosion touche en croix de 1 case. Percépine le fait avancer de 4 cases vers sa cible et se téléporter en symétrique. Camocacterre le rend invisible 2 tours (désenvoûtable)."
+  },
+  "4607": {
    "tags": [
     {
      "id": "removes",
-     "param": "Retrait PA/PM, Puissance"
+     "param": "PV max, 1 tour"
+    }
+   ],
+   "detail": "Milépines retire 1000 PV à sa cible pendant 1 tour. Couche Pampars : pendant 3 tours, il subit moins de dommages, plus contre les sorts que contre l'arme, et perd 5 % de ses PV actuels à chaque déplacement subi (désenvoûtable)."
+  },
+  "4608": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse sans Tactique ou sous A"
+    },
+    {
+     "id": "removes",
+     "param": "PA et PM, se cumule sans limite"
     },
     {
      "id": "inflicts",
-     "param": "Insoignable, Pacifiste, Affaibli",
-     "source": "spells"
-    },
-    {
-     "id": "poison_ap",
-     "param": "Feu, Eau, Air, Terre",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA, Puissance",
-     "source": "spells"
+     "param": "Pesanteur, Indéplaçable sous B"
     }
-   ]
+   ],
+   "detail": "Sans Tactique ou sous A, Maracac repousse d'1 case en croix autour de sa cible et Salsa retire 2 PA et 2 PM. Sous Tactique B, Maracac met en états Pesanteur et Indéplaçable ; sous D, en Confusion. Joropo réduit les dommages qu'il subit."
   }
  }
 }

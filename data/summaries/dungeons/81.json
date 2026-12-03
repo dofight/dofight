@@ -2,75 +2,59 @@
  "dungeonId": 81,
  "dungeon": "Ring du Capitaine Ekarlatte",
  "guide": "https://www.dofuspourlesnoobs.com/ring-du-capitaine-ekarlatte.html",
- "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "",
+ "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "roomTags": [],
  "mechanics": [
   "dimension-waves",
   "srambad-modifiers"
  ],
+ "status": "draft",
+ "strategy": "Les monstres déplacent : le Kartouche repousse, le Sramouraï attire, les pièges du Tromblion repoussent tes personnages. Le Milimaître retire des PA autour de lui et des PM là où il se téléporte.",
  "monsters": {
   "3753": {
    "tags": [
     {
+     "id": "moves_you",
+     "param": "à ta case de départ, -6 PA"
+    },
+    {
+     "id": "hit_to_heal",
+     "param": "100 % des dommages infligés"
+    },
+    {
+     "id": "moves",
+     "param": "attire, échange de place"
+    },
+    {
      "id": "removes",
-     "param": "PA, PM, Puissance",
-     "source": "spells"
+     "param": "PA et PM, se cumule"
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "Pesanteur"
     },
-    {
-     "id": "hit_to_heal"
-    },
-    {
-     "id": "moves",
-     "param": "attire, échange, téléporte"
-    }
-   ],
-   "detail": "Se téléporte à chaque coup reçu : la Pesanteur l'en empêche."
-  },
-  "3734": {
-   "tags": [
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "param": "revient en arrière si frappé"
     }
-   ]
-  },
-  "3733": {
-   "tags": [
+   ],
+   "detail": "Chaque coup le téléporte à sa position précédente. S'il y échange sa place avec une autre entité (téléfrag), il se soigne de 15 % de ses PV max. Qui le frappe est soigné de 100 % des dommages infligés ; ses PV baissent quand même.",
+   "mechanics": [
+    "gen-81-3753"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
+     "text": "S'il y échange sa place avec une autre entité (téléfrag), il se soigne de 15 % de ses PV max",
+     "status": "validé"
     },
     {
-     "id": "moves",
-     "param": "piège qui pousse de 2 cases"
-    }
-   ]
-  },
-  "3732": {
-   "tags": [
+     "text": "Tourbilaule attire tes personnages vers lui : de 6 cases à 4 cases ou moins, de 3 cases à 5 cases, de 1 case jusqu'à 11 cases.",
+     "status": "à vérifier"
+    },
     {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
-   ]
-  },
-  "3731": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "text": "Enfumage : il se téléporte et retire 100 Puissance (1 tour) à tes personnages à 2 cases ou moins de sa case d'arrivée.",
+     "status": "à vérifier"
     }
    ]
   },
@@ -78,22 +62,75 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
+     "param": "PA autour de soi, PM en zone"
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "Pesanteur au CaC"
+    },
+    {
+     "id": "erodes",
+     "param": "au CaC"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Feintrigue le téléporte et retire 3 PM (1 tour) à tes personnages à 2 cases ou moins de sa case d'arrivée. Plantonyme retire 5 PA (1 tour) à tes personnages à 2 cases ou moins de lui ou d'une case voisine."
+  },
+  "3731": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse"
+    }
+   ],
+   "detail": "Chaque Tir progressif lui donne +5 dégâts de base pour tout le combat, sans limite. Amorce explose au tour suivant : elle touche tes personnages et les monstres à 2 cases ou moins du personnage touché.",
+   "deductions": [
+    {
+     "text": "Amorce explose au tour suivant : elle touche tes personnages et les monstres à 2 cases ou moins du personnage touché",
+     "status": "validé"
+    }
+   ]
+  },
+  "3732": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM à tous si frappé"
+    }
+   ],
+   "detail": "Après Sens du devoir, pendant 2 tours, chaque coup qu'il subit donne 1 PM (1 tour) aux monstres et à tes personnages à 3 cases ou moins de lui."
+  },
+  "3733": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "pièges qui repoussent"
+    },
+    {
+     "id": "removes",
+     "param": "PO, se cumule"
+    }
+   ],
+   "detail": "À la fin de chacun de ses tours, il pose un piège en anneau à exactement 2 cases de lui. Ce piège repousse tes personnages de 2 cases. Décharge en salle touche toute sa ligne, puis ceux à 2 cases ou moins de chaque personnage touché.",
+   "deductions": [
+    {
+     "text": "Décharge en salle touche toute sa ligne, puis ceux à 2 cases ou moins de chaque personnage touché",
+     "status": "validé"
+    }
+   ]
+  },
+  "3734": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
     }
    ]
   }

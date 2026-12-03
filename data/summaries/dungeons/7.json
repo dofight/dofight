@@ -3,176 +3,195 @@
  "dungeon": "Antre de Crocabulia",
  "guide": "https://www.dofuspourlesnoobs.com/antre-de-crocabulia.html",
  "guideUpdated": "21/06/2026",
- "status": "draft",
- "strategy": "",
  "roomTags": [
   {
    "id": "summons",
    "param": "Coquille, tous les 4 tours"
   }
  ],
- "bossSummons": {
-  "854": [
-   5815,
-   5816,
-   5817,
-   5818
-  ]
- },
+ "status": "draft",
+ "strategy": "Chaque monstre sans l'état Coquille en vie invoque une Coquille. Tuée, elle explose en cercle de 8 cases. À Passe Khal 0, elle meurt seule, sans exploser : la laisser expirer ou la tuer loin de tes personnages.",
  "monsters": {
   "854": {
    "tags": [
     {
-     "id": "buffs_allies",
-     "param": "PA, Puissance",
-     "source": "spells"
+     "id": "summons",
+     "param": "Coquilles"
     },
     {
      "id": "moves",
-     "param": "pousse, échange de place",
-     "source": "spells"
+     "param": "pousse, échange de place"
     },
     {
      "id": "glyphs",
-     "param": "Souffle : Feu en fin de tour"
-    }
-   ],
-   "detail": "Comme tous les monstres, invoque une Coquille tous les 4 tours ; sur la Crocabulia, le bonus d'une Coquille est doublé.",
-   "mechanics": [
-    "crocabulia-shells"
-   ]
-  },
-  "5815": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "ses alliés, 10 % PV par tour"
-    },
-    {
-     "id": "area_damage",
-     "param": "à sa mort, cercle de 8 PO"
-    },
-    {
-     "id": "inflicts",
-     "param": "Insoignable à sa mort"
-    }
-   ],
-   "detail": "Tuée avant ses 4 tours : frappe Feu et rend Insoignable à 8 PO."
-  },
-  "5816": {
-   "tags": [
-    {
-     "id": "area_damage",
-     "param": "à sa mort, cercle de 8 PO"
-    },
-    {
-     "id": "removes",
-     "param": "20 % de Dommages à sa mort"
+     "param": "Feu si on finit son tour dessus"
     },
     {
      "id": "buffs_allies",
-     "param": "+10 % de Dommages finaux"
+     "param": "PA autour de soi"
     }
    ],
-   "detail": "Tuée avant ses 4 tours : frappe Terre et réduit tes dommages de 20 % à 8 PO."
-  },
-  "5817": {
-   "tags": [
+   "detail": "Les Coquilles lui donnent deux fois plus qu'aux autres monstres. Pied Tinement lui donne de la Puissance pour chaque personnage à 5 cases ou moins de lui : rester plus loin limite ce bonus.",
+   "deductions": [
     {
-     "id": "area_damage",
-     "param": "à sa mort, cercle de 8 PO"
+     "text": "rester plus loin limite ce bonus",
+     "status": "validé"
     },
     {
-     "id": "removes",
-     "param": "4 PM à sa mort"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "+2 PM (4 PM à la Crocabulia)"
-    }
-   ],
-   "detail": "Tuée avant ses 4 tours : frappe Air et retire 4 PM à 8 PO."
-  },
-  "5818": {
-   "tags": [
-    {
-     "id": "area_damage",
-     "param": "à sa mort, cercle de 8 PO"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "bouclier chaque tour"
-    }
-   ],
-   "detail": "Tuée avant ses 4 tours : frappe Eau et augmente tes dommages subis de 20 % à 8 PO."
-  },
-  "5805": {
-   "tags": [
-    {
-     "id": "glyphs",
-     "param": "dégâts Feu, retire 2 PM"
-    }
-   ],
-   "detail": "Éruption en fin de tour : dégâts Feu autour de lui, d'autant plus forts qu'il a lancé peu de sorts dans son tour."
-  },
-  "5804": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "862": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "PM"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    }
-   ]
-  },
-  "855": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM, PO",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "text": "la laisser expirer ou la tuer loin de tes personnages",
+     "status": "validé"
     }
    ]
   },
   "853": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Puissance",
-     "source": "spells"
+     "id": "steals",
+     "param": "Puissance au CaC"
     },
     {
      "id": "buffs_allies",
-     "param": "bouclier, Esquive PM"
+     "param": "bouclier et Esquive PM"
+    }
+   ],
+   "detail": "Cuit Rasse donne un bouclier désenvoûtable (2 tours) à lui et aux autres monstres en cercle de 2 cases autour de lui."
+  },
+  "855": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire"
+    },
+    {
+     "id": "removes",
+     "param": "PM et PO"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM autour de soi"
     }
    ]
+  },
+  "862": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM"
+    }
+   ]
+  },
+  "5804": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "pousse"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte puis revient"
+    }
+   ],
+   "detail": "Passifagressif : il se téléporte sur la case ciblée, frappe au CaC, puis revient à sa case de départ, sauf s'il a l'état Enraciné ou Indéplaçable."
+  },
+  "5805": {
+   "tags": [
+    {
+     "id": "state",
+     "param": "Pression magmatique"
+    },
+    {
+     "id": "glyphs",
+     "param": "Flaque de lave : Feu et -2 PM"
+    }
+   ],
+   "detail": "Il prend l'état Pression magmatique 3 au début de son tour. Lavomatik et Magmorsure lui en retirent un cumul. À la fin de son tour, il entre en éruption en cercle de 2 cases : dommages Feu selon les cumuls restants, aucun à 0."
+  },
+  "5815": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "les monstres chaque tour"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable s'il est tué"
+    },
+    {
+     "id": "state",
+     "param": "Passe Khal : meurt seul à 0"
+    }
+   ],
+   "detail": "Elle soigne à chacun de ses tours les monstres de 10 % de leurs PV max, Crocabulia de 20 %. Tuée, elle explose en cercle de 8 cases : dommages Feu et état Insoignable sur tes personnages."
+  },
+  "5816": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Dommages finaux"
+    },
+    {
+     "id": "removes",
+     "param": "Dommages finaux s'il est tué"
+    },
+    {
+     "id": "state",
+     "param": "Passe Khal : meurt seul à 0"
+    }
+   ],
+   "detail": "Elle donne +10 % Dommages finaux aux monstres, +20 % à Crocabulia, pour 4 tours. Tuée, elle explose en cercle de 8 cases : dommages Terre et -20 % Dommages finaux sur tes personnages."
+  },
+  "5817": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "PM"
+    },
+    {
+     "id": "removes",
+     "param": "PM s'il est tué"
+    },
+    {
+     "id": "state",
+     "param": "Passe Khal : meurt seul à 0"
+    }
+   ],
+   "detail": "Elle donne +2 PM aux monstres, +4 PM à Crocabulia, pour 4 tours. Tuée, elle explose en cercle de 8 cases : dommages Air et -4 PM sur tes personnages."
+  },
+  "5818": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "bouclier"
+    },
+    {
+     "id": "inflicts",
+     "param": "dommages subis x120 % si tué"
+    },
+    {
+     "id": "state",
+     "param": "Passe Khal : meurt seul à 0"
+    }
+   ],
+   "detail": "Elle donne à chacun de ses tours un bouclier désenvoûtable aux monstres, double sur Crocabulia. Tuée, elle explose en cercle de 8 cases : dommages Eau, et tes personnages subissent x120 % de dommages."
   }
+ },
+ "mechanics": [
+  "gen-7-room"
+ ],
+ "bossSummons": {
+  "5805": [
+   5815,
+   5816,
+   5817,
+   5818
+  ]
  }
 }
