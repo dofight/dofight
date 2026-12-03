@@ -4,67 +4,116 @@
  "guide": "https://www.dofuspourlesnoobs.com/epave-du-grolandais-violent.html",
  "guideUpdated": "13/04/2018",
  "status": "draft",
- "strategy": "Frappée, la Pitraille explose à 4 cases.",
+ "strategy": "Frappée après Ch'bam, la Pitraille meurt et tue tes personnages en cercle de 4 cases. Après Boule, un monstre frappé près d'un Fantômat retire tous les PM de tes personnages en ligne avec lui et repousse de 4 cases.",
  "monsters": {
   "2877": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "sauf Hamrack explosé à son CaC"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "param": "retiré par un Hamrack à son CaC"
     },
     {
      "id": "summons",
      "param": "Hamrack"
-    }
-   ],
-   "detail": "Le Hamrack (2 PM, indéplaçable) doit exploser à son CaC (vulnérable 5 tours) : pousser Ben vers lui et bloquer Ben. Tenter de retirer des PM au Hamrack lui en donne 3 : il rejoint Ben plus vite. L'explosion blesse les personnages autour."
-  },
-  "2881": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
     },
     {
-     "id": "removes",
-     "param": "PO autour de soi",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire, sans l'état Invulnérable"
     },
     {
      "id": "buffs_allies",
-     "param": "PO, Dommages",
-     "source": "spells"
+     "param": "Puissance et soin"
     }
+   ],
+   "detail": "Invulnérable tout le combat. Quand un Hamrack le vise à son CaC, l'état Invulnérable de Ben est retiré pour 5 tours ; tous les Hamracks frappent alors autour d'eux et meurent. Sans cet état, il attire de 3 cases en croix de 4 cases.",
+   "mechanics": [
+    "gen-56-2877"
    ]
   },
-  "2880": {
+  "2955": {
    "tags": [
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "dès son 5e tour, croix de 1 case"
     },
     {
-     "id": "state",
-     "param": "frappé : repousse ceux en ligne"
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "retrait de PM : +3 PM"
     }
-   ]
+   ],
+   "detail": "Invulnérable, Enraciné et Lourd. S'il vise Ben à son CaC, l'état Invulnérable de Ben est retiré 5 tours ; tous les Hamracks frappent alors autour d'eux et meurent. Dès son 5e tour, il tue tout personnage en croix de 1 case et meurt."
+  },
+  "2875": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Pitraille"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "soigne le monstre visé"
+    }
+   ],
+   "detail": "Après Bouhay, pendant 1 tour, chaque tentative de retrait de PA ou de PM, même esquivée, sur elle ou un autre monstre en croix de 1 case autour d'elle soigne ce monstre. Boulay augmente ses chances de coup critique ; cela se cumule."
+  },
+  "2950": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "si frappé, cercle de 4 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, cercle de 3 cases"
+    }
+   ],
+   "detail": "Après Ch'bam, pendant 1 tour, un coup sur la Pitraille la tue, ainsi que tes personnages en cercle de 4 cases. Dès son 3e tour, elle frappe tes personnages en cercle de 3 cases. Roce et Hérissage, de la Vigie pirate, ne la touchent pas."
+  },
+  "2876": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "tous les PM, au CaC"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur, au CaC"
+    },
+    {
+     "id": "erodes",
+     "param": "cercle de 4 cases"
+    },
+    {
+     "id": "removes",
+     "param": "soins, cercle de 4 cases"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place avec sa cible"
+    }
+   ],
+   "detail": "Roce et Hérissage frappent selon les PV qu'il a perdus, et touchent aussi les monstres, sauf la Pitraille. Roce, au CaC, retire tous les PM et met en Pesanteur sur une ligne de 3 cases."
+  },
+  "2874": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Dommages à chaque coup reçu"
+    },
+    {
+     "id": "steals",
+     "param": "PO"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
+    }
+   ],
+   "detail": "Après Ancre Harton, pendant 1 tour, lui et chaque autre monstre en croix de 1 case autour de lui gagnent 50 Dommages pour 1 tour à chaque coup reçu ; cela se cumule. Jet d'Ancre vole de la PO ; cela se cumule aussi."
   },
   "2878": {
    "tags": [
@@ -73,93 +122,51 @@
      "param": "ceux qui frappent sa cible"
     },
     {
-     "id": "steals",
-     "param": "Agilité",
-     "source": "spells"
+     "id": "poison_ap",
+     "param": "Feu"
     },
     {
-     "id": "poison_ap",
-     "param": "Feu",
-     "source": "spells"
+     "id": "steals",
+     "param": "Agilité"
     }
-   ]
+   ],
+   "detail": "Hure : pendant 2 tours, quiconque frappe le personnage visé est soigné de 100 % des dommages infligés. Homiseur : pendant 3 tours, le personnage visé subit des dommages Feu à la fin de son tour, selon les PA qu'il a utilisés."
   },
-  "2876": {
+  "2880": {
    "tags": [
     {
      "id": "removes",
-     "param": "PM, Soins",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "tous les PM en ligne si frappé"
     },
     {
      "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "param": "repousse de 4 cases"
     }
-   ]
+   ],
+   "detail": "Après Boule, pendant 1 tour, un coup sur lui ou un autre monstre en croix de 1 case autour de lui retire tous les PM de tes personnages en ligne avec le monstre frappé, et repousse de 4 cases tous ceux en ligne avec ce monstre."
   },
-  "2875": {
+  "2881": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "Pitraille frappée : 4 cases"
+     "id": "buffs_allies",
+     "param": "PO et Dommages"
+    },
+    {
+     "id": "removes",
+     "param": "PO, cercle de 3 cases"
     },
     {
      "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Pitraille",
-     "source": "spells"
+     "param": "ses alliés, dans 2 tours"
     }
    ],
-   "detail": "Sa Pitraille explose à 4 cases autour d'elle quand on la frappe : la laisser tranquille et s'en éloigner."
-  },
-  "2874": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Dommages",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
-   ]
-  },
-  "2955": {
-   "tags": [
-    {
-     "id": "area_damage",
-     "param": "son explosion, autour de soi"
-    },
-    {
-     "id": "no_ap_mp_removal",
-     "param": "il gagne 3 PM"
-    }
-   ],
-   "detail": "Pousser Ben à son contact : l'explosion le rend vulnérable 5 tours."
+   "detail": "Barre botage : dans 2 tours, un autre monstre qu'il vise est soigné et gagne 100 Dommages pour 3 tours. Ces Dommages sont désenvoûtables et se cumulent."
   }
  },
  "bossSummons": {
+  "2875": [
+   2950
+  ],
   "2877": [
    2955
   ]

@@ -3,51 +3,47 @@
  "dungeon": "Laboratoire du Tynril",
  "guide": "https://www.dofuspourlesnoobs.com/laboratoire-du-tynril.html",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "",
  "mechanics": [
   "tynrils"
  ],
+ "status": "draft",
+ "strategy": "La Fécorce repousse de 3 cases. Un monstre sous Flair Obscur gagne 1 PA et 1 PM chaque fois qu'il est poussé. Sous Étamines libertines, tenter de lui retirer des PA ou des PM lui en donne.",
  "monsters": {
-  "1087": {
+  "1072": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "au CaC si faible à Terre"
+     "param": "Helse en Air après Hiffe"
     },
     {
-     "id": "removes",
-     "param": "Résistance Terre"
+     "id": "invulnerable",
+     "param": "sauf aux dommages Air"
     },
     {
      "id": "heals",
-     "param": "Tynrils collés l'un à l'autre"
+     "param": "ses alliés, soin complet"
     },
     {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "échange sa place avec un monstre"
     }
-   ]
-  },
-  "1086": {
-   "tags": [
+   ],
+   "detail": "Il ne subit de dommages qu'en Air. Hiffe retire 2000 % de résistance Air à un personnage pour 1 tour, puis Helse le frappe en Air au corps à corps. Bisouille soigne entièrement un autre monstre au corps à corps.",
+   "mechanics": [
+    "gen-51-1072"
+   ],
+   "deductions": [
     {
-     "id": "one_shot",
-     "param": "au CaC si faible à Feu"
+     "text": "Helse en Air après Hiffe",
+     "status": "validé"
     },
     {
-     "id": "removes",
-     "param": "Résistance Feu"
+     "text": "Un personnage sous Hiffe subit aussi les dommages Air : Glanage (Bitouf Sombre), Galle (Brouture)",
+     "status": "à vérifier"
     },
     {
-     "id": "heals",
-     "param": "Tynrils collés l'un à l'autre"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "text": "Forque peut l'amener au corps à corps d'un personnage, en échangeant sa place avec un autre monstre",
+     "status": "à vérifier"
     }
    ]
   },
@@ -55,64 +51,113 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "au CaC si faible à Eau"
+     "param": "Helse en Eau après Hiffe"
     },
     {
-     "id": "removes",
-     "param": "Résistance Eau"
+     "id": "invulnerable",
+     "param": "sauf aux dommages Eau"
     },
     {
      "id": "heals",
-     "param": "Tynrils collés l'un à l'autre"
+     "param": "ses alliés, soin complet"
     },
     {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "échange sa place avec un monstre"
+    }
+   ],
+   "detail": "Il ne subit de dommages qu'en Eau. Hiffe retire 2000 % de résistance Eau à un personnage pour 1 tour, puis Helse le frappe en Eau au corps à corps. Bisouille soigne entièrement un autre monstre au corps à corps.",
+   "mechanics": [
+    "gen-51-1085"
+   ],
+   "deductions": [
+    {
+     "text": "Helse en Eau après Hiffe",
+     "status": "validé"
+    },
+    {
+     "text": "Un personnage sous Hiffe subit aussi les dommages Eau : Écorce Détonante (Fécorce)",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Forque peut l'amener au corps à corps d'un personnage, en échangeant sa place avec un autre monstre",
+     "status": "à vérifier"
     }
    ]
   },
-  "1072": {
+  "1086": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "au CaC si faible à Air"
+     "param": "Helse en Feu après Hiffe"
     },
     {
-     "id": "removes",
-     "param": "Résistance Air"
+     "id": "invulnerable",
+     "param": "sauf aux dommages Feu"
     },
     {
      "id": "heals",
-     "param": "Tynrils collés l'un à l'autre"
+     "param": "ses alliés, soin complet"
     },
     {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "échange sa place avec un monstre"
+    }
+   ],
+   "detail": "Il ne subit de dommages qu'en Feu. Hiffe retire 2000 % de résistance Feu à un personnage pour 1 tour, puis Helse le frappe en Feu au corps à corps. Bisouille soigne entièrement un autre monstre au corps à corps.",
+   "mechanics": [
+    "gen-51-1086"
+   ],
+   "deductions": [
+    {
+     "text": "Helse en Feu après Hiffe",
+     "status": "validé"
+    },
+    {
+     "text": "Un personnage sous Hiffe subit aussi les dommages Feu : Mauvaise Herbe (Nerbe), Morsure Critique (Chiendent)",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Forque peut l'amener au corps à corps d'un personnage, en échangeant sa place avec un autre monstre",
+     "status": "à vérifier"
     }
    ]
   },
-  "1077": {
+  "1087": {
    "tags": [
     {
-     "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
-    }
-   ]
-  },
-  "1041": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "Helse en Terre après Hiffe"
     },
     {
-     "id": "buffs_allies",
-     "param": "PA",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "sauf aux dommages Terre"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés, soin complet"
+    },
+    {
+     "id": "moves_self",
+     "param": "échange sa place avec un monstre"
+    }
+   ],
+   "detail": "Il ne subit de dommages qu'en Terre. Hiffe retire 2000 % de résistance Terre à un personnage pour 1 tour, puis Helse le frappe en Terre au corps à corps. Bisouille soigne entièrement un autre monstre au corps à corps.",
+   "mechanics": [
+    "gen-51-1087"
+   ],
+   "deductions": [
+    {
+     "text": "Helse en Terre après Hiffe",
+     "status": "validé"
+    },
+    {
+     "text": "Un personnage sous Hiffe subit aussi les dommages Terre : Flagellation Florale (Floribonde), Écrasement Sombre (Bitouf Sombre), Nervure (Abrakleur Sombre)",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Forque peut l'amener au corps à corps d'un personnage, en échangeant sa place avec un autre monstre",
+     "status": "à vérifier"
     }
    ]
   },
@@ -120,65 +165,92 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PO, Résistances"
+     "param": "résistance selon l'élément subi"
     },
     {
-     "id": "buffs_allies",
-     "param": "PA, PM",
-     "source": "spells"
+     "id": "no_ap_mp_removal",
+     "param": "en donne sous Étamines"
+    },
+    {
+     "id": "removes",
+     "param": "Portée autour de soi"
     }
-   ]
+   ],
+   "detail": "Pistil Ensorcelé : pendant 1 tour, un personnage perd 50 % de résistance dans l'élément de chaque dommage subi, pour 2 tours, sans limite de cumul. Étamines libertines : tenter de retirer des PM à un monstre lui donne 2 PA, des PA, 2 PM."
   },
-  "1075": {
+  "1041": {
    "tags": [
     {
      "id": "removes",
-     "param": "Tacle",
-     "source": "spells"
+     "param": "Esquive PA et PM"
     },
     {
-     "id": "poison_ap",
-     "param": "Neutre",
-     "source": "spells"
+     "id": "removes",
+     "param": "PA au CaC"
     },
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "buffs_allies",
+     "param": "PA"
     }
-   ]
+   ],
+   "detail": "Plumette retire 30 Esquive PA et 30 Esquive PM à un personnage pour 3 tours, sans limite de cumul. Glanage frappe en Air autour de lui et donne 1 PA aux monstres proches."
   },
   "1073": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "param": "ses alliés, à chaque tour"
     },
     {
      "id": "buffs_allies",
-     "param": "PO, PA",
-     "source": "spells"
+     "param": "PA et Portée"
     }
-   ]
+   ],
+   "detail": "Sève Nourrissante donne à un autre monstre 1 PA au début de chacun de ses tours, pendant 8 tours ; chaque PA dure 9 tours et ils s'additionnent. Galle frappe en Air au début du tour de chaque personnage touché, pendant 4 tours."
   },
   "1074": {
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
+     "param": "Puissance"
     }
-   ]
+   ],
+   "detail": "Mauvaise Herbe frappe en Feu autour de sa cible, selon les PV actuels de la Nerbe."
+  },
+  "1075": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "Neutre"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 3 cases"
+    }
+   ],
+   "detail": "Écorce Malsaine : le personnage touché subit, à la fin de son tour, des dommages Neutre pour chaque PA utilisé. Il perd aussi 10 Tacle."
   },
   "1076": {
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "PA, PM",
-     "source": "spells"
+     "param": "PA et PM"
+    },
+    {
+     "id": "removes",
+     "param": "PM en coup critique"
     }
-   ]
+   ],
+   "detail": "Flair Obscur, pour 4 tours : lui et les autres monstres à 5 cases de lui perdent 1 à 2 PA et PM et en gagnent 2 à 3. Chacun gagne encore 1 PA et 1 PM chaque fois qu'il est poussé."
+  },
+  "1077": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Puissance"
+    }
+   ],
+   "detail": "Écorce Putride, pour 1 tour, sur tes personnages à 4 cases de lui : qui inflige des dommages à l'un d'eux subit des dommages Neutre, 20 % des PV actuels de ce personnage. Nervure vole de la vie."
   }
  }
 }

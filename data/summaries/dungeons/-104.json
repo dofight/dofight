@@ -4,118 +4,306 @@
  "guide": "https://www.dofuspourlesnoobs.com/grozilla-et-grasmera.html",
  "guideUpdated": "21/07/2023",
  "status": "draft",
- "strategy": "",
+ "strategy": "Les Krokilles se renforcent entre elles. Contre-Faiblesse soigne une Krokille frappée dans son élément (une Insipide : Terre, Feu, Eau ou Air) ; Frénésie Élémentale donne un bonus selon l'élément subi. Désenvoûtables.",
  "monsters": {
-  "3296": {
-   "tags": [
-    {
-     "id": "moves_self",
-     "param": "fonce sur sa cible"
-    },
-    {
-     "id": "summons",
-     "param": "Krokille Juvénile au hasard"
-    }
-   ],
-   "detail": "Inoffensif à distance : jouer à distance ou le tacler. Le tacler : bloque son rush.",
-   "mechanics": [
-    "grozilla-grasmera"
-   ]
-  },
   "3293": {
    "tags": [
     {
+     "id": "inflicts",
+     "param": "Tyrannisé, tout le combat"
+    },
+    {
+     "id": "inflicts",
+     "param": "Tour annulé si Météoroïde"
+    },
+    {
      "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "param": "attire de 4 cases"
+    },
+    {
+     "id": "summons",
+     "param": "Novices et Matures, à la place"
     }
    ],
-   "detail": "Inoffensif à distance : jouer à distance ou le tacler. Le tacler : bloque son attirance.",
+   "detail": "Maturation : il tue une Krokille Juvénile et la remplace par une Novice de la même famille, ou une Novice par une Mature.",
    "mechanics": [
-    "grozilla-grasmera"
-   ]
-  },
-  "3159": {
-   "tags": [
+    "gen--104-3293"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "Dommages",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse, échange de place",
-     "source": "spells"
-    },
-    {
-     "id": "invisible",
-     "source": "spells"
+     "text": "Un personnage en état Tyrannisé ou Météoroïde : le tenir hors de portée de l'autre boss, dont le coup lui retirerait la moitié de ses PV actuels.",
+     "status": "validé"
     }
    ]
   },
-  "3158": {
+  "3296": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "id": "inflicts",
+     "param": "Météoroïde, tout le combat"
     },
     {
-     "id": "glyphs",
-     "param": "retire PA, donne PA aux alliés"
+     "id": "inflicts",
+     "param": "Tour annulé si Tyrannisé"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 4 cases"
+    },
+    {
+     "id": "summons",
+     "param": "Krokilles Juvéniles"
     }
-   ]
-  },
-  "3157": {
-   "tags": [
+   ],
+   "detail": "Immaturation : il invoque une Krokille Juvénile d'une famille au hasard (en coup critique, une Novice), sans limite de nombre.",
+   "mechanics": [
+    "gen--104-3296"
+   ],
+   "deductions": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "Soins",
-     "source": "spells"
-    }
-   ]
-  },
-  "3156": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Vitalité",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "text": "Un personnage en état Tyrannisé ou Météoroïde : le tenir hors de portée de l'autre boss, dont le coup lui retirerait la moitié de ses PV actuels.",
+     "status": "validé"
     }
    ]
   },
   "3155": {
    "tags": [
     {
-     "id": "dispels_you",
-     "source": "spells"
-    },
-    {
      "id": "poison_mp",
-     "param": "Neutre",
-     "source": "spells"
+     "param": "Neutre"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages, Bouclier, PA, PM",
-     "source": "spells"
+     "param": "selon l'élément subi"
+    },
+    {
+     "id": "dispels_you",
+     "param": "quand tu es frappé au CaC"
     }
-   ]
+   ],
+   "detail": "Frénésie Élémentale (désenvoûtable, sans limite de cumul) : pendant 1 tour, elle ou un autre monstre visé gagne pour 3 tours un bonus selon l'élément des dommages qu'il subit : Terre 50 Dommages, Feu 200 Bouclier, Eau 2 PA, Air 2 PM."
+  },
+  "3156": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Vitalité, puis explosion"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
+    },
+    {
+     "id": "removes",
+     "param": "Fuite, sans limite de cumul"
+    }
+   ],
+   "detail": "Éclosion : elle ou un autre monstre visé gagne 500 Vitalité pour 3 tours. Dans 2 tours puis pendant 2 tours, au début de son tour, ce monstre inflige 500 dommages Terre fixes aux personnages en croix de 1 case autour de lui."
+  },
+  "3157": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "soi et les Krokilles frappées"
+    },
+    {
+     "id": "removes",
+     "param": "Soins, sans limite de cumul"
+    }
+   ],
+   "detail": "Contre-Faiblesse (3 tours, désenvoûtable) : elle ou une autre Krokille visée est soignée de 400 par coup de son élément (Boueuse Terre, Incandescente Feu, Humide Eau, Sèche Air) ; une Insipide, de 100 par coup Terre, Feu, Eau ou Air."
+  },
+  "3158": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA, aussi à qui le frappe au CaC"
+    },
+    {
+     "id": "glyphs",
+     "param": "-3 PA, +2 PA aux monstres"
+    }
+   ],
+   "detail": "Flaque : un glyphe de 3 tours retire 3 PA au personnage qui commence son tour dessus et donne 2 PA au monstre qui y commence le sien. Hydrophobie : pendant 2 tours, qui la frappe au corps à corps perd 2 PA."
+  },
+  "3159": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place, repousse"
+    },
+    {
+     "id": "steals",
+     "param": "Dommages, sans limite de cumul"
+    }
+   ],
+   "detail": "Ouragan Renversant : elle échange sa place avec le personnage visé, qui devient invisible 1 tour. Œil du Cyclone : elle repousse d'une case tout ce qui est en croix de 1 case ; les monstres voisins de chaque personnage touché gagnent 1 PM."
+  },
+  "3145": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "toute la carte, selon la famille"
+    },
+    {
+     "id": "dispels_you",
+     "param": "quand tu es frappé au CaC"
+    }
+   ],
+   "detail": "Esprit de Meute (1 tour, toute la carte, désenvoûtable) : les Krokilles Insipides gagnent 100 Puissance, les Boueuses 20 Tacle, les Incandescentes 50 Soins, les Humides 20 Retrait PA, les Sèches 20 Fuite."
+  },
+  "3146": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "Fuite, sans limite de cumul"
+    }
+   ],
+   "detail": "Rebond punitif : elle se téléporte sur la case visée et frappe les personnages en croix de 1 case autour d'elle."
+  },
+  "3147": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ceux qui frappent sa cible"
+    },
+    {
+     "id": "heals",
+     "param": "soi ou un autre monstre"
+    },
+    {
+     "id": "removes",
+     "param": "Soins, sans limite de cumul"
+    }
+   ],
+   "detail": "Curée : pendant 2 tours, qui frappe le personnage visé est soigné de 100 % des dommages qu'il lui inflige."
+  },
+  "3148": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "1 PA par coup, au CaC"
+    },
+    {
+     "id": "glyphs",
+     "param": "-3 PA, +2 PA aux monstres"
+    }
+   ],
+   "detail": "Flaque : un glyphe de 3 tours retire 3 PA au personnage qui commence son tour dessus et donne 2 PA au monstre qui y commence le sien."
+  },
+  "3149": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "steals",
+     "param": "Dommages, sans limite de cumul"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Fuite quand taclé"
+    }
+   ],
+   "detail": "Fuite de Gaz : pendant 2 tours, chaque monstre taclé gagne 12 Fuite."
+  },
+  "3150": {
+   "tags": [
+    {
+     "id": "poison_mp",
+     "param": "Neutre"
+    },
+    {
+     "id": "removes",
+     "param": "PM, sans limite de cumul"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "toute la carte, selon la famille"
+    }
+   ],
+   "detail": "Esprit de Meute (1 tour, toute la carte, désenvoûtable) : les Krokilles Insipides gagnent 100 Puissance, les Boueuses 20 Tacle, les Incandescentes 50 Soins, les Humides 20 Retrait PA, les Sèches 20 Fuite."
+  },
+  "3151": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, autour de soi"
+    }
+   ],
+   "detail": "Entêtement Obsessionnel : chaque lancer lui donne 12 dégâts de base pour 3 tours, sans limite de cumul."
+  },
+  "3152": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Insoignable, au CaC"
+    },
+    {
+     "id": "heals",
+     "param": "soi et les Krokilles frappées"
+    }
+   ],
+   "detail": "Contre-Faiblesse (3 tours, désenvoûtable) : elle ou une autre Krokille visée est soignée de 400 par coup de son élément (Boueuse Terre, Incandescente Feu, Humide Eau, Sèche Air) ; une Insipide, de 100 par coup Terre, Feu, Eau ou Air."
+  },
+  "3153": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "tous les PA, au CaC"
+    },
+    {
+     "id": "removes",
+     "param": "PA, sans limite de cumul"
+    }
+   ],
+   "detail": "Noyade (au corps à corps) : le personnage visé perd tous ses PA pour 1 tour et ne peut plus être taclé. Sur un autre monstre, elle lui donne en plus 3 PM."
+  },
+  "3154": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même (vol de vie)"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Fuite quand taclé"
+    }
+   ],
+   "detail": "Ouragan Renversant : elle échange sa place avec le personnage visé, qui devient invisible 1 tour."
   }
+ },
+ "bossSummons": {
+  "3296": [
+   3145,
+   3146,
+   3147,
+   3148,
+   3149
+  ],
+  "3293": [
+   3150,
+   3151,
+   3152,
+   3153,
+   3154
+  ]
  }
 }

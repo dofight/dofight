@@ -947,5 +947,129 @@
    "Les Minogolems et les Murs sont statiques, avec 1 PV."
   ],
   "status": "draft"
+ },
+ "gen-51-1072": {
+  "title": "Hiffe et Helse",
+  "gist": "Le Tynril Consterné retire 2000 % de résistance Air à un personnage, puis le frappe dans cet élément.",
+  "points": [
+   "Résistances de 200 % partout sauf en Air (0 %) : seuls les dommages Air le touchent.",
+   "Hiffe retire 2000 % de résistance Air pour 1 tour, à deux personnages par tour au plus, à toute distance et sans ligne de vue.",
+   "Helse frappe en Air au corps à corps, une fois par tour : sur un personnage sous Hiffe, c'est un one-shot.",
+   "Un personnage sous Hiffe subit aussi les dommages Air : Glanage (Bitouf Sombre), Galle (Brouture).",
+   "Forque peut l'amener au corps à corps d'un personnage, en échangeant sa place avec un autre monstre.",
+   "Bisouille soigne entièrement un autre monstre au corps à corps, une fois par tour. Les trois autres Tynrils ont le même sort."
+  ],
+  "status": "draft"
+ },
+ "gen-51-1085": {
+  "title": "Hiffe et Helse",
+  "gist": "Le Tynril Déconcerté retire 2000 % de résistance Eau à un personnage, puis le frappe dans cet élément.",
+  "points": [
+   "Résistances de 200 % partout sauf en Eau (0 %) : seuls les dommages Eau le touchent.",
+   "Hiffe retire 2000 % de résistance Eau pour 1 tour, à deux personnages par tour au plus, à toute distance et sans ligne de vue.",
+   "Helse frappe en Eau au corps à corps, une fois par tour : sur un personnage sous Hiffe, c'est un one-shot.",
+   "Un personnage sous Hiffe subit aussi les dommages Eau : Écorce Détonante (Fécorce).",
+   "Forque peut l'amener au corps à corps d'un personnage, en échangeant sa place avec un autre monstre.",
+   "Bisouille soigne entièrement un autre monstre au corps à corps, une fois par tour. Les trois autres Tynrils ont le même sort."
+  ],
+  "status": "draft"
+ },
+ "gen-51-1086": {
+  "title": "Hiffe et Helse",
+  "gist": "Le Tynril Perfide retire 2000 % de résistance Feu à un personnage, puis le frappe dans cet élément.",
+  "points": [
+   "Résistances de 200 % partout sauf en Feu (0 %) : seuls les dommages Feu le touchent.",
+   "Hiffe retire 2000 % de résistance Feu pour 1 tour, à deux personnages par tour au plus, à toute distance et sans ligne de vue.",
+   "Helse frappe en Feu au corps à corps, une fois par tour : sur un personnage sous Hiffe, c'est un one-shot.",
+   "Un personnage sous Hiffe subit aussi les dommages Feu : Mauvaise Herbe (Nerbe), Morsure Critique (Chiendent).",
+   "Forque peut l'amener au corps à corps d'un personnage, en échangeant sa place avec un autre monstre.",
+   "Bisouille soigne entièrement un autre monstre au corps à corps, une fois par tour. Les trois autres Tynrils ont le même sort."
+  ],
+  "status": "draft"
+ },
+ "gen-51-1087": {
+  "title": "Hiffe et Helse",
+  "gist": "Le Tynril Ahuri retire 2000 % de résistance Terre à un personnage, puis le frappe dans cet élément.",
+  "points": [
+   "Résistances de 200 % partout sauf en Terre (0 %) : seuls les dommages Terre le touchent.",
+   "Hiffe retire 2000 % de résistance Terre pour 1 tour, à deux personnages par tour au plus, à toute distance et sans ligne de vue.",
+   "Helse frappe en Terre au corps à corps, une fois par tour : sur un personnage sous Hiffe, c'est un one-shot.",
+   "Un personnage sous Hiffe subit aussi les dommages Terre : Flagellation Florale (Floribonde), Écrasement Sombre (Bitouf Sombre), Nervure (Abrakleur Sombre).",
+   "Forque peut l'amener au corps à corps d'un personnage, en échangeant sa place avec un autre monstre.",
+   "Bisouille soigne entièrement un autre monstre au corps à corps, une fois par tour. Les trois autres Tynrils ont le même sort."
+  ],
+  "status": "draft"
+ },
+ "gen--104-3293": {
+  "title": "Tyrannisé et Météoroïde",
+  "gist": "Chaque boss marque ses cibles d'un état que les coups de l'autre boss punissent.",
+  "points": [
+   "Grozilla Fatigué : Tyrannisation (au corps à corps, croix de 1 case) met l'état Tyrannisé pour tout le combat et retire l'état Météoroïde.",
+   "Grasmera Fatigué : Météore (1 à 4 PO) met l'état Météoroïde pour tout le combat et retire l'état Tyrannisé.",
+   "Tyrannisation sur un personnage en état Météoroïde : en plus, des dommages Neutre égaux à 50 % de ses PV actuels.",
+   "Météore sur un personnage en état Tyrannisé : en plus, des dommages Feu égaux à 50 % de ses PV actuels.",
+   "Gravité de Grozilla Fatigué (attire de 4 cases) sur un personnage en état Météoroïde : son tour est annulé.",
+   "Magnétisme de Grasmera Fatigué (il avance de 4 cases) sur un personnage en état Tyrannisé : son tour est annulé.",
+   "Un personnage en état Tyrannisé ou Météoroïde : le tenir hors de portée de l'autre boss, dont le coup lui retirerait la moitié de ses PV actuels."
+  ],
+  "status": "draft"
+ },
+ "gen--104-3296": {
+  "title": "Tyrannisé et Météoroïde",
+  "gist": "Chaque boss marque ses cibles d'un état que les coups de l'autre boss punissent.",
+  "points": [
+   "Grozilla Fatigué : Tyrannisation (au corps à corps, croix de 1 case) met l'état Tyrannisé pour tout le combat et retire l'état Météoroïde.",
+   "Grasmera Fatigué : Météore (1 à 4 PO) met l'état Météoroïde pour tout le combat et retire l'état Tyrannisé.",
+   "Tyrannisation sur un personnage en état Météoroïde : en plus, des dommages Neutre égaux à 50 % de ses PV actuels.",
+   "Météore sur un personnage en état Tyrannisé : en plus, des dommages Feu égaux à 50 % de ses PV actuels.",
+   "Gravité de Grozilla Fatigué (attire de 4 cases) sur un personnage en état Météoroïde : son tour est annulé.",
+   "Magnétisme de Grasmera Fatigué (il avance de 4 cases) sur un personnage en état Tyrannisé : son tour est annulé.",
+   "Un personnage en état Tyrannisé ou Météoroïde : le tenir hors de portée de l'autre boss, dont le coup lui retirerait la moitié de ses PV actuels."
+  ],
+  "status": "draft"
+ },
+ "gen-56-2877": {
+  "title": "Ben et ses Hamracks",
+  "gist": "Ben le Ripate est invulnérable ; son état Invulnérable n'est retiré, pour 5 tours, que par un Hamrack à son CaC.",
+  "points": [
+   "Ben est invulnérable et Lourd tout le combat ; il invoque un Hamrack tous les 2 tours, de 5 à 10 PO.",
+   "Invulnérable, il peut soigner un autre monstre et lui donner 150 Puissance pour 1 tour.",
+   "Le Hamrack est invulnérable et Enraciné. Une tentative de retrait de PM sur lui, même esquivée, lui donne 3 PM pour 1 tour.",
+   "Gouverne ail : si Ben est sur la case visée, au CaC du Hamrack, l'état Invulnérable de Ben est retiré pour 5 tours et le Hamrack meurt.",
+   "À ce moment, tous les autres Hamracks frappent en Feu à 1 ou 2 cases autour d'eux et meurent.",
+   "Sans l'état Invulnérable, Ben attire de 3 cases en croix de 4 cases autour de lui et frappe selon les PV qu'il a perdus.",
+   "Dès son 5e tour, un Hamrack tue tout personnage en croix de 1 case autour de lui, et meurt.",
+   "Après 5 tours, l'état Invulnérable de Ben revient."
+  ],
+  "status": "draft"
+ },
+ "gen-79-3651": {
+  "title": "Phorreur de Gloire",
+  "gist": "Son passif tue tous les 4 tours les personnages et invocations proches de lui, marque les personnages déplacés et protège ceux qui restent groupés.",
+  "points": [
+   "Au début de son tour 5, puis tous les 4 tours (9, 13…), Abîme tue tous les personnages et invocations à 3 cases ou moins de lui.",
+   "Être à plus de 3 cases de lui au début de ces tours : sinon le personnage meurt.",
+   "Un personnage poussé ou attiré porte une aura Glyphiphi (3 tours). Chaque déplacement en ajoute une.",
+   "Dans cette aura, qui subit des dommages en subit 30 % de plus pendant 2 tours, monstres compris, sauf le Phossile.",
+   "Roc Phorreur repousse de 2 cases et Épicentre attire de 2 cases : un personnage qu'ils déplacent porte donc cette aura.",
+   "À la fin du tour d'un personnage, les monstres à 9 cases ou plus de ce personnage gagnent 250 Bouclier et 1 PM (1 tour, désenvoûtables).",
+   "Au même moment, les autres personnages à 4 cases ou moins de ce personnage gagnent un bouclier de 150 % du niveau (1 tour).",
+   "Phorce ajoute des dommages Neutre égaux à 50 % des PV qu'il a perdus par érosion.",
+   "Bain de lave réduit de 2 tours la durée de tous les effets, bonus et malus, des personnages et invocations touchés, en croix de 1 case."
+  ],
+  "status": "draft"
+ },
+ "gen-79-3662": {
+  "title": "Morphorage",
+  "gist": "La Mère Veilleuse fait lancer Morphorage à un autre monstre, sauf le Phossile ; l'effet dépend de ce monstre.",
+  "points": [
+   "Père Phorreur : dommages Feu à ses ennemis, qu'il attire de 2 cases vers lui, en croix de 3 cases autour de lui.",
+   "Métaphorreur : dommages Terre à ses ennemis, qu'il repousse de 2 cases, en croix de 3 cases autour de lui.",
+   "Phorrêveur : 300 Bouclier (1 tour) à tous ceux à 1 ou 2 cases de lui, personnages compris.",
+   "Phozami : -3 PM (1 tour) et dommages Air à ses ennemis à 1 ou 2 cases de lui.",
+   "Mère Veilleuse : soin de 10 % des PV max à tous ceux à 1 ou 2 cases d'elle, personnages compris.",
+   "Morphorage se cumule sans limite."
+  ],
+  "status": "draft"
  }
 }

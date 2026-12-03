@@ -2,29 +2,42 @@
  "dungeonId": 10,
  "dungeon": "Clairière du Chêne Mou",
  "guide": "https://www.dofuspourlesnoobs.com/clairiegravere-du-checircne-mou.html",
- "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "guideUpdated": "?",
+ "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "Les Branches gênent beaucoup : la Soignante soigne fort, l'Invocatrice invoque des monstres du donjon.",
+ "strategy": "Sous 50 % de ses PV, le Champa Bleu Irascible tue un personnage à son contact et meurt aussi. Les monstres retirent PA et PM et posent des poisons. Complicité : Puissance, Portée ou Critique à tous les monstres 3 tours.",
  "monsters": {
   "257": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire en ligne et repousse"
     },
     {
-     "id": "moves",
-     "param": "attire en ligne, pousse"
+     "id": "removes",
+     "param": "PA à distance, cumulable"
     },
     {
      "id": "buffs_allies",
-     "param": "Puissance, PO, Critique",
-     "source": "spells"
+     "param": "Puissance, Portée ou Critique"
     }
    ],
-   "detail": "Rester hors de sa ligne. Placer les personnages fragiles au fond de la carte et lui retirer PM et PO. Sans personne en ligne, il tape Terre à distance en retirant des PA. Désenvoûter : son bonus de PO."
+   "detail": "Il attire de 12 cases les personnages en croix de 12 cases autour de lui et repousse de 4 cases ceux en croix de 4 cases. Ses retraits de PA se cumulent. Complicité : Puissance, Portée ou Critique à tous les monstres 3 tours, désenvoûtable."
+  },
+  "258": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Abraknydes, Araknes, Branches"
+    }
+   ],
+   "detail": "Elle peut gagner 1 PA par tour pour 6 tours, cumulable et désenvoûtable. À 10 PA, elle invoque une autre Branche : la désenvoûter l'en empêche. Tous les 5 tours au plus, elle invoque un Abraknyde, une Abrakne, un Araknotron ou une Arakne.",
+   "deductions": [
+    {
+     "text": "la désenvoûter l'en empêche",
+     "status": "validé"
+    }
+   ]
   },
   "260": {
    "tags": [
@@ -32,79 +45,211 @@
      "id": "heals",
      "param": "soi et ses alliés"
     }
-   ]
-  },
-  "258": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "monstres du donjon, Branches"
-    }
-   ]
-  },
-  "992": {
-   "tags": [
-    {
-     "id": "dispels_you",
-     "param": "au CaC"
-    },
-    {
-     "id": "removes",
-     "param": "PA, Résistance"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Critique",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Champa Vert Irascible",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "Elle se soigne ou soigne un autre monstre n'importe où sur la carte, sans ligne de vue."
   },
   "990": {
    "tags": [
     {
      "id": "removes",
-     "param": "PM, Tacle",
-     "source": "spells"
+     "param": "PM à distance, en ligne"
     },
     {
      "id": "buffs_allies",
-     "param": "Puissance, PO, Critique",
-     "source": "spells"
+     "param": "Puissance, Portée ou Critique"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "param": "se téléporte"
     }
-   ]
+   ],
+   "detail": "Complicité donne à tous les monstres de la carte Puissance, Portée ou Critique au hasard pendant 3 tours, désenvoûtable. Après un téléport, les personnages en croix de 1 case autour de lui perdent du Tacle."
   },
   "991": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA, Tacle",
-     "source": "spells"
+     "id": "poison_ap",
+     "param": "Neutre"
     },
     {
-     "id": "poison_ap",
-     "param": "Neutre",
-     "source": "spells"
+     "id": "removes",
+     "param": "PA au CaC"
     },
     {
      "id": "summons",
      "param": "Tronknyde, Arbre Collant"
     }
+   ],
+   "detail": "Avec l'état Motivation Sylvestre, donné par l'Abrakne Sombre Irascible, il peut poser un poison PA de 4 tours, à la fin du tour du personnage touché. Autour de l'Arbre Collant (croix de 1 case), tes personnages perdent du Tacle."
+  },
+  "992": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "état Motivation Sylvestre"
+    },
+    {
+     "id": "removes",
+     "param": "Résistances au contact"
+    },
+    {
+     "id": "summons",
+     "param": "Champas Irascibles"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "dispels_you",
+     "param": "en critique"
+    }
+   ],
+   "detail": "Motivation Sylvestre donne l'état Motivation Sylvestre et du Critique aux autres monstres en cercle de 4 cases autour de lui. Après un téléport, les personnages en croix de 1 case autour de lui perdent 25 % de résistances pendant 2 tours."
+  },
+  "254": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA et PM au CaC"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "retirer ses PM le booste"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même"
+    }
+   ],
+   "detail": "Après Écorce agressive, une tentative de retrait de PM ou une poussée sur lui ou sur un monstre en croix de 1 case autour de lui donne à ce monstre des Dommages pendant 2 tours, désenvoûtable."
+  },
+  "917": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM à distance, en ligne"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Puissance, Portée ou Critique"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Complicité donne à tous les monstres de la carte Puissance, Portée ou Critique au hasard pendant 3 tours, désenvoûtable. Après un téléport, les personnages en croix de 1 case autour de lui perdent du Tacle."
+  },
+  "259": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA à distance"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 6 cases"
+    },
+    {
+     "id": "dispels_you",
+     "param": "au CaC"
+    }
+   ],
+   "detail": "Ralentissement Araknéen retire des PA jusqu'à 4 fois par tour, une fois par personnage. Poutrage et Coup du Monde visent un personnage ou un monstre. Coup du Monde enlève les envoûtements de sa cible."
+  },
+  "256": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "à distance, pas au CaC"
+    },
+    {
+     "id": "glyphs",
+     "param": "Fuite et dégâts Eau"
+    }
+   ],
+   "detail": "Après Tronc Commun, pendant 2 tours, il ne subit presque rien à distance et 40 % de dégâts en plus au CaC. Son glyphe en croix de 1 case autour de lui retire de la Fuite et inflige des dégâts Eau aux personnages qui y commencent leur tour.",
+   "deductions": [
+    {
+     "text": "à distance, pas au CaC",
+     "status": "validé"
+    }
    ]
+  },
+  "3344": {
+   "tags": [],
+   "detail": "Statique : il ne se déplace pas et n'agit pas."
+  },
+  "4022": {
+   "tags": [
+    {
+     "id": "poison_mp",
+     "param": "Air"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Après un téléport, les personnages en croix de 1 case autour de lui subissent à la fin de leurs 4 prochains tours des dégâts Air de 10 % de ses PV actuels, cumulables. Champ Oisoné pose un poison PM Air en croix de 1 case autour de lui."
+  },
+  "4023": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés, en cercle de 2 cases"
+    }
+   ]
+  },
+  "4024": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "au CaC, sous 50 % de ses PV"
+    },
+    {
+     "id": "moves_you",
+     "param": "attire de 2 cases vers lui"
+    }
+   ],
+   "detail": "Sous 50 % de ses PV, il tue un personnage à son contact (pas une invocation) et meurt aussi. Attraction champêtre attire sa cible de 2 cases et lui inflige des dégâts Eau au début de ses 3 tours suivants, cumulables.",
+   "deductions": [
+    {
+     "text": "attire de 2 cases vers lui",
+     "status": "validé"
+    }
+   ]
+  },
+  "4025": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "Neutre"
+    },
+    {
+     "id": "removes",
+     "param": "PA ou PM"
+    }
+   ],
+   "detail": "Champ Homi retire 2 PA ou 2 PM et pose 3 tours de poison PA Neutre, cumulables. Après Champ Hêtre, pendant 1 tour, il subit 10 dégâts de moins par coup et gagne de la Puissance s'il est frappé au CaC."
   }
+ },
+ "bossSummons": {
+  "258": [
+   254,
+   259,
+   917
+  ],
+  "991": [
+   256,
+   3344
+  ],
+  "992": [
+   4022,
+   4023,
+   4024,
+   4025
+  ]
  }
 }

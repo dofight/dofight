@@ -3,8 +3,6 @@
  "dungeon": "Galerie du Phossile",
  "guide": "https://www.dofuspourlesnoobs.com/galerie-du-phossile.html",
  "guideUpdated": "21/06/2026",
- "status": "draft",
- "strategy": "Jouer à distance.",
  "roomTags": [
   {
    "id": "phase",
@@ -15,93 +13,40 @@
   "dimension-waves",
   "enurado-modifiers"
  ],
+ "status": "draft",
+ "strategy": "Les monstres poussent et attirent. Dispersion : quand le Métaphorreur ou un autre monstre à 3 cases de lui subit des dommages à distance, celui-ci réduit d'environ 4250 chaque dégât reçu pendant 1 tour. Désenvoûtable.",
  "monsters": {
   "3651": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "à 3 PO, tours 5, 9, 13…"
+     "param": "à 3 cases, tours 5, 9, 13…"
+    },
+    {
+     "id": "moves",
+     "param": "pousse et attire"
+    },
+    {
+     "id": "inflicts",
+     "param": "Glyphiphi si poussé ou attiré"
     },
     {
      "id": "dispels_you",
-     "source": "spells"
-    },
-    {
-     "id": "glyphs",
-     "param": "+30 % dégâts subis (déplacés)"
-    },
-    {
-     "id": "moves",
-     "param": "pousse, attire"
+     "param": "réduit tes effets de 2 tours"
     }
    ],
-   "detail": "Rester à moins de 8 PO de lui : en fin de tour d'un personnage, les monstres à plus de 8 PO de ce personnage gagnent 1 PM et un bouclier. Toute entité poussée ou attirée laisse sous elle un glyphe rouge."
-  },
-  "3662": {
-   "tags": [
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "heals",
-     "param": "ses alliés (Phormage)"
-    }
-   ]
-  },
-  "3661": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "PM si frappés à distance"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "3660": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "alliés autour si frappé au CaC"
-    },
-    {
-     "id": "removes",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place, attire",
-     "source": "spells"
-    }
+   "detail": "Au début de ses tours 5, 9, 13…, Abîme tue tout personnage ou invocation à 3 cases ou moins de lui. Un personnage poussé ou attiré porte une aura Glyphiphi : qui y subit des dommages en subit 30 % de plus, sauf le Phossile.",
+   "mechanics": [
+    "gen-79-3651"
    ],
-   "detail": "La Pesanteur sur lui ou sur le Phossile empêche l'échange de place."
-  },
-  "3659": {
-   "tags": [
+   "deductions": [
     {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "text": "Être à plus de 3 cases de lui au début de ces tours : sinon le personnage meurt.",
+     "status": "validé"
     },
     {
-     "id": "buffs_allies",
-     "param": "réduit dégâts à distance"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "text": "à 3 cases, tours 5, 9, 13…",
+     "status": "validé"
     }
    ]
   },
@@ -109,14 +54,81 @@
    "tags": [
     {
      "id": "glyphs",
-     "param": "-50 % dégâts subis des monstres"
+     "param": "+2 PA ou soin de 10 % des PV max"
     },
     {
      "id": "moves",
-     "param": "pousse, attire ses alliés"
+     "param": "repousse, attire ses alliés"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "dommages subis x50 %"
     }
    ],
-   "detail": "Sortir un monstre de ce glyphe avant de le taper. Ses autres glyphes donnent 2 PA ou soignent qui y finit son tour."
+   "detail": "Ses glyphes agissent sur qui finit son tour dessus, personnages compris : +2 PA (anneau à 2 cases de la case visée) ou soin de 10 % des PV max. Appel à l'aide attire ses alliés et pose une aura où tous subissent 50 % des dommages."
+  },
+  "3659": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "réduit les dommages à distance"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
+    }
+   ],
+   "detail": "Dispersion : quand lui ou un autre monstre à 3 cases de lui subit des dommages à distance, celui-ci réduit d'environ 4250 chaque dégât reçu pendant 1 tour. Désenvoûtable. Phormol retire 20 Fuite."
+  },
+  "3660": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange avec un monstre, attire"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance"
+    },
+    {
+     "id": "heals",
+     "param": "si frappé au CaC"
+    }
+   ],
+   "detail": "Tunnellipse : il échange sa place avec un autre monstre, vole de la vie et attire ses ennemis en croix de 3 cases. Phormation : frappé au CaC, il soigne de 10 % des PV max tous ceux à 2 ou 3 cases de lui, personnages compris."
+  },
+  "3661": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "moves",
+     "param": "repousse"
+    },
+    {
+     "id": "state",
+     "param": "Intaclable"
+    }
+   ],
+   "detail": "Râle lui donne l'état Intaclable pour 1 tour. Touché à distance pendant ce tour, il donne +1 PM à tous ceux à 2 cases de lui, personnages compris."
+  },
+  "3662": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Morphorage, Phobie"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    }
+   ],
+   "detail": "Phormage fait lancer Morphorage à un autre monstre, sauf le Phossile : l'effet dépend du monstre. Phouille : au début de leur tour, elle et les monstres à 3 cases d'elle volent de la vie aux personnages et invocations collés à eux.",
+   "mechanics": [
+    "gen-79-3662"
+   ]
   }
  }
 }
