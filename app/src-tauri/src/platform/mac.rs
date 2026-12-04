@@ -142,10 +142,11 @@ struct Shareable(objc2::rc::Retained<objc2_screen_capture_kit::SCShareableConten
 unsafe impl Send for Shareable {}
 static CONTENT: std::sync::Mutex<Option<(std::time::Instant, Shareable)>> = std::sync::Mutex::new(None);
 
-fn cached_content() -> Option<objc2::rc::Retained<objc2_screen_capture_kit::SCShareableContent>> {
+/// The list kept, and when it was asked for.
+fn cached_content() -> Option<(std::time::Instant, objc2::rc::Retained<objc2_screen_capture_kit::SCShareableContent>)> {
     let guard = CONTENT.lock().ok()?;
     let (at, content) = guard.as_ref()?;
-    (at.elapsed() < CONTENT_TTL).then(|| content.0.clone())
+    (at.elapsed() < CONTENT_TTL).then(|| (*at, content.0.clone()))
 }
 
 fn remember_content(content: &objc2_screen_capture_kit::SCShareableContent) {
@@ -206,24 +207,39 @@ fn capture_rect(id: WindowId, size: Option<(f64, f64)>) -> Result<Frame, Capture
     // the scale of the display the game is on now (it may have been dragged to another one): the reading reads it
     // back through `capture_scale` for this frame
     let scale = window_scale(frame, &screens, capture_scale());
-    if CAPTURE_SCALE.swap(scale, std::sync::atomic::Ordering::Relaxed) != scale {
-        // the window and every display as macOS gives them (points, origin at the main display's top left): a game on
-        // a non-Retina second screen was never read, and nothing in the log said where it was (Discord, 2026-11-28)
-        let list: Vec<String> = screens.iter().map(|((x, y, w, h), s)| format!("{w}×{h} at ({x}, {y}) {s}×")).collect();
-        crate::diag::log(
-            "screen",
-            &format!("captures at {scale} pixels per point (the game's display); window {:?}, displays {}", frame, list.join(", ")),
-        );
-    }
+    CAPTURE_SCALE.store(scale, std::sync::atomic::Ordering::Relaxed);
+    // the window and every display as macOS gives them (points, origin at the main display's top left): a game on a
+    // non-Retina second screen was never read, and nothing in the log said where it was (Discord, 2026-11-28). Said
+    // at the first capture too: it used to be said on a change of scale only, never on a Mac whose screens share one
+    let list: Vec<String> = screens.iter().map(describe_display).collect();
+    said_once(
+        &DISPLAYS_SAID,
+        "screen",
+        format!("captures at {scale} pixels per point (the game's display); window {}, displays {}", describe_rect(frame), list.join(", ")),
+    );
     // a window whose strip was found not to be in its picture is taken from its top straight away, while it stays
     // where it is: trying below the strip first would fail every capture once more
     let window_id = id as u32;
     let skipped = NO_STRIP.lock().ok().is_some_and(|k| *k == Some((window_id, frame)));
     let tops = if skipped { vec![inner_y] } else { source_tops(inner_y, strip) };
+    let corner = size.is_some();
     let mut result = Err(CaptureError::Failed);
     for (i, &top) in tops.iter().enumerate() {
-        let said = if size.is_some() { &CORNER_SAID } else { &WHOLE_SAID };
-        let shot = Shot { window_id, inner_x, inner_y: top, w, h, scale, frame, strip, display: display_of(frame, &screens), said };
+        let shot = Shot {
+            window_id,
+            pid: game.pid,
+            inner_x,
+            inner_y: top,
+            w,
+            h,
+            scale,
+            frame,
+            strip,
+            tops: tops.clone(),
+            display: display_of(frame, &screens),
+            said: if corner { &CORNER_SAID } else { &WHOLE_SAID },
+            image_said: if corner { &CORNER_IMAGE_SAID } else { &WHOLE_IMAGE_SAID },
+        };
         result = grab(shot);
         if !matches!(result, Err(CaptureError::Failed)) {
             if i > 0 && result.is_ok() {
@@ -234,6 +250,9 @@ fn capture_rect(id: WindowId, size: Option<(f64, f64)>) -> Result<Frame, Capture
             }
             break;
         }
+        if i > 0 {
+            said_error(format!("from the window's top as well as below its hidden title bar ({strip} points)"));
+        }
     }
     result
 }
@@ -241,11 +260,20 @@ fn capture_rect(id: WindowId, size: Option<(f64, f64)>) -> Result<Frame, Capture
 /// The window, and its frame, whose hidden title bar is not in ScreenCaptureKit's picture (`source_tops`).
 static NO_STRIP: std::sync::Mutex<Option<(u32, Rect)>> = std::sync::Mutex::new(None);
 
-/// What was last said about the capture's geometry (the header corner's, the whole window's) and its errors: a capture
-/// runs three times a second, the log says only what changed.
+/// What was last said about the displays, the capture's geometry and the image it gave (the header corner's, the
+/// whole window's), ScreenCaptureKit's displays, and a window it does not list: a capture runs three times a second,
+/// the log says only what changed.
+static DISPLAYS_SAID: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 static CORNER_SAID: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 static WHOLE_SAID: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
-static ERROR_SAID: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+static CORNER_IMAGE_SAID: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+static WHOLE_IMAGE_SAID: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+static SCK_DISPLAYS_SAID: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+static MISSING_SAID: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+
+/// Every failure said since the last capture that worked: each is said once, however they alternate (below the strip,
+/// then from the top), and « captures again » when one works.
+static ERRORS_SAID: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
 
 /// Logs `message` unless it is the last one said in `slot`.
 fn said_once(slot: &std::sync::Mutex<String>, area: &str, message: String) {
@@ -256,14 +284,59 @@ fn said_once(slot: &std::sync::Mutex<String>, area: &str, message: String) {
     }
 }
 
+/// A capture that failed, said once until one works again.
+fn said_error(message: String) {
+    let Ok(mut said) = ERRORS_SAID.lock() else { return };
+    if !said.contains(&message) {
+        crate::diag::log("screen", &format!("capture failed: {message}"));
+        said.push(message);
+    }
+}
+
+/// A capture that worked: « captures again » when failures were said.
+fn said_success() {
+    let Ok(mut said) = ERRORS_SAID.lock() else { return };
+    if !said.is_empty() {
+        crate::diag::log("screen", "captures again");
+        said.clear();
+    }
+}
+
+fn describe_rect((x, y, w, h): Rect) -> String {
+    format!("{w}×{h} at ({x}, {y})")
+}
+
+fn describe_display(&(bounds, scale): &Display) -> String {
+    format!("{} {scale}×", describe_rect(bounds))
+}
+
 /// ScreenCaptureKit's reason, when it gives one. It used to be dropped: a player's every capture failed in 31 ms on
-/// his second display and the log said only « Failed » (Discord, 2026-12-02).
+/// his second display and the log said only « Failed » (Discord, 2026-12-02). Its description is often generic, so
+/// the code is named too (SCStreamErrorCode).
 fn error_text(error: *mut objc2_foundation::NSError) -> String {
     // SAFETY: ScreenCaptureKit hands a valid error or null for the duration of the completion handler
-    match unsafe { error.as_ref() } {
-        Some(e) => format!("{} {}: {}", e.domain(), e.code(), e.localizedDescription()),
-        None => "no reason given".into(),
-    }
+    let Some(e) = (unsafe { error.as_ref() }) else { return "no reason given".into() };
+    let code = e.code();
+    let name = match code {
+        -3801 => " (user declined)",
+        -3802 => " (failed to start)",
+        -3803 => " (missing entitlements)",
+        -3804 => " (application connection invalid)",
+        -3811 => " (internal error)",
+        -3812 => " (invalid parameter)",
+        -3813 => " (no window list)",
+        -3814 => " (no display list)",
+        -3815 => " (no capture source)",
+        -3821 => " (system stopped the stream)",
+        _ => "",
+    };
+    format!("{} {code}{name}: {}", e.domain(), e.localizedDescription())
+}
+
+/// How old the list of shareable windows a shot was taken from is: one taken before the game changed Space or size
+/// may hold a window ScreenCaptureKit no longer draws there.
+fn list_age(at: Option<std::time::Instant>) -> String {
+    at.map_or("a fresh list".into(), |t| format!("a list {:.1} s old", t.elapsed().as_secs_f64()))
 }
 
 /// One shot, from the list of shareable windows kept or a fresh one, waited for.
@@ -276,30 +349,78 @@ fn grab(shot: Shot) -> Result<Frame, CaptureError> {
     let (tx, rx) = mpsc::channel::<Result<Frame, CaptureError>>();
     // the list of shareable windows from the last few seconds, when it still has the game's window: asking macOS
     // for a fresh one costs about 100 ms every time (owner, 2026-11-20)
-    let mut asked = false;
-    if let Some(content) = cached_content() {
-        if !shoot(&content, &shot, tx.clone()) {
-            forget_content(); // the window is not in it any more: ask again below
+    let mut cached = None;
+    if let Some((at, content)) = cached_content() {
+        if shoot(&content, &shot, Some(at), tx.clone()) {
+            cached = Some(at);
         } else {
-            asked = true;
+            forget_content(); // the window is not in it any more: ask again below
         }
     }
-    if !asked {
+    if cached.is_none() {
+        let shot = shot.clone();
         let handler = RcBlock::new(move |content: *mut SCShareableContent, error: *mut NSError| {
             // SAFETY: ScreenCaptureKit hands a valid content (or null on error) for the duration of the call
             let Some(content) = (unsafe { content.as_ref() }) else {
-                said_once(&ERROR_SAID, "screen", format!("no list of shareable windows: {}", error_text(error)));
-                let _ = tx.send(Err(CaptureError::Failed));
+                if tx.send(Err(CaptureError::Failed)).is_ok() {
+                    said_error(format!("no list of shareable windows: {}", error_text(error)));
+                }
                 return;
             };
             remember_content(content);
-            if !shoot(content, &shot, tx.clone()) {
+            say_sck_displays(content);
+            if !shoot(content, &shot, None, tx.clone()) {
+                say_missing(content, &shot);
                 let _ = tx.send(Err(CaptureError::Gone));
             }
         });
         unsafe { SCShareableContent::getShareableContentExcludingDesktopWindows_onScreenWindowsOnly_completionHandler(true, true, &handler) };
     }
-    rx.recv_timeout(CAPTURE_TIMEOUT).unwrap_or(Err(CaptureError::Failed))
+    let result = match rx.recv_timeout(CAPTURE_TIMEOUT) {
+        Ok(result) => result,
+        Err(_) => {
+            said_error(format!("no answer from ScreenCaptureKit in {} s, {}", CAPTURE_TIMEOUT.as_secs(), shot.asked()));
+            Err(CaptureError::Failed)
+        }
+    };
+    // a list kept from before may hold a window drawn elsewhere by now: the next try asks for a fresh one
+    if cached.is_some() && matches!(result, Err(CaptureError::Failed)) {
+        forget_content();
+    }
+    result
+}
+
+/// ScreenCaptureKit's own displays, beside CoreGraphics' (`DISPLAYS_SAID`): each its id, frame in points and size.
+fn say_sck_displays(content: &objc2_screen_capture_kit::SCShareableContent) {
+    let list: Vec<String> = unsafe { content.displays() }
+        .iter()
+        .map(|d| unsafe {
+            let f = d.frame();
+            format!("{} {}×{} points at ({}, {}), {}×{}", d.displayID(), f.size.width, f.size.height, f.origin.x, f.origin.y, d.width(), d.height())
+        })
+        .collect();
+    said_once(&SCK_DISPLAYS_SAID, "screen", format!("ScreenCaptureKit's displays: {}", list.join(", ")));
+}
+
+/// The game's window is in CoreGraphics' list but not in ScreenCaptureKit's: what it lists of the game's (never their
+/// titles, which hold the character's name).
+fn say_missing(content: &objc2_screen_capture_kit::SCShareableContent, shot: &Shot) {
+    let list: Vec<String> = unsafe { content.windows() }
+        .iter()
+        .filter(|win| unsafe { win.owningApplication() }.is_some_and(|app| unsafe { app.processID() } == shot.pid))
+        .map(|win| unsafe {
+            let f = win.frame();
+            format!(
+                "{} layer {} on screen {} active {} at ({}, {}) {}×{}",
+                win.windowID(), win.windowLayer(), win.isOnScreen(), win.isActive(), f.origin.x, f.origin.y, f.size.width, f.size.height
+            )
+        })
+        .collect();
+    said_once(
+        &MISSING_SAID,
+        "screen",
+        format!("window {} is not among ScreenCaptureKit's shareable windows; the game's there: [{}]", shot.window_id, list.join("; ")),
+    );
 }
 
 /// The active displays, their bounds in the window list's points and their pixels per point (CoreGraphics only:
@@ -319,9 +440,10 @@ fn displays() -> Vec<Display> {
 }
 
 /// What one capture asks for: the window and the part of it to take; and, for the log, where CoreGraphics sees it.
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 struct Shot {
     window_id: u32,
+    pid: i32,
     inner_x: f64,
     inner_y: f64,
     w: f64,
@@ -329,15 +451,31 @@ struct Shot {
     scale: u32,
     frame: Rect,
     strip: f64,
+    /// every top this capture tries (`source_tops`): said in one line, not one per try
+    tops: Vec<f64>,
     display: Option<Display>,
     said: &'static std::sync::Mutex<String>,
+    image_said: &'static std::sync::Mutex<String>,
 }
 
-/// Takes the shot from a list of shareable windows, answering on `tx`. False when that list has no such window, and
-/// nothing was sent.
+impl Shot {
+    fn pixels(&self) -> (usize, usize) {
+        (self.w as usize * self.scale as usize, self.h as usize * self.scale as usize)
+    }
+
+    /// The rectangle asked for and its size in pixels.
+    fn asked(&self) -> String {
+        let (pw, ph) = self.pixels();
+        format!("asked ({}, {}) {}×{} points, {pw}×{ph} pixels", self.inner_x, self.inner_y, self.w, self.h)
+    }
+}
+
+/// Takes the shot from a list of shareable windows (`listed_at` when it was kept from before), answering on `tx`.
+/// False when that list has no such window, and nothing was sent.
 fn shoot(
     content: &objc2_screen_capture_kit::SCShareableContent,
     shot: &Shot,
+    listed_at: Option<std::time::Instant>,
     tx: std::sync::mpsc::Sender<Result<Frame, CaptureError>>,
 ) -> bool {
     use block2::RcBlock;
@@ -351,41 +489,73 @@ fn shoot(
     let Some(window) = windows.iter().find(|win| unsafe { win.windowID() } == shot.window_id) else {
         return false;
     };
-    let sck = unsafe { window.frame() };
+    let filter = unsafe { SCContentFilter::initWithDesktopIndependentWindow(SCContentFilter::alloc(), &window) };
+    // what ScreenCaptureKit will crop the rectangle from, and at what scale it draws the window: a picture 44 points
+    // taller than the window holds its hidden title bar, one as tall does not and (0, 44) overflows it
+    let (sck, picture, picture_scale) = unsafe { (window.frame(), filter.contentRect(), filter.pointPixelScale()) };
+    let tops: Vec<String> = shot.tops.iter().map(|t| t.to_string()).collect();
+    let (pw, ph) = shot.pixels();
     said_once(
         shot.said,
         "screen",
         format!(
-            "asks ({}, {}, {}, {}) points of the window, {}×{} pixels; ScreenCaptureKit's frame ({}, {}, {}, {}), CoreGraphics' {:?}, hidden title bar {}, display {:?}",
-            shot.inner_x, shot.inner_y, shot.w, shot.h, shot.w as usize * shot.scale as usize, shot.h as usize * shot.scale as usize,
-            sck.origin.x, sck.origin.y, sck.size.width, sck.size.height, shot.frame, shot.strip, shot.display,
+            "asks ({}, {}) {}×{} points of the window, {pw}×{ph} pixels; ScreenCaptureKit's window {}×{} at ({}, {}) layer {} on screen {} active {}, its picture {}×{} at ({}, {}) at {} pixels per point; CoreGraphics' window {}, hidden title bar {}, display {}",
+            shot.inner_x, tops.join(" then "), shot.w, shot.h,
+            sck.size.width, sck.size.height, sck.origin.x, sck.origin.y,
+            unsafe { window.windowLayer() }, unsafe { window.isOnScreen() }, unsafe { window.isActive() },
+            picture.size.width, picture.size.height, picture.origin.x, picture.origin.y, picture_scale,
+            describe_rect(shot.frame), shot.strip, shot.display.as_ref().map_or("none".into(), describe_display),
         ),
     );
-    let filter = unsafe { SCContentFilter::initWithDesktopIndependentWindow(SCContentFilter::alloc(), &window) };
     let config = unsafe { SCStreamConfiguration::new() };
     unsafe {
         config.setSourceRect(SCRect { origin: CGPoint { x: shot.inner_x, y: shot.inner_y }, size: CGSize { width: shot.w, height: shot.h } });
         // the rectangle asked for is in points, the image asked for is in pixels: that is where the screen's own
         // detail comes from on a Retina display
-        config.setWidth(shot.w as usize * shot.scale as usize);
-        config.setHeight(shot.h as usize * shot.scale as usize);
+        config.setWidth(pw);
+        config.setHeight(ph);
         config.setShowsCursor(false);
         config.setPixelFormat(0x4247_5241); // 'BGRA'
         // sRGB, not the screen's own space: the pixels are compared to numbers measured on Windows (the tooltip
         // colours Songe looks for), and a wide-gamut screen gives the same colour other numbers (owner, 2026-11-20)
         config.setColorSpaceName(objc2_core_graphics::kCGColorSpaceSRGB);
     }
+    let shot = shot.clone();
     let done = RcBlock::new(move |image: *mut CGImage, error: *mut NSError| {
-        let result = unsafe { image.as_ref() }.map(bgra_of).unwrap_or(Err(CaptureError::Failed));
-        if result.is_err() {
-            said_once(&ERROR_SAID, "screen", format!("capture refused: {}", error_text(error)));
-        } else if ERROR_SAID.lock().is_ok_and(|s| !s.is_empty()) {
-            said_once(&ERROR_SAID, "screen", "captures again".into());
+        // SAFETY: ScreenCaptureKit hands a valid image (or null on error) for the duration of the call
+        let image = unsafe { image.as_ref() };
+        let result = image.map_or(Err(CaptureError::Failed), bgra_of);
+        let (worked, described) = (result.is_ok(), image.map(describe_image));
+        // nothing said once the reader stopped waiting (2 s): its own timeout was said, and a late answer would say
+        // « captures again » between two timeouts
+        if tx.send(result).is_err() {
+            return;
         }
-        let _ = tx.send(result);
+        match (described, worked) {
+            (None, _) => said_error(format!("refused: {}; {}, from {}", error_text(error), shot.asked(), list_age(listed_at))),
+            (Some(image), false) => said_error(format!("an image Dofight cannot read: {image}; {}", shot.asked())),
+            (Some(image), true) => {
+                said_once(shot.image_said, "screen", format!("ScreenCaptureKit gives {image}; {}", shot.asked()));
+                said_success();
+            }
+        }
     });
     unsafe { SCScreenshotManager::captureImageWithFilter_configuration_completionHandler(&filter, &config, Some(&done)) };
     true
+}
+
+/// An image's size and layout as ScreenCaptureKit gave it.
+fn describe_image(image: &objc2_core_graphics::CGImage) -> String {
+    use objc2_core_graphics::CGImage;
+    let image = Some(image);
+    format!(
+        "{}×{} pixels, {} bytes a row, {} bits a pixel, bitmap info {:#x}",
+        CGImage::width(image),
+        CGImage::height(image),
+        CGImage::bytes_per_row(image),
+        CGImage::bits_per_pixel(image),
+        CGImage::bitmap_info(image).0,
+    )
 }
 
 /// The window's top-left piece only (`width` × `height` in its content's points): ScreenCaptureKit captures just that
@@ -763,6 +933,20 @@ pub fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
         CAPTURE_SCALE.store(monitor.scale_factor().round().max(1.0) as u32, std::sync::atomic::Ordering::Relaxed);
     }
     crate::diag::log("screen", &format!("captures at {} pixels per point", capture_scale()));
+    // what differs from one Mac to the next and changes how a game on a second display is drawn and captured (a
+    // player's M2, not reproduced on the owner's Intel Mac, 2026-12-04): « Displays have separate Spaces » is the one
+    // setting that moves a full-screen window's title bar
+    let separate_spaces = objc2::MainThreadMarker::new().map(objc2_app_kit::NSScreen::screensHaveSeparateSpaces);
+    crate::diag::log(
+        "screen",
+        &format!(
+            "macOS {}, {}, separate Spaces per display {}, screen recording allowed {}",
+            objc2_foundation::NSProcessInfo::processInfo().operatingSystemVersionString(),
+            std::env::consts::ARCH,
+            separate_spaces.map_or("unknown".into(), |b| b.to_string()),
+            unsafe { CGPreflightScreenCaptureAccess() },
+        ),
+    );
     if let Some(panel) = app.get_webview_window("panel") {
         float_panel(&panel);
     }
