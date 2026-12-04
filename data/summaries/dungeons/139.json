@@ -13,6 +13,9 @@
    "param": "tant que son Malterego vit"
   }
  ],
+ "mechanics": [
+  "gen-139-room"
+ ],
  "status": "draft",
  "strategy": "À son premier tour, chaque monstre sauf Hell Mina devient invisible et invoque son Malterego. Tuer un Malterego révèle et affaiblit son invocateur ; révéler un monstre tue son Malterego et renforce ce monstre.",
  "monsters": {
@@ -224,7 +227,7 @@
      "param": "-6 PO, dommages Feu"
     }
    ],
-   "detail": "Le Glyphe Maltérant retire 6 PO, cumulables, à un personnage qui reste dans son aura, et inflige des dommages Feu au personnage qui commence son tour dessus. Piège Maléchant pose un piège de dommages Eau."
+   "detail": "Le Glyphe Maltérant retire 6 PO à un personnage qui reste dans son aura, et inflige des dommages Feu au personnage qui commence son tour dessus. Piège Maléchant pose un piège de dommages Eau."
   },
   "6878": {
    "tags": [
@@ -240,9 +243,6 @@
    "detail": "Malgorithmie donne 100 % de critique à un personnage, qui subit des dommages Neutre à chaque coup critique pendant 1 tour. Malimentation donne à Malbois 1 PA et 30 % de dommages. Sa mort révèle et affaiblit Malbois."
   }
  },
- "mechanics": [
-  "gen-139-room"
- ],
  "bossSummons": {
   "6864": [
    6869

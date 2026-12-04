@@ -15,7 +15,7 @@
   "gen-94-room"
  ],
  "status": "draft",
- "strategy": "À chaque tour, l'état Matoumorphose passe d'un chat au chat le plus proche et change ses sorts : en Matoumorphose, le Chakichan tue sa cible au CaC, le Chargus met sa cible en Pacifiste et le Chacrebleu vole 2 PM.",
+ "strategy": "À chaque tour, l'état Matoumorphose passe d'un chat à un autre chat et change ses sorts : en Matoumorphose, le Chakichan tue sa cible au CaC, le Chargus met sa cible en Pacifiste et le Chacrebleu vole 2 PM.",
  "monsters": {
   "4264": {
    "tags": [
@@ -108,7 +108,7 @@
      "param": "2 PM en Matoumorphose"
     }
    ],
-   "detail": "Retour de Chachaton met sa cible en état C'est toi le Chacha ! (1 tour) : frapper le Chacrebleu au CaC lui renvoie alors les dommages, en Terre. Sans l'état Matoumorphose, Fortifichation lui donne un bouclier par personnage à son CaC."
+   "detail": "Retour de Chachaton met sa cible en état C'est toi le Chacha ! (1 tour) : frapper le Chacrebleu au CaC lui renvoie alors les dommages, en Terre. Fortifichation : un bouclier par personnage à son CaC, et en Matoumorphose 2 PM volés à chacun."
   },
   "4298": {
    "tags": [
@@ -121,7 +121,7 @@
      "param": "Feu"
     }
    ],
-   "detail": "En état Matoumorphose, Griffe à un Pouce tue sa cible au CaC. Sans l'état, ses dommages augmentent avec les PM qu'il lui reste. Mawatougeri inflige des dommages Feu pour chaque PM utilisé par sa cible. Frappé à distance, il gagne 1 PM."
+   "detail": "En état Matoumorphose, Griffe à un Pouce tue sa cible au CaC. Sans l'état, ses dommages augmentent avec les PM qu'il lui reste. Mawatougeri inflige des dommages Feu pour chaque PM utilisé par sa cible. Chaque coup à distance lui donne 1 PM."
   },
   "4299": {
    "tags": [

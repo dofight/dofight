@@ -57,7 +57,7 @@
      "param": "attiré si frappé en Feu"
     }
    ],
-   "detail": "Statique, 100 % de résistance Feu. Frappé en Feu, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Incandescent, il retire au Moon 200 % de résistance Feu, tant qu'il y reste."
+   "detail": "Statique, 100 % de résistance Feu. Frappé en Feu, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Incandescent, il retire au Moon 200 % de résistance Feu, tant qu'il est en vie."
   },
   "2816": {
    "tags": [
@@ -66,7 +66,7 @@
      "param": "attiré si frappé en Eau"
     }
    ],
-   "detail": "Statique, 100 % de résistance Eau. Frappé en Eau, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Aquatique, il retire au Moon 200 % de résistance Eau, tant qu'il y reste."
+   "detail": "Statique, 100 % de résistance Eau. Frappé en Eau, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Aquatique, il retire au Moon 200 % de résistance Eau, tant qu'il est en vie."
   },
   "2817": {
    "tags": [
@@ -75,7 +75,7 @@
      "param": "attiré si frappé en Air"
     }
    ],
-   "detail": "Statique, 100 % de résistance Air. Frappé en Air, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Venteux, il retire au Moon 200 % de résistance Air, tant qu'il y reste."
+   "detail": "Statique, 100 % de résistance Air. Frappé en Air, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Venteux, il retire au Moon 200 % de résistance Air, tant qu'il est en vie."
   },
   "2818": {
    "tags": [
@@ -84,7 +84,7 @@
      "param": "attiré si frappé en Terre"
     }
    ],
-   "detail": "Statique, 100 % de résistance Terre. Frappé en Terre, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Terrestre, il retire au Moon 200 % de résistance Terre, tant qu'il y reste."
+   "detail": "Statique, 100 % de résistance Terre. Frappé en Terre, il est attiré en ligne vers l'attaquant. Sur le glyphe Affaiblissement Terrestre, il retire au Moon 200 % de résistance Terre, tant qu'il est en vie."
   },
   "215": {
    "tags": [
@@ -97,7 +97,7 @@
      "param": "attire qui frappe ses cibles"
     }
    ],
-   "detail": "Virevoltage collant pose un anneau à exactement 3 cases de sa cible : un personnage dessus perd tous ses PM pour 1 tour, sans esquive. Électromagnétisme : pendant 1 tour, qui frappe un personnage touché est attiré de 3 cases vers lui."
+   "detail": "Virevoltage collant pose un anneau à exactement 3 cases de sa cible : un personnage dessus y perd tous ses PM, sans esquive. Électromagnétisme : pendant 1 tour, qui frappe un personnage touché est attiré de 3 cases vers lui."
   },
   "216": {
    "tags": [
@@ -146,7 +146,7 @@
      "param": "repousse de 4 cases"
     }
    ],
-   "detail": "Dochirure marque pour 1 tour les personnages qu'il touche : s'ils subissent des dommages de poussée, ils subissent aussi des dommages Neutre. La Domoizelle lui donne des Dommages Poussée et 2 PM."
+   "detail": "Dochirure marque pour 1 tour les personnages qu'il touche : si l'un d'eux subit des dommages de poussée, tes personnages sur une ligne de 3 cases subissent des dommages Neutre. La Domoizelle lui donne des Dommages Poussée et 2 PM."
   },
   "4163": {
    "tags": [

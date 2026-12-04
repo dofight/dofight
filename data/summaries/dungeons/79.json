@@ -47,6 +47,10 @@
     {
      "text": "à 3 cases, tours 5, 9, 13…",
      "status": "validé"
+    },
+    {
+     "text": "Finir son tour à 8 cases ou moins des monstres : ceux à 9 cases ou plus de ce personnage gagnent ce bouclier et ce PM.",
+     "status": "à vérifier"
     }
    ]
   },
@@ -65,7 +69,16 @@
      "param": "dommages subis x50 %"
     }
    ],
-   "detail": "Ses glyphes agissent sur qui finit son tour dessus, personnages compris : +2 PA (anneau à 2 cases de la case visée) ou soin de 10 % des PV max. Appel à l'aide attire ses alliés et pose une aura où tous subissent 50 % des dommages."
+   "detail": "Ses glyphes agissent sur qui finit son tour dessus, personnages compris : +2 PA (anneau à 2 cases de la case visée) ou soin de 10 % des PV max. Appel à l'aide attire ses alliés et pose une aura où tous subissent 50 % des dommages.",
+   "mechanics": [
+    "gen-79-3658"
+   ],
+   "deductions": [
+    {
+     "text": "Sortir un monstre de l'aura avant de le frapper : tant qu'il y reste, il ne subit que 50 % des dommages.",
+     "status": "à vérifier"
+    }
+   ]
   },
   "3659": {
    "tags": [

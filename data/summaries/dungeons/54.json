@@ -55,7 +55,7 @@
      "param": "Dommages Renvoyés"
     }
    ],
-   "detail": "Il donne des Dommages Renvoyés à un autre monstre pour 1 tour, un boost désenvoûtable. Présent quand le Royalmouth lance Aléamouth, il lui donne 200 Puissance pour tout le combat."
+   "detail": "Il donne des Dommages Renvoyés à un autre monstre pour 1 tour, un boost désenvoûtable. Quand le Royalmouth l'invoque avec Aléamouth, celui-ci gagne 200 Puissance pour tout le combat."
   },
   "2851": {
    "tags": [
@@ -72,7 +72,7 @@
      "param": "Dommages, cercle de 2 cases"
     }
    ],
-   "detail": "Koudblouze retire 50 % de résistances à sa cible 1 tour et se cumule. Hubermouth donne des Dommages 2 tours à lui et aux monstres à 2 cases ou moins, désenvoûtable. Présent à un Aléamouth, il réduit les dommages subis par le Royalmouth."
+   "detail": "Koudblouze retire 50 % de résistances à sa cible 1 tour et se cumule. Hubermouth donne des Dommages 2 tours à lui et aux monstres à 2 cases ou moins, désenvoûtable. Invoqué par Aléamouth, il réduit les dommages subis par le Royalmouth."
   },
   "2852": {
    "tags": [
@@ -89,7 +89,7 @@
      "param": "3 PM"
     }
    ],
-   "detail": "Il donne 3 PM pour 2 tours à un autre monstre, un boost désenvoûtable. Présent quand le Royalmouth lance Aléamouth, il lui donne 20 % Critique et 30 Dommages Critiques."
+   "detail": "Il donne 3 PM pour 2 tours à un autre monstre, un boost désenvoûtable. Quand le Royalmouth l'invoque avec Aléamouth, celui-ci gagne 20 % Critique et 30 Dommages Critiques."
   },
   "2853": {
    "tags": [
@@ -98,7 +98,7 @@
      "param": "200 Agilité"
     }
    ],
-   "detail": "Il soigne un autre monstre. Présent quand le Royalmouth lance Aléamouth, il lui donne 1 PM pour tout le combat."
+   "detail": "Il soigne un autre monstre. Quand le Royalmouth l'invoque avec Aléamouth, celui-ci gagne 1 PM pour tout le combat."
   }
  }
 }

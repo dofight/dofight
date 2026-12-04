@@ -20,7 +20,7 @@
     },
     {
      "id": "hit_to_heal",
-     "param": "100 % des dommages infligés"
+     "param": "2 × 100 % des dommages infligés"
     },
     {
      "id": "moves",
@@ -39,7 +39,7 @@
      "param": "revient en arrière si frappé"
     }
    ],
-   "detail": "Chaque coup le téléporte à sa position précédente. S'il y échange sa place avec une autre entité (téléfrag), il se soigne de 15 % de ses PV max. Qui le frappe est soigné de 100 % des dommages infligés ; ses PV baissent quand même.",
+   "detail": "Chaque coup le téléporte à sa position précédente. S'il y échange sa place avec une autre entité (téléfrag), il se soigne de 15 % de ses PV max. Qui le frappe est soigné 2 fois de 100 % des dommages infligés ; ses PV baissent quand même.",
    "mechanics": [
     "gen-81-3753"
    ],
@@ -102,10 +102,10 @@
     },
     {
      "id": "buffs_allies",
-     "param": "PM à tous si frappé"
+     "param": "PM à tous si frappé, se cumule"
     }
    ],
-   "detail": "Après Sens du devoir, pendant 2 tours, chaque coup qu'il subit donne 1 PM (1 tour) aux monstres et à tes personnages à 3 cases ou moins de lui."
+   "detail": "Après Sens du devoir, pendant 2 tours, chaque coup qu'il subit donne 1 PM (1 tour, cumulable 3 fois) aux monstres et à tes personnages à 3 cases ou moins de lui."
   },
   "3733": {
    "tags": [
@@ -118,7 +118,7 @@
      "param": "PO, se cumule"
     }
    ],
-   "detail": "À chaque fin de tour, il pose un piège en anneau à exactement 2 cases de lui, qui repousse tes personnages de 2 cases vers l'extérieur. Décharge en salle touche toute sa ligne, puis ceux à 2 cases ou moins de chaque personnage touché.",
+   "detail": "En fin de tour, il pose un piège permanent en anneau à exactement 2 cases de lui, qui repousse tes personnages de 2 cases vers l'extérieur. Décharge en salle touche toute sa ligne, puis ceux à 2 cases ou moins de chaque personnage touché.",
    "deductions": [
     {
      "text": "Décharge en salle touche toute sa ligne, puis ceux à 2 cases ou moins de chaque personnage touché",

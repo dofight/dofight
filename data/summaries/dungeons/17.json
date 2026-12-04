@@ -37,6 +37,10 @@
     {
      "text": "Coincé en ligne entre deux Tamponneurs à 7 cases ou moins, on rebondit de l'un à l'autre en prenant des dommages de poussée jusqu'à mourir.",
      "status": "à vérifier"
+    },
+    {
+     "text": "Pousser le Wa Wobot contre un Tamponneur lui retire 500 Résistances Poussée : les dommages de poussée qu'il prend ensuite le blessent bien plus.",
+     "status": "à vérifier"
     }
    ]
   },

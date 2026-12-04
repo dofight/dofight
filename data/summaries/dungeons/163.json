@@ -59,6 +59,10 @@
      "param": "échange de place à sa mort"
     },
     {
+     "id": "steals",
+     "param": "Tacle"
+    },
+    {
      "id": "buffs_allies",
      "param": "bouclier"
     }

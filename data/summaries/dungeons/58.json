@@ -53,9 +53,13 @@
     {
      "id": "moves_self",
      "param": "se téléporte"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "+10 dommages en diagonale"
     }
    ],
-   "detail": "Quand il est déplacé, tes personnages dans ses diagonales prennent l'état Affaibli. S'il est déplacé dans une diagonale du Tengu Givrefoux, celui-ci prend l'état Floutage. Fourre-tout frappe selon les PV qu'il a perdus."
+   "detail": "Quand il est déplacé, il gagne 1 PM et tes personnages dans ses diagonales prennent l'état Affaibli. S'il est déplacé dans une diagonale du Tengu Givrefoux, celui-ci prend l'état Floutage. Fourre-tout frappe selon les PV qu'il a perdus."
   },
   "2891": {
    "tags": [
@@ -70,6 +74,10 @@
     {
      "id": "erodes",
      "param": "en ligne, si frappé à l'arme"
+    },
+    {
+     "id": "heals",
+     "param": "un monstre au CaC"
     }
    ],
    "detail": "Quand il subit des dommages d'arme, tout ce qui est en ligne avec lui prend l'état Fulguration (2 tours), le Tengu Givrefoux compris. Tes personnages en ligne subissent aussi 20 % d'érosion (1 tour), et il gagne 6 PO."
@@ -117,7 +125,7 @@
     },
     {
      "id": "buffs_allies",
-     "param": "à chaque mort d'un monstre"
+     "param": "1000 dommages, 1 PM par mort"
     },
     {
      "id": "heals",

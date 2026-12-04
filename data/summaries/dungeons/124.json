@@ -3,6 +3,9 @@
  "dungeon": "Fabrique de foux d'artifice",
  "guide": "https://www.dofuspourlesnoobs.com/fabrique-de-foux-d-artifice.html",
  "guideUpdated": "05/10/2026",
+ "mechanics": [
+  "gen-124-room"
+ ],
  "status": "draft",
  "strategy": "Les glyphes des monstres se cumulent : ils retirent PA, PM ou PO à tes personnages ou les érodent, et boostent les monstres qui y sont. Chaque monstre met tes personnages dans un état qu'un autre monstre exploite.",
  "monsters": {
@@ -27,6 +30,10 @@
     {
      "id": "summons",
      "param": "Feux, Tonneaux, Lanternes"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Fuite (Lanternes volantes)"
     },
     {
      "id": "invisible",
@@ -240,7 +247,7 @@
     },
     {
      "id": "no_ap_mp_removal",
-     "param": "le booste (Poudre énervante)"
+     "param": "le booste, le déplacer aussi"
     }
    ],
    "detail": "Dans son glyphe Pétard, un personnage en état Boumbartifice subit x120 % de dommages pendant 2 tours. Phosphore : les monstres autour de lui subissent 30 % de dommages en moins à distance pendant 1 tour."
@@ -267,9 +274,6 @@
    "detail": "Les monstres dans son glyphe Boumboule prennent l'état Boumboule tant qu'il vit : ils ne peuvent être ni poussés, ni attirés, ni portés. Acroboule frappe autour de lui au début de ses 2 tours suivants."
   }
  },
- "mechanics": [
-  "gen-124-room"
- ],
  "bossSummons": {
   "6249": [
    6248,

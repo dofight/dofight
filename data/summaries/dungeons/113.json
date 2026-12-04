@@ -25,7 +25,7 @@
      "param": "PM"
     }
    ],
-   "detail": "Quand un monstre meurt, Mawabouaino pose sur sa case un glyphe Fondu Déchaîné : 300 Puissance, 3 PA et l'état Chocomatose pendant 2 tours, pour tous, personnages compris. Éviter de tuer un monstre près des autres : son glyphe les booste.",
+   "detail": "Si un monstre meurt, Mawabouaino pose sur sa case un glyphe Fondu Déchaîné pour tout le combat : 300 Puissance, 3 PA et Chocomatose (2 tours) pour tous, personnages compris. Éviter de tuer un monstre près des autres : son glyphe les booste.",
    "deductions": [
     {
      "text": "Éviter de tuer un monstre près des autres : son glyphe les booste.",

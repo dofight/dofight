@@ -10,7 +10,7 @@
   }
  ],
  "status": "draft",
- "strategy": "Chaque monstre sauf le Rakoopeur retire à sa cible 20 % de résistance dans son élément (3 tours, cumulable 3 fois : -60 %) ; le Rakoopeur, 10 % dans les cinq (2 tours, -30 %). Tous sauf le Grolours se l'infligent aussi.",
+ "strategy": "Chaque monstre sauf le Rakoopeur retire à sa cible 20 % de résistance dans son élément (3 tours, cumulable 3 fois : -60 %) ; le Rakoopeur, 10 % dans les cinq (2 tours, -30 %). Tous se l'infligent aussi.",
  "monsters": {
   "7192": {
    "tags": [

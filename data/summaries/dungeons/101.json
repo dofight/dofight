@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/caverne-d-el-piko.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "Le Cactana renvoie les dommages d'arme autour de lui et peut renvoyer les sorts. Sans Tactique ou sous A, le Lévito repousse et retire PA et PM. Le Cactoblongo érode sans limite de cumul et se rend invisible.",
+ "strategy": "Le Cactana répercute autour de lui les dommages d'arme subis et peut renvoyer les sorts. Sans Tactique ou sous A, le Lévito repousse et retire PA et PM. Le Cactoblongo érode sans limite de cumul et se rend invisible.",
  "monsters": {
   "4609": {
    "tags": [
@@ -56,7 +56,7 @@
      "param": "arme, en carré autour de soi"
     }
    ],
-   "detail": "Bonussocac : frappé à l'arme, il gagne 30 Puissance et renvoie 30 % des dommages en carré de 1 case autour de lui. Pixor : frappé ou visé par un retrait PA/PM, il renvoie les sorts 1 tour. Cactanus : sa cible subit 15 % de dommages en plus."
+   "detail": "Bonussocac : frappé à l'arme, il gagne 30 Puissance, répercute 30 % des dommages en carré de 1 case autour de lui. Pixor : frappé ou visé par un retrait PA/PM, il renvoie les sorts 1 tour. Cactanus : sa cible subit 15 % de dommages en plus."
   },
   "4606": {
    "tags": [

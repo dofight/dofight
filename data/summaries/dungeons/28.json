@@ -106,7 +106,7 @@
      "param": "attire de 2 cases"
     }
    ],
-   "detail": "Après Poolay frit, il est invulnérable jusqu'à son tour suivant, puis subit 150 % des dommages pendant 1 tour. Haleine de vers retire 1 PA et 1 PM au début de chacun des 5 tours suivants de sa cible."
+   "detail": "Après Poolay frit, il est invulnérable jusqu'à son tour suivant, puis subit 150 % des dommages pendant 1 tour. Haleine de vers retire 1 PO pendant 3 tours, et 1 PA et 1 PM au début de chacun des 5 tours suivants de sa cible."
   },
   "1044": {
    "tags": [
@@ -123,7 +123,7 @@
      "param": "PM et Fuite autour de soi"
     }
    ],
-   "detail": "Bave le téléporte et pose un glyphe qui tue le personnage qui y commence son tour. Les Baves se cumulent. Après un échange de place, il peut lancer Mucus : -2 PM et -40 Fuite en croix de 1 case autour de lui.",
+   "detail": "Bave le téléporte et pose un glyphe qui reste tout le combat et tue le personnage qui y commence son tour. Les Baves se cumulent. Après un échange de place, il peut lancer Mucus : -2 PM et -40 Fuite en croix de 1 case autour de lui.",
    "deductions": [
     {
      "text": "échange de place, sur sa Bave",

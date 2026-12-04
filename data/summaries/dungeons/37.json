@@ -98,7 +98,7 @@
      "param": "piège : dommages, -40 Agilité"
     }
    ],
-   "detail": "Bombombe pose un piège qui frappe et retire 40 Agilité (3 tours) dans un cercle de 1 case, personnages et monstres compris."
+   "detail": "Bombombe pose un piège qui frappe et retire 40 Agilité (3 tours) dans un cercle de 1 case autour du piège, personnages et monstres compris."
   },
   "887": {
    "tags": [
@@ -146,7 +146,7 @@
      "param": "se téléporte"
     }
    ],
-   "detail": "Poussée d'Egul : il se téléporte en ligne et repousse de 5 cases. Esprit de Nowel lui donne 50 Dommages Poussée pour 2 tours : un personnage poussé contre un obstacle subit des dommages."
+   "detail": "Poussée d'Egul : il se téléporte en ligne et repousse de 5 cases ; Tire-fesse repousse de 3 cases à distance. Esprit de Nowel lui donne 50 Dommages Poussée pour 2 tours : un personnage poussé contre un obstacle subit des dommages."
   },
   "867": {
    "tags": [

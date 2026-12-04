@@ -31,7 +31,7 @@
    "tags": [
     {
      "id": "phase",
-     "param": "adulte à son tour 3"
+     "param": "adulte au bout de 2 tours"
     },
     {
      "id": "removes",
@@ -54,7 +54,7 @@
      "param": "Flammèche Terre, une fois adulte"
     }
    ],
-   "detail": "Il a d'abord l'état Scarafeuille Immature : il soigne, empoisonne et donne 2 PM à lui et à ses alliés. L'état est retiré au début de son tour 3 : il gagne PA, PM et Vitalité, et peut retirer 10 PM, se rendre invisible et invoquer.",
+   "detail": "Il a d'abord l'état Scarafeuille Immature : il soigne, empoisonne et donne 2 PM à lui et à ses alliés. L'état est retiré 2 tours plus tard : il gagne PA, PM et Vitalité, et peut retirer 10 PM, se rendre invisible et invoquer.",
    "mechanics": [
     "gen-45-798"
    ],

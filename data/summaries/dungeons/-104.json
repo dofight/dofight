@@ -25,7 +25,7 @@
      "param": "Novices et Matures, à la place"
     }
    ],
-   "detail": "Maturation : il tue une Krokille Juvénile et la remplace par une Novice de la même famille, ou une Novice par une Mature.",
+   "detail": "Maturation : il tue une Krokille Juvénile invoquée de son camp et la remplace par une Novice de la même famille, ou une Novice par une Mature.",
    "mechanics": [
     "gen--104-3293"
    ],
@@ -96,6 +96,10 @@
     {
      "id": "removes",
      "param": "Fuite, sans limite de cumul"
+    },
+    {
+     "id": "state",
+     "param": "Indéplaçable après avoir attiré"
     }
    ],
    "detail": "Éclosion : elle ou un autre monstre visé gagne 500 Vitalité pour 3 tours. Dans 2 tours puis pendant 2 tours, au début de son tour, ce monstre inflige 500 dommages Terre fixes aux personnages en croix de 1 case autour de lui."
@@ -150,7 +154,7 @@
      "param": "quand tu es frappé au CaC"
     }
    ],
-   "detail": "Esprit de Meute (1 tour, toute la carte, désenvoûtable) : les Krokilles Insipides gagnent 100 Puissance, les Boueuses 20 Tacle, les Incandescentes 50 Soins, les Humides 20 Retrait PA, les Sèches 20 Fuite."
+   "detail": "Esprit de Meute (1 tour, toute la carte, désenvoûtable) : les Krokilles Insipides gagnent 100 Puissance, les Boueuses 20 Tacle, les Incandescentes 50 Soins, les Humides 20 Retrait PA, les Sèches 20 Fuite. Septicémie : poison Neutre 3 tours."
   },
   "3146": {
    "tags": [

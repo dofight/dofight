@@ -63,10 +63,10 @@
     },
     {
      "id": "buffs_allies",
-     "param": "20 Tacle à 3 cases de sa cible"
+     "param": "20 Tacle par cible attirée"
     }
    ],
-   "detail": "Il attire de 3 cases en ligne, de toute distance. Tranchage Mortel, au CaC, tue sa cible si elle a moins de 50 % de ses PV. Il gagne 1 PM pour 1 tour quand il subit des dommages."
+   "detail": "Il attire de 3 cases tous ceux de sa ligne, de toute distance ; les monstres à 3 cases de chacun gagnent 20 Tacle. Tranchage Mortel, au CaC, tue sa cible sous 50 % de ses PV. Il gagne 1 PM pour 1 tour à chaque dommage subi, sans limite."
   },
   "228": {
    "tags": [

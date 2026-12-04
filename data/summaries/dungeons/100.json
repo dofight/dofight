@@ -21,7 +21,7 @@
      "param": "PM et Puissance, se cumulent"
     }
    ],
-   "detail": "Creuse sable le rend invisible 2 tours et pose autour de lui l'aura Sable mouvant (carré de 1 case) : -2 PM non esquivables, -20 % Vitalité 2 tours. Dard Empoisonné : 3 tours, sa cible subit des dommages Eau par tour et perd 50 Puissance."
+   "detail": "Creuse sable le rend invisible 2 tours et pose autour de lui une aura (carré de 1 case) : -2 PM non esquivables et -20 % Vitalité tant qu'on y reste. Dard Empoisonné : 3 tours, sa cible subit des dommages Eau par tour et perd 50 Puissance."
   },
   "4616": {
    "tags": [
