@@ -7,7 +7,8 @@
 
 /** « searching »: in a fight with no zone known yet, the corner is read until it is found (fightSearch.ts). */
 /** « noPermission »: macOS does not let Dofight record the screen yet. */
-export type StatusKind = "found" | "unknown" | "noHeader" | "noDofus" | "noOcr" | "noPermission" | "off" | "searching";
+/** « noCapture »: the game's window is there but every capture of it fails (a Mac's second display, 1.19). */
+export type StatusKind = "found" | "unknown" | "noHeader" | "noDofus" | "noOcr" | "noPermission" | "noCapture" | "off" | "searching";
 
 export interface Status {
   kind: StatusKind;
@@ -33,8 +34,10 @@ export const initialStatus = (): StatusState => ({ shown: null, pending: null, c
 export const statusText = (s: Status | null): string => (!s || s.kind === "found" || s.kind === "unknown" || s.kind === "noDofus" ? "" : s.text);
 
 /** The messages that stop the reading until the player changes something (the game's options, Windows'
- * languages, macOS' screen-recording permission): shown as a warning line, not as a quiet hint. */
-export const statusWarns = (s: Status | null): boolean => s?.kind === "noHeader" || s?.kind === "noOcr" || s?.kind === "noPermission";
+ * languages, macOS' screen-recording permission), or that say it stopped (captures failing): shown as a warning line,
+ * not as a quiet hint. Before, a failing capture kept the last zone on screen and said nothing. */
+const WARNS: ReadonlySet<StatusKind> = new Set(["noHeader", "noOcr", "noPermission", "noCapture"]);
+export const statusWarns = (s: Status | null): boolean => !!s && WARNS.has(s.kind);
 
 /** `next` is what this tick read; `now` when (ms, optional). Returns the new state (`shown` is what to display). */
 export function steadyStatus(s: StatusState, next: Status, now?: number): StatusState {

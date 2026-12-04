@@ -2273,6 +2273,7 @@ void listen<{ front: boolean; lines: OcrLine[]; error: string | null; bar: BarSt
     $("guide-permission").hidden = false;
     return zoneStatus("noPermission", t("status.noPermission"));
   }
+  if (payload.error === "no-capture") return zoneStatus("noCapture", t("status.noCapture"));
   if (payload.error === "off") {
     // nothing captured: the switch is off, or on with nothing using it (then nothing to say); a tick sent before
     // the reader heard the switch turned on says nothing either

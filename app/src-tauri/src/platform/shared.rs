@@ -100,23 +100,44 @@ pub fn display_scale(pixel_width: u64, width: u64) -> u32 {
     if width == 0 { 1 } else { ((pixel_width as f64 / width as f64).round() as u32).max(1) }
 }
 
-/// The scale of the display holding most of `frame` (points), `fallback` when it is on none of `displays`. A Mac
-/// may have a Retina screen beside one that is not: a window is captured at its own display's pixels, not at the
-/// main display's. Asked for twice its own pixels, a 1x screen comes back interpolated, and the header text the
-/// reading looks for (pure white cores in a dark outline) is blurred out of it (Discord, 2026-11-26).
-pub fn window_scale(frame: (f64, f64, f64, f64), displays: &[Display], fallback: u32) -> u32 {
+/// The display holding most of `frame` (points), none when it is on none of `displays`.
+pub fn display_of(frame: Rect, displays: &[Display]) -> Option<Display> {
     let (x, y, w, h) = frame;
-    let overlap = |(dx, dy, dw, dh): (f64, f64, f64, f64)| {
+    let overlap = |(dx, dy, dw, dh): Rect| {
         let ow = (x + w).min(dx + dw) - x.max(dx);
         let oh = (y + h).min(dy + dh) - y.max(dy);
         if ow > 0.0 && oh > 0.0 { ow * oh } else { 0.0 }
     };
     displays
         .iter()
-        .map(|&(bounds, scale)| (overlap(bounds), scale))
+        .map(|&display| (overlap(display.0), display))
         .filter(|&(area, _)| area > 0.0)
         .max_by(|a, b| a.0.total_cmp(&b.0))
-        .map_or(fallback, |(_, scale)| scale.max(1))
+        .map(|(_, display)| display)
+}
+
+/// The scale of the display holding most of `frame` (points), `fallback` when it is on none of `displays`. A Mac
+/// may have a Retina screen beside one that is not: a window is captured at its own display's pixels, not at the
+/// main display's. Asked for twice its own pixels, a 1x screen comes back interpolated, and the header text the
+/// reading looks for (pure white cores in a dark outline) is blurred out of it (Discord, 2026-11-26).
+pub fn window_scale(frame: Rect, displays: &[Display], fallback: u32) -> u32 {
+    display_of(frame, displays).map_or(fallback, |(_, scale)| scale.max(1))
+}
+
+/// Whether `frame` is a full-screen window: exactly one display's bounds. It used to be any frame at y 0 or above it,
+/// which a windowed game on a display placed higher than the main one has too, its title bar then read as the game.
+pub fn full_screen(frame: Rect, displays: &[Display]) -> bool {
+    let near = |a: f64, b: f64| (a - b).abs() < 0.5;
+    displays.iter().any(|&((x, y, w, h), _)| near(frame.0, x) && near(frame.1, y) && near(frame.2, w) && near(frame.3, h))
+}
+
+/// Where to take a full-screen game from in ScreenCaptureKit's picture of its window (points from its top), in the
+/// order to try: below the hidden title bar when there is one, then from the top. The strip is in that picture on the
+/// owner's main display (`hidden_title_bar`) but not, it seems, on a player's second display: asked for the rect 44
+/// points down, every capture failed there, and the only one that passed came while the strip was opaque for an
+/// instant, so not looked for (Discord, 2026-12-02).
+pub fn source_tops(inner_y: f64, strip: f64) -> Vec<f64> {
+    if strip > 0.0 { vec![inner_y + strip, inner_y] } else { vec![inner_y] }
 }
 
 /// A Vision box (x, y, width, height, normalised, origin at the bottom left) in frame pixels (x, y, w, h, origin at
@@ -246,6 +267,30 @@ mod tests {
     fn a_window_on_no_known_display_keeps_the_fallback() {
         assert_eq!(window_scale((5000.0, 5000.0, 800.0, 600.0), &[BUILT_IN, EXTERNAL], 2), 2);
         assert_eq!(window_scale((0.0, 0.0, 800.0, 600.0), &[], 1), 1);
+    }
+
+    // a player's MacBook M2 as main display and an HP 2560×1440 at 1x to its right, 526 points higher, Dofus full
+    // screen on the HP: the zone was never read there (his log, 1.19.1, Discord, 2026-12-02)
+    const PLAYER_BUILT_IN: Display = ((0.0, 0.0, 1470.0, 956.0), 2);
+    const PLAYER_HP: Display = ((1470.0, -526.0, 2560.0, 1440.0), 1);
+
+    #[test]
+    fn a_full_screen_game_is_its_display_whichever_it_is() {
+        let displays = [PLAYER_BUILT_IN, PLAYER_HP];
+        assert!(full_screen((1470.0, -526.0, 2560.0, 1440.0), &displays));
+        assert!(full_screen((0.0, 0.0, 1920.0, 1080.0), &[MAIN_1X, LEFT_RETINA]));
+        // windowed on the display above the main one: a negative y, and still a title bar
+        assert!(!full_screen((1600.0, -490.0, 1600.0, 900.0), &displays));
+        // windowed on the main display
+        assert!(!full_screen((100.0, 30.0, 1200.0, 800.0), &displays));
+        assert_eq!(display_of((1600.0, -490.0, 1600.0, 900.0), &displays), Some(PLAYER_HP));
+        assert_eq!(display_of((5000.0, 5000.0, 10.0, 10.0), &displays), None);
+    }
+
+    #[test]
+    fn a_full_screen_game_is_also_taken_from_the_top_when_below_its_strip_fails() {
+        assert_eq!(source_tops(0.0, 44.0), vec![44.0, 0.0]);
+        assert_eq!(source_tops(28.0, 0.0), vec![28.0]);
     }
 
     #[test]

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { initialStatus, statusText, statusWarns, steadyStatus, type Status, type StatusKind } from "../src/screen/status";
+import { initialStatus, MISSES_BEFORE_CHANGE, statusText, statusWarns, steadyStatus, type Status, type StatusKind } from "../src/screen/status";
 
 const s = (kind: StatusKind, text = ""): Status => ({ kind, text });
 const feed = (ticks: Status[]) => ticks.reduce((st, x) => steadyStatus(st, x), initialStatus()).shown;
@@ -46,6 +46,21 @@ it("marks the messages that block the reading as a warning", () => {
   expect(statusWarns(s("found", "A"))).toBe(false);
   expect(statusWarns(s("noDofus", "x"))).toBe(false);
   expect(statusWarns(null)).toBe(false);
+});
+
+// a player's Mac captured nothing on its second display for days, and the panel kept the last zone without a word
+// (Discord, 2026-12-02): the tick said « no-capture » and nothing showed it
+describe("captures failing", () => {
+  it("is a warning shown as is, once it lasts", () => {
+    const failing = { kind: "noCapture" as const, text: "Dofight n'arrive pas à capturer" };
+    expect(statusWarns(failing)).toBe(true);
+    expect(statusText(failing)).toBe("Dofight n'arrive pas à capturer");
+    let st = steadyStatus(initialStatus(), { kind: "found", text: "Landes de Cania" }, 0);
+    for (let i = 1; i <= MISSES_BEFORE_CHANGE; i++) st = steadyStatus(st, failing, i * 1000);
+    expect(st.shown).toEqual(failing);
+    // captures again: the zone read replaces it at once
+    expect(steadyStatus(st, { kind: "found", text: "Landes de Cania" }, 9000).shown?.kind).toBe("found");
+  });
 });
 
 describe("screen recording not allowed (macOS)", () => {

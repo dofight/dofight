@@ -3,8 +3,8 @@
 //! ScreenCaptureKit and read with Vision. Nothing is ever sent to the game.
 
 use super::{
-    CaptureError, Display, DofusWindow, Frame, Rect, WindowEntry, WindowId, display_scale, dofus_entries, hidden_title_bar,
-    migrated, restored_position, shows_on_a_display, window_scale,
+    CaptureError, Display, DofusWindow, Frame, Rect, WindowEntry, WindowId, display_of, display_scale, dofus_entries,
+    full_screen, hidden_title_bar, migrated, restored_position, shows_on_a_display, source_tops, window_scale,
 };
 use core_foundation::base::{CFType, TCFType};
 use core_foundation::boolean::CFBoolean;
@@ -109,10 +109,10 @@ pub fn focus(id: WindowId) -> bool {
 }
 
 /// The window's content area, in points: its frame without the title bar when windowed.
-fn content(frame: (f64, f64, f64, f64)) -> (f64, f64, f64, f64) {
+fn content(frame: Rect, screens: &[Display]) -> Rect {
     let (x, y, w, h) = frame;
-    // full screen: the window starts at the top of its screen, no title bar
-    if y <= 0.0 { (x, y, w, h) } else { (x, y + TITLE_BAR, w, (h - TITLE_BAR).max(0.0)) }
+    // full screen: the window is its screen, no title bar
+    if full_screen(frame, screens) { (x, y, w, h) } else { (x, y + TITLE_BAR, w, (h - TITLE_BAR).max(0.0)) }
 }
 
 #[link(name = "CoreGraphics", kind = "framework")]
@@ -186,11 +186,6 @@ pub fn capture(id: WindowId) -> Result<Frame, CaptureError> {
 
 /// The window's content, or only its top-left `size` (points).
 fn capture_rect(id: WindowId, size: Option<(f64, f64)>) -> Result<Frame, CaptureError> {
-    use block2::RcBlock;
-    use objc2_foundation::NSError;
-    use objc2_screen_capture_kit::SCShareableContent;
-    use std::sync::mpsc;
-
     if !unsafe { CGPreflightScreenCaptureAccess() } {
         if !ASKED.swap(true, std::sync::atomic::Ordering::Relaxed) {
             unsafe { CGRequestScreenCaptureAccess() };
@@ -199,18 +194,17 @@ fn capture_rect(id: WindowId, size: Option<(f64, f64)>) -> Result<Frame, Capture
     }
     let list = window_list();
     let Some((game, frame)) = list.iter().find(|(e, _)| e.id as WindowId == id).cloned() else { return Err(CaptureError::Gone) };
-    let (cx, cy, w, h) = content(frame);
+    let screens = displays();
+    let (cx, cy, w, h) = content(frame, &screens);
     let (w, h) = size.map_or((w, h), |(sw, sh)| (sw.min(w), sh.min(h)));
     if w < 1.0 || h < 1.0 {
         return Err(CaptureError::Minimized);
     }
     // the content inside the window: below the title bar when windowed, below the hidden one in full screen
-    let (inner_x, inner_y) = (cx - frame.0, cy - frame.1 + hidden_title_bar(&game, frame, &list));
-    let (tx, rx) = mpsc::channel::<Result<Frame, CaptureError>>();
-    let window_id = id as u32;
+    let strip = hidden_title_bar(&game, frame, &list);
+    let (inner_x, inner_y) = (cx - frame.0, cy - frame.1);
     // the scale of the display the game is on now (it may have been dragged to another one): the reading reads it
     // back through `capture_scale` for this frame
-    let screens = displays();
     let scale = window_scale(frame, &screens, capture_scale());
     if CAPTURE_SCALE.swap(scale, std::sync::atomic::Ordering::Relaxed) != scale {
         // the window and every display as macOS gives them (points, origin at the main display's top left): a game on
@@ -221,7 +215,65 @@ fn capture_rect(id: WindowId, size: Option<(f64, f64)>) -> Result<Frame, Capture
             &format!("captures at {scale} pixels per point (the game's display); window {:?}, displays {}", frame, list.join(", ")),
         );
     }
-    let shot = Shot { window_id, inner_x, inner_y, w, h, scale };
+    // a window whose strip was found not to be in its picture is taken from its top straight away, while it stays
+    // where it is: trying below the strip first would fail every capture once more
+    let window_id = id as u32;
+    let skipped = NO_STRIP.lock().ok().is_some_and(|k| *k == Some((window_id, frame)));
+    let tops = if skipped { vec![inner_y] } else { source_tops(inner_y, strip) };
+    let mut result = Err(CaptureError::Failed);
+    for (i, &top) in tops.iter().enumerate() {
+        let said = if size.is_some() { &CORNER_SAID } else { &WHOLE_SAID };
+        let shot = Shot { window_id, inner_x, inner_y: top, w, h, scale, frame, strip, display: display_of(frame, &screens), said };
+        result = grab(shot);
+        if !matches!(result, Err(CaptureError::Failed)) {
+            if i > 0 && result.is_ok() {
+                crate::diag::log("screen", &format!("captured from the window's top: below its hidden title bar ({strip} points) failed"));
+                if let Ok(mut k) = NO_STRIP.lock() {
+                    *k = Some((window_id, frame));
+                }
+            }
+            break;
+        }
+    }
+    result
+}
+
+/// The window, and its frame, whose hidden title bar is not in ScreenCaptureKit's picture (`source_tops`).
+static NO_STRIP: std::sync::Mutex<Option<(u32, Rect)>> = std::sync::Mutex::new(None);
+
+/// What was last said about the capture's geometry (the header corner's, the whole window's) and its errors: a capture
+/// runs three times a second, the log says only what changed.
+static CORNER_SAID: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+static WHOLE_SAID: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+static ERROR_SAID: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+
+/// Logs `message` unless it is the last one said in `slot`.
+fn said_once(slot: &std::sync::Mutex<String>, area: &str, message: String) {
+    let Ok(mut said) = slot.lock() else { return };
+    if *said != message {
+        crate::diag::log(area, &message);
+        *said = message;
+    }
+}
+
+/// ScreenCaptureKit's reason, when it gives one. It used to be dropped: a player's every capture failed in 31 ms on
+/// his second display and the log said only « Failed » (Discord, 2026-12-02).
+fn error_text(error: *mut objc2_foundation::NSError) -> String {
+    // SAFETY: ScreenCaptureKit hands a valid error or null for the duration of the completion handler
+    match unsafe { error.as_ref() } {
+        Some(e) => format!("{} {}: {}", e.domain(), e.code(), e.localizedDescription()),
+        None => "no reason given".into(),
+    }
+}
+
+/// One shot, from the list of shareable windows kept or a fresh one, waited for.
+fn grab(shot: Shot) -> Result<Frame, CaptureError> {
+    use block2::RcBlock;
+    use objc2_foundation::NSError;
+    use objc2_screen_capture_kit::SCShareableContent;
+    use std::sync::mpsc;
+
+    let (tx, rx) = mpsc::channel::<Result<Frame, CaptureError>>();
     // the list of shareable windows from the last few seconds, when it still has the game's window: asking macOS
     // for a fresh one costs about 100 ms every time (owner, 2026-11-20)
     let mut asked = false;
@@ -233,9 +285,10 @@ fn capture_rect(id: WindowId, size: Option<(f64, f64)>) -> Result<Frame, Capture
         }
     }
     if !asked {
-        let handler = RcBlock::new(move |content: *mut SCShareableContent, _error: *mut NSError| {
+        let handler = RcBlock::new(move |content: *mut SCShareableContent, error: *mut NSError| {
             // SAFETY: ScreenCaptureKit hands a valid content (or null on error) for the duration of the call
             let Some(content) = (unsafe { content.as_ref() }) else {
+                said_once(&ERROR_SAID, "screen", format!("no list of shareable windows: {}", error_text(error)));
                 let _ = tx.send(Err(CaptureError::Failed));
                 return;
             };
@@ -265,7 +318,7 @@ fn displays() -> Vec<Display> {
         .collect()
 }
 
-/// What one capture asks for: the window and the part of it to take.
+/// What one capture asks for: the window and the part of it to take; and, for the log, where CoreGraphics sees it.
 #[derive(Clone, Copy)]
 struct Shot {
     window_id: u32,
@@ -274,6 +327,10 @@ struct Shot {
     w: f64,
     h: f64,
     scale: u32,
+    frame: Rect,
+    strip: f64,
+    display: Option<Display>,
+    said: &'static std::sync::Mutex<String>,
 }
 
 /// Takes the shot from a list of shareable windows, answering on `tx`. False when that list has no such window, and
@@ -294,6 +351,16 @@ fn shoot(
     let Some(window) = windows.iter().find(|win| unsafe { win.windowID() } == shot.window_id) else {
         return false;
     };
+    let sck = unsafe { window.frame() };
+    said_once(
+        shot.said,
+        "screen",
+        format!(
+            "asks ({}, {}, {}, {}) points of the window, {}×{} pixels; ScreenCaptureKit's frame ({}, {}, {}, {}), CoreGraphics' {:?}, hidden title bar {}, display {:?}",
+            shot.inner_x, shot.inner_y, shot.w, shot.h, shot.w as usize * shot.scale as usize, shot.h as usize * shot.scale as usize,
+            sck.origin.x, sck.origin.y, sck.size.width, sck.size.height, shot.frame, shot.strip, shot.display,
+        ),
+    );
     let filter = unsafe { SCContentFilter::initWithDesktopIndependentWindow(SCContentFilter::alloc(), &window) };
     let config = unsafe { SCStreamConfiguration::new() };
     unsafe {
@@ -308,8 +375,14 @@ fn shoot(
         // colours Songe looks for), and a wide-gamut screen gives the same colour other numbers (owner, 2026-11-20)
         config.setColorSpaceName(objc2_core_graphics::kCGColorSpaceSRGB);
     }
-    let done = RcBlock::new(move |image: *mut CGImage, _error: *mut NSError| {
-        let _ = tx.send(unsafe { image.as_ref() }.map(bgra_of).unwrap_or(Err(CaptureError::Failed)));
+    let done = RcBlock::new(move |image: *mut CGImage, error: *mut NSError| {
+        let result = unsafe { image.as_ref() }.map(bgra_of).unwrap_or(Err(CaptureError::Failed));
+        if result.is_err() {
+            said_once(&ERROR_SAID, "screen", format!("capture refused: {}", error_text(error)));
+        } else if ERROR_SAID.lock().is_ok_and(|s| !s.is_empty()) {
+            said_once(&ERROR_SAID, "screen", "captures again".into());
+        }
+        let _ = tx.send(result);
     });
     unsafe { SCScreenshotManager::captureImageWithFilter_configuration_completionHandler(&filter, &config, Some(&done)) };
     true
@@ -342,21 +415,21 @@ fn bgra_of(image: &objc2_core_graphics::CGImage) -> Result<Frame, CaptureError> 
 /// Where the content's top left is on screen (points, origin at the top left of the main screen).
 pub fn client_origin(id: WindowId) -> Option<(i32, i32)> {
     let (_, frame) = entry(id)?;
-    let (x, y, _, _) = content(frame);
+    let (x, y, _, _) = content(frame, &displays());
     Some((x as i32, y as i32))
 }
 
 /// The window's content size, in points (a capture holds `capture_scale()` pixels per point).
 pub fn client_size(id: WindowId) -> Option<(u32, u32)> {
     let (_, frame) = entry(id)?;
-    let (_, _, w, h) = content(frame);
+    let (_, _, w, h) = content(frame, &displays());
     Some((w as u32, h as u32))
 }
 
 /// The mouse in the window's content (points), when it is over it. Only its position is read.
 pub fn cursor_in(id: WindowId, width: u32, height: u32) -> Option<(i32, i32)> {
     let (_, frame) = entry(id)?;
-    let (x, y, _, _) = content(frame);
+    let (x, y, _, _) = content(frame, &displays());
     let source = CGEventSource::new(CGEventSourceStateID::CombinedSessionState).ok()?;
     let at = CGEvent::new(source).ok()?.location(); // global, origin at the top left of the main screen
     let (px, py) = ((at.x - x).floor() as i32, (at.y - y).floor() as i32);

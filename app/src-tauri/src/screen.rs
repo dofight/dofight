@@ -1168,6 +1168,8 @@ fn run(app: AppHandle, reference: Reference, songe: Songe, in_fight: InFight, re
                     Ok(c) => c,
                     Err(e) => {
                         note(&mut r, format!("capture failed: {e:?}"));
+                        // the first capture that works again is read at once, and the panel's « cannot capture » goes
+                        r.was_front = false;
                         if let Some(kind) = capture_error_kind(&e) {
                             emit(fail(kind));
                         }
