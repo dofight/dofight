@@ -4,7 +4,7 @@
 
 use super::{
     CaptureError, Display, DofusWindow, Frame, Rect, WindowEntry, WindowId, display_of, display_scale, dofus_entries,
-    full_screen, hidden_title_bar, migrated, restored_position, shows_on_a_display, source_tops, window_scale,
+    full_screen, hidden_title_bar, migrated, restored_position, shows_on_a_display, slid_title_bar, source_tops, window_scale,
 };
 use core_foundation::base::{CFType, TCFType};
 use core_foundation::boolean::CFBoolean;
@@ -69,11 +69,18 @@ fn entry(id: WindowId) -> Option<(WindowEntry, (f64, f64, f64, f64))> {
     window_list().into_iter().find(|(e, _)| e.id as WindowId == id)
 }
 
+/// The listed windows that can be the game: on a display, and not a full-screen game's title bar slid over it.
+fn game_candidates(screens: &[Display]) -> Vec<(WindowEntry, Rect)> {
+    let list = window_list();
+    list.iter()
+        .filter(|(e, frame)| shows_on_a_display(*frame, screens) && !slid_title_bar(e, *frame, &list, screens))
+        .cloned()
+        .collect()
+}
+
 /// Visible Dofus windows, front first.
 pub fn dofus_windows() -> Vec<DofusWindow> {
-    let screens = displays();
-    let entries: Vec<WindowEntry> =
-        window_list().into_iter().filter(|(_, frame)| shows_on_a_display(*frame, &screens)).map(|(e, _)| e).collect();
+    let entries: Vec<WindowEntry> = game_candidates(&displays()).into_iter().map(|(e, _)| e).collect();
     dofus_entries(&entries)
 }
 
@@ -83,13 +90,13 @@ fn frontmost_pid() -> Option<i32> {
 }
 
 /// The front application's front window (its first visible one in the list: a full-screen Dofus lists a transparent
-/// one above its screen before the game, see `dofus_entries` and `shows_on_a_display`).
+/// one above its screen before the game, or that same title bar slid over it, see `dofus_entries` and
+/// `game_candidates`).
 pub fn front_window() -> Option<WindowId> {
     let pid = frontmost_pid()?;
-    let screens = displays();
-    window_list()
+    game_candidates(&displays())
         .into_iter()
-        .find(|(e, frame)| e.pid == pid && e.layer == 0 && e.alpha > 0.0 && shows_on_a_display(*frame, &screens))
+        .find(|(e, _)| e.pid == pid && e.layer == 0 && e.alpha > 0.0)
         .map(|(e, _)| e.id as WindowId)
 }
 

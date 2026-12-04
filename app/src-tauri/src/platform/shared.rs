@@ -47,6 +47,24 @@ pub fn hidden_title_bar(game: &WindowEntry, frame: Rect, list: &[(WindowEntry, R
         .map_or(0.0, |(_, strip)| strip.3)
 }
 
+/// Whether `entry` (at `frame`) is the hidden title bar of a full-screen game slid down over it: the mouse at the top
+/// of the screen brings it below the menu bar, opaque, the game's width and over the game's own frame. It was then
+/// the front window, taken for the game, and its 44 points read as the header (« reading Dofus, 1440×16 », owner's
+/// Mac, 2026-12-04).
+pub fn slid_title_bar(entry: &WindowEntry, frame: Rect, list: &[(WindowEntry, Rect)], displays: &[Display]) -> bool {
+    let near = |a: f64, b: f64| (a - b).abs() < 0.5;
+    frame.3 <= 60.0
+        && list.iter().any(|(e, game)| {
+            e.pid == entry.pid
+                && e.id != entry.id
+                && full_screen(*game, displays)
+                && near(game.0, frame.0)
+                && near(game.2, frame.2)
+                && frame.1 >= game.1
+                && frame.1 + frame.3 <= game.1 + game.3
+        })
+}
+
 /// Whether any of `frame` is on one of `displays`. The hidden title bar of a full-screen Dofus sits just above its
 /// screen (1920×44 at y -44): transparent, except for an instant when the game takes the focus, and that instant was
 /// enough for it to be read as the game once more (owner's Mac, 2026-11-28).
@@ -285,6 +303,29 @@ mod tests {
         assert!(!full_screen((100.0, 30.0, 1200.0, 800.0), &displays));
         assert_eq!(display_of((1600.0, -490.0, 1600.0, 900.0), &displays), Some(PLAYER_HP));
         assert_eq!(display_of((5000.0, 5000.0, 10.0, 10.0), &displays), None);
+    }
+
+    // the mouse at the top of a full-screen game slides its title bar down, opaque, below the menu bar: logged on the
+    // owner's Mac on the Retina screen at the left (y 6) and on a 1x screen placed higher (y -156), 2026-12-04
+    #[test]
+    fn a_title_bar_slid_over_a_full_screen_game_is_not_the_game() {
+        let game = entry(179, "Dofus", "Perso - Forgelance - 3.7 - Release", 0, true);
+        let strip = entry(191, "Dofus", "", 0, true);
+        let retina = (-1440.0, 0.0, 1440.0, 900.0);
+        let list = [(strip.clone(), (-1440.0, 6.0, 1440.0, 44.0)), (game.clone(), retina)];
+        assert!(slid_title_bar(&strip, (-1440.0, 6.0, 1440.0, 44.0), &list, &[MAIN_1X, LEFT_RETINA]));
+        assert!(!slid_title_bar(&game, retina, &list, &[MAIN_1X, LEFT_RETINA]));
+        let higher: Display = ((1440.0, -180.0, 1920.0, 1080.0), 1);
+        let list = [(strip.clone(), (1440.0, -156.0, 1920.0, 44.0)), (game.clone(), higher.0)];
+        assert!(slid_title_bar(&strip, (1440.0, -156.0, 1920.0, 44.0), &list, &[PLAYER_BUILT_IN, higher]));
+        // windowed, the game is no display's bounds: a small window of the game's over it stays a window
+        let windowed = (1600.0, -100.0, 1200.0, 800.0);
+        let list = [(strip.clone(), (1600.0, -90.0, 1200.0, 44.0)), (game.clone(), windowed)];
+        assert!(!slid_title_bar(&strip, (1600.0, -90.0, 1200.0, 44.0), &list, &[PLAYER_BUILT_IN, higher]));
+        // another app's bar
+        let other = WindowEntry { pid: 8, ..strip.clone() };
+        let list = [(other.clone(), (-1440.0, 6.0, 1440.0, 44.0)), (game, retina)];
+        assert!(!slid_title_bar(&other, (-1440.0, 6.0, 1440.0, 44.0), &list, &[MAIN_1X, LEFT_RETINA]));
     }
 
     #[test]
