@@ -123,7 +123,7 @@
      "param": "PM et Fuite autour de soi"
     }
    ],
-   "detail": "Bave le téléporte et pose un glyphe qui reste tout le combat et tue le personnage qui y commence son tour. Les Baves se cumulent. Après un échange de place, il peut lancer Mucus : -2 PM et -40 Fuite en croix de 1 case autour de lui.",
+   "detail": "Bave le téléporte sur la case visée et y pose un glyphe permanent qui tue le personnage qui y commence son tour. Les Baves se cumulent. Après un échange de place, il peut lancer Mucus : -2 PM et -40 Fuite en croix de 1 case autour de lui.",
    "deductions": [
     {
      "text": "échange de place, sur sa Bave",

@@ -71,7 +71,7 @@
      "param": "Mutation I au début du combat"
     }
    ],
-   "detail": "Frappé au CaC, Tipoune passe à l'état Mutation suivant (I, II, III, puis I) et les deux autres Pougénitures au précédent. Tout ce qui est en croix de 1 case autour de lui est repoussé de 3 cases."
+   "detail": "Frappé au CaC, Tipoune passe à l'état Mutation suivant (I, II, III, puis I) et les deux autres Pougénitures au précédent. Tes personnages en croix de 1 case autour de lui sont repoussés de 3 cases."
   },
   "4280": {
    "tags": [
@@ -88,7 +88,7 @@
      "param": "Mutation II au début du combat"
     }
    ],
-   "detail": "Frappé au CaC, Tipoude passe à l'état Mutation suivant (I, II, III, puis I) et les deux autres Pougénitures au précédent. Tout ce qui est en croix de 1 case autour de lui est repoussé de 3 cases."
+   "detail": "Frappé au CaC, Tipoude passe à l'état Mutation suivant (I, II, III, puis I) et les deux autres Pougénitures au précédent. Tes personnages en croix de 1 case autour de lui sont repoussés de 3 cases."
   },
   "4281": {
    "tags": [
@@ -105,7 +105,7 @@
      "param": "Mutation III au début du combat"
     }
    ],
-   "detail": "Frappé au CaC, Tipoutre passe à l'état Mutation suivant (I, II, III, puis I) et les deux autres Pougénitures au précédent. Tout ce qui est en croix de 1 case autour de lui est repoussé de 3 cases."
+   "detail": "Frappé au CaC, Tipoutre passe à l'état Mutation suivant (I, II, III, puis I) et les deux autres Pougénitures au précédent. Tes personnages en croix de 1 case autour de lui sont repoussés de 3 cases."
   },
   "4291": {
    "tags": [

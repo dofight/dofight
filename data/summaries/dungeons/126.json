@@ -3,65 +3,159 @@
  "dungeon": "Atelier du Tanukouï San",
  "guide": "https://www.dofuspourlesnoobs.com/atelier-du-tanukoui-san.html",
  "guideUpdated": "26/03/2024",
- "status": "draft",
- "strategy": "Chaque Tanuki est invulnérable sur un géoglyphe (le sien ou celui d'un autre) : tant qu'il y est, le frapper à distance l'attire de 2 cases, au CaC le repousse de 2. Le sortir du géoglyphe pour le taper.",
  "roomTags": [
   {
    "id": "invulnerable",
    "param": "les sortir de leur géoglyphe"
   }
  ],
+ "status": "draft",
+ "strategy": "Chaque monstre pose un glyphe-aura : les monstres dans sa zone prennent l'état Jardin Zen, qui les immunise tant qu'ils y restent. Les pousser ou les attirer hors de toute zone pour les frapper.",
  "monsters": {
   "6218": {
    "tags": [
     {
+     "id": "phase",
+     "param": "à 75, 45 et 15 % PV"
+    },
+    {
      "id": "heals",
-     "param": "soi-même, entre deux phases"
+     "param": "soi-même, 30 % de ses PV max"
+    },
+    {
+     "id": "kill_condition",
+     "param": "de 15 à 10 % PV avant son tour"
+    },
+    {
+     "id": "glyphs",
+     "param": "Jardin Zen : monstres immunisés"
     },
     {
      "id": "removes",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
+     "param": "Puissance, cumulable"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "pousse"
+    },
+    {
+     "id": "dispels_you",
+     "param": "en phase III"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    },
-    {
-     "id": "phase",
-     "param": "3 phases : à 70 et 35 % PV"
+     "param": "se téléporte en phase III"
     }
    ],
-   "detail": "Son géoglyphe grandit à chaque phase (carré 7x7, damier, étoile infinie). Juste avant chaque seuil, il se soigne au début de son tour : le passer à la phase suivante avant qu'il joue."
+   "detail": "Burnes Électorales : +50 Puissance (2 tours) par autre monstre. Casse-noisettes (phase I) : -200 Puissance à sa cible. Boulodrome (phase II) : +150 Dommages Poussée pour lui. Tibagin (phase III) : -1 tour aux effets sur tes personnages.",
+   "mechanics": [
+    "gen-126-6218"
+   ],
+   "deductions": [
+    {
+     "text": "Garder de quoi lui retirer 5 % de ses PV après chaque seuil, avant son tour : sinon il se soigne de 30 % de ses PV max.",
+     "status": "validé"
+    },
+    {
+     "text": "de 15 à 10 % PV avant son tour",
+     "status": "validé"
+    },
+    {
+     "text": "Les pousser ou les attirer hors de toute zone pour les frapper.",
+     "status": "validé"
+    }
+   ]
   },
-  "6223": {
+  "6219": {
    "tags": [
     {
      "id": "removes",
-     "param": "PO",
-     "source": "spells"
+     "param": "3 PM en zone, en Mōryō Nuki"
+    },
+    {
+     "id": "state",
+     "param": "Chimi Nuki ou Mōryō Nuki"
+    },
+    {
+     "id": "state",
+     "param": "Henshinobi : crée des illusions"
+    },
+    {
+     "id": "glyphs",
+     "param": "Jardin Zen en croix de 2 cases"
+    }
+   ],
+   "detail": "Yama-Uba lui donne au hasard, pour 2 tours, l'état Chimi Nuki (Indéplaçable ; sort Yama No Tuki) ou Mōryō Nuki (Intaclable ; sort Henshin No Numa : -3 PM). Henshinobi crée des illusions et termine son tour ; elle gagne 3 PM au tour suivant."
+  },
+  "6220": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "3 PA au CaC, cumulable"
+    },
+    {
+     "id": "erodes",
+     "param": "20 % autour de soi"
+    },
+    {
+     "id": "moves",
+     "param": "pousse en cône"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 4 cases"
     },
     {
      "id": "summons",
-     "param": "poteries autour de la cible"
+     "param": "Pierres Taillées"
+    },
+    {
+     "id": "glyphs",
+     "param": "Jardin Zen à 2 cases, sans coins"
+    }
+   ],
+   "detail": "Après Élévation du Jardin de Pierres, il invoque des Pierres Taillées en croix de 1 case autour de lui à la fin de son tour. Au tour suivant, il les tue : chacune lui donne un bouclier de 100 % de son niveau (1 tour).",
+   "deductions": [
+    {
+     "text": "Au tour suivant, il les tue : chacune lui donne un bouclier de 100 % de son niveau (1 tour).",
+     "status": "validé"
     }
    ]
+  },
+  "6224": {
+   "tags": [],
+   "detail": "Statique. Elle ne reçoit pas l'état Jardin Zen. Celui qui la tue reçoit, pour 1 tour, un bouclier égal à 100 % de son niveau et l'effet Dissipe les glyphes."
+  },
+  "6221": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 4 cases autour de soi"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur et Sein-Supplice"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "+40 Dommages, cumulable"
+    },
+    {
+     "id": "glyphs",
+     "param": "Jardin Zen sur soi, anneau à 2"
+    }
+   ],
+   "detail": "Tambourrin attire tes personnages et repousse les autres monstres de 4 cases, dans un cercle de 4 cases autour d'elle. Après Karmamelon, celui qui la pousse, l'attire ou échange de place avec elle subit des dommages Feu et -2 PM (1 tour)."
   },
   "6222": {
    "tags": [
     {
      "id": "removes",
-     "param": "tous les PA (Théière)"
+     "param": "tous les PA (théière)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Transformé en théière"
     },
     {
      "id": "moves",
@@ -72,76 +166,53 @@
      "param": "se téléporte"
     },
     {
-     "id": "buffs_allies",
-     "param": "Fuite",
-     "source": "spells"
+     "id": "removes",
+     "param": "20 Fuite autour de soi"
+    },
+    {
+     "id": "glyphs",
+     "param": "Jardin Zen en carré de 1 case"
     }
    ],
-   "detail": "Taper l'allié changé en Théière annule l'effet."
+   "detail": "Transpompoko échange sa place avec sa cible, la met en état Transformé en théière et lui retire 100 PA (1 tour). Dès que la cible subit des dommages, ces effets lui sont retirés. Ses sorts ne blessent pas une cible en théière."
   },
-  "6221": {
+  "6223": {
    "tags": [
     {
      "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Dommages",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire, pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "6220": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "param": "autour de soi"
-    },
-    {
-     "id": "moves_self",
-     "param": "avance",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "3 PO, cumulable"
     },
     {
      "id": "summons",
-     "param": "pierres (bouclier pour soi)"
-    }
-   ]
-  },
-  "6219": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "param": "Jarres Tanuki"
     },
     {
-     "id": "moves_self",
-     "param": "se téléporte, crée des doubles"
+     "id": "glyphs",
+     "param": "Jardin Zen, croix diagonale de 2"
+    }
+   ],
+   "detail": "Poterie Tanuki invoque des Jarres Tanuki en croix de 1 case autour du personnage visé. Terre Glaise retire 10 Esquive PM (1 tour)."
+  },
+  "6225": {
+   "tags": [],
+   "detail": "Elle ne reçoit pas l'état Jardin Zen. À son 2e tour, elle prend l'état Tsukumogami et 6 PM. À sa mort, elle inflige des dommages Terre à tes personnages en carré de 1 case autour d'elle. La tuer à distance : sa mort frappe autour d'elle.",
+   "deductions": [
+    {
+     "text": "La tuer à distance : sa mort frappe autour d'elle.",
+     "status": "validé"
     }
    ]
   }
+ },
+ "mechanics": [
+  "gen-126-room"
+ ],
+ "bossSummons": {
+  "6220": [
+   6224
+  ],
+  "6223": [
+   6225
+  ]
  }
 }

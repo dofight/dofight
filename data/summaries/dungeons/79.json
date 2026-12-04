@@ -69,7 +69,7 @@
      "param": "dommages subis x50 %"
     }
    ],
-   "detail": "Ses glyphes agissent sur qui finit son tour dessus, personnages compris : +2 PA (anneau à 2 cases de la case visée) ou soin de 10 % des PV max. Appel à l'aide attire ses alliés et pose une aura où tous subissent 50 % des dommages.",
+   "detail": "Ses glyphes agissent sur qui y finit son tour, personnages compris : soin de 10 % des PV max (case visée) ou +2 PA (anneau à 2 cases de la case visée). Appel à l'aide attire ses alliés et pose une aura où tous subissent 50 % des dommages.",
    "mechanics": [
     "gen-79-3658"
    ],

@@ -482,22 +482,6 @@
   ],
   "status": "draft"
  },
- "gen-93-4278": {
-  "title": "Mutations des Pougénitures",
-  "gist": "Le Pounicheur renvoie 200 % des dommages subis à toute l'équipe, sauf en état Poutrage, qu'il prend quand ses trois Pougénitures ont la même Mutation.",
-  "points": [
-   "Au début du combat, il invoque Tipoune (Mutation I), Tipoude (Mutation II) et Tipoutre (Mutation III), invulnérables tout le combat.",
-   "Frappée au CaC, une Pougéniture passe à l'état Mutation suivant (I, II, III, puis I). Les deux autres passent au précédent.",
-   "Ce coup repousse de 3 cases tout ce qui est en croix de 1 case autour de la Pougéniture frappée, le frappeur compris.",
-   "Depuis le début : deux coups sur Tipoude et un sur Tipoune, ou deux sur Tipoutre et un sur Tipoude, ou deux sur Tipoune et un sur Tipoutre.",
-   "Frapper les trois une fois chacune ne rapproche pas leurs Mutations : les trois changent ensemble.",
-   "Quand les trois ont la même Mutation, il prend l'état Poutrage et ne renvoie plus les dommages.",
-   "Dès que leurs Mutations diffèrent à nouveau, l'état Poutrage est retiré.",
-   "Au début de chaque tour du Pounicheur, une Pougéniture change de Mutation comme si elle était frappée au CaC : l'état Poutrage est alors retiré.",
-   "Si ce changement leur donne la même Mutation, le Pounicheur prend l'état Pourrification à la place : tous les effets sur tes personnages durent 1 tour de moins."
-  ],
-  "status": "draft"
- },
  "gen-51-1072": {
   "title": "Hiffe et Helse",
   "gist": "Le Tynril Consterné retire 2000 % de résistance Air à un personnage, puis le frappe dans cet élément.",
@@ -659,44 +643,6 @@
   ],
   "status": "draft"
  },
- "gen-122-6204": {
-  "title": "Shihan et Hanshi",
-  "gist": "Les deux boss partagent les dommages, résistent chacun à une forme de dommages et gagnent des PM sous des seuils de PV.",
-  "points": [
-   "Le Shihan (état Souffle du Wukin) résiste à 50 % aux dommages à distance ; le Hanshi (état Souffle du Wukang) à 50 % aux dommages en mêlée.",
-   "Les dommages subis par l'un sont partagés avec l'autre, dans les deux sens.",
-   "Sous 75 % puis sous 25 % de ses PV, le Shihan gagne 2 PM pendant 2 tours.",
-   "Sous 50 % puis sous 25 % de ses PV, le Hanshi gagne 4 PM et 20 % de dommages en mêlée pendant 2 tours.",
-   "Uniquement en Songes : à chaque seuil, les autres monstres reçoivent un bouclier de 100 % de leurs PV max pendant 3 tours (désenvoûtable).",
-   "Uniquement en Songes : à chaque seuil, le boss gagne aussi 2, 4, 6 ou 8 PA et PM et 20, 40, 60 ou 80 % de dommages finaux pendant 3 tours, selon un palier.",
-   "Frapper le Shihan en mêlée et le Hanshi à distance : chacun résiste à 50 % à l'autre forme de dommages."
-  ],
-  "status": "draft"
- },
- "gen-122-6212": {
-  "title": "Source des vents",
-  "gist": "Le Shihan, l'Ino-Naru ou le Kurookin qui frappe le personnage touché par Source des vents est soigné.",
-  "points": [
-   "Source des vents téléporte sa cible symétriquement par rapport au Hanshi et lui retire 1 PM pendant 2 tours.",
-   "Pendant 2 tours, le Shihan, l'Ino-Naru ou le Kurookin qui frappe ce personnage est soigné de 75 % des dommages qu'il lui inflige, à chaque coup."
-  ],
-  "status": "draft"
- },
- "gen-92-226": {
-  "title": "Totems du Darkli Moon",
-  "gist": "Le Moon a 200 % de résistance dans chaque élément. Seuls les totems du Darkli Moon, amenés sur leur glyphe, la retirent, élément par élément.",
-  "points": [
-   "Le Moon invoque le Darkli Moon une seule fois. Le Darkli Moon a l'état Invulnérable tout le combat.",
-   "Le Darkli Moon invoque un totem par tour pendant 4 tours : Feu, Eau, Air et Terre, dans un ordre au hasard.",
-   "Le Darkli Moon pose un glyphe de la couleur de chaque totem.",
-   "Un totem sur son glyphe retire au Moon 200 % de résistance dans son élément, tant que ce totem est en vie.",
-   "Frappé dans son élément, un totem est attiré en ligne vers l'attaquant. Il a 100 % de résistance dans cet élément.",
-   "Tous les 5 tours, le Darkli Moon tue tous les totems et recommence, dans un nouvel ordre.",
-   "Frappé, le Darkli Moon échange sa place avec l'attaquant. Le Moon gagne alors 100 Puissance pour 1 tour, cumulable.",
-   "Aucun totem n'est Neutre : le Moon garde 200 % de résistance Neutre tout le combat."
-  ],
-  "status": "draft"
- },
  "gen--104-3293": {
   "title": "Tyrannisé et Météoroïde",
   "gist": "Chaque boss marque ses cibles d'un état que les coups de l'autre boss punissent.",
@@ -849,25 +795,6 @@
   ],
   "status": "draft"
  },
- "gen-17-3460": {
-  "title": "Wobots Tamponneurs",
-  "gist": "Qui pousse une entité contre un Wobot Tamponneur est téléporté de l'autre côté de lui. Le Wa Wobot en croix de 1 case autour perd 500 Résistances Poussée.",
-  "points": [
-   "Mékattwaction attire sa cible, un personnage ou un monstre, de 12 cases en ligne et invoque un Wobot Tamponneur sur la case visée ou jusqu'à 2 cases derrière.",
-   "Twansmutation tue une Cawotte Woyale et met un Wobot Tamponneur à sa place.",
-   "Le Wobot Tamponneur est statique et a 150 % de résistance dans chaque élément.",
-   "Celui qui pousse une entité contre un Tamponneur est téléporté sur la case symétrique, de l'autre côté de lui.",
-   "Tout ce qui est en croix de 1 case autour du Tamponneur est alors repoussé de 6 cases.",
-   "Le Wa Wobot en croix de 1 case autour de ce Tamponneur perd 500 Résistances Poussée pour 1 tour.",
-   "Pousser le Wa Wobot contre un Tamponneur lui retire 500 Résistances Poussée : les dommages de poussée qu'il prend ensuite le blessent bien plus.",
-   "Les autres Tamponneurs en croix de 1 à 7 cases gagnent +200 Dommages Poussée et +1000 Résistances Poussée (1 tour) et repoussent de 6 cases ce qui les touche.",
-   "Si la téléportation n'a pas de case d'arrivée, les Tamponneurs en ligne avec tes personnages sont tués.",
-   "Ensuite chaque Tamponneur touché se réarme : le même choc se reproduit.",
-   "Coincé en ligne entre deux Tamponneurs à 7 cases ou moins, on rebondit de l'un à l'autre en prenant des dommages de poussée jusqu'à mourir.",
-   "Wouste repousse de 3 cases un de tes personnages. Substitution : le Wa Wobot échange sa place avec un Tamponneur."
-  ],
-  "status": "draft"
- },
  "gen-18-669": {
   "title": "Pierre Étourdissante et peaux",
   "gist": "Il accumule des PA jusqu'à pouvoir lancer Pierre Étourdissante, et protège ses alliés avec trois sorts de peau.",
@@ -896,22 +823,6 @@
    "Ebilation attire de 2 cases les personnages en croix autour de lui ; ceux en état Maudit perdent aussi 20 % de Critique (1 tour).",
    "Ne pas frapper la Poupée tant qu'un personnage est en état Maudit : il encaisserait les mêmes dommages.",
    "Frapper un monstre isolé : frappé, il soigne de la moitié des dommages ses alliés à 1 ou 2 cases de lui."
-  ],
-  "status": "draft"
- },
- "gen-28-1045": {
-  "title": "Glyphes pair et impair",
-  "gist": "L'élément des dommages que subit le Kimbo choisit les cases où le Disciple pose un glyphe qui tue tes personnages et ouvre les résistances des monstres.",
-  "points": [
-   "Le Kimbo a 400 % de résistance dans tous les éléments. Il invoque un Disciple du Kimbo, un seul à la fois.",
-   "Frappé en Feu ou Air, il prend l'état Glyphe pair (1 tour) ; frappé en Terre ou Eau, l'état Glyphe impair (1 tour).",
-   "Dans cet état, il donne le même état au Disciple, qui gagne aussi 500 Agilité.",
-   "Le Disciple pose alors un glyphe sur une case sur deux de toute la carte, à distance paire (Glyphe pair) ou impaire (Glyphe impair) de lui, pour 1 tour.",
-   "Un personnage qui commence son tour sur ce glyphe meurt.",
-   "Un monstre qui y commence son tour : Glyphe pair, -400 % de résistance Feu et Air et +800 % Terre et Eau ; Glyphe impair, l'inverse.",
-   "Le Kimbo ne perd ses résistances que s'il commence son tour sur le glyphe, et seulement dans les éléments qui ont donné l'état.",
-   "En posant le glyphe, le Disciple tue les personnages en croix de 1 case autour de lui et repousse de 3 cases personnages et monstres en croix de 2 cases.",
-   "Une poussée de 3 cases ou un échange de place (Bitouf Aérien, Kaskargo) peut mettre un personnage sur une case du glyphe."
   ],
   "status": "draft"
  },
@@ -968,18 +879,6 @@
    "Avec l'état Scarafeuille Immature : il soigne 7 % des PV max (lui ou un autre monstre, dont le boss), empoisonne en Terre et donne 2 PM à tous les monstres.",
    "2 tours plus tard, l'état est retiré : +1 PA, +1 PM, +20 % Vitalité, et des gains de résistances qui dépendent de l'exemplaire.",
    "Adulte, sans l'état : il frappe en croix, retire 10 PM pour 1 tour, se rend invisible avec ses alliés proches et invoque une Flammèche Terre."
-  ],
-  "status": "draft"
- },
- "gen-46-780": {
-  "title": "Chant Poupesque",
-  "gist": "Quatre poupées du combat donnent chacune un bonus au Skeunk, perdu à la mort de celle qui le donne.",
-  "points": [
-   "Au début du combat, il reçoit les quatre Chants.",
-   "Chant de Rubise : +15 % de soins finaux. Perdu à la mort de Rubise.",
-   "Chant de Diamantine : il ne subit que 90 % des dommages. Perdu à la mort de Diamantine.",
-   "Chant d'Émeraude : +2 PM. Perdu à la mort d'Émeraude.",
-   "Chant de Saphira : +2 PA. Perdu à la mort de Saphira."
   ],
   "status": "draft"
  },
@@ -1097,46 +996,6 @@
    "Le monstre ressuscité est en état Zombi : quand Halouine est achevée, il l'est aussi.",
    "Citwouille Explosive frappe en Feu tout le monde en croix de 1 case, monstres compris.",
    "Désenvoûter son bonus de Vitalité lui retire ces PV et peut l'achever."
-  ],
-  "status": "draft"
- },
- "gen-79-3651": {
-  "title": "Phorreur de Gloire",
-  "gist": "Son passif tue tous les 4 tours les personnages et invocations proches de lui, marque les personnages déplacés et protège ceux qui restent groupés.",
-  "points": [
-   "Au début de son tour 5, puis tous les 4 tours (9, 13…), Abîme tue tous les personnages et invocations à 3 cases ou moins de lui.",
-   "Être à plus de 3 cases de lui au début de ces tours : sinon le personnage meurt.",
-   "Un personnage poussé ou attiré porte une aura Glyphiphi (3 tours). Chaque déplacement en ajoute une.",
-   "Dans cette aura, qui subit des dommages en subit 30 % de plus pendant 2 tours, monstres compris, sauf le Phossile.",
-   "Roc Phorreur repousse de 2 cases et Épicentre attire de 2 cases : un personnage qu'ils déplacent porte donc cette aura.",
-   "À la fin du tour d'un personnage, les monstres à 9 cases ou plus de ce personnage gagnent 250 Bouclier et 1 PM (1 tour, désenvoûtables).",
-   "Au même moment, les autres personnages à 4 cases ou moins de ce personnage gagnent un bouclier de 150 % du niveau (1 tour).",
-   "Finir son tour à 8 cases ou moins des monstres : ceux à 9 cases ou plus de ce personnage gagnent ce bouclier et ce PM.",
-   "Phorce ajoute des dommages Neutre égaux à 50 % des PV qu'il a perdus par érosion.",
-   "Bain de lave réduit de 2 tours la durée de tous les effets, bonus et malus, des personnages et invocations touchés, en croix de 1 case."
-  ],
-  "status": "draft"
- },
- "gen-79-3658": {
-  "title": "Zone de protection",
-  "gist": "Appel à l'aide attire ses alliés et pose une aura où les dommages subis sont réduits de moitié.",
-  "points": [
-   "À la fin de son tour, Appel à l'aide pose l'aura Zone de protection (2 tours), cercle de 2 cases.",
-   "Qui y subit des dommages n'en subit que 50 % tant qu'il reste dans l'aura, personnages compris.",
-   "Sortir un monstre de l'aura avant de le frapper : tant qu'il y reste, il ne subit que 50 % des dommages."
-  ],
-  "status": "draft"
- },
- "gen-79-3662": {
-  "title": "Morphorage",
-  "gist": "La Mère Veilleuse fait lancer Morphorage à un autre monstre, sauf le Phossile ; l'effet dépend de ce monstre.",
-  "points": [
-   "Père Phorreur : dommages Feu à ses ennemis, qu'il attire de 2 cases vers lui, en croix de 3 cases autour de lui.",
-   "Métaphorreur : dommages Terre à ses ennemis, qu'il repousse de 2 cases, en croix de 3 cases autour de lui.",
-   "Phorrêveur : 300 Bouclier (1 tour) à tous ceux à 1 ou 2 cases de lui, personnages compris.",
-   "Phozami : -3 PM (1 tour) et dommages Air à ses ennemis à 1 ou 2 cases de lui.",
-   "Mère Veilleuse : soin de 10 % des PV max à tous ceux à 1 ou 2 cases d'elle, personnages compris.",
-   "Morphorage se cumule sans limite."
   ],
   "status": "draft"
  },
@@ -1353,6 +1212,177 @@
    "Phase 2 : Bzélan attire de 2 cases vers lui, Abzlation retire 1 PO, Carapabz lui donne un bouclier de plus et les monstres à l'état Bébé le rejoignent.",
    "Phase 2 : Bzovolution se relance à chaque tour et réduit d'un tour la relance des sorts qui invoquent les Zœufs.",
    "Phase 2 : Clonabz crée son double (4 PM, 1000 Tacle), qui explose 2 tours après en cercle de 3 cases. Tué, ce double fait subir 20 % de plus au boss 1 tour."
+  ],
+  "status": "draft"
+ },
+ "gen-126-6218": {
+  "title": "Seuils du Tanukouï San",
+  "gist": "Il change de phase à des seuils de PV, seulement s'il perd encore 5 % de ses PV avant son tour suivant ; sinon il se soigne.",
+  "points": [
+   "Phase I au début du combat : il peut lancer Casse-noisettes.",
+   "Sous 75 % de ses PV : phase I.5 pour 1 tour, il prend l'état Tanukouï à l'air.",
+   "Sous 70 % avant son tour suivant : phase II. Sinon, au début de son tour, il se soigne de 30 % de ses PV max et revient en phase I.",
+   "Phase II : il peut lancer Boulodrome.",
+   "Sous 45 % de ses PV : phase II.5. Sous 40 % avant son tour suivant : phase III. Sinon, il se soigne de 30 % de ses PV max et revient en phase II.",
+   "Phase III : il peut lancer Tibagin.",
+   "Sous 15 % de ses PV : phase III.5. Sous 10 % avant son tour suivant : il meurt. Sinon, il se soigne de 30 % de ses PV max et revient en phase III.",
+   "Garder de quoi lui retirer 5 % de ses PV après chaque seuil, avant son tour : sinon il se soigne de 30 % de ses PV max."
+  ],
+  "status": "draft"
+ },
+ "gen-126-room": {
+  "title": "Jardin Zen",
+  "gist": "Chaque monstre pose un glyphe-aura : les monstres dans sa zone, lui aussi s'il y est, prennent l'état Jardin Zen, immunisés aux dommages tant qu'ils y restent.",
+  "points": [
+   "Le glyphe-aura est posé au début du combat, puis de nouveau à la fin du tour de chaque monstre ; il dure 1 tour.",
+   "Zones : Shinibaru en croix de 2 cases, Ishigro Pake en carré sans diagonales de 2 cases, Parashukouï en carré de 1 case.",
+   "Tétonuki : sa propre case et un anneau à exactement 2 cases autour d'elle. Lolojiki : croix diagonale de 2 cases.",
+   "Tanukouï San : carré de 3 cases en phase I, une case sur deux jusqu'à 6 cases en phase II, en ligne et en diagonale sans limite en phase III.",
+   "La Shinibaru ne le pose pas en état Henshinobi ni en état Chimi Nuki.",
+   "L'état Jardin Zen dure tant que le monstre reste dans la zone, même si le monstre qui a posé le glyphe-aura meurt.",
+   "Les Pierres Taillées et les Jarres Tanuki ne reçoivent jamais l'état Jardin Zen.",
+   "En état Jardin Zen, un monstre frappé au CaC recule de 2 cases ; frappé à distance, il avance de 2 cases vers l'attaquant."
+  ],
+  "status": "draft"
+ },
+ "gen-93-4278": {
+  "title": "Mutations des Pougénitures",
+  "gist": "Le Pounicheur renvoie 200 % des dommages subis à toute l'équipe, sauf en état Poutrage, qu'il prend quand ses trois Pougénitures ont la même Mutation.",
+  "points": [
+   "Au début du combat, il invoque Tipoune (Mutation I), Tipoude (Mutation II) et Tipoutre (Mutation III), invulnérables tout le combat.",
+   "Frappée au CaC, une Pougéniture passe à l'état Mutation suivant (I, II, III, puis I). Les deux autres passent au précédent.",
+   "Ce coup repousse de 3 cases tes personnages en croix de 1 case autour de la Pougéniture frappée, le frappeur compris.",
+   "Depuis le début : deux coups sur Tipoude et un sur Tipoune, ou deux sur Tipoutre et un sur Tipoude, ou deux sur Tipoune et un sur Tipoutre.",
+   "Frapper les trois une fois chacune ne rapproche pas leurs Mutations : les trois changent ensemble.",
+   "Quand les trois ont la même Mutation, il prend l'état Poutrage et ne renvoie plus les dommages.",
+   "Dès que leurs Mutations diffèrent à nouveau, l'état Poutrage est retiré.",
+   "Au début de chaque tour du Pounicheur, une Pougéniture change de Mutation comme si elle était frappée au CaC : l'état Poutrage est alors retiré.",
+   "Si ce changement leur donne la même Mutation, le Pounicheur prend l'état Pourrification à la place : tous les effets sur tes personnages durent 1 tour de moins."
+  ],
+  "status": "draft"
+ },
+ "gen-122-6204": {
+  "title": "Shihan et Hanshi",
+  "gist": "Les deux boss partagent les dommages, résistent chacun à une forme de dommages et gagnent des PM sous des seuils de PV.",
+  "points": [
+   "Le Shihan (état Souffle du Wukin) résiste à 50 % aux dommages à distance ; le Hanshi (état Souffle du Wukang) à 50 % aux dommages en mêlée.",
+   "Les dommages subis par l'un sont partagés avec l'autre, dans les deux sens.",
+   "Sous 75 % puis sous 25 % de ses PV, le Shihan gagne 2 PM pendant 2 tours.",
+   "Sous 50 % puis sous 25 % de ses PV, le Hanshi gagne 4 PM et 20 % de dommages en mêlée pendant 2 tours.",
+   "Uniquement en Songes : à chaque seuil, les autres monstres reçoivent un bouclier de 100 % de leurs PV max pendant 3 tours (désenvoûtable).",
+   "Uniquement en Songes : à chaque seuil, le boss gagne aussi 2, 4, 6 ou 8 PA et PM et 20, 40, 60 ou 80 % de dommages finaux pendant 3 tours, selon un palier.",
+   "Frapper le Shihan en mêlée et le Hanshi à distance : chacun résiste à 50 % à l'autre forme de dommages."
+  ],
+  "status": "draft"
+ },
+ "gen-122-6212": {
+  "title": "Source des vents",
+  "gist": "Le Shihan, l'Ino-Naru ou le Kurookin qui frappe le personnage touché par Source des vents est soigné.",
+  "points": [
+   "Source des vents téléporte sa cible symétriquement par rapport au Hanshi et lui retire 1 PM pendant 2 tours.",
+   "Pendant 2 tours, le Shihan, l'Ino-Naru ou le Kurookin qui frappe ce personnage est soigné de 75 % des dommages qu'il lui inflige, à chaque coup."
+  ],
+  "status": "draft"
+ },
+ "gen-17-3460": {
+  "title": "Wobots Tamponneurs",
+  "gist": "Qui pousse une entité contre un Wobot Tamponneur est téléporté de l'autre côté de lui. Le Wa Wobot en croix de 1 case autour perd 500 Résistances Poussée.",
+  "points": [
+   "Mékattwaction attire sa cible, un personnage ou un monstre, de 12 cases en ligne et invoque un Wobot Tamponneur sur la case visée ou jusqu'à 2 cases derrière.",
+   "Twansmutation tue une Cawotte Woyale et met un Wobot Tamponneur à sa place.",
+   "Le Wobot Tamponneur est statique et a 150 % de résistance dans chaque élément.",
+   "Celui qui pousse une entité contre un Tamponneur est téléporté sur la case symétrique, de l'autre côté de lui.",
+   "Tout ce qui est en croix de 1 case autour du Tamponneur est alors repoussé de 6 cases.",
+   "Le Wa Wobot en croix de 1 case autour de ce Tamponneur perd 500 Résistances Poussée pour 1 tour.",
+   "Pousser le Wa Wobot contre un Tamponneur lui retire 500 Résistances Poussée : les dommages de poussée qu'il prend ensuite le blessent bien plus.",
+   "Les autres Tamponneurs en croix de 1 à 7 cases gagnent +200 Dommages Poussée et +1000 Résistances Poussée (1 tour) et repoussent de 6 cases ce qui les touche.",
+   "Si la téléportation n'a pas de case d'arrivée, les Tamponneurs en ligne avec tes personnages sont tués.",
+   "Ensuite chaque Tamponneur touché se réarme : le même choc se reproduit.",
+   "Coincé en ligne entre deux Tamponneurs à 7 cases ou moins, on rebondit de l'un à l'autre en prenant des dommages de poussée jusqu'à mourir.",
+   "Wouste repousse de 3 cases un de tes personnages. Substitution : le Wa Wobot échange sa place avec un Tamponneur."
+  ],
+  "status": "draft"
+ },
+ "gen-28-1045": {
+  "title": "Glyphes pair et impair",
+  "gist": "L'élément des dommages que subit le Kimbo choisit les cases où le Disciple pose un glyphe qui tue tes personnages et ouvre les résistances des monstres.",
+  "points": [
+   "Le Kimbo a 400 % de résistance dans tous les éléments. Il invoque un Disciple du Kimbo, un seul à la fois.",
+   "Frappé en Feu ou Air, il prend l'état Glyphe pair (1 tour) ; frappé en Terre ou Eau, l'état Glyphe impair (1 tour).",
+   "Dans cet état, il donne le même état au Disciple, qui gagne aussi 500 Agilité.",
+   "Le Disciple pose alors un glyphe sur une case sur deux de toute la carte, à distance paire (Glyphe pair) ou impaire (Glyphe impair) de lui, pour 1 tour.",
+   "Un personnage qui commence son tour sur ce glyphe meurt.",
+   "Un monstre qui y commence son tour : Glyphe pair, -400 % de résistance Feu et Air et +800 % Terre et Eau ; Glyphe impair, l'inverse.",
+   "Le Kimbo ne perd ses résistances que s'il commence son tour sur le glyphe, et seulement dans les éléments qui ont donné l'état.",
+   "En posant le glyphe, le Disciple tue les personnages en croix de 1 case autour de lui et repousse de 3 cases personnages et monstres en croix de 2 cases.",
+   "Une poussée de 3 cases ou un échange de place (Bitouf Aérien, Kaskargo) peut mettre un personnage sur une case du glyphe."
+  ],
+  "status": "draft"
+ },
+ "gen-46-780": {
+  "title": "Chant Poupesque",
+  "gist": "Quatre poupées du combat donnent chacune un bonus au Skeunk, perdu à la mort de celle qui le donne.",
+  "points": [
+   "Au début du combat, il reçoit les quatre Chants.",
+   "Chant de Rubise : +15 % de soins finaux. Perdu à la mort de Rubise.",
+   "Chant de Diamantine : il ne subit que 90 % des dommages. Perdu à la mort de Diamantine.",
+   "Chant d'Émeraude : +2 PM. Perdu à la mort d'Émeraude.",
+   "Chant de Saphira : +2 PA. Perdu à la mort de Saphira."
+  ],
+  "status": "draft"
+ },
+ "gen-79-3651": {
+  "title": "Phorreur de Gloire",
+  "gist": "Son passif tue tous les 4 tours les personnages et invocations proches de lui, marque les personnages déplacés et protège ceux qui restent groupés.",
+  "points": [
+   "Au début de son tour 5, puis tous les 4 tours (9, 13…), Abîme tue tous les personnages et invocations à 3 cases ou moins de lui.",
+   "Être à plus de 3 cases de lui au début de ces tours : sinon le personnage meurt.",
+   "Un personnage poussé ou attiré porte une aura Glyphiphi (3 tours). Chaque déplacement en ajoute une.",
+   "Dans cette aura, qui subit des dommages en subit 30 % de plus pendant 2 tours, monstres compris, sauf le Phossile.",
+   "Roc Phorreur repousse de 2 cases et Épicentre attire de 2 cases : un personnage qu'ils déplacent porte donc cette aura.",
+   "À la fin du tour d'un personnage, les monstres à 9 cases ou plus de ce personnage gagnent 250 Bouclier et 1 PM (1 tour, désenvoûtables).",
+   "Au même moment, les autres personnages à 4 cases ou moins de ce personnage gagnent un bouclier de 150 % du niveau (1 tour).",
+   "Finir son tour à 8 cases ou moins des monstres : ceux à 9 cases ou plus de ce personnage gagnent ce bouclier et ce PM.",
+   "Phorce ajoute des dommages Neutre égaux à 50 % des PV qu'il a perdus par érosion.",
+   "Bain de lave réduit de 2 tours la durée de tous les effets, bonus et malus, des personnages et invocations touchés, en croix de 1 case."
+  ],
+  "status": "draft"
+ },
+ "gen-79-3658": {
+  "title": "Zone de protection",
+  "gist": "Appel à l'aide attire ses alliés et pose une aura où les dommages subis sont réduits de moitié.",
+  "points": [
+   "À la fin de son tour, Appel à l'aide pose l'aura Zone de protection (2 tours), cercle de 2 cases.",
+   "Qui y subit des dommages n'en subit que 50 % tant qu'il reste dans l'aura, personnages compris.",
+   "Sortir un monstre de l'aura avant de le frapper : tant qu'il y reste, il ne subit que 50 % des dommages."
+  ],
+  "status": "draft"
+ },
+ "gen-79-3662": {
+  "title": "Morphorage",
+  "gist": "La Mère Veilleuse fait lancer Morphorage à un autre monstre, sauf le Phossile ; l'effet dépend de ce monstre.",
+  "points": [
+   "Père Phorreur : dommages Feu à ses ennemis, qu'il attire de 2 cases vers lui, en croix de 3 cases autour de lui.",
+   "Métaphorreur : dommages Terre à ses ennemis, qu'il repousse de 2 cases, en croix de 3 cases autour de lui.",
+   "Phorrêveur : 300 Bouclier (1 tour) à tous ceux à 1 ou 2 cases de lui, personnages compris.",
+   "Phozami : -3 PM (1 tour) et dommages Air à ses ennemis à 1 ou 2 cases de lui.",
+   "Mère Veilleuse : soin de 10 % des PV max à tous ceux à 1 ou 2 cases d'elle, personnages compris.",
+   "Morphorage se cumule sans limite."
+  ],
+  "status": "draft"
+ },
+ "gen-92-226": {
+  "title": "Totems du Darkli Moon",
+  "gist": "Le Moon a 200 % de résistance dans chaque élément. Seuls les totems du Darkli Moon, amenés sur leur glyphe, la retirent, élément par élément.",
+  "points": [
+   "Le Moon invoque le Darkli Moon une seule fois. Le Darkli Moon a l'état Invulnérable tout le combat.",
+   "Le Darkli Moon invoque un totem par tour pendant 4 tours : Feu, Eau, Air et Terre, dans un ordre au hasard.",
+   "Le Darkli Moon pose un glyphe de la couleur de chaque totem.",
+   "Un totem sur son glyphe retire au Moon 200 % de résistance dans son élément, tant que ce totem est en vie.",
+   "Frappé dans son élément, un totem est attiré en ligne vers l'attaquant. Il a 100 % de résistance dans cet élément.",
+   "Tous les 5 tours, le Darkli Moon tue tous les totems et recommence, dans un nouvel ordre.",
+   "Frappé, le Darkli Moon échange sa place avec l'attaquant. Le Moon gagne alors 100 Puissance pour 1 tour, cumulable.",
+   "Aucun totem n'est Neutre : le Moon garde 200 % de résistance Neutre tout le combat."
   ],
   "status": "draft"
  }
