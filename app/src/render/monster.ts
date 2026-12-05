@@ -48,7 +48,8 @@ export function renderMonster(
 ): string {
   const parts: string[] = [];
   const kind = summon ? t("monster.summonOf") : kindTag(m.kind ?? "normal");
-  const kindTitle = summon ? ` title="${esc(summon.of)}"` : "";
+  // with the hover preview on, the card shows beside the panel: a native tooltip would cover it
+  const kindTitle = summon && !show.hoverPeek ? ` title="${esc(summon.of)}"` : "";
   const cls = `mob${m.boss || summon ? " boss" : ""}${summon ? " summon" : ""}`;
   const more = summons?.length ? ` data-summons="${summons.join(",")}"` : "";
   const thumb = show.thumbnails ? img(icon, `monsters/${m.id}.webp`, 'class="thumb"') : "";
@@ -188,8 +189,9 @@ function tagIcon(tag: Tag, spec: TagSpec, vocab: Vocabulary): string | null {
   return spec.icon;
 }
 
-/** A folded monster's danger badges as small icons (at most 3, then « +N »), the labels in its tooltip and its
- * accessible name. "" when it has none or the danger badges are hidden. */
+/** A folded monster's danger badges as small icons (at most 3, then « +N »), the labels in its accessible name and,
+ * without the hover preview, in its tooltip (the preview shows the badges, a tooltip would cover it). "" when it has
+ * none or the danger badges are hidden. */
 function dangerCue(summary: MonsterSummary | undefined, vocab: Vocabulary, show: Display, icon: IconUrl): string {
   if (!show.tagsDanger) return "";
   const danger = (summary?.tags ?? []).filter((tag) => vocab.tags[tag.id]?.category === "danger");
@@ -201,7 +203,8 @@ function dangerCue(summary: MonsterSummary | undefined, vocab: Vocabulary, show:
   });
   const more = danger.length > 3 ? `<small>+${danger.length - 3}</small>` : "";
   const all = esc(labels.join(", "));
-  return `<span class="mdanger" title="${all}" aria-label="${all}">${icons.join("")}${more}</span>`;
+  const title = show.hoverPeek ? "" : ` title="${all}"`;
+  return `<span class="mdanger"${title} aria-label="${all}">${icons.join("")}${more}</span>`;
 }
 
 export function renderTags(list: Tag[], vocab: Vocabulary, show: Display, icon: IconUrl, cls = "tags"): string {

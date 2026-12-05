@@ -158,6 +158,11 @@ describe("renderMonster", () => {
     expect(cue.querySelectorAll(".ic-d")).toHaveLength(3);
     expect(cue.textContent).toContain("+1");
     expect(cue.getAttribute("aria-label")).toBe("One-shot · au CaC, Gros dégâts, Invulnérable, Soigne");
+    expect(cue.getAttribute("title")).toBe(cue.getAttribute("aria-label"));
+    // the hover preview shows the badges: no native tooltip over it then (the labels stay for screen readers)
+    const peeking = dom(renderMonster(m, s.spells, { tags: danger }, { ...ALL, hoverPeek: true }, everyIcon, false, vocab)).querySelector(".mdanger")!;
+    expect(peeking.hasAttribute("title")).toBe(false);
+    expect(peeking.getAttribute("aria-label")).toBe(cue.getAttribute("aria-label"));
     // no danger badge, or danger badges hidden in the settings: nothing
     expect(dom(renderMonster(m, s.spells, { tags: [{ id: "phase" }] }, ALL, everyIcon, false, vocab)).querySelector(".mdanger")).toBeNull();
     expect(dom(renderMonster(m, s.spells, { tags: danger }, { ...ALL, tagsDanger: false }, everyIcon, false, vocab)).querySelector(".mdanger")).toBeNull();
@@ -525,6 +530,10 @@ describe("boss summons", () => {
     const summon = el.querySelector('.mob[data-monster="900"]')!;
     expect(summon.classList.contains("summon") && summon.classList.contains("boss")).toBe(true);
     expect(plain(summon.querySelector(".mkind")?.textContent)).toBe("Invocation");
+    expect(summon.querySelector(".mkind")?.hasAttribute("title")).toBe(true);
+    // the hover preview shows the card: no native tooltip over it then
+    const peeking = dom(renderRoom(d, d.monsterIds.map((id) => snap.monsters.get(id)!), summary, snap, { ...ALL, hoverPeek: true }, noIcon, d.name, () => true));
+    expect(peeking.querySelector('.mob[data-monster="900"] .mkind')?.hasAttribute("title")).toBe(false);
     expect(summon.querySelector(".detail")?.textContent).toBe("Ses glyphes comptent.");
   });
 
