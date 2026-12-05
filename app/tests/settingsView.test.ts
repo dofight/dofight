@@ -90,7 +90,9 @@ it("opens the settings view quickly, with the example shown by default; the play
   expect(JSON.parse(localStorage.getItem("dofight.settings")!).preview).toBe(true);
   const last = emitted.filter((e) => e.event === "preview:render").at(-1)!;
   expect(plain(last.payload.label)).toBe("Exemple : Tertre du long sommeil");
-  expect(last.payload.html.match(/class="mob/g)).toHaveLength(6);
+  // the dungeon's six monsters, and under each Malter its Malterego, a key summon of the summary (« bossSummons »)
+  expect(last.payload.html.match(/class="mob(?:(?!summon)[^"])*"/g)).toHaveLength(6);
+  expect(last.payload.html.match(/class="mob[^"]* summon"/g)).toHaveLength(5);
   // « Afficher le détail des monstres dans les résultats » off by default: the boss is open (to show the other options), the rest folded
   expect(last.payload.html.match(/data-open="true"/g)).toHaveLength(1);
   expect(last.payload.html).toContain('class="mob boss" data-monster="107" data-open="true"');
