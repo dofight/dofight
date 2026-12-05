@@ -919,25 +919,6 @@
   ],
   "status": "draft"
  },
- "gen-54-2854": {
-  "title": "Royalmouth : poussées et Boufmouth",
-  "gist": "Il n'est vulnérable que le tour où il est poussé, mais un choc pendant la poussée tue les personnages en ligne avec lui.",
-  "points": [
-   "Il est en état Invulnérable tout le combat.",
-   "Quand il est poussé, l'état Invulnérable est retiré pour 1 tour et il gagne 4 PM pour 1 tour.",
-   "S'il subit des dommages de poussée, il lance Berserkmouth : il désenvoûte et tue les personnages en ligne avec lui.",
-   "Berserkmouth donne aussi 100 Dommages pour 1 tour à lui et à tous les autres monstres de la carte.",
-   "Ne pas lui faire heurter un obstacle, un personnage ou un monstre, ni pousser personne contre lui : sinon le choc déclenche Berserkmouth.",
-   "Il peut invoquer au hasard, au plus une fois tous les 3 tours, un Boufmouth, un Boufmouth de guerre, un Boufmouth légendaire ou un Bouftonmouth.",
-   "À chaque Aléamouth, il gagne pour tout le combat un bonus selon le monstre qu'il invoque ; ces bonus se cumulent.",
-   "Par Boufmouth : 200 Puissance. Par Boufmouth de guerre : dommages subis x95 %.",
-   "Par Boufmouth légendaire : 20 % Critique et 30 Dommages Critiques. Par Bouftonmouth : 1 PM.",
-   "Quand l'un de ces monstres meurt, il perd le bonus que ce monstre lui donnait.",
-   "Chaque mort lui laisse aussi un malus cumulable tout le combat : -200 Puissance, dommages subis x105 %, -20 % Critique et -30 Dommages Critiques, ou -1 PM.",
-   "Regroupmouth attire de 3 cases les personnages en croix de 3 cases autour de lui, leur retire 1 PM et les frappe."
-  ],
-  "status": "draft"
- },
  "gen-56-2877": {
   "title": "Ben et ses Hamracks",
   "gist": "Ben le Ripate est invulnérable ; son état Invulnérable n'est retiré, pour 5 tours, que par un Hamrack à son CaC.",
@@ -1383,6 +1364,24 @@
    "Tous les 5 tours, le Darkli Moon tue tous les totems et recommence, dans un nouvel ordre.",
    "Frappé, le Darkli Moon échange sa place avec l'attaquant. Le Moon gagne alors 100 Puissance pour 1 tour, cumulable.",
    "Aucun totem n'est Neutre : le Moon garde 200 % de résistance Neutre tout le combat."
+  ],
+  "status": "draft"
+ },
+ "gen-54-2854": {
+  "title": "Royalmouth : poussées et Boufmouth",
+  "gist": "Il n'est vulnérable que le tour où il est poussé, mais un choc pendant la poussée tue les personnages en ligne avec lui.",
+  "points": [
+   "Il est en état Invulnérable tout le combat.",
+   "Quand il est poussé, l'état Invulnérable est retiré pour 1 tour et il gagne 4 PM pour 1 tour.",
+   "S'il subit des dommages de poussée, il lance Berserkmouth : il désenvoûte et tue les personnages en ligne avec lui.",
+   "Berserkmouth donne aussi 100 Dommages pour 1 tour à lui et à tous les autres monstres de la carte.",
+   "Ne pas lui faire heurter un obstacle, un personnage ou un monstre, ni pousser personne contre lui : sinon le choc déclenche Berserkmouth.",
+   "Il peut invoquer au hasard, au plus une fois tous les 3 tours, un Boufmouth, un Boufmouth de guerre, un Boufmouth légendaire ou un Bouftonmouth.",
+   "À chaque Aléamouth, il gagne pour tout le combat un bonus selon le monstre qu'il invoque ; ces bonus se cumulent.",
+   "Par Boufmouth : 200 Puissance. Par Boufmouth de guerre : dommages subis x95 %.",
+   "Par Boufmouth légendaire : 20 % Critique et 30 Dommages Critiques. Par Bouftonmouth : 1 PM.",
+   "Quand un monstre qu'il a invoqué meurt : bonus perdu, malus cumulé (-200 Puissance, dommages subis x105 %, -20 % Critique et -30 Dommages Critiques, ou -1 PM).",
+   "Regroupmouth attire de 3 cases les personnages en croix de 3 cases autour de lui, leur retire 1 PM et les frappe."
   ],
   "status": "draft"
  }
