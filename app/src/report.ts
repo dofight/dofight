@@ -8,6 +8,11 @@ import { DEFAULTS, type Settings } from "./settings";
 import type { Monster } from "./types";
 
 export const KINDS = ["wrongSummary", "missingBadge", "wrongData", "wrongMonsters", "checkDeduction", "bug", "idea"] as const;
+/** The « ? » on unconfirmed deductions, and the « Vérifier une déduction » kind it opens: off for now (owner,
+ * 2026-12-05: « on retire cette feature pour le moment »). The deductions stay in the summaries' data. */
+export const SHOW_DEDUCTIONS = false;
+/** The kinds the suggestion form offers. */
+export const KINDS_OFFERED = KINDS.filter((k) => SHOW_DEDUCTIONS || k !== "checkDeduction");
 export type ReportKind = (typeof KINDS)[number];
 
 /** The kind as the report title shows it (the form shows it in the interface language, see i18n.ts). */

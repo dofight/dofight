@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isUnsure, prose } from "../src/render/html";
-import { buildReport } from "../src/report";
+import { buildReport, KINDS_OFFERED, SHOW_DEDUCTIONS } from "../src/report";
 import { DEFAULTS } from "../src/settings";
 
 // a sentence deduced from the game data and not confirmed yet ends with a « ? » that opens a prefilled suggestion
@@ -11,6 +11,12 @@ describe("unconfirmed deductions", () => {
     expect(html.match(/class="unsure"/g)).toHaveLength(1);
     expect(html).toContain('data-deduction="S&#39;éloigner du Tynril après Hiffe."');
     expect(prose("Une phrase. Une autre phrase.", "detail")).not.toContain("unsure");
+  });
+
+  it("are off for now: no « ? » kind in the suggestion form (owner, 2026-12-05)", () => {
+    expect(SHOW_DEDUCTIONS).toBe(false);
+    expect(KINDS_OFFERED).not.toContain("checkDeduction");
+    expect(KINDS_OFFERED).toContain("wrongSummary");
   });
 
   it("do not match a short or unrelated sentence", () => {

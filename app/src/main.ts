@@ -1,7 +1,7 @@
 import { emit, listen } from "@tauri-apps/api/event";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { getVersion } from "@tauri-apps/api/app";
-import { buildReport, cooldownLeft, KINDS, type Reading, type ReportInput, type ReportKind, headerForReport } from "./report";
+import { buildReport, cooldownLeft, KINDS, KINDS_OFFERED, type Reading, type ReportInput, type ReportKind, headerForReport } from "./report";
 import { applyI18n, hasKey, setLang, t, type Key, type Lang } from "./i18n";
 import { check } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
@@ -1344,7 +1344,7 @@ function buildControls(): void {
   }).join("");
   const kind = $<HTMLSelectElement>("report-kind");
   const chosen = kind.value;
-  kind.innerHTML = KINDS.map((k) => `<option value="${k}">${esc(t(`report.kind.${k}` as Key))}</option>`).join("");
+  kind.innerHTML = KINDS_OFFERED.map((k) => `<option value="${k}">${esc(t(`report.kind.${k}` as Key))}</option>`).join("");
   if (chosen) kind.value = chosen;
 }
 buildControls();

@@ -2,6 +2,7 @@ import { frenchSpaces, getLang, kindName, t, type Key } from "../i18n";
 import { levelRange } from "../search";
 import type { Achievement, Display, Element, Mechanic, Monster, MonsterSummary, Spell, Tag, TagKind, TagSpec, Vocabulary } from "../types";
 import { renderMechanicChips } from "./mechanic";
+import { SHOW_DEDUCTIONS } from "../report";
 import { achievementsButton } from "../travel";
 import { CATEGORY_ICON, categoryName, esc, escText, img, prose, type IconUrl } from "./html";
 import { icon as navIcon } from "./icons";
@@ -96,7 +97,8 @@ export function renderMonster(
     parts.push(`<div class="empty">${t("monster.harmless")}</div>`);
   }
   if (summary?.detail) {
-    const unsure = (summary.deductions ?? []).filter((d) => d.status !== "validé").map((d) => frenchSpaces(d.text));
+    // the « ? » on an unconfirmed deduction is off for now (report.ts SHOW_DEDUCTIONS); the text itself stays
+    const unsure = SHOW_DEDUCTIONS ? (summary.deductions ?? []).filter((d) => d.status !== "validé").map((d) => frenchSpaces(d.text)) : [];
     parts.push(prose(frenchSpaces(summary.detail), "detail", unsure));
   }
   const chips = renderMechanicChips(summary?.mechanics, mechanics);
