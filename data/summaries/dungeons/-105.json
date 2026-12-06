@@ -4,116 +4,353 @@
  "guide": "https://www.dofuspourlesnoobs.com/grozilla-et-grasmera.html",
  "guideUpdated": "21/07/2023",
  "status": "draft",
- "strategy": "",
+ "strategy": "La Krokille Vénérable Sèche repousse de 5 cases, l'Humide retire tous les PA au CaC (Noyade). Les Krokilles se boostent et se soignent entre elles, Grozilla et Grasmera compris (Frénésie Élémentale, Recalcification).",
  "monsters": {
-  "3143": {
-   "tags": [
-    {
-     "id": "one_shot",
-     "param": "un par tour si Grozilla est mort"
-    },
-    {
-     "id": "moves_self",
-     "param": "s'attire sur sa cible"
-    },
-    {
-     "id": "summons",
-     "param": "Krokilles Juvéniles",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "passe ton tour si Tyrannisé"
-    }
-   ],
-   "mechanics": [
-    "grozilla-grasmera"
-   ],
-   "detail": "Le tacler : bloque son rush."
-  },
   "3142": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "un par tour si Grasmera est mort"
-    },
-    {
-     "id": "moves",
-     "param": "attire en ligne",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "passe ton tour si Météoroïde"
-    }
-   ],
-   "mechanics": [
-    "grozilla-grasmera"
-   ],
-   "detail": "Le tacler : bloque son attirance."
-  },
-  "3164": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "3163": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PA",
-     "source": "spells"
-    }
-   ]
-  },
-  "3162": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "ses alliés en zone"
+     "param": "si Grasmera meurt en premier"
     },
     {
      "id": "inflicts",
-     "param": "Insoignable au CaC"
+     "param": "Tyrannisé"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    }
+   ],
+   "detail": "Tyrannisation (croix de 1 case) met l'état Tyrannisé ; sur un personnage en état Météoroïde, elle retire 50 % de ses PV actuels. Gravité attire de 4 cases et annule le tour d'un personnage en état Météoroïde.",
+   "mechanics": [
+    "gen--105-3142"
+   ],
+   "deductions": [
+    {
+     "text": "Garder Grasmera à moins de 3 cases de Grozilla au tour qui suit Atomes Crochus : sinon elle prend l'état Apocalypse.",
+     "status": "validé"
+    },
+    {
+     "text": "Les amener bas tous les deux et les tuer dans le même tour : sinon le survivant tue un personnage par tour avec Fission.",
+     "status": "validé"
     }
    ]
   },
-  "3161": {
+  "3143": {
    "tags": [
     {
-     "id": "buffs_allies",
-     "param": "Vitalité",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "toute l'équipe, état Apocalypse"
+    },
+    {
+     "id": "one_shot",
+     "param": "si Grozilla meurt en premier"
+    },
+    {
+     "id": "inflicts",
+     "param": "Météoroïde"
+    },
+    {
+     "id": "summons",
+     "param": "Krokilles Juvéniles"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "param": "avance de 4 cases"
+    }
+   ],
+   "detail": "Météore met l'état Météoroïde ; sur un personnage en état Tyrannisé, il retire 50 % de ses PV actuels. Magnétisme l'avance de 4 cases et annule le tour d'un personnage en état Tyrannisé. Elle peut invoquer une Krokille à chaque tour.",
+   "mechanics": [
+    "gen--105-3143"
+   ],
+   "deductions": [
+    {
+     "text": "Garder Grasmera à moins de 3 cases de Grozilla au tour qui suit Atomes Crochus : sinon elle prend l'état Apocalypse.",
+     "status": "validé"
+    },
+    {
+     "text": "Les amener bas tous les deux et les tuer dans le même tour : sinon le survivant tue un personnage par tour avec Fission.",
+     "status": "validé"
     }
    ]
   },
   "3160": {
    "tags": [
     {
+     "id": "buffs_allies",
+     "param": "selon l'élément qui frappe"
+    },
+    {
      "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "param": "PM"
+    }
+   ],
+   "detail": "Frénésie Élémentale, sur elle ou un autre monstre : pendant 1 tour, quand ce monstre subit des dommages d'un élément, il gagne pour 3 tours (Terre : 50 Dommages, Feu : 200 Bouclier, Eau : 2 PA, Air : 2 PM). Désenvoûtable."
+  },
+  "3161": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "500 Vitalité"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Éclosion donne 500 Vitalité pour 3 tours à elle ou un autre monstre. Deux tours plus tard, pendant 2 tours, au début du tour de ce monstre, son Explosion fait 500 dommages Terre fixes à tes personnages sur les 4 cases qui le touchent."
+  },
+  "3162": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ceux qui frappent sa cible"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    }
+   ],
+   "detail": "Curée, au CaC : pendant 2 tours, qui frappe le personnage visé est soigné de 100 % des dommages qu'il lui fait. Recalcification soigne les monstres en cercle de 3 cases autour de la case visée."
+  },
+  "3163": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "tous les PA, au CaC"
+    },
+    {
+     "id": "steals",
+     "param": "PA"
+    },
+    {
+     "id": "removes",
+     "param": "2 PA à qui frappe au CaC"
+    }
+   ],
+   "detail": "Noyade, au CaC, retire 100 PA pour 1 tour au personnage visé et lui met l'état Intaclable. Humectation vole 1 PA par coup, jusqu'à 4 fois par cible. Hydrophobie : pendant 2 tours, qui la frappe au CaC perd 2 PA."
+  },
+  "3164": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 5 cases"
+    },
+    {
+     "id": "moves",
+     "param": "repousse d'1 case autour de soi"
+    }
+   ],
+   "detail": "Souffle Percutant lui donne 100 Dommages Poussée puis repousse de 5 cases le personnage visé. Œil du Cyclone repousse d'1 case tout ce qui l'entoure ; chaque personnage touché donne 1 PM aux monstres en croix de 1 case autour de lui."
+  },
+  "3145": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Krokilles, Grozilla, Grasmera"
+    },
+    {
+     "id": "dispels_you",
+     "param": "si tu subis des dommages au CaC"
+    }
+   ],
+   "detail": "Esprit de Meute, pour 1 tour sur toute la carte : 100 Puissance aux Krokilles Insipides, à Grozilla et à Grasmera, Tacle aux Boueuses, Soins aux Incandescentes, Retrait PA aux Humides, Fuite aux Sèches."
+  },
+  "3146": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "20 Dommages autour de soi"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ]
+  },
+  "3147": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ceux qui frappent sa cible"
+    }
+   ],
+   "detail": "Curée, au CaC : pendant 2 tours, qui frappe le personnage visé est soigné de 100 % des dommages qu'il lui fait."
+  },
+  "3148": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "-3 PA, monstres +2 PA"
+    },
+    {
+     "id": "steals",
+     "param": "PA"
+    }
+   ],
+   "detail": "Flaque pose un glyphe (cercle de 3 cases, 3 tours) : un personnage qui y commence son tour perd 3 PA, un monstre y gagne 2 PA."
+  },
+  "3149": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages, Bouclier, PA, PM",
-     "source": "spells"
+     "param": "Fuite quand taclés"
     }
    ]
+  },
+  "3150": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Krokilles, Grozilla, Grasmera"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    }
+   ],
+   "detail": "Esprit de Meute, pour 1 tour sur toute la carte : 100 Puissance aux Krokilles Insipides, à Grozilla et à Grasmera, Tacle aux Boueuses, Soins aux Incandescentes, Retrait PA aux Humides, Fuite aux Sèches."
+  },
+  "3151": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 10 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "20 Dommages autour de soi"
+    }
+   ]
+  },
+  "3152": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés quand frappés"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable"
+    }
+   ],
+   "detail": "Contre-Faiblesse, 3 tours sur un monstre : quand il subit des dommages de l'élément de sa famille, il est soigné de 400 (Grozilla, Grasmera, Insipides : 100, tout élément sauf Neutre)."
+  },
+  "3153": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "tous les PA, au CaC"
+    },
+    {
+     "id": "removes",
+     "param": "PA"
+    }
+   ],
+   "detail": "Noyade, au CaC, retire 100 PA pour 1 tour au personnage visé et lui met l'état Intaclable."
+  },
+  "3154": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place"
+    }
+   ],
+   "detail": "Ouragan Renversant échange sa place avec le personnage visé et rend ce personnage invisible pour 1 tour."
+  },
+  "3155": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "selon l'élément qui frappe"
+    },
+    {
+     "id": "dispels_you",
+     "param": "si tu subis des dommages au CaC"
+    }
+   ],
+   "detail": "Frénésie Élémentale, sur elle ou un autre monstre : pendant 1 tour, quand ce monstre subit des dommages d'un élément, il gagne pour 3 tours (Terre : 50 Dommages, Feu : 200 Bouclier, Eau : 2 PA, Air : 2 PM). Désenvoûtable."
+  },
+  "3156": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 14 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "500 Vitalité"
+    }
+   ],
+   "detail": "Éclosion donne 500 Vitalité pour 3 tours à elle ou un autre monstre. Deux tours plus tard, pendant 2 tours, au début du tour de ce monstre, son Explosion fait 500 dommages Terre fixes à tes personnages sur les 4 cases qui le touchent."
+  },
+  "3157": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés quand frappés"
+    },
+    {
+     "id": "removes",
+     "param": "Soins"
+    }
+   ],
+   "detail": "Contre-Faiblesse, 3 tours sur un monstre : quand il subit des dommages de l'élément de sa famille, il est soigné de 400 (Grozilla, Grasmera, Insipides : 100, tout élément sauf Neutre)."
+  },
+  "3158": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "-3 PA, monstres +2 PA"
+    },
+    {
+     "id": "removes",
+     "param": "2 PA à qui frappe au CaC"
+    }
+   ],
+   "detail": "Flaque pose un glyphe (cercle de 3 cases, 3 tours) : un personnage qui y commence son tour perd 3 PA, un monstre y gagne 2 PA."
+  },
+  "3159": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "moves",
+     "param": "repousse d'1 case autour de soi"
+    }
+   ],
+   "detail": "Ouragan Renversant échange sa place avec le personnage visé et rend ce personnage invisible pour 1 tour. Œil du Cyclone repousse d'1 case tout ce qui l'entoure."
   }
+ },
+ "bossSummons": {
+  "3143": [
+   3145,
+   3146,
+   3147,
+   3148,
+   3149
+  ],
+  "3142": [
+   3150,
+   3151,
+   3152,
+   3153,
+   3154,
+   3155,
+   3156,
+   3157,
+   3158,
+   3159
+  ]
  }
 }

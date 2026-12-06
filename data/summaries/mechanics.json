@@ -1669,5 +1669,37 @@
    "Un monstre neutralisé repousse, au début de son tour, les autres monstres neutralisés à son contact."
   ],
   "status": "draft"
+ },
+ "gen--105-3142": {
+  "title": "Grozilla et Grasmera",
+  "gist": "Les deux boss se répondent : chacun punit l'état mis par l'autre, Grasmera doit rester près de Grozilla tous les 5 tours, et la mort de l'un arme l'autre.",
+  "points": [
+   "Tyrannisation de Grozilla (croix de 1 case) met l'état Tyrannisé ; Météore de Grasmera met l'état Météoroïde.",
+   "Tyrannisation (personnage en état Météoroïde) et Météore (en état Tyrannisé) lui retirent 50 % de ses PV actuels, et chacun retire l'état de l'autre boss.",
+   "Gravité de Grozilla attire de 4 cases ; Magnétisme avance Grasmera de 4 cases. Chacun annule le tour d'un personnage en état de l'autre boss.",
+   "Au tour 5 de Grozilla, puis tous les 5 tours, Atomes Crochus met l'état Masse Critique sur les deux boss pour 1 tour.",
+   "Au tour suivant, si Grasmera est à 3 cases ou plus de Grozilla, elle prend l'état Apocalypse pour tout le combat.",
+   "Avec l'état Apocalypse, Grasmera peut lancer Apocalypse, qui tue tous tes personnages et tes invocations, sur toute la carte.",
+   "Garder Grasmera à moins de 3 cases de Grozilla au tour qui suit Atomes Crochus : sinon elle prend l'état Apocalypse.",
+   "Quand l'un des deux meurt, l'autre prend l'état Rupture : il peut lancer Fission à chaque tour, qui tue un personnage n'importe où sur la carte.",
+   "Les amener bas tous les deux et les tuer dans le même tour : sinon le survivant tue un personnage par tour avec Fission."
+  ],
+  "status": "draft"
+ },
+ "gen--105-3143": {
+  "title": "Grozilla et Grasmera",
+  "gist": "Les deux boss se répondent : chacun punit l'état mis par l'autre, Grasmera doit rester près de Grozilla tous les 5 tours, et la mort de l'un arme l'autre.",
+  "points": [
+   "Tyrannisation de Grozilla (croix de 1 case) met l'état Tyrannisé ; Météore de Grasmera met l'état Météoroïde.",
+   "Tyrannisation (personnage en état Météoroïde) et Météore (en état Tyrannisé) lui retirent 50 % de ses PV actuels, et chacun retire l'état de l'autre boss.",
+   "Gravité de Grozilla attire de 4 cases ; Magnétisme avance Grasmera de 4 cases. Chacun annule le tour d'un personnage en état de l'autre boss.",
+   "Au tour 5 de Grozilla, puis tous les 5 tours, Atomes Crochus met l'état Masse Critique sur les deux boss pour 1 tour.",
+   "Au tour suivant, si Grasmera est à 3 cases ou plus de Grozilla, elle prend l'état Apocalypse pour tout le combat.",
+   "Avec l'état Apocalypse, Grasmera peut lancer Apocalypse, qui tue tous tes personnages et tes invocations, sur toute la carte.",
+   "Garder Grasmera à moins de 3 cases de Grozilla au tour qui suit Atomes Crochus : sinon elle prend l'état Apocalypse.",
+   "Quand l'un des deux meurt, l'autre prend l'état Rupture : il peut lancer Fission à chaque tour, qui tue un personnage n'importe où sur la carte.",
+   "Les amener bas tous les deux et les tuer dans le même tour : sinon le survivant tue un personnage par tour avec Fission."
+  ],
+  "status": "draft"
  }
 }
