@@ -1617,5 +1617,57 @@
    "À partir du tour 2, tous les 3 tours, elle et ses monstres sont en état Intacleur 1 tour ; ce tour-là, tenter de retirer des PM à l'un d'eux lui donne 3 PM."
   ],
   "status": "draft"
+ },
+ "gen-103-4744": {
+  "title": "Sceaux de la pyramide",
+  "gist": "Tal Kasha a l'état Invulnérable jusqu'à ce que les glyphes de trois monstres ressuscités différents lui donnent trois Sceaux.",
+  "points": [
+   "Tal Kasha commence le combat en état Invulnérable.",
+   "Quand un monstre meurt, Tal Kasha le ressuscite sur sa case à la fin du tour du combattant suivant, avec 50 % de ses PV, en état Zombi.",
+   "À la fin de son tour, elle ressuscite aussi le dernier monstre mort, avec 50 à 58 % de ses PV. Les invocations ne reviennent pas.",
+   "Un monstre ressuscité perd 1 PM pour tout le combat et passe son prochain tour.",
+   "Chaque monstre ressuscité pose un glyphe : si Tal Kasha y commence son tour, elle reçoit un Sceau, le glyphe disparaît et ce monstre n'en pose plus.",
+   "Il faut donc les glyphes de trois monstres différents : l'état Sceau 1/3, puis 2/3, puis 3/3.",
+   "Au troisième Sceau, l'état Invulnérable de Tal Kasha est retiré ; elle peut alors lancer Cheveux partir de là, qui la téléporte.",
+   "Si un personnage tente de lui retirer des PM, que le retrait soit esquivé ou non, elle échange sa place avec lui, une fois par tour.",
+   "Tenter de lui retirer des PM depuis le glyphe d'un monstre ressuscité la place dessus : si elle y commence son tour, elle reçoit un Sceau.",
+   "Elle fait lancer Filature à un autre monstre : il attire de 4 cases le personnage le plus proche en croix de 5 cases. Transe-Perse frappe celui à son contact.",
+   "Si Tal Kasha est achevée, les monstres en état Zombi meurent aussi."
+  ],
+  "status": "draft"
+ },
+ "gen-108-5110": {
+  "title": "Contrat Indicible",
+  "gist": "Bethel Akarna est Invulnérable : tuer le Monolithe donne à tes personnages un Dagon Insoumis, seul à pouvoir le toucher. Il doit être achevé en état Nécronyx.",
+  "points": [
+   "Au début du combat, il invoque un Monolithe (Invulnérable à Distance) et un Dagon des Profondeurs (Invulnérable et Intaclable).",
+   "Une aura couvre 70 cases des bords de la carte : un personnage dedans est à 0 PM, en Pesanteur, et chaque coup qu'il y subit multiplie ses dommages subis x1,2.",
+   "Dès son 2e tour, au début de son tour, sauf en état Nécronyx, il repousse de 20 cases tes personnages et invocations à 6 cases ou moins (pas le Dagon Insoumis).",
+   "Quand il subit des dommages, tes personnages dans un carré de 1 case autour de lui en subissent 50 % en Feu, sauf s'il est en état Nécronyx.",
+   "Quand le Monolithe meurt, le Dagon des Profondeurs meurt aussi. Un personnage invoque alors un Dagon Insoumis, qu'il joue à son tour.",
+   "Le Souffle Chaud du Dagon Insoumis retire l'état Invulnérable de Bethel Akarna ; s'il vise sa case, il lui fait aussi des dommages Feu et lui retire 2 PA.",
+   "Quand le Dagon Insoumis meurt, Bethel Akarna réinvoque un Monolithe et un Dagon des Profondeurs.",
+   "Quand il gagne l'état Nécronyx, il le perd 3 tours plus tard.",
+   "S'il meurt sans l'état Nécronyx, il tue tous tes personnages. Le mettre en état Nécronyx avant de l'achever : sinon l'équipe meurt.",
+   "Vindicte, sur lui ou un autre monstre, 2 tours : frappé, ce monstre avance d'1 case vers l'attaquant et tes personnages à 2 ou 3 cases de lui en subissent 20 %.",
+   "Vindicte : quand un personnage tente de retirer des PM à ce monstre, ceux à son contact perdent 2 PM ; des PA, ceux à 4 ou 5 cases de lui perdent 2 PA.",
+   "Offrande Monolithique (dès son 2e tour) : +300 Puissance aux monstres au contact du Monolithe, +200 aux autres ; tes personnages en perdent autant."
+  ],
+  "status": "draft"
+ },
+ "gen-108-room": {
+  "title": "Aquazomb",
+  "gist": "Les monstres gagnent des bonus quand tes personnages finissent leur tour loin d'eux, et se ressuscitent entre eux.",
+  "points": [
+   "À partir du 2e tour des monstres, un personnage qui finit son tour sans monstre à 6 cases ou moins donne aux monstres +2 PM et +1 PO pour 1 tour.",
+   "Chaque monstre gagne aussi son bonus (2 tours, cumul sans limite) : Zombruth : Inébranlable, +40 Esquive PM ; Macrab : bouclier de 10 % de ses PV.",
+   "Tournoyé : invisible, téléporté à 3 cases ou moins ; Funespadon : moins de dommages subis à distance ; Crânonier : +1 PO et +20 % de dommages à distance.",
+   "Rester à 6 cases ou moins d'un monstre en fin de tour : sinon les monstres gagnent ces bonus.",
+   "Un monstre tué revient au début du tour du monstre suivant, à 3 à 5 cases de celui-ci, avec tous ses PV, en état Zombi. Bethel Akarna en ramène deux par tour.",
+   "Le monstre ressuscité est Invulnérable 1 tour. En état Zombi, il ne ressuscite plus personne, et il meurt si le monstre qui l'a ressuscité est tué.",
+   "Un monstre ressuscité en état Nécronyx est neutralisé : il ne joue plus et devient Invulnérable, Indéplaçable et Intacleur. Les bonus de fin de tour l'ignorent.",
+   "Un monstre neutralisé repousse, au début de son tour, les autres monstres neutralisés à son contact."
+  ],
+  "status": "draft"
  }
 }

@@ -3,95 +3,115 @@
  "dungeon": "Chambre de Tal Kasha",
  "guide": "https://www.dofuspourlesnoobs.com/chambre-de-tal-kasha.html",
  "guideUpdated": "20/07/2020",
- "status": "draft",
- "strategy": "Frapper un monstre donne Maudification à son plus proche voisin (-50 % de dégâts à distance).",
  "roomTags": [],
+ "status": "draft",
+ "strategy": "Quand un monstre autre que Tal Kasha subit des dommages, un monstre (jamais Tal Kasha) prend l'état Maudification 1 tour : dommages à distance subis x50 % et -2 PM. Des dommages de poussée lui retirent cet état.",
  "monsters": {
   "4744": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "le placer sur 3 glyphes de morts"
+     "param": "jusqu'au 3e Sceau"
+    },
+    {
+     "id": "revives",
+     "param": "avec 50 % de leurs PV"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "échange de place si retrait PM"
     },
     {
      "id": "moves",
-     "param": "attire ; téléporte si vulnérable"
-    },
-    {
-     "id": "moves",
-     "param": "échange avec qui lui retire PM"
+     "param": "attire de 4 cases"
     }
    ],
-   "detail": "Frappe comme si elle était à la place de n'importe quel allié : ne jamais rester en ligne avec un monstre. Ressuscite au tour suivant chaque monstre tué (-1 PM), sur son glyphe : l'éroder le fait revenir avec peu de PV."
-  },
-  "4743": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "pousse, téléporte en diagonale"
-    }
+   "detail": "Les monstres qu'elle ressuscite ont l'état Zombi : si Tal Kasha est achevée, ils meurent aussi. Elle fait lancer Filature et Transe-Perse à un autre monstre, sur le personnage le plus proche de ce monstre.",
+   "mechanics": [
+    "gen-103-4744"
    ],
-   "detail": "Chaque sort augmente ses dommages de poussée. Ne pas rester près d'un obstacle ni en diagonale avec lui."
-  },
-  "4742": {
-   "tags": [
+   "deductions": [
     {
-     "id": "steals",
-     "param": "Puissance"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "text": "Tenter de lui retirer des PM depuis le glyphe d'un monstre ressuscité la place dessus : si elle y commence son tour, elle reçoit un Sceau.",
+     "status": "validé"
     }
    ]
-  },
-  "4741": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Résistances s'il a les 4 états"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur, Affaibli au CaC"
-    },
-    {
-     "id": "flees"
-    }
-   ],
-   "detail": "Chaque élément tapé réduit de 50 % ses dommages subis dans cet élément pendant 1 tour. Avec les 4 états élémentaires, il perd cette réduction mais ses sorts frappent plus fort."
-  },
-  "4740": {
-   "tags": [
-    {
-     "id": "erodes",
-     "param": "si on le pousse, et empoisonne"
-    },
-    {
-     "id": "steals",
-     "param": "Puissance, autour de soi"
-    },
-    {
-     "id": "moves_self",
-     "param": "s'attire sur sa cible en ligne"
-    }
-   ],
-   "detail": "Le porter, l'attirer, le transposer ou le faire pousser par une invocation évite l'érosion et le poison."
   },
   "4739": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA et PM à PO infinie"
+     "param": "PA et PM, à toute distance"
     },
     {
      "id": "inflicts",
-     "param": "Pacifiste",
-     "source": "spells"
+     "param": "Pacifiste, au CaC"
     }
    ],
-   "detail": "Le frapper une fois par tour l'empêche de retirer PA et PM au tour suivant, mais il gagne 10 PM et frappe fort au CaC. Il ne lance son retrait que 3 fois par tour : des invocations peuvent l'absorber."
+   "detail": "Il n'a pas de PM. Il retire PA et PM à toute distance. S'il subit des dommages, il prend l'état Chakanoubis et 10 PM pour 1 tour : il ne lance alors que Pyrâmide, au corps à corps, qui met en Pacifiste."
+  },
+  "4740": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "celui qui le pousse"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 5 cases vers sa cible"
+    }
+   ],
+   "detail": "S'il est poussé, celui qui l'a poussé subit 40 % d'Érosion et 100 dommages Neutre à la fin de ses tours, pendant 2 tours. Danse comme une momie lui donne 100 Puissance par personnage ou invocation à 3 cases, cumulable et désenvoûtable."
+  },
+  "4741": {
+   "tags": [
+    {
+     "id": "state",
+     "param": "x50 % de l'élément subi, 1 tour"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur et Affaibli"
+    },
+    {
+     "id": "removes",
+     "param": "résistances de ses éléments"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Des dommages d'un élément lui donnent l'état de cet élément 1 tour : dommages de cet élément subis x50 %. Avec les 4 états, il perd ces réductions 1 tour. Chaque état ajoute à ses sorts des dommages et -20 % de résistance de son élément."
+  },
+  "4742": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "state",
+     "param": "Indéplaçable à ses tours impairs"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance"
+    }
+   ],
+   "detail": "Il a l'état Indéplaçable à ses tours impairs et perd 2 PM à ses tours pairs. Sabrupt lui donne 100 Puissance et en retire 100 à sa cible, pour 4 tours, cumulable ; sa Puissance est désenvoûtable."
+  },
+  "4743": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 6 cases"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte en diagonale"
+    }
+   ],
+   "detail": "Quand il lance Aigriffes ou Arrivée fracassante, il gagne 100 Dommages Poussée pour 4 tours, cumulables sans limite et désenvoûtables : ses poussées de 6 cases font de plus en plus mal."
   }
  }
 }

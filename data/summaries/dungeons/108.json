@@ -3,112 +3,186 @@
  "dungeon": "Tour de Bethel",
  "guide": "https://www.dofuspourlesnoobs.com/tour-de-bethel.html",
  "guideUpdated": "05/10/2026",
- "status": "draft",
- "strategy": "Lancer Nécronyx sur chaque monstre avant de le tuer : ressuscité, il ne jouera plus. Dès le tour 2, finir à 6 PO ou moins d'un monstre, sinon tous gagnent 2 PM et 1 PO.",
  "roomTags": [
   {
    "id": "state",
    "param": "Aquazomb : ressuscitent"
   }
  ],
+ "status": "draft",
+ "strategy": "À partir du 2e tour des monstres, un personnage qui finit son tour sans monstre à 6 cases ou moins leur donne des bonus. Un monstre tué revient avec tous ses PV, en état Zombi, au début du tour du monstre suivant.",
  "monsters": {
   "5110": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "équipe, s'il meurt sans Nécronyx"
+     "param": "s'il meurt sans l'état Nécronyx"
     },
     {
      "id": "invulnerable",
-     "param": "tapé seulement par ton Dagon"
+     "param": "sauf face au Dagon Insoumis"
+    },
+    {
+     "id": "moves_you",
+     "param": "repousse dans l'aura des bords"
+    },
+    {
+     "id": "reflect",
+     "param": "50 % Feu au CaC, sauf Nécronyx"
+    },
+    {
+     "id": "glyphs",
+     "param": "bords : 0 PM et Pesanteur"
+    },
+    {
+     "id": "revives",
+     "param": "deux monstres par tour"
     },
     {
      "id": "summons",
-     "param": "Monolithe et Dagon"
-    },
-    {
-     "id": "moves",
-     "param": "repousse dans le glyphe de bord"
-    },
-    {
-     "id": "glyphs",
-     "param": "Étoile : retire PA et PM"
-    },
-    {
-     "id": "glyphs",
-     "param": "bord de carte : -100 PM"
+     "param": "Monolithe, Dagon des Profondeurs"
     }
    ],
-   "detail": "Tuer le Monolithe (invulnérable à distance) fait passer le Dagon dans ton camp : lui seul frappe Bethel, au CaC. Avant, pousser le Dagon chaque tour pour qu'il ne s'attire pas. Nécronyx sur Bethel dès le tour 1, puis tous les 3 tours."
-  },
-  "5115": {
-   "tags": [
+   "detail": "Invulnérable : seul le Souffle Chaud du Dagon Insoumis, joué par un personnage, le touche. S'il meurt sans l'état Nécronyx, il tue tous tes personnages. Une aura sur les bords de la carte met tes personnages à 0 PM et en Pesanteur.",
+   "mechanics": [
+    "gen-108-5110"
+   ],
+   "deductions": [
     {
-     "id": "poison_ap",
-     "param": "Terre",
-     "source": "spells"
+     "text": "repousse dans l'aura des bords",
+     "status": "validé"
+    },
+    {
+     "text": "Le mettre en état Nécronyx avant de l'achever : sinon l'équipe meurt.",
+     "status": "validé"
     }
    ]
   },
-  "5114": {
+  "5121": {
    "tags": [
     {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "glyphs",
-     "param": "piège en zone, 6 PO minimum"
-    }
-   ]
-  },
-  "5113": {
-   "tags": [
-    {
-     "id": "reflect",
-     "param": "Piquants, 2 tours"
-    },
-    {
-     "id": "removes",
-     "param": "PO au-delà de 9 PO"
-    },
-    {
-     "id": "poison_mp",
-     "param": "Eau",
-     "source": "spells"
-    }
-   ]
-  },
-  "5112": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM, Fuite et Tacle"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "à distance"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse ceux à son contact"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "invocations des deux camps"
     }
-   ]
+   ],
+   "detail": "Au début de son tour, il prend un bouclier de 20 % de ses PV, vole de la vie aux invocations à son contact et donne +200 Puissance à toutes les invocations, des deux camps. Sa mort tue le Dagon des Profondeurs."
+  },
+  "5122": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "meurt avec le Monolithe"
+    },
+    {
+     "id": "removes",
+     "param": "3 PA à son contact, fin de tour"
+    }
+   ],
+   "detail": "Il est Intaclable. Les -3 PA qu'il retire à la fin de son tour se cumulent. Poussé, il devient Inébranlable 1 tour. À sa mort, un personnage invoque un Dagon Insoumis."
+  },
+  "5123": {
+   "tags": [],
+   "detail": "Il combat pour tes personnages : qui l'invoque le joue. Son Souffle Chaud retire l'état Invulnérable de Bethel Akarna, et le frappe en Feu s'il vise sa case. À sa mort, Bethel Akarna réinvoque un Monolithe et un Dagon des Profondeurs."
+  },
+  "5124": {
+   "tags": [],
+   "detail": "Statique. Il meurt de lui-même au début de son 2e tour."
   },
   "5111": {
    "tags": [
     {
      "id": "removes",
-     "param": "Puissance, Rés. Poussée"
+     "param": "Puissance et Rés. Poussée"
     },
     {
      "id": "buffs_allies",
-     "param": "PM et PO",
-     "source": "spells"
+     "param": "PM et PO si déplacés"
     }
-   ]
+   ],
+   "detail": "Aquaponey, 2 tours : lui et les monstres à 2 cases ou moins de lui gagnent 1 PM et 1 PO s'ils sont poussés, attirés ou portés, 2 PM sur un retrait de PO, 2 PO sur une tentative de retrait de PM."
+  },
+  "5112": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "inflicts",
+     "param": "dommages subis x120 %"
+    },
+    {
+     "id": "removes",
+     "param": "PM, Fuite et Tacle"
+    }
+   ],
+   "detail": "Franchissement le téléporte sur la case visée. Pendant 2 tours, chaque coup que subit le personnage touché multiplie ses dommages subis par 1,2."
+  },
+  "5113": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "15 % pendant 2 tours"
+    },
+    {
+     "id": "poison_mp",
+     "param": "Eau, à 10 cases ou plus"
+    },
+    {
+     "id": "inflicts",
+     "param": "Talion"
+    }
+   ],
+   "detail": "Talion, 1 tour : si le personnage touché tente de retirer des PA ou des PM, il perd 2 PA ou 2 PM. Profondeurs Marines retire aussi 4 PO, 2 tours, à ceux à 10 cases ou plus de lui."
+  },
+  "5114": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "10 %, se cumule"
+    },
+    {
+     "id": "glyphs",
+     "param": "piège : dommages Eau"
+    }
+   ],
+   "detail": "Morlusque : pendant 2 tours, le personnage touché subit des dommages Air au début de son tour et à chaque fois qu'il est poussé. Hydraire pose aussi un piège qui refait ses dommages Eau."
+  },
+  "5115": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "Terre"
+    },
+    {
+     "id": "inflicts",
+     "param": "jets au minimum, 1 tour"
+    }
+   ],
+   "detail": "Coup de Pince : pendant 2 tours, le personnage touché subit des dommages Terre à la fin de son tour selon les PA utilisés."
   }
+ },
+ "mechanics": [
+  "gen-108-room"
+ ],
+ "bossSummons": {
+  "5110": [
+   5121,
+   5122,
+   5123,
+   5124
+  ]
  }
 }
