@@ -4,112 +4,180 @@
  "guide": "https://www.dofuspourlesnoobs.com/antre-du-korriandre.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "",
+ "strategy": "La Mérulette frappée à distance téléporte tes personnages à leur case de début de combat et les rend insoignables 1 tour. La Motte de l'Abrazif inflige autant que ses PV perdus, sur toute la carte dès son 6e tour.",
  "monsters": {
   "2968": {
    "tags": [
     {
-     "id": "invulnerable",
-     "param": "jusqu'à Sporakne sur un glyphe"
+     "id": "one_shot",
+     "param": "début ou fin de tour sur glyphe"
     },
     {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "jusqu'à Sporakne tué sur glyphe"
+    },
+    {
+     "id": "moves_you",
+     "param": "attire sur les glyphes"
+    },
+    {
+     "id": "glyphs",
+     "param": "sous chaque personnage"
     },
     {
      "id": "summons",
      "param": "Sporakne"
     },
     {
-     "id": "moves",
-     "param": "attire"
-    },
-    {
      "id": "moves_self",
-     "param": "se téléporte"
+     "param": "se téléporte, sans Invulnérable"
     }
    ],
-   "detail": "Chaque personnage pose en début de tour un glyphe qui tue qui y commence ou finit son tour. Dès que la Sporakne finit son tour sur l'un d'eux, le Korriandre devient vulnérable jusqu'à la fin du combat, avec 1 PM et 200 Puissance en plus."
-  },
-  "2900": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Soins au CaC"
-    }
+   "detail": "Au début du tour de chaque joueur, deux glyphes sont posés sous ce joueur pour tout le combat. Invulnérable, il peut invoquer un Sporakne. Quand un Sporakne qu'il a invoqué meurt sur un Glyphe Daidisse, son état Invulnérable est retiré.",
+   "mechanics": [
+    "gen-59-2968"
    ],
-   "detail": "La frapper à distance déclenche une téléportation à la case de début de combat."
-  },
-  "2898": {
-   "tags": [
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PA, en zone"
+     "text": "attire sur les glyphes",
+     "status": "à vérifier"
     },
     {
-     "id": "summons",
-     "param": "Motte"
-    }
-   ],
-   "detail": "La Motte ne frappe que si on la tape, et alors toute l'équipe. L'Abrazif gagne des dommages quand on le frappe au CaC."
-  },
-  "2897": {
-   "tags": [
-    {
-     "id": "team_damage",
-     "param": "selon ses PV manquants"
+     "text": "Loute attire de 3 cases : un personnage attiré sur un Glyphe Daivain y commence son tour suivant.",
+     "status": "à vérifier"
     },
     {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Dommages",
-     "source": "spells"
+     "text": "Le Sporakne perd 1 PM pour 1 tour à chaque dommage subi (3 cumuls au plus) : le frapper l'aide à rester sur un glyphe.",
+     "status": "validé"
     }
    ]
   },
-  "2896": {
+  "2969": {
    "tags": [
+    {
+     "id": "moves",
+     "param": "repousse en ligne si déplacé"
+    },
+    {
+     "id": "state",
+     "param": "-1 PM à chaque dommage subi"
+    },
     {
      "id": "heals",
-     "param": "ses alliés, avec ses PV"
+     "param": "soi-même, en vol de vie"
     }
-   ]
+   ],
+   "detail": "Invoqué par le Korriandre. S'il meurt sur un Glyphe Daidisse, l'état Invulnérable du Korriandre est retiré. Il perd 1 PM pour 1 tour à chaque dommage subi, 3 cumuls au plus. Déplacé, il repousse d'une case tout ce qui est en ligne avec lui."
   },
   "2895": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi-même"
+     "id": "poison_ap",
+     "param": "Neutre"
     },
     {
      "id": "steals",
      "param": "PM au CaC"
     },
     {
-     "id": "poison_ap",
-     "param": "Neutre",
-     "source": "spells"
+     "id": "heals",
+     "param": "soi-même, en taclant"
     }
    ],
-   "detail": "Son poison inflige des dégâts par PA utilisé : éviter de jouer quand il est actif."
+   "detail": "Après Spore Teille, pendant 2 tours, chaque personnage qu'il tacle le soigne et lui donne des Dommages pour 3 tours (désenvoûtable, se cumule sans limite). Marasme inflige à sa cible des dommages Neutre pour chaque PA qu'elle utilise."
   },
-  "2969": {
+  "2896": {
    "tags": [
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "heals",
+     "param": "soi et ses alliés"
     }
    ],
-   "detail": "Perd 1 PM par coup reçu (3 max) : la frapper ou lui retirer ses PM, puis la pousser ou l'attirer sur un glyphe où elle finira son tour. Poussée ou attirée, elle repousse d'une case ce qui est dans sa ligne. Tuée, elle revient en 3 tours."
+   "detail": "Spore Héole donne 10 % de ses propres PV : lui et les autres monstres dans un cercle de 5 cases autour de lui sont soignés d'autant. Ses deux sorts de dommages sont en vol de vie."
+  },
+  "2897": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, désenvoûtable"
+    },
+    {
+     "id": "removes",
+     "param": "Fuite, à 6 cases de lui ou plus"
+    }
+   ],
+   "detail": "Ses sorts touchent toute la carte à partir de 4 cases de lui (6 pour la Fuite). Spore Tafaux inflige 10 % des PV qu'il a perdus. Rester à moins de 4 cases de lui évite Spore Tafaux.",
+   "deductions": [
+    {
+     "text": "Rester à moins de 4 cases de lui évite Spore Tafaux.",
+     "status": "validé"
+    }
+   ]
+  },
+  "2898": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA en ligne de 11 cases"
+    },
+    {
+     "id": "summons",
+     "param": "Motte"
+    },
+    {
+     "id": "state",
+     "param": "Dommages si frappé à l'arme"
+    }
+   ],
+   "detail": "Spore d'oeuvre retire 2 PA (3 en coup critique) en ligne perpendiculaire de 11 cases; se cumule sans limite. Après Spore Taporte (tous les 3 tours), chaque coup d'arme subi pendant 1 tour lui donne des Dommages pour 1 tour, désenvoûtable."
+  },
+  "2899": {
+   "tags": [
+    {
+     "id": "team_damage",
+     "param": "toute la carte dès son 6e tour"
+    },
+    {
+     "id": "erodes",
+     "param": "à chacun de ses sorts"
+    }
+   ],
+   "detail": "Ses sorts infligent autant que les PV qu'elle a perdus, avec de l'érosion : cercle de 5 cases autour d'elle, de 10 dès son 4e tour, toute la carte dès son 6e. Ne la frapper que pour la tuer dans le tour : ses dommages suivent ses PV perdus.",
+   "deductions": [
+    {
+     "text": "Ne la frapper que pour la tuer dans le tour : ses dommages suivent ses PV perdus.",
+     "status": "validé"
+    }
+   ]
+  },
+  "2900": {
+   "tags": [
+    {
+     "id": "moves_you",
+     "param": "au départ si frappé à distance"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable si frappé à distance"
+    },
+    {
+     "id": "removes",
+     "param": "Soins, se cumule"
+    }
+   ],
+   "detail": "Frappée à distance, elle téléporte tous tes personnages à leur case de début de combat et les rend insoignables 1 tour. Mérule Saire retire des Soins et se cumule sans limite.",
+   "deductions": [
+    {
+     "text": "au départ si frappé à distance",
+     "status": "validé"
+    }
+   ]
   }
  },
  "bossSummons": {
+  "2898": [
+   2899
+  ],
   "2968": [
    2969
   ]

@@ -4,132 +4,293 @@
  "guide": "https://www.dofuspourlesnoobs.com/maison-du-papa-nowel.html",
  "guideUpdated": "01/12/2022",
  "status": "draft",
- "strategy": "La Peluche wabbit soigne énormément ses alliés. En butin 5 ou plus, les Cadob' invoquent un Cadob'Omb qui tue à 2 cases.",
+ "strategy": "Le Cadob' invoque parfois un Cadob'Omb, qui tue tes personnages à 1 ou 2 cases de lui. Le Peluche wabbit attire vers le centre de sa zone et retire des Soins ; le Peluche tofu retire des PM au début de ton tour.",
  "monsters": {
   "1194": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "au CaC"
+     "param": "au CaC (Infantophagie)"
+    },
+    {
+     "id": "moves_you",
+     "param": "attire au CaC, où il tue"
+    },
+    {
+     "id": "summons",
+     "param": "Poutch Ingball"
     },
     {
      "id": "no_ap_mp_removal",
-     "param": "chaque retrait lui donne 1 PM"
+     "param": "+1 PM par retrait de PM tenté"
     },
     {
      "id": "heals",
-     "param": "soi-même, vers 30 % PV"
-    },
-    {
-     "id": "summons",
-     "param": "Poutch Ingball ou marionnette"
-    },
-    {
-     "id": "moves",
-     "param": "attire en ligne"
-    }
-   ],
-   "detail": "Le finir en un tour dès 35 % PV, avant son soin (vers 30 %). Un Poutch boosté deux fois en PA tue toute l'équipe : le tuer avant la relance (3 tours)."
-  },
-  "3109": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "removes",
-     "param": "Soins autour de sa Cawotte"
-    },
-    {
-     "id": "summons",
-     "param": "Cawotte"
+     "param": "soi-même, soin complet"
     },
     {
      "id": "buffs_allies",
-     "param": "Tacle, Fuite"
-    },
-    {
-     "id": "moves",
-     "param": "attire vers sa Cawotte"
-    }
-   ]
-  },
-  "3108": {
-   "tags": [
-    {
-     "id": "erodes",
-     "param": "cible tapée par une invocation"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "100 Puissance, désenvoûtable"
     }
    ],
-   "detail": "Ne frappe qu'au CaC. Gagne de la Vitalité quand on se détacle d'elle."
-  },
-  "3107": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM"
-    }
+   "detail": "Infantophagie tue sa cible au CaC, un personnage ou un autre monstre, et soigne le Père Fwetar. Aspir'nenfan attire de 3 cases en ligne : à 4 cases de lui ou moins, tu finis à son CaC. Embûche de Nowel le soigne entièrement.",
+   "mechanics": [
+    "gen-38-1194"
    ],
-   "detail": "Pique-Couic : se détacler partiellement minimise ensuite tes jets."
-  },
-  "906": {
-   "tags": [
+   "deductions": [
     {
-     "id": "one_shot",
-     "param": "Cadob'Omb, à 2 cases"
+     "text": "attire au CaC, où il tue",
+     "status": "validé"
     },
     {
-     "id": "summons",
-     "param": "cadeau : soin, boost ou bombe"
-    }
-   ],
-   "detail": "Présent en butin 5 ou plus. Son cadeau Cadob'Omb, invoqué à 1 PO de lui, tue les personnages à 2 cases."
-  },
-  "869": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA, PM"
+     "text": "Aspir'nenfan attire de 3 cases en ligne : à 4 cases de lui ou moins, tu finis à son CaC.",
+     "status": "validé"
     },
     {
-     "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
-    }
-   ]
-  },
-  "839": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Fuite"
+     "text": "Tuer un Poutch Ingball qui a déjà gagné 2 PA : sinon, au tirage suivant, il peut tuer toute l'équipe.",
+     "status": "validé"
     }
    ]
   },
   "5499": {
    "tags": [
     {
-     "id": "steals",
-     "param": "Kamas",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "toute l'équipe, dès 3 PA"
+    }
+   ],
+   "detail": "Statique, 0 PA. Le Père Fwetar peut lui donner 2 PA pour tout le combat, ou le changer en Marionnette. À 3 PA, le Poutch Ingball peut lancer Tuerie : 9999 dommages dans tous les éléments à tes personnages, sur toute la carte."
+  },
+  "1189": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "10 PM non esquivables, au CaC"
     },
     {
-     "id": "dispels_you",
-     "param": "autour de soi",
-     "source": "spells"
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "erodes",
+     "param": "10 %"
+    }
+   ],
+   "detail": "Joute, à partir de son 2e tour : sa cible perd 10 PM non esquivables et prend l'état Pesanteur ; il les subit lui aussi, pendant 2 tours. Lame de Iop touche aussi les monstres pris dans sa zone."
+  },
+  "1190": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    },
+    {
+     "id": "no_summon",
+     "param": "frappe celles des deux camps"
+    }
+   ],
+   "detail": "Abolissement frappe les invocations des deux camps, Poutch Ingball compris. Morsure du Bouftou Royal vole la vie de tes invocations."
+  },
+  "1191": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "Neutre, toute l'équipe"
+    },
+    {
+     "id": "removes",
+     "param": "PA au CaC, 14 PM jusqu'à 8 PO"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 6 cases"
+    }
+   ],
+   "detail": "Étourderie quasi-mortelle : pendant 2 tours, chacun de tes personnages subit des dommages Neutre à la fin de son tour, selon les PA qu'il a utilisés. Immobilisation retire 14 PM, jusqu'à 8 PO."
+  },
+  "1192": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Tofu lancé"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 6 cases"
+    }
+   ],
+   "detail": "Graines Magiques donne au Tofu lancé qu'il a invoqué 100 Vitalité et 50 Dommages pendant 2 tours (désenvoûtable)."
+  },
+  "1193": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Milimeulou"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même"
+    }
+   ],
+   "detail": "Cri du Mulou frappe tes invocations dans un cercle de 5 cases autour de lui et y dévoile tes personnages et invocations invisibles."
+  },
+  "5503": {
+   "tags": []
+  },
+  "4870": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "à sa mort : PM et Puissance"
+    }
+   ],
+   "detail": "À sa mort, ses alliés gagnent 2 PM et 200 Puissance pendant 2 tours, sur toute la carte. Grigriffes retire 20 Fuite."
+  },
+  "906": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Cadob'Imbo, Cadob'Omb ou Onux"
+    }
+   ],
+   "detail": "Il invoque au hasard un Cadob'Imbo, un Cadob'Omb ou un Cadob'Onux. Le Cadob'Omb tue tes personnages à 1 ou 2 cases de lui. Surprise empoisonnante : sa cible subit des dommages Eau à la fin de son tour, pendant 2 tours."
+  },
+  "889": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés, toute la carte"
+    }
+   ],
+   "detail": "Cadeau soignant soigne ses alliés de 5 % de leurs PV max, sur toute la carte."
+  },
+  "888": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "à 1 ou 2 cases de lui"
+    }
+   ],
+   "detail": "Cadeau explosif tue tes personnages à 1 ou 2 cases de lui. Il n'a qu'1 PM : rester à 4 cases ou plus de lui met tes personnages hors de sa portée.",
+   "deductions": [
+    {
+     "text": "Il n'a qu'1 PM : rester à 4 cases ou plus de lui met tes personnages hors de sa portée.",
+     "status": "à vérifier"
     }
    ]
+  },
+  "887": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Puissance, toute la carte"
+    }
+   ],
+   "detail": "Cadeau puissant donne 150 Puissance à ses alliés sur toute la carte, pendant 1 tour (désenvoûtable)."
+  },
+  "556": {
+   "tags": [],
+   "detail": "Statique. Le Peluche wabbit lui donne 1200 Vitalité."
+  },
+  "3109": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés, mieux le Père Fwetar"
+    },
+    {
+     "id": "moves",
+     "param": "attire vers le centre de sa zone"
+    },
+    {
+     "id": "removes",
+     "param": "1000 Soins"
+    },
+    {
+     "id": "summons",
+     "param": "Cawotte"
+    },
+    {
+     "id": "glyphs",
+     "param": "soin 5 % PV, des deux camps"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Tacle et Fuite si frappé au CaC"
+    }
+   ],
+   "detail": "Malédiction de la Cawotte attire tes personnages de 3 cases vers le centre de sa zone et retire 1000 Soins pendant 1 tour. Dès le tour 4, il invoque une Cawotte et pose un glyphe qui soigne qui y commence son tour, personnage ou monstre."
+  },
+  "3107": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM au début de ton tour"
+    },
+    {
+     "id": "inflicts",
+     "param": "effets minimisés si taclé"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Entorse : sa cible perd des PM au début de chacun de ses tours, pendant 2 tours ; plusieurs lancers se cumulent. Pique-Couic : si sa cible est taclée dans les 2 tours, ses effets aléatoires sont minimisés pendant 3 tours."
+  },
+  "3108": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "erodes",
+     "param": "si frappé par une invocation"
+    }
+   ],
+   "detail": "Traumatisme : si une invocation frappe sa cible dans le tour, celle-ci subit 30 % d'Érosion. Coutures Renforcées : pendant 3 tours, chaque fois qu'il tacle, il gagne 500 Vitalité pour 4 tours ; ces gains se cumulent."
+  },
+  "839": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "dommages subis x130 %, 2 tours"
+    }
+   ],
+   "detail": "Assaisonnement : sa cible au CaC subit 30 % de dommages en plus pendant 2 tours. Colère du yiti lui donne 3 PM, un bouclier de 10 % de ses PV et 70 Tacle pendant 2 tours (désenvoûtable)."
+  },
+  "869": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM à distance, PA au CaC"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable"
+    }
+   ],
+   "detail": "Glace paralysante met sa cible dans l'état Insoignable et lui fait des dommages Neutre au début de chacun de ses tours, pendant 2 tours."
   }
  },
  "bossSummons": {
+  "3109": [
+   556
+  ],
+  "906": [
+   887,
+   888,
+   889
+  ],
   "1194": [
-   5499
+   1189,
+   1190,
+   1191,
+   1192,
+   1193,
+   4870,
+   5499,
+   5503
   ]
  }
 }

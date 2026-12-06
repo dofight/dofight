@@ -4,93 +4,207 @@
  "guide": "https://www.dofuspourlesnoobs.com/grotte-du-bworker.html",
  "guideUpdated": "19/08/2018",
  "status": "draft",
- "strategy": "Rester hors de portée des Flammèches des Bworks Élémentaires, qui attirent et explosent au CaC.",
+ "strategy": "Les Flammèches attirent un personnage de 4 cases puis explosent autour d'elles. Chaque Bwork Élémental met un état Bwork à tes personnages ; le sort de l'élément suivant le retire et ajoute un effet (voir la fiche).",
  "monsters": {
   "478": {
    "tags": [
     {
-     "id": "moves",
-     "param": "pousse"
-    }
-   ],
-   "detail": "Ne frappe qu'au CaC, très fort : le tenir à distance (retrait PM, poussées) ou le bloquer dans un coin, avec des monstres autres que le Cybwork (qui prend ses dégâts) et la Mama Bwork (qui le soigne)."
-  },
-  "488": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM"
+     "id": "one_shot",
+     "param": "au CaC, 30 % de ses PV max"
     },
     {
-     "id": "redirects",
-     "param": "alliés à 2 cases de lui"
+     "id": "moves",
+     "param": "pousse de 2 cases"
+    }
+   ],
+   "detail": "Sanction Bwork inflige 30 % de ses PV actuels, Correction Bwork 30 % de ses PV manquants : lancés au même tour, les deux font 30 % de ses PV max. Il gagne 3 PM à son tour suivant, sauf si un personnage est au contact à la fin de son tour.",
+   "deductions": [
+    {
+     "text": "au CaC, 30 % de ses PV max",
+     "status": "validé"
+    },
+    {
+     "text": "lancés au même tour, les deux font 30 % de ses PV max",
+     "status": "validé"
+    },
+    {
+     "text": "Les Flammèches attirent un personnage de 4 cases puis explosent autour d'elles.",
+     "status": "validé"
     }
    ]
-  },
-  "487": {
-   "tags": [
-    {
-     "id": "erodes"
-    },
-    {
-     "id": "summons",
-     "param": "Flammèche Terreuse"
-    }
-   ],
-   "detail": "Sa Flammèche attire de 4 cases puis explose au CaC : la tuer vite ou rester hors de sa portée."
-  },
-  "486": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Puissance, Tacle, Fuite"
-    },
-    {
-     "id": "summons",
-     "param": "Flammèche Venteuse"
-    }
-   ],
-   "detail": "Sa Flammèche attire de 4 cases puis explose au CaC : la tuer vite ou rester hors de sa portée."
-  },
-  "485": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM"
-    },
-    {
-     "id": "inflicts",
-     "param": "Insoignable, Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Flammèche Aqueuse"
-    }
-   ],
-   "detail": "Sa Flammèche attire de 4 cases puis explose au CaC : la tuer vite ou rester hors de sa portée."
-  },
-  "484": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA en zone"
-    },
-    {
-     "id": "summons",
-     "param": "Flammèche Fumeuse"
-    }
-   ],
-   "detail": "Sa Flammèche attire de 4 cases puis explose au CaC : la tuer vite ou rester hors de sa portée."
   },
   "479": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi-même et ses alliés"
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable au monstre soigné"
     }
    ],
-   "detail": "Cri de Reconstitution (relance 7 tours) soigne beaucoup, elle ou un allié, puis la rend Insoignable 3 tours : la blesser un peu, l'isoler, et l'entamer une fois le sort lancé."
+   "detail": "Cri de Reconstitution soigne un monstre sous 50 % de ses PV, elle comprise, puis lui met l'état Insoignable 3 tours ; l'état part si Mama Bwork meurt. Couperet lui donne 200 Puissance 2 tours, cumulable, désenvoûtable."
+  },
+  "484": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "4 PA autour de sa cible"
+    },
+    {
+     "id": "inflicts",
+     "param": "état Bwork Feu"
+    },
+    {
+     "id": "summons",
+     "param": "Flammèche Fumeuse"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Vitalité à sa Flammèche"
+    }
+   ],
+   "detail": "Poussière Temporelle Bwork retire 4 PA (6 en critique) en cercle de 2 cases et met l'état Bwork Feu. Sur l'état Bwork Air, elle tape plus et ne met pas Bwork Feu. Communion Élémentaire donne 50 % de Vitalité à sa Flammèche, désenvoûtable."
+  },
+  "485": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "2 PM à distance"
+    },
+    {
+     "id": "inflicts",
+     "param": "état Bwork Eau"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable et Pesanteur"
+    },
+    {
+     "id": "summons",
+     "param": "Flammèche Aqueuse"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM et Fuite à sa Flammèche"
+    }
+   ],
+   "detail": "Larme Bwork retire 2 PM (3 en critique) et met l'état Bwork Eau. Sur l'état Bwork Terre, elle met à la place les états Insoignable et Pesanteur 1 tour. Communion Élémentaire donne 2 PM et 20 Fuite à sa Flammèche, désenvoûtable."
+  },
+  "486": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Puissance autour de sa cible"
+    },
+    {
+     "id": "inflicts",
+     "param": "état Bwork Air"
+    },
+    {
+     "id": "summons",
+     "param": "Flammèche Venteuse"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Critique à sa Flammèche"
+    }
+   ],
+   "detail": "Épée Céleste Bwork retire 200 Puissance 1 tour en cercle de 2 cases et met l'état Bwork Air. Sur Bwork Eau, elle retire aussi 20 Tacle et 20 Fuite, sans Bwork Air. Communion Élémentaire donne 50 % de Critique à sa Flammèche, désenvoûtable."
+  },
+  "487": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "20 % en croix de 3 cases"
+    },
+    {
+     "id": "inflicts",
+     "param": "état Bwork Terre"
+    },
+    {
+     "id": "summons",
+     "param": "Flammèche Terreuse"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Résistances à sa Flammèche"
+    }
+   ],
+   "detail": "Épée du Bwork érode de 20 % 2 tours en croix de 3 cases et met l'état Bwork Terre. Sur Bwork Feu, elle met dommages subis x110 % 1 tour au lieu de Bwork Terre. Communion Élémentaire donne 30 % de Résistance à sa Flammèche, désenvoûtable."
+  },
+  "488": {
+   "tags": [
+    {
+     "id": "redirects",
+     "param": "autour de sa cible, 2 tours"
+    },
+    {
+     "id": "removes",
+     "param": "2 PM à distance"
+    }
+   ],
+   "detail": "Don de Soi : pendant 2 tours, il prend à leur place les dommages subis par les monstres en cercle de 2 cases autour de la case visée, désenvoûtable. Cybarmure : bouclier de 10 % de ses PV max et dommages reçus réduits s'il est frappé."
+  },
+  "4871": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    }
+   ],
+   "detail": "Elle attire un personnage de 4 cases. Immolation inflige des dommages Feu égaux à 150 % de ses PV actuels en cercle de 1 case autour d'elle, puis elle meurt. Le Bwork Élémental de Feu lui donne 50 % de Vitalité : Immolation tape plus.",
+   "deductions": [
+    {
+     "text": "Le Bwork Élémental de Feu lui donne 50 % de Vitalité : Immolation tape plus.",
+     "status": "validé"
+    }
+   ]
+  },
+  "4872": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    }
+   ],
+   "detail": "Elle attire un personnage de 4 cases. Immolation inflige des dommages Eau égaux à 150 % de ses PV actuels en cercle de 1 case autour d'elle, puis elle meurt. Le Bwork Élémental d'Eau lui donne 2 PM et 20 Fuite."
+  },
+  "4874": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    }
+   ],
+   "detail": "Elle attire un personnage de 4 cases. Immolation inflige des dommages Air égaux à 150 % de ses PV actuels en cercle de 1 case autour d'elle, puis elle meurt. Le Bwork Élémental d'Air lui donne 50 % de Critique."
+  },
+  "4873": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    }
+   ],
+   "detail": "Elle attire un personnage de 4 cases. Immolation inflige des dommages Terre égaux à 150 % de ses PV actuels en cercle de 1 case autour d'elle, puis elle meurt. Le Bwork Élémental de Terre lui donne 30 % de Résistance."
   }
+ },
+ "mechanics": [
+  "gen-14-room"
+ ],
+ "bossSummons": {
+  "484": [
+   4871
+  ],
+  "485": [
+   4872
+  ],
+  "487": [
+   4873
+  ],
+  "486": [
+   4874
+  ]
  }
 }

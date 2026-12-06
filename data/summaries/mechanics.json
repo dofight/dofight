@@ -1384,5 +1384,114 @@
    "Regroupmouth attire de 3 cases les personnages en croix de 3 cases autour de lui, leur retire 1 PM et les frappe."
   ],
   "status": "draft"
+ },
+ "gen-14-room": {
+  "title": "États Bwork",
+  "gist": "Chaque Bwork Élémental met à tes personnages l'état Bwork de son élément ; sur cet état, le sort de l'élément suivant ajoute un effet à la place.",
+  "points": [
+   "Chaque Bwork Élémental met l'état Bwork de son élément (Feu, Eau, Air, Terre) pour tout le combat et retire les trois autres.",
+   "Sur un personnage en état Bwork Air, Poussière Temporelle Bwork (Feu) tape plus et ne met pas l'état Bwork Feu.",
+   "Sur un personnage en état Bwork Feu, Épée du Bwork (Terre) met dommages subis x110 % pendant 1 tour, à la place de l'état Bwork Terre.",
+   "Sur un personnage en état Bwork Terre, Larme Bwork (Eau) met les états Insoignable et Pesanteur 1 tour, à la place de l'état Bwork Eau.",
+   "Sur un personnage en état Bwork Eau, Épée Céleste Bwork (Air) retire aussi 20 Tacle et 20 Fuite 1 tour, sans mettre l'état Bwork Air.",
+   "Après un de ces effets, le personnage n'a plus d'état Bwork : le cycle repart au sort suivant."
+  ],
+  "status": "draft"
+ },
+ "gen-31-423": {
+  "title": "Chaîne des Tentacules",
+  "gist": "Les quatre Tentacules se passent un état Encre tour à tour ; le dernier rend le Kralamoure Géant frappable 1 tour, mais les monstres ont alors 8000 Dommages.",
+  "points": [
+   "Tourbe écrasante, lancée une fois, pour tout le combat : Pesanteur sur lui et tes personnages, l'état Corrompu sur tes personnages, l'état Enraciné sur lui.",
+   "Chaque dommage qu'il subit change son humeur, un état de 1 tour : Air Envie de tuer, Terre Envie d'empoisonner, Feu Envie de maudire, Eau Envie de paralyser.",
+   "Selon son humeur, il peut invoquer un Tentacule par tour : Primaire (tuer), Secondaire (empoisonner), Tertiaire (maudire), Quaternaire (paralyser).",
+   "Chaque Tentacule a 94 % de résistances, sauf 0 % dans l'élément qui l'a fait venir.",
+   "Le Tentacule Primaire gagne 1 PA par tour ; à 5 PA il peut lancer Kraken Primaire, qui tue sa cible au CaC et donne l'état Encre primaire au Secondaire.",
+   "Avec l'état Encre primaire, le Secondaire donne l'état Encre secondaire au Tertiaire ; avec celui-ci, le Tertiaire donne l'état Encre tertiaire au Quaternaire.",
+   "Avec l'état Encre tertiaire, le Quaternaire fait passer leur tour aux personnages touchés et donne l'état Encre quaternaire (désenvoûtable) au Kralamoure Géant.",
+   "Les états Encre primaire, secondaire et tertiaire (1 tour) restent à la mort du Tentacule qui les donne : le suivant doit être en vie et jouer dans ce tour.",
+   "Avec l'état Encre quaternaire, le Kralamoure Géant peut lancer Vulnérabilité de la Tourbière : -900 % de résistances pour 1 tour, il devient frappable.",
+   "Ce sort donne aussi, pour 1 tour, 8000 Dommages, 63 PO et 1000 Vitalité à lui et aux autres monstres, et 2 PM à ces derniers : un coup d'un monstre peut tuer.",
+   "Tous ces effets sont désenvoûtables, sa perte de résistances comprise : désenvoûter les autres monstres, pas lui, sinon il redevient invulnérable.",
+   "Kracheau immobilisant désenvoûte sa cible ; si elle est soignée dans le tour, elle perd 6 PM (12 en coup critique)."
+  ],
+  "status": "draft"
+ },
+ "gen-38-1194": {
+  "title": "Jouets cassés",
+  "gist": "Il invoque des Poutch Ingball ; sa Parade des vieux jouets change chacun en Marionnette ou lui donne 2 PA. À 3 PA, un Poutch Ingball tue toute l'équipe.",
+  "points": [
+   "Il invoque un Poutch Ingball, statique, avec 10000 PV et 0 PA.",
+   "Parade des vieux jouets vise un Poutch Ingball à 1 à 3 cases de lui.",
+   "Une fois sur trois, le Poutch Ingball gagne 2 PA pour tout le combat ; ces PA se cumulent d'un lancer à l'autre.",
+   "Sinon, le Poutch Ingball est tué et remplacé par une Marionnette au hasard : Dark Vlad, Bouftou Royal, Dragon Cochon, Minotoror ou Mulou meulé.",
+   "Un Poutch Ingball qui a 3 PA ou plus (deux fois 2 PA) peut lancer Tuerie : 9999 dommages dans tous les éléments à tes personnages, sur toute la carte.",
+   "Tuer un Poutch Ingball qui a déjà gagné 2 PA : sinon, au tirage suivant, il peut tuer toute l'équipe."
+  ],
+  "status": "draft"
+ },
+ "gen-59-2968": {
+  "title": "Glyphes de Kète",
+  "gist": "Chaque tour de joueur laisse deux glyphes mortels sous ce joueur, et le Korriandre reste invulnérable jusqu'à ce qu'un Sporakne meure sur un Glyphe Daidisse.",
+  "points": [
+   "Au début du tour de chaque joueur (pas des invocations), un Glyphe Daivain et un Glyphe Daidisse sont posés sous ce joueur, pour tout le combat.",
+   "Glyphe Daivain : tue qui commence son tour dessus. Glyphe Daidisse : tue qui finit son tour dessus, Sporakne compris.",
+   "Les glyphes ne disparaissent pas : les cases mortelles s'ajoutent à chaque tour de joueur.",
+   "Loute attire de 3 cases : un personnage attiré sur un Glyphe Daivain y commence son tour suivant.",
+   "Tant qu'il a l'état Invulnérable, le Korriandre peut invoquer un Sporakne (tous les 3 tours).",
+   "Quand un Sporakne qu'il a invoqué meurt sur un Glyphe Daidisse : état Invulnérable du Korriandre retiré, +1 PM et +200 Puissance cumulables (tout le combat).",
+   "Sans l'état Invulnérable, il peut se téléporter (Riraule) et n'invoque plus de Sporakne.",
+   "Le Sporakne perd 1 PM pour 1 tour à chaque dommage subi (3 cumuls au plus) : le frapper l'aide à rester sur un glyphe.",
+   "Déplacé, le Sporakne repousse d'une case tout ce qui est en ligne avec lui."
+  ],
+  "status": "draft"
+ },
+ "gen-60-2986": {
+  "title": "Kolosso et Professeur Xa",
+  "gist": "Kolosso reste invulnérable sauf face aux invocations, et se renforce quand le Professeur Xa meurt.",
+  "points": [
+   "Kolosso a l'état Invulnérable tout le combat. Quand une invocation le frappe, l'état Invulnérable est retiré pour 1 tour.",
+   "Illyana attire de 2 cases sa cible, personnage ou monstre. Tant que d'autres monstres vivent, elle soigne le monstre visé.",
+   "À la mort du Professeur Xa, Kolosso et les autres monstres sont soignés en entier et gagnent 500 Dommages ; Kolosso gagne 1 PM et 200 Puissance, tout le combat.",
+   "Une fois le Professeur Xa mort, Kolosso peut lancer Xalactite : vol de vie Eau à distance, -30 % Fuite.",
+   "Une fois seul, Kolosso met en état Insoignable le personnage qu'il vise avec Illyana, et l'attire de 2 cases."
+  ],
+  "status": "draft"
+ },
+ "gen-62-2942": {
+  "title": "Zombis et invulnérabilité",
+  "gist": "L'état Invulnérable de Grolloum n'est retiré que pendant 1 tour, quand un Zombi qu'il a boosté avec Gelée blanche meurt collé à lui.",
+  "points": [
+   "Au début du combat, Grolloum prend l'état Invulnérable pour tout le combat.",
+   "Cycle, tous les 2 tours (toute la carte) : le dernier monstre mort revient avec 25 % de ses propres PV, en état Zombi.",
+   "État Zombi : si Grolloum meurt, ses Zombis meurent aussi.",
+   "Gelée blanche, sur un monstre en état Zombi : +200 Dommages pendant 1 tour.",
+   "Quand ce Zombi meurt collé à Grolloum (croix de 1 case) avant le tour suivant de Grolloum, l'état Invulnérable de Grolloum est retiré 1 tour, puis revient.",
+   "Invulnérable, il peut lancer Banquise : au CaC, sur une ligne de 5 cases, dégâts Eau en vol de vie et -4 PO à tes personnages ; il se soigne.",
+   "Sans l'état Invulnérable, il peut lancer Frimas : dégâts Feu qui grandissent avec les PV qu'il a perdus, et il échange de place avec sa cible.",
+   "Toute tentative de lui retirer des PM, esquivée ou non, lui donne 8000 % de résistances pendant 1 tour.",
+   "Tuer le Zombi boosté quand il est collé à Grolloum : c'est ce qui retire l'état Invulnérable de Grolloum.",
+   "Ne pas lui retirer de PM pendant son tour vulnérable : sinon ses 8000 % de résistances annulent ce tour."
+  ],
+  "status": "draft"
+ },
+ "gen-74-3564": {
+  "title": "Ombre et Lumière",
+  "gist": "Ombre perd l'état Invulnérable quand la Silhouette entre dans l'aura de lumière du Globilum, et le reprend quand elle en sort ou quand il y entre.",
+  "points": [
+   "Au début du combat, il invoque un Globilum. Ombre et le Globilum prennent l'état Invulnérable ; celui du Globilum dure tout le combat.",
+   "Le Globilum invoque une Silhouette, une seule fois. Elle a l'état Invulnérable tout le combat.",
+   "À la fin de chacun de ses tours, le Globilum pose autour de lui une aura de lumière en cercle de 3 cases.",
+   "Quand la Silhouette entre dans l'aura, l'état Invulnérable d'Ombre est retiré, sauf si Ombre est lui-même dans l'aura.",
+   "Quand Ombre entre dans l'aura, ou quand la Silhouette en sort, Ombre reprend l'état Invulnérable.",
+   "Ombre et la Silhouette sont Lourds. Échangés de place, ils reviennent aussitôt à leur case.",
+   "Ombre ou la Silhouette, poussé ou attiré, devient Indéplaçable 1 tour et Ombre gagne 100 Puissance. Au tour du Globilum, l'état Indéplaçable leur est retiré.",
+   "Pour retirer l'état Invulnérable d'Ombre, amener la Silhouette dans l'aura du Globilum en la poussant ou en l'attirant, et garder Ombre hors de l'aura.",
+   "Tes personnages dans l'aura gagnent 20 % de Dommages finaux.",
+   "À chaque tour du Globilum, tes personnages à 6 cases ou plus de lui subissent des dommages Neutre et les monstres à 6 cases ou plus de lui gagnent des Dommages.",
+   "Rester à moins de 6 cases du Globilum.",
+   "Sans l'état Invulnérable, Ombre peut lancer Paranoïa : il se téléporte et tes personnages en croix de 1 case autour de lui perdent 100 % de Tacle et de Fuite."
+  ],
+  "status": "draft"
  }
 }

@@ -2,138 +2,167 @@
  "dungeonId": 60,
  "dungeon": "Cavernes du Kolosso",
  "guide": "https://www.dofuspourlesnoobs.com/cavernes-du-kolosso.html",
- "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "guideUpdated": "?",
+ "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "status": "draft",
- "strategy": "Sous leur état, frapper au CaC le Blérice retire 100 PM à l'équipe et le Fleuro vole des PV.",
+ "strategy": "Après Iceberg, un coup d'arme sur le Blérice retire tous leurs PM à tes personnages et les met en état Pesanteur, pour 1 tour. Après Symbiote, le Blérom prend sur lui les dommages des autres monstres.",
  "monsters": {
-  "2992": {
-   "tags": [
-    {
-     "id": "revives",
-     "param": "avec 25 % de leurs PV"
-    },
-    {
-     "id": "removes",
-     "param": "PA"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Dommages par coup reçu"
-    }
-   ],
-   "detail": "Un tour sur deux (Kirbili) : frapper un monstre lui donne des dommages mais soigne les personnages proches de ce monstre. Sa mort renforce le Kolosso."
-  },
   "2986": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "coup d'une invocation : 1 tour"
+     "param": "sauf frappé par une invocation"
+    },
+    {
+     "id": "phase",
+     "param": "à la mort du Professeur Xa"
     },
     {
      "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "renforcé à la mort de Xa"
-    },
-    {
-     "id": "moves",
-     "param": "attire"
-    }
-   ],
-   "detail": "Aucun soin possible de tout le combat, sauf par le Kirbili du Professeur Xa. Razepoutine ne part que si quelqu'un est à son CaC, en cône, plus fort à bas PV. Mort de Xa : +1 PM, Puissance et un sort à distance qui retire de la Fuite."
-  },
-  "2966": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM à tous si frappé au CaC"
-    },
-    {
-     "id": "moves",
-     "param": "pousse, attire"
-    }
-   ],
-   "detail": "Sous Frostiz, le frapper au CaC retire 100 PM à toute l'équipe pour 1 tour."
-  },
-  "2965": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Dommages"
-    }
-   ],
-   "detail": "Sous Brûlis, le frapper au CaC te vole des PV. Empoisonne aussi en Feu."
-  },
-  "2886": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PO"
-    },
-    {
-     "id": "invisible",
-     "param": "si frappé sous Fugue"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place"
-    }
-   ]
-  },
-  "2885": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi-même par coup reçu"
-    },
-    {
-     "id": "moves",
-     "param": "attire"
-    }
-   ]
-  },
-  "2884": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi-même si on rate sa fuite"
+     "param": "ses alliés, s'il n'est pas seul"
     },
     {
      "id": "inflicts",
-     "param": "Affaibli",
-     "source": "spells"
+     "param": "Insoignable, une fois seul"
     },
     {
-     "id": "redirects",
-     "param": "tous ses alliés, 1 tour",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire de 2 cases"
     }
+   ],
+   "detail": "Après Baïkal, chaque coup qu'il reçoit au corps à corps dans le tour lui donne 10 % de dommages finaux pour 1 tour, cumulables et désenvoûtables.",
+   "mechanics": [
+    "gen-60-2986"
    ]
+  },
+  "2992": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "-10000 Soins tout le combat"
+    },
+    {
+     "id": "revives",
+     "param": "le dernier mort, à 25 % PV"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés en entier, à sa mort"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "+100 Dommages au monstre frappé"
+    },
+    {
+     "id": "removes",
+     "param": "PA en ligne de 3 cases"
+    }
+   ],
+   "detail": "Tes personnages ont -10000 Soins tout le combat (pas tes invocations). À sa mort, les autres monstres sont soignés en entier et gagnent 500 Dommages tout le combat. Un monstre ressuscité est en état Zombi : il meurt avec le Professeur Xa."
   },
   "2883": {
    "tags": [
     {
      "id": "steals",
-     "param": "PM"
-    },
-    {
-     "id": "moves_self",
-     "param": "bondit"
+     "param": "6 PM au CaC"
     },
     {
      "id": "moves",
-     "param": "pousse"
+     "param": "repousse de 1 case"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
     }
    ],
-   "detail": "Hanque : gagne des PV à chaque coup reçu pendant 4 tours."
+   "detail": "Détente le téléporte sur la case visée. Après Hanque, chaque coup qu'il reçoit dans le tour lui donne 500 Vitalité pour 4 tours, cumulables et désenvoûtables."
+  },
+  "2884": {
+   "tags": [
+    {
+     "id": "redirects",
+     "param": "1 tour, si un monstre est frappé"
+    },
+    {
+     "id": "inflicts",
+     "param": "Affaibli en ligne de 4 cases"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même en taclant"
+    }
+   ],
+   "detail": "Après Symbiote, dès qu'un monstre est frappé, les dommages que subissent les autres monstres sont redirigés vers le Blérom pendant 1 tour (désenvoûtable). Après Toxin, il se soigne quand il tacle, pendant 2 tours."
+  },
+  "2885": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même si frappé"
+    }
+   ],
+   "detail": "Au corps à corps, Griffemort inflige 20 % des PV qui manquent au Wolvero : plus il est blessé, plus il frappe fort. Après Mantium, chaque coup qu'il reçoit dans le tour le soigne."
+  },
+  "2886": {
+   "tags": [
+    {
+     "id": "invisible",
+     "param": "si frappé, après Fugue"
+    },
+    {
+     "id": "dodges_melee",
+     "param": "1 tour, après Fugue"
+    },
+    {
+     "id": "steals",
+     "param": "PO, cumulable"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place"
+    }
+   ],
+   "detail": "Fugue lui fait esquiver tous les coups au corps à corps pendant 1 tour, en reculant de 1 case. Après Fugue, chaque coup qu'il reçoit dans le tour le rend invisible 1 tour. Ombre vole 4 PO pour 2 tours, cumulables."
+  },
+  "2965": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Dommages au CaC, cumulable"
+    },
+    {
+     "id": "inflicts",
+     "param": "poison Feu 3 tours"
+    }
+   ],
+   "detail": "Après Braise, chaque coup qu'il reçoit au corps à corps dans le tour lance Brûlis : vol de vie Feu sur tes personnages et les monstres, en croix de 6 cases autour de lui. Le frapper à distance : un coup au corps à corps déclenche Brûlis.",
+   "deductions": [
+    {
+     "text": "Le frapper à distance : un coup au corps à corps déclenche Brûlis",
+     "status": "validé"
+    }
+   ]
+  },
+  "2966": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "tous les PM si frappé à l'arme"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur si frappé à l'arme"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 4, attire de 7 cases"
+    }
+   ],
+   "detail": "Après Iceberg, un coup d'arme qu'il reçoit dans le tour retire tous leurs PM (non esquivables) à tes personnages et les met en état Pesanteur, pour 1 tour."
   }
  }
 }

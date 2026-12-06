@@ -4,146 +4,179 @@
  "guide": "https://www.dofuspourlesnoobs.com/antre-du-kralamoure-geacuteant.html",
  "guideUpdated": "13/10/2026",
  "status": "draft",
- "strategy": "",
- "bossSummons": {
-  "423": [
-   424,
-   1092,
-   1091,
-   1090
-  ]
- },
+ "strategy": "Beaucoup de retrait de PM. Déchaussage du Roissingue : chaque personnage touché perd 7 PM au début de son tour suivant. Le Bourbassingue retire 3 PM en cercle de 3 cases et attire de 5 cases en ligne.",
  "monsters": {
   "423": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "sauf 1 tour, via 4 tentacules"
+     "param": "sauf en état Encre quaternaire"
     },
     {
      "id": "one_shot",
-     "param": "quand il perd ses Résistances"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "monstres sous sa Vulnérabilité"
     },
     {
      "id": "summons",
-     "param": "tentacule de l'élément tapé"
+     "param": "Tentacules selon l'élément"
+    },
+    {
+     "id": "dispels_you",
+     "param": "sa cible, -6 PM si soins reçus"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur et Corrompu"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "8000 Dommages et 63 PO, 1 tour"
     }
    ],
-   "detail": "Vulnérable 1 tour : le tuer dans ce tour. Le frapper Eau, Feu, Terre puis Air pour invoquer les 4 tentacules, qui le rendent vulnérable. Ne pas le désenvoûter.",
+   "detail": "900 % de résistances. L'élément du dernier dommage reçu fixe son humeur et le Tentacule qu'il peut invoquer : Air le Primaire, Terre le Secondaire, Feu le Tertiaire, Eau le Quaternaire. Chaque Tentacule n'a 0 % que dans cet élément.",
    "mechanics": [
-    "kralove-tentacles"
+    "gen-31-423"
+   ],
+   "deductions": [
+    {
+     "text": "monstres sous sa Vulnérabilité",
+     "status": "validé"
+    },
+    {
+     "text": "Les états Encre primaire, secondaire et tertiaire (1 tour) restent à la mort du Tentacule qui les donne : le suivant doit être en vie et jouer dans ce tour.",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Ce sort donne aussi, pour 1 tour, 8000 Dommages, 63 PO et 1000 Vitalité à lui et aux autres monstres, et 2 PM à ces derniers : un coup d'un monstre peut tuer.",
+     "status": "validé"
+    },
+    {
+     "text": "Tous ces effets sont désenvoûtables, sa perte de résistances comprise : désenvoûter les autres monstres, pas lui, sinon il redevient invulnérable.",
+     "status": "validé"
+    }
    ]
   },
   "424": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "au CaC, sauf à son 1er tour"
+     "param": "au CaC, à 5 PA"
     }
    ],
-   "detail": "Invoqué quand le Kralamoure est frappé Air."
+   "detail": "Il commence à 4 PA et gagne 1 PA par tour avec Motivation Naturelle. À 5 PA, Kraken Primaire tue sa cible au CaC et donne l'état Encre primaire au Tentacule Secondaire. Ne pas rester à son CaC quand il a 5 PA : il tue sa cible.",
+   "deductions": [
+    {
+     "text": "Ne pas rester à son CaC quand il a 5 PA : il tue sa cible.",
+     "status": "validé"
+    }
+   ]
   },
   "1092": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "au CaC, Kralamoure vulnérable"
-    },
-    {
      "id": "removes",
-     "param": "Soins à son contact"
+     "param": "400 Soins, en croix de 1 case"
     }
    ],
-   "detail": "Invoqué quand le Kralamoure est frappé Terre. +2 PM quand le Kralamoure est vulnérable."
+   "detail": "Avec l'état Encre primaire, il peut lancer Kraken Secondaire, qui donne l'état Encre secondaire au Tentacule Tertiaire. Sans cet état, il ne peut lancer qu'Empoisonnement Tentaculaire."
   },
   "1091": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "au CaC, Kralamoure vulnérable"
-    },
-    {
      "id": "removes",
-     "param": "PA, PM, PO, caractéristiques"
+     "param": "PA, PM, PO… au hasard"
     }
    ],
-   "detail": "Invoqué quand le Kralamoure est frappé Feu. +2 PM quand le Kralamoure est vulnérable."
+   "detail": "Ses deux sorts retirent, en croix de 1 case, un effet au hasard pour 1 tour (6 PA, 6 PM, 6 PO, une caractéristique…). Avec l'état Encre secondaire, Kraken Tertiaire donne l'état Encre tertiaire au Tentacule Quaternaire."
   },
   "1090": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "au CaC, Kralamoure vulnérable"
+     "id": "inflicts",
+     "param": "Tour annulé, en croix de 1 case"
     }
    ],
-   "detail": "Invoqué quand le Kralamoure est frappé Eau. +2 PM quand le Kralamoure est vulnérable."
+   "detail": "Ses deux sorts font passer leur tour aux personnages en croix de 1 case. Avec l'état Encre tertiaire, il peut lancer Kraken Quaternaire, qui donne l'état Encre quaternaire au Kralamoure Géant."
   },
   "1057": {
    "tags": [
     {
      "id": "removes",
-     "param": "PM, Puissance, Soins, Agilité",
-     "source": "spells"
+     "param": "7 PM au début du tour suivant"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance, Agilité et Soins"
     },
     {
      "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
+     "param": "Puissance"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable en coup critique"
     }
-   ]
+   ],
+   "detail": "Déchaussage : chaque personnage touché perd 7 PM au début de son tour suivant. Retour du Roi donne 180 Puissance à un autre monstre pendant 2 tours (désenvoûtable). Ses retraits se cumulent sans limite."
   },
   "1058": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
+     "param": "soi et ses alliés"
     },
     {
      "id": "buffs_allies",
-     "param": "Critique",
-     "source": "spells"
+     "param": "Critique"
+    },
+    {
+     "id": "removes",
+     "param": "3 PO"
     }
-   ]
+   ],
+   "detail": "Tourbe réparatrice le soigne, lui et les autres monstres en cercle de 2 cases autour de lui, et leur donne 25 % Critique pour 1 tour (désenvoûtable)."
   },
   "1059": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire de 5 cases, en ligne"
     },
     {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "id": "removes",
+     "param": "3 PM en cercle de 3 cases"
+    },
+    {
+     "id": "steals",
+     "param": "PV en fin de tour, 4 tours"
     }
-   ]
+   ],
+   "detail": "Boue sirupeuse vole des PV Eau à sa cible, puis encore à la fin de chaque tour de la cible, pendant 4 tours. Le sort se cumule sans limite."
   },
   "1096": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "id": "redirects",
+     "param": "2 tours, cercle de 2 cases"
     },
     {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "id": "heals",
+     "param": "soi ou un autre monstre"
+    },
+    {
+     "id": "moves_self",
+     "param": "échange avec un monstre"
     }
    ],
-   "detail": "Abnégation : les alliés proches de lui sont sacrifiés 2 tours, c'est lui qui prend leurs dégâts."
+   "detail": "Abnégation : les dommages subis par les monstres en cercle de 2 cases sont redirigés vers lui pendant 2 tours (désenvoûtable). Reformation soigne et met l'état Insoignable 3 tours sur le monstre soigné, jusqu'à la mort du Ouassingue."
   }
+ },
+ "bossSummons": {
+  "423": [
+   424,
+   1090,
+   1091,
+   1092
+  ]
  }
 }

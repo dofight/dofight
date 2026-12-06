@@ -4,29 +4,13 @@
  "guide": "https://www.dofuspourlesnoobs.com/pyramide-dombre.html",
  "guideUpdated": "22/04/2025",
  "status": "draft",
- "strategy": "Le Sombléro booste ses alliés et tape à distance ; le Caznoar retire des PA et arrive vite au CaC.",
+ "strategy": "Le Sombléro booste les autres monstres 1 tour, désenvoûtable : le Brutopak devient Invulnérable, le Panterreur gagne 200 Puissance, le Noctulule du retrait PM et de la portée, le Caznoar du retrait PA et de la portée.",
  "monsters": {
   "3564": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "Silhouette dans glyphe"
-    },
-    {
-     "id": "removes",
-     "param": "Fuite et Tacle (glyphe)"
-    },
-    {
-     "id": "moves",
-     "param": "attire"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte"
-    },
-    {
-     "id": "area_damage",
-     "param": "à plus de 6 cases du Globilum"
+     "param": "Silhouette dans l'aura, pas lui"
     },
     {
      "id": "summons",
@@ -34,124 +18,31 @@
     },
     {
      "id": "state",
-     "param": "Indéplaçable si déplacé"
+     "param": "Indéplaçable si poussé ou attiré"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
+    },
+    {
+     "id": "removes",
+     "param": "Tacle et Fuite autour de soi"
     }
    ],
-   "detail": "Vulnérable si la Silhouette est dans le glyphe blanc du Globilum et lui en dehors. Le garder loin du Globilum et lui retirer des PM."
-  },
-  "3570": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Résistance",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Invulnérabilité, Puissance, PO"
-    }
-   ]
-  },
-  "3569": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "3568": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Résistances Poussée",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur sur toute l'équipe"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
-    }
-   ]
-  },
-  "3567": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "reflect"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    },
-    {
-     "id": "invisible",
-     "param": "soi et ses alliés proches"
-    }
-   ]
-  },
-  "3566": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "ses alliés autour de soi"
-    },
-    {
-     "id": "erodes",
-     "param": "autour de soi"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire, pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "3565": {
-   "tags": [
-    {
-     "id": "flees"
-    },
-    {
-     "id": "state",
-     "param": "Indéplaçable si déplacé"
-    },
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "param": "20 %",
-     "source": "spells"
-    }
+   "detail": "Il a l'état Invulnérable tant que la Silhouette n'est pas dans l'aura de lumière du Globilum, ou tant qu'il y est lui-même. Poussé ou attiré, il devient Indéplaçable 1 tour et gagne 100 Puissance. Échangé de place, il revient à sa case.",
+   "mechanics": [
+    "gen-74-3564"
    ],
-   "detail": "Fuit après avoir frappé : elle doit finir dans le glyphe blanc du Globilum, ce qui rend Ombre vulnérable s'il est en dehors. Frappe Feu selon les PV érodés de sa cible (40 %)."
+   "deductions": [
+    {
+     "text": "Pour retirer l'état Invulnérable d'Ombre, amener la Silhouette dans l'aura du Globilum en la poussant ou en l'attirant, et garder Ombre hors de l'aura",
+     "status": "validé"
+    },
+    {
+     "text": "Rester à moins de 6 cases du Globilum",
+     "status": "validé"
+    }
+   ]
   },
   "3563": {
    "tags": [
@@ -160,24 +51,144 @@
      "param": "tout le combat"
     },
     {
-     "id": "state",
-     "param": "Indéplaçable"
+     "id": "summons",
+     "param": "Silhouette"
     },
     {
      "id": "glyphs",
-     "param": "+20 % Dommages finaux dedans"
+     "param": "aura de lumière"
     },
     {
      "id": "moves",
-     "param": "pousse au contact"
+     "param": "repousse autour de soi"
     },
     {
-     "id": "summons",
-     "param": "Silhouette",
-     "source": "spells"
+     "id": "buffs_allies",
+     "param": "à 6 cases ou plus de soi"
     }
    ],
-   "detail": "Bouge d'une case par tour. Placer la Silhouette dans son glyphe blanc (cercle de rayon 3) et garder Ombre en dehors. Repousse d'une case ceux à son contact. Rester à 6 cases de lui ou moins : Ombre frappe au-delà."
+   "detail": "Son aura de lumière retire ou rend l'état Invulnérable d'Ombre. Il gagne 1 PM par tour et réduit de 4 tours les effets qu'il porte. À chacun de ses tours, tes personnages à 6 cases ou plus de lui subissent des dommages Neutre."
+  },
+  "3565": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "removes",
+     "param": "PM non esquivables"
+    },
+    {
+     "id": "erodes",
+     "param": "20 %"
+    },
+    {
+     "id": "state",
+     "param": "Indéplaçable si poussé ou attiré"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Quand elle entre dans l'aura du Globilum, l'état Invulnérable d'Ombre est retiré, sauf si Ombre y est. Empoigne retire 10 PM non esquivables ; déplacer le personnage touché les lui rend. Strangulation tape selon les PV érodés de sa cible."
+  },
+  "3566": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "tous autour de soi"
+    },
+    {
+     "id": "erodes",
+     "param": "autour de soi"
+    },
+    {
+     "id": "steals",
+     "param": "PM"
+    },
+    {
+     "id": "moves",
+     "param": "repousse et attire"
+    }
+   ],
+   "detail": "Au début de son tour, il soigne de 10 % de leurs PV max tous ceux à 2 cases ou moins de lui, tes personnages compris, et érode tes personnages. Timatum repousse tes personnages collés à lui et attire les autres monstres."
+  },
+  "3567": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "avec Planque, 2 tours"
+    },
+    {
+     "id": "invisible",
+     "param": "1 tour"
+    },
+    {
+     "id": "removes",
+     "param": "PM au CaC"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
+    },
+    {
+     "id": "inflicts",
+     "param": "Chargé"
+    }
+   ],
+   "detail": "Planque le rend invisible et lui fait renvoyer les dommages 2 tours. Poussé pendant ce temps, il rend invisibles tous ceux à 2 cases et repousse qui l'a poussé. Mesquinerie met sa cible en état Chargé et tape autour d'elle au tour suivant."
+  },
+  "3568": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "1 tour, désenvoûtable (Sombléro)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur à tous tes personnages"
+    },
+    {
+     "id": "moves",
+     "param": "attire, échange de place"
+    },
+    {
+     "id": "removes",
+     "param": "Résistances Poussée"
+    }
+   ],
+   "detail": "Manigance met tous tes personnages en Pesanteur 1 tour, puis au tour suivant attire de 6 cases ceux en croix de 7 cases autour de lui. Sur une cible en état Chargé, Mesquin Pacte tape et retire les Résistances Poussée en cercle de 3 cases."
+  },
+  "3569": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA à qui le frappe à distance"
+    },
+    {
+     "id": "moves",
+     "param": "repousse"
+    },
+    {
+     "id": "dispels_you",
+     "param": "réduit d'1 tour les effets"
+    }
+   ],
+   "detail": "Pendant 2 tours après Détentrave, celui qui le frappe à distance perd 2 PA à chaque coup, et ces pertes se cumulent. Aigriffure tape plus fort sous 50 % de ses PV."
+  },
+  "3570": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "chaque monstre à sa façon"
+    },
+    {
+     "id": "removes",
+     "param": "Résistances"
+    }
+   ],
+   "detail": "Résonance tape en vol de vie tes personnages à 2 cases ou moins de lui et de chaque autre monstre à 10 cases ou moins de lui. Faille retire 10 % de Résistances à sa cible pendant 2 tours, jusqu'à 2 cumuls."
   }
  },
  "bossSummons": {

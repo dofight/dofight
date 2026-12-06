@@ -4,120 +4,157 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-de-la-mine-de-sakaiuml.html",
  "guideUpdated": "12/04/2024",
  "status": "draft",
- "strategy": "Ne jamais rester en ligne avec un Gobus.",
+ "strategy": "Le Marôdeur pousse, le Courtilieur attire. La plupart des monstres se donnent des Dommages, à eux ou aux monstres autour d'eux : ces bonus se cumulent et sont désenvoûtables.",
  "monsters": {
   "2942": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "tuer un Zombi Instant à son CaC"
-    },
-    {
-     "id": "heals",
-     "param": "soi-même (Banquise)"
-    },
-    {
-     "id": "removes",
-     "param": "PO"
+     "param": "sauf si un Zombi meurt à côté"
     },
     {
      "id": "revives",
-     "param": "le dernier mort, en Zombi"
+     "param": "en état Zombi, 25 % de leurs PV"
     },
     {
      "id": "no_ap_mp_removal",
-     "param": "retrait PM : énormes Résistances"
+     "param": "PM : 8000 % résistances 1 tour"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, monstre en état Zombi"
     },
     {
      "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "param": "échange de place avec sa cible"
     }
    ],
-   "detail": "Gelée blanche donne Instant au Zombi : le tuer au CaC de Grolloum le rend vulnérable jusqu'au tour suivant du tueur."
-  },
-  "2937": {
-   "tags": [
+   "detail": "Invulnérable tout le combat. Il ressuscite le dernier monstre mort, en état Zombi ; Gelée blanche donne des Dommages à ce Zombi. Si ce Zombi meurt collé à Grolloum avant son tour suivant, l'état Invulnérable de Grolloum est retiré 1 tour.",
+   "mechanics": [
+    "gen-62-2942"
+   ],
+   "deductions": [
     {
-     "id": "inflicts",
-     "param": "Affaibli au CaC"
+     "text": "Tuer le Zombi boosté quand il est collé à Grolloum : c'est ce qui retire l'état Invulnérable de Grolloum.",
+     "status": "validé"
     },
     {
-     "id": "moves",
-     "param": "attire en ligne"
+     "text": "Ne pas lui retirer de PM pendant son tour vulnérable : sinon ses 8000 % de résistances annulent ce tour.",
+     "status": "validé"
+    }
+   ]
+  },
+  "2941": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "2e tour, en ligne avec lui"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, croix de 1 case"
+    }
+   ],
+   "detail": "Immobile. Dès son 2e tour, Gobstruction frappe Feu tes personnages en ligne avec lui, à toute distance, puis il meurt : sortir de ses lignes avant. Chaque tour, lui et les monstres collés à lui gagnent des Dommages cumulables.",
+   "deductions": [
+    {
+     "text": "2e tour, en ligne avec lui",
+     "status": "validé"
+    },
+    {
+     "text": "sortir de ses lignes avant",
+     "status": "validé"
     }
    ]
   },
   "2936": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "Gobus : en ligne avec lui"
-    },
-    {
      "id": "summons",
      "param": "Gobus"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages, jets maximum"
+     "param": "dégâts maximisés, cercle de 4"
     }
    ],
-   "detail": "Le Gobus tue les personnages en ligne avec lui au bout de son 2e tour. Une invocation en ligne le fait exploser. Le poison du Perkü frappe quand la cible est soignée."
-  },
-  "2935": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PM"
-    },
-    {
-     "id": "dodges_melee",
-     "param": "soi et ses voisins"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Dommages"
-    },
-    {
-     "id": "moves",
-     "param": "pousse"
-    }
-   ],
-   "detail": "Sous Escamotage, lui et ses voisins esquivent les coups au CaC et gagnent des dommages à chaque coup reçu."
-  },
-  "2934": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "erodes"
-    }
-   ],
-   "detail": "Sous Shatte, chaque coup reçu lui donne un bonus aléatoire (PA, PM, dommages, critique ou soin)."
-  },
-  "2933": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "échange de place"
-    }
-   ],
-   "detail": "Sous Nowel, chaque coup reçu frappe tout ce qui est à son CaC : ne pas le frapper si un allié y est."
+   "detail": "Béni : pendant 2 tours, lui et les monstres à 4 cases de lui (cercle) gagnent des Dommages et font leurs dégâts maximum (désenvoûtable). Si un personnage touché par Djatte reçoit des soins dans le tour, il subit de nouveaux dégâts Eau."
   },
   "2932": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA, PM"
+     "param": "PA au CaC, PM à distance"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages"
+     "param": "Dommages, croix de 1 case"
+    }
+   ],
+   "detail": "Piochekour : pendant 4 tours, lui et les monstres collés à lui (croix de 1 case) gagnent des Dommages, cumulables et désenvoûtables."
+  },
+  "2933": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "échange de place avec un monstre"
+    }
+   ],
+   "detail": "Après Nowel, pendant 1 tour, chaque coup que le Sapeur reçoit frappe Terre tous ceux collés à lui (croix de 1 case), monstres compris, et lui donne des Dommages : ne pas rester collé à lui. Lipopette aussi lui donne des Dommages cumulables.",
+   "deductions": [
+    {
+     "text": "ne pas rester collé à lui",
+     "status": "validé"
     }
    ]
+  },
+  "2934": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "au CaC"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    }
+   ],
+   "detail": "Krape soigne un autre monstre, puis de nouveau à chaque coup que ce monstre reçoit pendant 1 tour. Après Shatte, pendant 1 tour, chaque coup que l'Ouilleur reçoit lui donne un bonus tiré au hasard : soin, PM, PA, Dommages ou Critique."
+  },
+  "2935": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "pousse de 2 cases"
+    },
+    {
+     "id": "dodges_melee",
+     "param": "soi et les monstres collés"
+    },
+    {
+     "id": "steals",
+     "param": "PM"
+    }
+   ],
+   "detail": "Escamotage : pendant 1 tour, lui et les monstres collés à lui (croix de 1 case) esquivent tous les coups au CaC en reculant de 1 case, et chacun gagne des Dommages à chaque coup qu'il reçoit (désenvoûtable)."
+  },
+  "2937": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Affaibli autour de soi"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    }
+   ],
+   "detail": "Après Minage, pendant 1 tour, chaque fois que le personnage touché subit des dégâts, il subit en plus des dégâts Terre. Les dégâts de Chaupage grandissent avec les PV que le Courtilieur a perdus."
   }
+ },
+ "bossSummons": {
+  "2936": [
+   2941
+  ]
  }
 }
