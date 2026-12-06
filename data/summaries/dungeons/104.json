@@ -4,100 +4,191 @@
  "guide": "https://www.dofuspourlesnoobs.com/camp-du-comte-razof.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "Le Crâmbo frappe très fort jusqu'à 15 PO les cibles à 100 % PV : rester hors de sa vue ou se taper légèrement. Les pièges du Nemroz retirent PA et PO et renforcent les sorts ennemis.",
+ "strategy": "Le Piège Éblouissant du Nemroz met tes personnages dans l'état Piégé (-6 PA, -9 Portée, 2 tours) : chaque monstre du donjon frappe plus fort un personnage Piégé. Le Brokouillon déclenche les pièges avec Pistage.",
  "monsters": {
   "4803": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "invoquer (-20 % Rés. chacune)"
+     "param": "sans invocations des joueurs"
+    },
+    {
+     "id": "team_damage",
+     "param": "Eau partagée en croix de 1 case"
+    },
+    {
+     "id": "no_summon",
+     "param": "les tue au CaC dès son tour 2"
     },
     {
      "id": "removes",
-     "param": "PM"
+     "param": "6 PM à distance"
     },
     {
      "id": "inflicts",
-     "param": "Affaibli, Pesanteur",
-     "source": "spells"
+     "param": "Affaibli, Pesanteur"
     },
     {
      "id": "summons",
-     "param": "Minikrone (ton camp)"
+     "param": "Minikrone (camp des joueurs)"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "réduit les dommages à distance"
     }
    ],
-   "detail": "Invocations à placer hors de sa vue et dispersées. Seul Razof peut tuer la Minikrone, au CaC : l'équipe perd alors 2 PA et 20 % de rés. Ne pas la laisser finir sur son glyphe noir (-PM, érosion). Le tacler bloque Pelliste."
+   "detail": "Ses résistances sont de 100 % ou plus. À la fin de son tour, chaque invocation non statique des joueurs en jeu lui retire 20 % de résistances jusqu'à son tour suivant. Dès son tour 2, il tue au CaC les invocations des joueurs.",
+   "mechanics": [
+    "gen-104-4803"
+   ],
+   "deductions": [
+    {
+     "text": "sans invocations des joueurs",
+     "status": "validé"
+    },
+    {
+     "text": "Pour pouvoir le blesser, garder des invocations non statiques en jeu.",
+     "status": "validé"
+    },
+    {
+     "text": "Garder le Minikrone loin du Comte Razof, pour qu'il ne le tue pas au CaC avec Trophée de Chasse.",
+     "status": "validé"
+    },
+    {
+     "text": "Ne pas rester collé à un autre personnage après Archi-Pelle : les dommages Eau du Comte Razof ou du Nemroz toucheraient aussi le voisin.",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Tué ainsi, un Minikrone n'a plus l'état Minikrone 1 : pas de remplaçant, et tes personnages et invocations perdent 2 PA et 20 % de résistances tout le combat.",
+     "status": "validé"
+    }
+   ]
   },
-  "4808": {
+  "4812": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "personnages en croix de 1 case"
+    },
+    {
+     "id": "erodes",
+     "param": "s'il finit sur sa case de départ"
+    }
+   ],
+   "detail": "Dans ton camp, il a l'état Invulnérable. S'il finit son tour sur sa case de départ : 50 % d'érosion et -2 PM (1 tour) à tes personnages et invocations. Mort sans l'état Minikrone 1 : -2 PA et -20 % de résistances pour eux, tout le combat."
+  },
+  "4804": {
    "tags": [
     {
      "id": "moves",
-     "param": "attire, pousse",
-     "source": "spells"
+     "param": "attire de 2 cases"
     },
     {
-     "id": "summons",
-     "param": "Lampe Bleue",
-     "source": "spells"
+     "id": "removes",
+     "param": "Puissance à distance"
     }
-   ]
+   ],
+   "detail": "Il frappe plus fort au CaC une cible sous 49 % de ses PV. Un personnage touché par Viande Hachée reçoit 30 % de soins en moins s'il est soigné dans les 2 tours."
   },
-  "4807": {
+  "4805": {
    "tags": [
     {
-     "id": "erodes",
-     "param": "glyphe vert"
+     "id": "summons",
+     "param": "Chienchien Courant"
     },
     {
-     "id": "glyphs",
-     "param": "piège : -PA, -PO, état Piégé"
-    },
-    {
-     "id": "state",
-     "param": "Piégé : sorts ennemis renforcés"
+     "id": "buffs_allies",
+     "param": "PM, Esquive PA/PM, Vitalité"
     }
-   ]
+   ],
+   "detail": "Tir au Jugé touche à nouveau sa cible à la fin de chacun des 2 tours suivants de celle-ci. Dressage donne à un autre monstre 1 PM, de l'Esquive PA et PM et 10 % de Vitalité (1 tour), le double à un Chienchien Courant ; désenvoûtable."
+  },
+  "4809": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "50 % vers le personnage accroché"
+    },
+    {
+     "id": "removes",
+     "param": "PM à 0 au CaC"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur, Inébranlable"
+    }
+   ],
+   "detail": "Au CaC, il s'accroche à un personnage (pas une invocation) : tous deux ont 0 PM et l'état Inébranlable (1 tour), le personnage l'état Pesanteur. Chacun subit aussi 50 % des dommages que l'autre subit."
   },
   "4806": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA, Retrait PA, Retrait PM",
-     "source": "spells"
+     "param": "PA en zone, se cumule"
     },
     {
      "id": "summons",
-     "param": "Bouteille de Pandanois",
-     "source": "spells"
-    }
-   ]
-  },
-  "4805": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "PM, Esquive PA, Esquive PM",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Chienchien Courant",
-     "source": "spells"
+     "param": "Bouteille de Pandanois"
     }
    ],
-   "detail": "Le Chienchien retire tous les PM au CaC et renvoie ensuite la moitié des dégâts reçus à sa cible."
+   "detail": "Pandanois retire 3 PA en cercle de 2 cases et se cumule sans limite. Pistage déclenche les pièges du Nemroz en cercle de 3 cases ; tes personnages touchés subissent x120 % de dommages quand ils sont frappés dans les 2 tours."
   },
-  "4804": {
+  "4810": {
+   "tags": [],
+   "detail": "Statique. Elle se tue à son tour. À sa mort, quelle qu'en soit la cause, elle explose : dommages Neutre sur tes personnages en cercle de 2 cases autour d'elle."
+  },
+  "4807": {
    "tags": [
     {
+     "id": "inflicts",
+     "param": "Piégé (piège)"
+    },
+    {
      "id": "removes",
-     "param": "Puissance"
+     "param": "6 PA et 9 Portée (piège)"
+    },
+    {
+     "id": "glyphs",
+     "param": "érosion et dommages Feu"
+    }
+   ],
+   "detail": "Son Piège Éblouissant met tes personnages en cercle de 2 cases dans l'état Piégé et leur retire 6 PA et 9 Portée (2 tours). Son glyphe Piège Érosif érode et inflige des dommages Feu à qui commence son tour dessus."
+  },
+  "4808": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Lampe Bleue"
     },
     {
      "id": "moves",
-     "param": "attire en ligne"
+     "param": "repousse de 1 case au CaC"
     }
-   ]
+   ],
+   "detail": "Premier Sang frappe deux fois plus fort une cible qui a tous ses PV. Lancé sur une invocation des joueurs, il attire de 1 case vers elle les personnages en étoile de 4 cases. Sa Lampe Bleue lui donne Portée et Puissance."
+  },
+  "4811": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Portée ; Puissance au Crâmbo"
+    }
+   ],
+   "detail": "Ne se déplace pas. À chacun de ses tours, elle donne 4 Portée aux autres monstres en cercle de 3 cases, et 200 Puissance au Crâmbo s'il y est ; désenvoûtable."
   }
+ },
+ "bossSummons": {
+  "4805": [
+   4809
+  ],
+  "4806": [
+   4810
+  ],
+  "4808": [
+   4811
+  ],
+  "4803": [
+   4812
+  ]
  }
 }

@@ -1493,5 +1493,36 @@
    "Sans l'état Invulnérable, Ombre peut lancer Paranoïa : il se téléporte et tes personnages en croix de 1 case autour de lui perdent 100 % de Tacle et de Fuite."
   ],
   "status": "draft"
+ },
+ "gen-82-3752": {
+  "title": "Toxmose et Poison volatile",
+  "gist": "Qui le frappe prend l'état Toxmose, qui fait payer chaque PM utilisé ; Poison volatile donne des PM à tes personnages et les blesse à chaque début de tour.",
+  "points": [
+   "Qui le frappe prend l'état Toxmose 2 tours : à la fin de son tour, 100 dommages Eau par PM utilisé.",
+   "Venin Salvateur, sur un personnage sans l'état Jouvence : ce personnage prend l'état Jouvence 2 tours.",
+   "Pendant 1 tour, ce personnage subit des dommages x150 %, et qui le frappe est soigné de 150 % des dommages infligés et voit ses effets raccourcis d'1 tour.",
+   "Poison volatile (dès son tour 6, relance 4 tours) : tes personnages perdent 2 PA non esquivables et gagnent 2 PM, pendant 2 tours.",
+   "Poison volatile inflige aussi 50 dommages Feu au début de chaque tour de tes personnages, pendant 2 tours ; se cumule sans limite.",
+   "En fin de tour, il pose une aura à 8 cases et plus de lui : des dommages de début ou fin de tour y rendent x150 % les dommages subis par tes personnages.",
+   "Ne pas utiliser les +2 PM en état Toxmose : chaque PM coûte 100 dommages Eau.",
+   "Rester à moins de 8 cases de lui : au-delà, les poisons rendent les dommages subis x150 %."
+  ],
+  "status": "draft"
+ },
+ "gen-104-4803": {
+  "title": "Jeu Dangereux",
+  "gist": "Ses résistances sont de 100 % ou plus : les invocations non statiques des joueurs, Minikrone compris, les font baisser, et il les tue au CaC.",
+  "points": [
+   "Au début du combat, un Minikrone apparaît dans ton camp, à 1 à 5 cases d'un personnage. Il a l'état Invulnérable et l'état Minikrone 1 tout le combat.",
+   "À la fin du tour du Comte Razof, chaque invocation non statique des joueurs en jeu lui retire 20 % de résistances jusqu'à son tour suivant.",
+   "Pour pouvoir le blesser, garder des invocations non statiques en jeu.",
+   "Dès son tour 2, Trophée de Chasse tue au CaC une invocation des joueurs (5 par tour). À chaque lancer, il gagne 1 PM et 200 Puissance (2 tours), cumulables.",
+   "Tué ainsi, un Minikrone n'a plus l'état Minikrone 1 : pas de remplaçant, et tes personnages et invocations perdent 2 PA et 20 % de résistances tout le combat.",
+   "Garder le Minikrone loin du Comte Razof, pour qu'il ne le tue pas au CaC avec Trophée de Chasse.",
+   "Un Minikrone qui meurt avec l'état Minikrone 1 est remplacé : un autre Minikrone apparaît à 1 à 5 cases d'un personnage.",
+   "Archi-Pelle : pendant 1 tour, un personnage touché qui subit des dommages Eau les fait subir aussi aux personnages en croix de 1 case autour de lui.",
+   "Ne pas rester collé à un autre personnage après Archi-Pelle : les dommages Eau du Comte Razof ou du Nemroz toucheraient aussi le voisin."
+  ],
+  "status": "draft"
  }
 }
