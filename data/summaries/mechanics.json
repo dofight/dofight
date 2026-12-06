@@ -1888,24 +1888,6 @@
   ],
   "status": "draft"
  },
- "gen-103-4744": {
-  "title": "Sceaux de la pyramide",
-  "gist": "Tal Kasha a l'état Invulnérable jusqu'à ce que les glyphes de trois monstres ressuscités différents lui donnent trois Sceaux.",
-  "points": [
-   "Tal Kasha commence le combat en état Invulnérable.",
-   "Quand un monstre meurt, Tal Kasha le ressuscite sur sa case à la fin du tour du combattant suivant, avec 50 % de ses PV, en état Zombi.",
-   "À la fin de son tour, elle ressuscite aussi le dernier monstre mort, avec 50 à 58 % de ses PV. Les invocations ne reviennent pas.",
-   "Un monstre ressuscité perd 1 PM pour tout le combat et passe son prochain tour.",
-   "Chaque monstre ressuscité pose un glyphe : si Tal Kasha y commence son tour, elle reçoit un Sceau, le glyphe disparaît et ce monstre n'en pose plus.",
-   "Il faut donc les glyphes de trois monstres différents : l'état Sceau 1/3, puis 2/3, puis 3/3.",
-   "Au troisième Sceau, l'état Invulnérable de Tal Kasha est retiré ; elle peut alors lancer Cheveux partir de là, qui la téléporte.",
-   "Si un personnage tente de lui retirer des PM, que le retrait soit esquivé ou non, elle échange sa place avec lui, une fois par tour.",
-   "Tenter de lui retirer des PM depuis le glyphe d'un monstre ressuscité la place dessus : si elle y commence son tour, elle reçoit un Sceau.",
-   "Elle fait lancer Filature à un autre monstre : il attire de 4 cases le personnage le plus proche en croix de 5 cases. Transe-Perse frappe celui à son contact.",
-   "Si Tal Kasha est achevée, les monstres en état Zombi meurent aussi."
-  ],
-  "status": "draft"
- },
  "gen-108-5110": {
   "title": "Contrat Indicible",
   "gist": "Bethel Akarna est Invulnérable : tuer le Monolithe donne à tes personnages un Dagon Insoumis, seul à pouvoir le toucher. Il doit être achevé en état Nécronyx.",
@@ -2008,6 +1990,24 @@
    "À la fin du palier, les Imushin, Imetsu, Imafugo, Imiyama et Imorok restés dans l'étoile autour d'elle (3, puis 2, puis 1 case selon le palier) sont tués.",
    "Chaque Rupture d'encre invoquée par ses runes lui donne +100 Puissance pendant 2 tours ; ces bonus se cumulent sans limite.",
    "Quand elle meurt, le Roi Imagami meurt aussi."
+  ],
+  "status": "draft"
+ },
+ "gen-103-4744": {
+  "title": "Sceaux de la pyramide",
+  "gist": "Tal Kasha a l'état Invulnérable jusqu'à ce que les glyphes de trois monstres ressuscités différents lui donnent trois Sceaux.",
+  "points": [
+   "Tal Kasha commence le combat en état Invulnérable.",
+   "Quand un monstre meurt, Tal Kasha le ressuscite sur sa case, si elle est libre, à la fin du tour du combattant suivant, avec 50 % de ses PV, en état Zombi.",
+   "À la fin de son tour, elle ressuscite aussi le dernier monstre mort, avec 50 à 58 % de ses PV. Les invocations ne reviennent pas.",
+   "Un monstre ressuscité perd 1 PM pour tout le combat et passe son prochain tour.",
+   "Chaque monstre ressuscité pose un glyphe : si Tal Kasha y commence son tour, elle reçoit un Sceau, le glyphe disparaît et ce monstre n'en pose plus.",
+   "Il faut donc les glyphes de trois monstres différents : l'état Sceau 1/3, puis 2/3, puis 3/3.",
+   "Au troisième Sceau, l'état Invulnérable de Tal Kasha est retiré ; elle peut alors lancer Cheveux partir de là, qui la téléporte.",
+   "Si un personnage tente de lui retirer des PM, que le retrait soit esquivé ou non, elle échange sa place avec lui, une fois par tour.",
+   "Tenter de lui retirer des PM depuis le glyphe d'un monstre ressuscité la place dessus : si elle y commence son tour, elle reçoit un Sceau.",
+   "Elle fait lancer Filature à un autre monstre : il attire de 4 cases le personnage le plus proche en croix de 5 cases. Transe-Perse frappe celui à son contact.",
+   "Si Tal Kasha est achevée, les monstres en état Zombi meurent aussi."
   ],
   "status": "draft"
  }

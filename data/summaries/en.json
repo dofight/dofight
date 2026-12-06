@@ -6417,7 +6417,8 @@
   "Après 4 de ses tours, le palier prend fin : le Roi Imagami est tué et les effets du palier sur elle sont retirés.": "After 4 of her turns, the phase ends: King Imagami is killed and the phase's effects on her are removed.",
   "Si le Roi Imagami meurt avant, même tué par son sort Extinction du Wukang, le palier prend fin tout de suite, Invulnérable compris.": "If King Imagami dies before then, even killed by its own Wukang Extinction spell, the phase ends at once, Invulnerable included.",
   "Quand elle meurt, le Roi Imagami meurt aussi.": "When she dies, King Imagami dies too.",
-  "Brouillard d'encre pose une rune sous chaque personnage et monstre. À son tour suivant, les runes éclatent : dommages Terre à tes personnages, soin de 20 % des PV max aux monstres, et chaque rune inoccupée invoque une Rupture d'encre.": "Inky Fog places a rune under each character and each monster. On her next turn, the runes burst: Earth damage to your characters, a heal of 20% of max HP to the monsters, and each unoccupied rune summons an Ink Rupture."
+  "Brouillard d'encre pose une rune sous chaque personnage et monstre. À son tour suivant, les runes éclatent : dommages Terre à tes personnages, soin de 20 % des PV max aux monstres, et chaque rune inoccupée invoque une Rupture d'encre.": "Inky Fog places a rune under each character and each monster. On her next turn, the runes burst: Earth damage to your characters, a heal of 20% of max HP to the monsters, and each unoccupied rune summons an Ink Rupture.",
+  "Quand un monstre meurt, Tal Kasha le ressuscite sur sa case, si elle est libre, à la fin du tour du combattant suivant, avec 50 % de ses PV, en état Zombi.": "When a monster dies, Tal Kasha revives it on its cell, if the cell is free, at the end of the next fighter's turn, with 50% of its HP, in the Zombie state."
  },
  "token": {
   "il les change en ennemis": "turns them into enemies",
