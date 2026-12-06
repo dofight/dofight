@@ -3,8 +3,6 @@
  "dungeon": "Souvenir d'Imagiro",
  "guide": "https://www.dofuspourlesnoobs.com/souvenir-d-imagiro.html",
  "guideUpdated": "26/03/2024",
- "status": "draft",
- "strategy": "À 10 % PV, un monstre passe en Lotus (invulnérable, se soigne) et invoque son double : le tuer avant le 4e tour du Lotus, sinon il revient soigné.",
  "roomTags": [
   {
    "id": "state",
@@ -14,116 +12,156 @@
  "mechanics": [
   "dimension-waves"
  ],
+ "status": "draft",
+ "strategy": "Sous 10 % de ses PV, chaque monstre autre que Reine Amirukam prend l'état Invulnérable 4 tours, perd PA et PM et se soigne de 25 % puis 50 % de ses PV max. Leurs soins reçus montent de ×1,2 à ×3 quand leurs PV baissent.",
  "monsters": {
   "6478": {
    "tags": [
     {
-     "id": "inflicts",
-     "param": "Intacleur/Pesanteur/Insoignable"
+     "id": "invulnerable",
+     "param": "5 tours, à 75, 50 et 25 % PV"
     },
     {
      "id": "phase",
      "param": "à 75, 50 et 25 % PV"
     },
     {
-     "id": "glyphs",
-     "param": "frappent au tour suivant"
+     "id": "summons",
+     "param": "Roi Imagami, dans ton camp"
     },
-    {
-     "id": "moves",
-     "param": "pousse en cône"
-    },
-    {
-     "id": "moves_self",
-     "param": "recule"
-    }
-   ],
-   "detail": "À chaque seuil : invulnérable 5 tours et revient à 100 % PV ; le Roi Imagami t'aide pendant ces 5 tours. Son glyphe tue les monstres de papier restés dedans à son réveil. Rester hors de sa ligne et de sa diagonale."
-  },
-  "6477": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM, PO, Dommages distance"
-    },
-    {
-     "id": "moves",
-     "param": "pousse"
-    }
-   ]
-  },
-  "6476": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "glyphs",
-     "param": "Intacleur, frappe si on entre"
-    },
-    {
-     "id": "moves",
-     "param": "pousse, échange de place"
-    }
-   ],
-   "detail": "Gagne des PM chaque tour. La Pesanteur l'empêche d'échanger de place."
-  },
-  "6475": {
-   "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "param": "soi-même pendant ses paliers"
     },
     {
-     "id": "summons",
-     "param": "Kinkutsubram"
+     "id": "glyphs",
+     "param": "runes sous tous les combattants"
     },
     {
-     "id": "moves_self",
-     "param": "fonce"
+     "id": "inflicts",
+     "param": "Pesanteur/Insoignable/Intacleur"
     },
     {
      "id": "moves",
      "param": "repousse"
     }
+   ],
+   "detail": "Brouillard d'encre pose une rune sous chaque personnage et monstre. À son tour suivant, les runes éclatent : dommages Terre à tes personnages, soin de 20 % des PV max aux monstres, et chaque rune inoccupée invoque une Rupture d'encre.",
+   "mechanics": [
+    "gen-134-6478"
    ]
+  },
+  "6490": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "PA, dommages, bouclier, soin"
+    }
+   ],
+   "detail": "Invoqué dans ton camp à chaque palier de Reine Amirukam : tu le joues à ton tour. Ses dommages Neutre fixes et son érosion touchent la Reine et les Imushin, Imetsu, Imafugo, Imiyama et Imorok. Il meurt à la fin du palier ou avec elle."
+  },
+  "6513": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Puissance à Reine Amirukam"
+    }
+   ],
+   "detail": "Statique. À son invocation, il donne +100 Puissance à Reine Amirukam pendant 2 tours, puis meurt."
+  },
+  "6473": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "se cumule 4 fois"
+    },
+    {
+     "id": "moves_self",
+     "param": "recule de 3 cases"
+    }
+   ],
+   "detail": "Encrépulsion inflige des dommages Air au personnage visé à la fin de chaque tour de ce personnage, pendant 3 tours, et Shinlam recule de 3 cases."
   },
   "6474": {
    "tags": [
-    {
-     "id": "removes",
-     "param": "Dommages"
-    },
     {
      "id": "buffs_allies",
      "param": "bouclier et Fuite"
     },
     {
      "id": "glyphs",
-     "param": "frappe si on entre"
+     "param": "dommages Terre"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse"
+    },
+    {
+     "id": "removes",
+     "param": "Dommages"
     }
-   ]
+   ],
+   "detail": "Gakuya donne un bouclier et de la Fuite à un autre monstre pendant 2 tours ; ces effets sont désenvoûtables."
   },
-  "6473": {
+  "6475": {
    "tags": [
     {
-     "id": "erodes",
-     "source": "spells"
+     "id": "heals",
+     "param": "ceux qui frappent sa cible"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "moves",
+     "param": "repousse"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance vers sa cible"
+    }
+   ],
+   "detail": "Entracte aux papillons : pendant 1 tour, qui frappe le personnage touché se soigne de 20 % des dommages faits. Chant du Grand Cerf : les monstres à 2 cases du personnage touché se soignent de 100 % des dommages qu'il subit."
+  },
+  "6476": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse, échange de place"
+    },
+    {
+     "id": "glyphs",
+     "param": "piège : Intacleur et dommages"
+    },
+    {
+     "id": "removes",
+     "param": "PO, se cumule sans limite"
+    }
+   ],
+   "detail": "Déclenché, le piège Chôjû Giga pose une aura de 2 cases pendant 2 tours : tes personnages qui y sont subissent des dommages Eau et l'état Intacleur tant qu'ils y restent."
+  },
+  "6477": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "PM, Portée, dommages distance"
+    },
+    {
+     "id": "moves",
+     "param": "repousse"
+    },
+    {
+     "id": "removes",
+     "param": "PM non esquivables"
     }
    ]
   }
+ },
+ "bossSummons": {
+  "6478": [
+   6490,
+   6513
+  ]
  }
 }

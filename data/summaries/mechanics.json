@@ -1992,5 +1992,23 @@
    "Sans l'état Infection, le sort Infection érode toute l'équipe et repousse ceux autour de lui. Dans les deux cas, il tue les invocations à son contact."
   ],
   "status": "draft"
+ },
+ "gen-134-6478": {
+  "title": "Paliers de la Reine",
+  "gist": "À 75, 50 et 25 % PV, Reine Amirukam prend l'état Invulnérable 5 tours et se soigne à ses 4 tours suivants ; un de tes personnages invoque un Roi Imagami.",
+  "points": [
+   "Sous 75 %, 50 % puis 25 % de ses PV, elle prend les états Invulnérable et Enraciné pendant 5 tours et perd tous ses PA et PM.",
+   "Au début de chacun de ses tours, pendant 4 tours, elle se soigne d'une part de ses PV max : 10 % au premier palier, jusqu'à 30 % au troisième.",
+   "Un seul de tes personnages invoque un Roi Imagami dans ton camp : tu le joues à son tour.",
+   "Le Roi Imagami donne PA, dommages finaux, bouclier et soin à tes personnages.",
+   "Ses dommages Neutre fixes et son érosion touchent la Reine et les Imushin, Imetsu, Imafugo, Imiyama et Imorok.",
+   "Ses 5312 dommages fixes tuent d'un coup un Imushin, Imetsu, Imafugo, Imiyama ou Imorok (4500 PV).",
+   "Après 4 de ses tours, le palier prend fin : le Roi Imagami est tué et les effets du palier sur elle sont retirés.",
+   "Si le Roi Imagami meurt avant, même tué par son sort Extinction du Wukang, le palier prend fin tout de suite, Invulnérable compris.",
+   "À la fin du palier, les Imushin, Imetsu, Imafugo, Imiyama et Imorok restés dans l'étoile autour d'elle (3, puis 2, puis 1 case selon le palier) sont tués.",
+   "Chaque Rupture d'encre invoquée par ses runes lui donne +100 Puissance pendant 2 tours ; ces bonus se cumulent sans limite.",
+   "Quand elle meurt, le Roi Imagami meurt aussi."
+  ],
+  "status": "draft"
  }
 }
