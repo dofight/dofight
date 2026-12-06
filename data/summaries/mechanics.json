@@ -1524,5 +1524,21 @@
    "Ne pas rester collé à un autre personnage après Archi-Pelle : les dommages Eau du Comte Razof ou du Nemroz toucheraient aussi le voisin."
   ],
   "status": "draft"
+ },
+ "gen-61-2864": {
+  "title": "Gloursongeur",
+  "gist": "Glourséleste prend l'état Invulnérable au tour de chaque joueur ; le CaC le lui retire mais repousse, et un joueur qui subit des dommages de poussée est tué.",
+  "points": [
+   "Au début du tour de chaque joueur (pas des invocations), Glourséleste prend l'état Invulnérable pour 1 tour.",
+   "Un coup au CaC lui retire l'état Invulnérable et repousse de 4 cases tes personnages et tes invocations en croix de 4 cases autour de lui.",
+   "Tout le combat, un joueur qui subit des dommages de poussée est tué ; les invocations ne le sont pas.",
+   "Avant de le frapper au CaC, laisser 4 cases libres derrière tes personnages proches de lui : contre un obstacle, la poussée les tue.",
+   "Rattrapage : lui et les autres monstres prennent 100 Tacle et l'état Lourd pour 1 tour.",
+   "Pendant ce tour, un monstre qui tacle tue tes personnages en croix de 1 case autour de lui.",
+   "Quand il est déplacé, visé par un retrait de PO ou par une tentative de retrait de PM (même esquivée), il prend l'état Résuglours pour 1 tour.",
+   "En état Résuglours, il peut ressusciter le dernier monstre mort avec 100 % de ses PV, en état Zombi : ce monstre meurt quand Glourséleste meurt.",
+   "Gloursombre inflige des dommages Eau égaux à 10 % des PV qui lui manquent : plus il est blessé, plus il tape."
+  ],
+  "status": "draft"
  }
 }

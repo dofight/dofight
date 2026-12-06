@@ -4,82 +4,83 @@
  "guide": "https://www.dofuspourlesnoobs.com/antichambre-des-gloursons.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "Sous leur état, frapper le Glouragan attire ce qui est en ligne avec lui ; frapper le Glourmand lui donne des dommages de poussée.",
+ "strategy": "Après Gloursbi-boulga, le Glourmand frappé à distance gagne des Dommages Poussée. Après Saccharose, tenter un retrait PM au Boulglours donne 2 PM aux monstres. Après Glours poursuite, le Glouragan frappé attire en ligne.",
  "monsters": {
   "2864": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "tout dommage de poussée"
+     "param": "sur dommages de poussée"
     },
     {
-     "id": "revives",
-     "param": "si déplacé ou -PM/PO, PV pleins"
+     "id": "one_shot",
+     "param": "près d'un monstre qui tacle"
     },
     {
      "id": "invulnerable",
-     "param": "le frapper au CaC (ce tour-là)"
+     "param": "jusqu'à un coup au CaC"
+    },
+    {
+     "id": "moves_you",
+     "param": "repousse si frappé au CaC"
+    },
+    {
+     "id": "revives",
+     "param": "si déplacé ou retrait PM/PO"
     },
     {
      "id": "buffs_allies",
-     "param": "Tacle",
-     "source": "spells"
+     "param": "Tacle et état Lourd"
     },
     {
      "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "param": "échange de place avec sa cible"
     }
    ],
-   "detail": "Le frapper au CaC repousse de 4 ceux en ligne à 4 PO : un obstacle derrière tue. Le premier coup ne fait pas de dégâts. Sous Taclours, rater sa fuite d'un monstre tue."
-  },
-  "2989": {
-   "tags": [
+   "detail": "Au début du tour de chaque joueur, il prend l'état Invulnérable. Un coup au CaC le lui retire et repousse de 4 cases tes personnages et invocations en croix autour de lui. Tout le combat, un joueur qui subit des dommages de poussée est tué.",
+   "mechanics": [
+    "gen-61-2864"
+   ],
+   "deductions": [
     {
-     "id": "redirects",
-     "param": "un allié, 1 tour"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Vitalité"
+     "text": "Avant de le frapper au CaC, laisser 4 cases libres derrière tes personnages proches de lui : contre un obstacle, la poussée les tue.",
+     "status": "validé"
     }
    ]
   },
-  "2988": {
+  "2861": {
    "tags": [
     {
+     "id": "erodes",
+     "param": "se cumule"
+    },
+    {
+     "id": "removes",
+     "param": "Soins, se cumule"
+    },
+    {
      "id": "heals",
-     "param": "ses alliés",
-     "source": "spells"
+     "param": "soi et ses alliés"
+    }
+   ],
+   "detail": "Miellat érode sa cible et lui retire des Soins pour 1 tour ; plusieurs lancers se cumulent sans limite. Après Pollen, chaque coup d'arme qu'il subit le soigne, lui et les monstres autour de lui."
+  },
+  "2862": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA en zone, se cumule"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "retrait PM : +2 PM aux monstres"
     },
     {
      "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire en ligne si frappé"
+     "param": "PM"
     }
    ],
-   "detail": "Sous Glours poursuite, le frapper attire tout ce qui est en ligne avec lui : ne pas le frapper aligné avec le Glourséleste, qui, attiré, ressuscite ses alliés. Sa zone touche aussi ses alliés."
-  },
-  "2987": {
-   "tags": [
-    {
-     "id": "one_shot",
-     "param": "poussé contre un obstacle"
-    },
-    {
-     "id": "moves",
-     "param": "pousse"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte"
-    }
-   ],
-   "detail": "Gloursbi-boulga : chaque coup reçu lui donne des dommages de poussée. Le désenvoûter ou ne pas le frapper. Désenvoûter : Gloursbi-boulga."
+   "detail": "Fructose retire des PA en ligne de 3 cases, plus en coup critique ; plusieurs lancers se cumulent sans limite. Après Saccharose, une tentative de lui retirer des PM, même esquivée, donne 2 PM désenvoûtables à lui et aux autres monstres."
   },
   "2863": {
    "tags": [
@@ -89,42 +90,61 @@
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "flees"
+     "param": "Pesanteur"
     }
    ],
-   "detail": "Gagne des dommages à chaque coup reçu et vole beaucoup de PV au CaC."
+   "detail": "Après Propolis, chaque coup à distance qu'il subit lui donne 100 Dommages pour 1 tour ; ils se cumulent sans limite et sont désenvoûtables."
   },
-  "2862": {
+  "2987": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA"
+     "id": "one_shot",
+     "param": "boosté, contre un obstacle"
+    },
+    {
+     "id": "moves_you",
+     "param": "pousse : dommages de poussée"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Il pousse sa cible. Après Gloursbi-boulga, chaque coup à distance qu'il subit lui donne 1000 Dommages Poussée pour 1 tour, cumulables sans limite et désenvoûtables. Contre Glourséleste, un joueur qui subit des dommages de poussée est tué."
+  },
+  "2988": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire en ligne si frappé"
     },
     {
      "id": "buffs_allies",
-     "param": "PM si on lui en retire"
-    }
-   ]
-  },
-  "2861": {
-   "tags": [
+     "param": "PM"
+    },
     {
      "id": "heals",
-     "param": "ses alliés, si frappé au CaC"
-    },
-    {
-     "id": "removes",
-     "param": "Soins"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
+     "param": "ses alliés"
     }
-   ]
+   ],
+   "detail": "Après Glours poursuite, chaque coup qu'il subit attire vers lui tous ceux en ligne avec lui, Glourséleste compris : déplacé, le boss ressuscite ses alliés. Ses sorts de zone blessent aussi les autres monstres touchés."
+  },
+  "2989": {
+   "tags": [
+    {
+     "id": "redirects",
+     "param": "du monstre qu'il cible"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Vitalité"
+    },
+    {
+     "id": "heals",
+     "param": "qui frappe tes personnages"
+    }
+   ],
+   "detail": "Gloursombilical donne 1000 Vitalité à un autre monstre, et Meliglours prend les dommages que celui-ci subit ; les deux sont désenvoûtables. Frappé après Glourson de cloche, il fait soigner qui frappe un de tes personnages à 6 cases de lui."
   }
  }
 }
