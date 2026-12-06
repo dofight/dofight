@@ -10,28 +10,63 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "à 2 PO de lui en début de tour"
+     "param": "à 2 cases ou moins, à son tour"
+    },
+    {
+     "id": "one_shot",
+     "param": "toute l'équipe après 24 tours"
     },
     {
      "id": "invulnerable",
-     "param": "sauf pour qui est à 2 PO de lui"
+     "param": "sauf pour qui joue à 2 cases"
+    },
+    {
+     "id": "moves_you",
+     "param": "attire dans ses 2 cases"
     },
     {
      "id": "removes",
-     "param": "PM, PO et Soins reçus"
+     "param": "PM, 8 PM en état Métal Hurlant"
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "Pesanteur à 2 cases de lui"
     },
     {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "id": "dispels_you",
+     "param": "réduit tes effets de 2 tours"
+    },
+    {
+     "id": "phase",
+     "param": "à 80 % PV"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "invulnérable au retrait de PM"
+    },
+    {
+     "id": "state",
+     "param": "Indéplaçable"
     }
    ],
-   "detail": "Vulnérable seulement à 2 PO : y entrer pour le taper, ressortir avant son tour. OS l'équipe au tour 25. Ni déplaçable ni retrait PM : un tank en vue, à l'écart, l'occupe. Sous 80 % PV, chaque perso caché le soigne : se cacher quand même."
+   "detail": "Il est invulnérable. Pendant le tour d'un personnage à 2 cases ou moins de lui, l'état Invulnérable est retiré. Au début de son tour, il tue chaque personnage ou invocation à 2 cases ou moins et gagne des dommages finaux pour le combat.",
+   "mechanics": [
+    "gen--101-7222"
+   ],
+   "deductions": [
+    {
+     "text": "attire dans ses 2 cases",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Sortir de ses 2 cases avant la fin de ton tour : au début de son tour, il tue qui s'y trouve.",
+     "status": "validé"
+    },
+    {
+     "text": "de quoi sortir de ses 2 cases",
+     "status": "validé"
+    }
+   ]
   }
  }
 }

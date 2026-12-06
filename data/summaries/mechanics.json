@@ -1540,5 +1540,82 @@
    "Gloursombre inflige des dommages Eau égaux à 10 % des PV qui lui manquent : plus il est blessé, plus il tape."
   ],
   "status": "draft"
+ },
+ "gen-141-7219": {
+  "title": "Clochecuivre",
+  "gist": "Il met l'état Clochecuivre sur un personnage touché, puis échange de place avec lui et lui retire ses PM ; dès Nimpatience III, Nindécence tue au corps à corps.",
+  "points": [
+   "Au début de son tour, pour 1 tour : le premier de tes personnages qui subit des dommages prend l'état Clochecuivre (1 tour).",
+   "Si Barbéryl Clochecuivre subit des dommages au corps à corps pendant ce tour, l'état Clochecuivre est retiré à tous.",
+   "Au début de son tour suivant, il échange de place avec le personnage dans l'état Clochecuivre, qui perd tous ses PM pour 1 tour.",
+   "Un personnage Indéplaçable, Enraciné, porté ou qui porte n'est pas échangé et garde ses PM.",
+   "Dès Nimpatience III, il peut lancer Nindécence, qui tue un personnage à 1 PO ; en Nimpatience V, il peut la lancer à chaque tour.",
+   "Ninvasion le fait avancer de 4 cases vers sa cible ; Ninfernal le téléporte, à partir de son 2e tour.",
+   "Chaque cumul de Nimpatience lui donne +20 % dommages finaux, pour tout le combat."
+  ],
+  "status": "draft"
+ },
+ "gen-141-room": {
+  "title": "Nimpatience",
+  "gist": "Chaque monstre du donjon monte de Nimpatience I à V en touchant tes personnages, et chaque cumul le renforce pour tout le combat.",
+  "points": [
+   "Un monstre qui inflige des dommages à un de tes personnages pendant son propre tour gagne un cumul de Nimpatience (I, II… V).",
+   "Chaque cumul gagné ajoute ses bonus pour tout le combat ; ils s'additionnent d'un cumul à l'autre.",
+   "Blindur, à chaque cumul : +30 Tacle, +3 % dommages finaux ; en plus dès III : +5 % Vitalité ; dès IV : +1 PM.",
+   "Marthos, à chaque cumul : +5 % dommages finaux ; en plus dès III : +5 % Critique ; dès IV : +1 PM et +20 Dommages Critiques.",
+   "Serpyn, à chaque cumul : +5 % dommages distance, +10 Fuite ; en plus dès IV : +2 Portée.",
+   "Boufronde, à chaque cumul : +10 Retrait PA, +3 % dommages finaux ; en plus dès IV : +1 PM.",
+   "Sanglirok, à chaque cumul : +3 % dommages finaux, +20 Tacle ; en plus dès III : +3 % Vitalité ; dès IV : +1 PM.",
+   "Barbéryl Clochecuivre, à chaque cumul : +20 % dommages finaux.",
+   "En Nimpatience III et IV, chaque monstre peut lancer un sort de plus ; les dommages de ce sort ne lui font pas gagner de cumul.",
+   "En Nimpatience V, ce sort passe dans sa version V : relançable à chaque tour, le plus souvent en vol de vie."
+  ],
+  "status": "draft"
+ },
+ "gen--101-7222": {
+  "title": "Âmes Hurlantes",
+  "gist": "Cire Momore n'est vulnérable que pendant le tour d'un personnage à 2 cases ou moins de lui, et il tue au début de son tour tous ceux qui y sont restés.",
+  "points": [
+   "Cire Momore met en état Âmes Hurlantes chaque personnage à 2 cases ou moins : -1 PM non esquivable, Intaclable désactivé, Pesanteur (Indéplaçable sous 80 % PV).",
+   "Pendant le tour d'un personnage en état Âmes Hurlantes, l'état Invulnérable de Cire Momore est retiré.",
+   "Au début de son tour, il tue tous ceux à 2 cases ou moins ; par victime : soin de 2 % de ses PV max, +10 % dommages finaux (3 % si invocation) pour le combat.",
+   "Sortir de ses 2 cases avant la fin de ton tour : au début de son tour, il tue qui s'y trouve.",
+   "Frappé au CaC, il perd 10 Tacle (1 tour) et l'attaquant gagne 20 Fuite (2 tours), cumulable 6 fois : de quoi sortir de ses 2 cases.",
+   "Frappé à distance par un personnage hors de ses 2 cases, il l'attire de 2 cases, une fois par tour.",
+   "Sous 80 % PV, il lance Métal Hurlant (relance 4 tours) : bouclier de 10 % de ses PV max (désenvoûtable), +8 % résistances, +15 % résistance distance, 3 tours.",
+   "Métal Hurlant attire de 5 cases chaque personnage en ligne de vue ; Cire Momore se soigne de 2 % de ses PV max par personnage hors de sa ligne de vue.",
+   "Fatalité attire de 3 cases ; en Métal Hurlant, elle retire 8 PM et Triste Cire touche en zone, retire 5 PO, met en Pesanteur et divise les soins reçus par 2.",
+   "Après 24 tours, il tue tous tes personnages et tes invocations."
+  ],
+  "status": "draft"
+ },
+ "gen-68-3384": {
+  "title": "Peau lisse et Peau de pêche",
+  "gist": "Tes personnages doivent garder l'état Peau lisse en finissant leur tour sur les glyphes des monstres, sinon ils passent en état Pacifiste.",
+  "points": [
+   "Au début du combat, Klime prend l'état Invulnérable et tes personnages l'état Peau lisse pour 2 tours (pas les invocations).",
+   "Au début du tour de chaque monstre, Klime compris : glyphe Peau de pêche (2 tours) sur sa case, et état Pacifiste (1 tour) à tes personnages sans Peau lisse.",
+   "Qui finit son tour sur un glyphe Peau de pêche : un personnage prend l'état Peau lisse pour 1 tour, un monstre gagne des dommages pour 2 tours (désenvoûtable).",
+   "À partir de son tour 3, des dommages de poussée subis sans être déplacé lui retirent l'état Invulnérable pour 1 tour.",
+   "Sans l'état Invulnérable, il peut lancer Cuir à feu doux : lui et les autres monstres reviennent à leur case de début de tour et gagnent Tacle et dommages.",
+   "Un personnage téléfragué par ce retour perd 6 PM pour 1 tour (8 en coup critique)."
+  ],
+  "status": "draft"
+ },
+ "gen-69-3391": {
+  "title": "Congère",
+  "gist": "Missiz Frizz et ses monstres sont invulnérables ; pousser un personnage ou un monstre les rend vulnérables 1 tour autour de lui.",
+  "points": [
+   "Au début du combat, Missiz Frizz et ses monstres prennent les états Invulnérabilité glaciale et Lourd pour tout le combat.",
+   "Un personnage ou un monstre poussé (pas une invocation) se soigne de 15 % de ses PV max et repousse d'1 case ceux en croix de 6 et diagonale de 3 autour de lui.",
+   "Dans cette même zone, l'état Invulnérabilité glaciale est désactivé 1 tour.",
+   "Au début du tour de chacun de tes personnages, il est dévoilé et un Piège glacial est posé : déclenché, il repousse d'1 case tous ceux autour.",
+   "Quand un de tes personnages subit des dommages de poussée, il subit aussi 100 dommages Neutre et 20 % d'érosion (1 tour).",
+   "Quand Missiz Frizz subit des dommages, elle attire de 6 cases tes personnages en étoile de 7 cases autour d'elle et les met en état Surgelé (1 tour).",
+   "Sur un personnage en état Surgelé, son sort Sang froid ajoute des dommages Eau en vol de vie.",
+   "Glace trop physique érode sa cible de 20 % et ajoute des dommages Air égaux à 35 % de ses PV érodés.",
+   "À partir du tour 2, tous les 3 tours, elle et ses monstres sont en état Intacleur 1 tour ; ce tour-là, tenter de retirer des PM à l'un d'eux lui donne 3 PM."
+  ],
+  "status": "draft"
  }
 }
