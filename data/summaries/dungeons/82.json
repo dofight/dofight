@@ -148,7 +148,7 @@
      "param": "20 %"
     }
    ],
-   "detail": "Qui le frappe prend l'état Toxmose 2 tours : 100 dommages Eau par PM utilisé, à la fin de son tour. Dès son tour 6, Poison volatile retire 2 PA et donne 2 PM à tes personnages.",
+   "detail": "Qui le frappe prend l'état Toxmose 2 tours : 100 dommages Eau par PM utilisé, à la fin de son tour. Dès son tour 6, Poison volatile retire 2 PA et donne 2 PM à tes personnages. Vile ruse : 50 dommages Air à chaque fin de tour, 5 tours.",
    "mechanics": [
     "gen-82-3752"
    ],

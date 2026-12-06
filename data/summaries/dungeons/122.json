@@ -67,6 +67,10 @@
      "param": "téléporte, attire de 6 cases"
     },
     {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
      "id": "heals",
      "param": "Shihan, Ino-Naru, Kurookin"
     }
@@ -141,6 +145,10 @@
     {
      "id": "moves",
      "param": "repousse de 1 case"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
     }
    ],
    "detail": "Dès le tour 2, tant qu'il vit, son Rinku donne 15 % de dommages finaux et de Vitalité à un monstre sans l'état Souffle du Wukin. Le Kurookin gagne alors 3 PM et devient invisible au début de ses tours, jusqu'à la mort de ce monstre."

@@ -158,7 +158,7 @@
      "param": "Résistances Poussée"
     }
    ],
-   "detail": "Manigance met tous tes personnages en Pesanteur 1 tour, puis au tour suivant attire de 6 cases ceux en croix de 7 cases autour de lui. Sur une cible en état Chargé, Mesquin Pacte tape et retire les Résistances Poussée en cercle de 3 cases."
+   "detail": "Manigance met tes personnages en Pesanteur et le rend Indéplaçable 1 tour, puis au tour suivant attire de 6 cases et tape en croix de 7 cases. Sur une cible Chargée, Mesquin Pacte tape et retire les Résistances Poussée en cercle de 3 cases."
   },
   "3569": {
    "tags": [
@@ -175,7 +175,7 @@
      "param": "réduit d'1 tour les effets"
     }
    ],
-   "detail": "Pendant 2 tours après Détentrave, celui qui le frappe à distance perd 2 PA à chaque coup, et ces pertes se cumulent. Aigriffure tape plus fort sous 50 % de ses PV."
+   "detail": "Détentrave lui donne 2 PM au tour suivant et +50 Fuite à tous à 2 cases ou moins ; 2 tours, qui le frappe à distance perd 2 PA par coup, cumulés. Beclipse repousse de 3 cases et retire 3 PA. Aigriffure tape plus fort sous 50 % de ses PV."
   },
   "3570": {
    "tags": [

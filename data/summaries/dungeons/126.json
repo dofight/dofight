@@ -9,6 +9,9 @@
    "param": "les sortir de leur géoglyphe"
   }
  ],
+ "mechanics": [
+  "gen-126-room"
+ ],
  "status": "draft",
  "strategy": "Chaque monstre pose un glyphe-aura : les monstres dans sa zone prennent l'état Jardin Zen, qui les immunise tant qu'ils y restent. Les pousser ou les attirer hors de toute zone pour les frapper.",
  "monsters": {
@@ -195,18 +198,15 @@
   },
   "6225": {
    "tags": [],
-   "detail": "Elle ne reçoit pas l'état Jardin Zen. À son 2e tour, elle prend l'état Tsukumogami et 6 PM. À sa mort, elle inflige des dommages Terre à tes personnages en carré de 1 case autour d'elle. La tuer à distance : sa mort frappe autour d'elle.",
+   "detail": "Elle ne reçoit pas l'état Jardin Zen. À son 2e tour, elle prend l'état Tsukumogami et 6 PM. À sa mort ou à celle de la Lolojiki, elle inflige des dommages Terre à tes personnages en carré de 1 case autour d'elle : la tuer à distance.",
    "deductions": [
     {
-     "text": "La tuer à distance : sa mort frappe autour d'elle.",
-     "status": "validé"
+     "text": "la tuer à distance.",
+     "status": "à vérifier"
     }
    ]
   }
  },
- "mechanics": [
-  "gen-126-room"
- ],
  "bossSummons": {
   "6220": [
    6224

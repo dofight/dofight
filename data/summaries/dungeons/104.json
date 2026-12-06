@@ -73,6 +73,10 @@
     {
      "id": "erodes",
      "param": "s'il finit sur sa case de départ"
+    },
+    {
+     "id": "removes",
+     "param": "600 Puissance si monstre au CaC"
     }
    ],
    "detail": "Dans ton camp, il a l'état Invulnérable. S'il finit son tour sur sa case de départ : 50 % d'érosion et -2 PM (1 tour) à tes personnages et invocations. Mort sans l'état Minikrone 1 : -2 PA et -20 % de résistances pour eux, tout le combat."
@@ -135,7 +139,7 @@
   },
   "4810": {
    "tags": [],
-   "detail": "Statique. Elle se tue à son tour. À sa mort, quelle qu'en soit la cause, elle explose : dommages Neutre sur tes personnages en cercle de 2 cases autour d'elle."
+   "detail": "Statique. Elle se tue à son tour et meurt avec le Brokouillon qui l'a invoquée. À sa mort, quelle qu'en soit la cause, elle explose : dommages Neutre sur tes personnages en cercle de 2 cases autour d'elle."
   },
   "4807": {
    "tags": [

@@ -21,6 +21,10 @@
      "param": "Pesanteur"
     },
     {
+     "id": "removes",
+     "param": "Fuite"
+    },
+    {
      "id": "buffs_allies",
      "param": "Dommages si frappé à distance"
     }
@@ -44,6 +48,10 @@
     {
      "id": "moves_self",
      "param": "avance vers sa cible"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Fuite"
     }
    ],
    "detail": "Légoglace inflige 15 % des PV actuels de sa cible. Après Eculbute, pendant 2 tours, quand il subit des dommages à distance, il les répercute sur tes personnages et les monstres en cercle de 2 cases et les érode de 20 %."
@@ -87,6 +95,10 @@
   },
   "3390": {
    "tags": [
+    {
+     "id": "removes",
+     "param": "Fuite"
+    },
     {
      "id": "buffs_allies",
      "param": "Dommages et PM si déplacé"
@@ -133,6 +145,10 @@
     {
      "text": "Pour la frapper, pousser un personnage ou un monstre proche d'elle.",
      "status": "validé"
+    },
+    {
+     "text": "Avant de la frapper, sortir tes personnages de ses lignes et diagonales (jusqu'à 7 cases) : sinon elle les attire et les met en état Surgelé.",
+     "status": "à vérifier"
     }
    ]
   }

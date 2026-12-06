@@ -42,7 +42,7 @@
      "param": "se téléporte"
     }
    ],
-   "detail": "Extermination Iopesque repousse de 6 cases, Bond Maléfique repousse de 3 cases autour de sa case d'arrivée et Fatalité attire de 4 cases. Avec Préjudice, elle gagne 100 Dommages Poussée pendant 3 tours, désenvoûtable.",
+   "detail": "Extermination Iopesque repousse de 6 cases, Bond Maléfique repousse de 3 cases autour de sa case d'arrivée en érodant de 20 %, et Fatalité attire de 4 cases. Avec Préjudice, elle gagne 100 Dommages Poussée pendant 3 tours, désenvoûtable.",
    "mechanics": [
     "gen-139-107"
    ],

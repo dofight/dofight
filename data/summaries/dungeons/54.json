@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/serre-du-royalmouth.html",
  "guideUpdated": "21/06/2026",
  "status": "draft",
- "strategy": "Les Boufmouth donnent aux monstres des boosts désenvoûtables : Dommages Renvoyés, Dommages, PM. Le Boufmouth de guerre retire 50 % de résistances à sa cible pour 1 tour.",
+ "strategy": "Les Boufmouth donnent aux monstres des boosts désenvoûtables : Dommages Renvoyés, Dommages, PM. Le Boufmouth de guerre retire 50 % de résistances à sa cible pour 1 tour, mais lui donne +50 Dommages par coup reçu.",
  "monsters": {
   "2854": {
    "tags": [

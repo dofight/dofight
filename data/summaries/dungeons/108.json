@@ -9,6 +9,9 @@
    "param": "Aquazomb : ressuscitent"
   }
  ],
+ "mechanics": [
+  "gen-108-room"
+ ],
  "status": "draft",
  "strategy": "À partir du 2e tour des monstres, un personnage qui finit son tour sans monstre à 6 cases ou moins leur donne des bonus. Un monstre tué revient avec tous ses PV, en état Zombi, au début du tour du monstre suivant.",
  "monsters": {
@@ -71,6 +74,10 @@
     {
      "id": "buffs_allies",
      "param": "invocations des deux camps"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "sorts des monstres renforcés"
     }
    ],
    "detail": "Au début de son tour, il prend un bouclier de 20 % de ses PV, vole de la vie aux invocations à son contact et donne +200 Puissance à toutes les invocations, des deux camps. Sa mort tue le Dagon des Profondeurs."
@@ -84,6 +91,10 @@
     {
      "id": "removes",
      "param": "3 PA à son contact, fin de tour"
+    },
+    {
+     "id": "moves_self",
+     "param": "charge de 7 cases, -60 Fuite"
     }
    ],
    "detail": "Il est Intaclable. Les -3 PA qu'il retire à la fin de son tour se cumulent. Poussé, il devient Inébranlable 1 tour. À sa mort, un personnage invoque un Dagon Insoumis."
@@ -94,7 +105,7 @@
   },
   "5124": {
    "tags": [],
-   "detail": "Statique. Il meurt de lui-même au début de son 2e tour."
+   "detail": "Offrande Monolithique de Bethel Akarna en invoque au contact de tes personnages et de leurs invocations. Statique. Il meurt de lui-même au début de son 2e tour."
   },
   "5111": {
    "tags": [
@@ -174,9 +185,6 @@
    "detail": "Coup de Pince : pendant 2 tours, le personnage touché subit des dommages Terre à la fin de son tour selon les PA utilisés."
   }
  },
- "mechanics": [
-  "gen-108-room"
- ],
  "bossSummons": {
   "5110": [
    5121,

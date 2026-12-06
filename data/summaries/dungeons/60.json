@@ -54,6 +54,10 @@
      "param": "+100 Dommages au monstre frappé"
     },
     {
+     "id": "heals",
+     "param": "tes persos à 5 cases du frappé"
+    },
+    {
      "id": "removes",
      "param": "PA en ligne de 3 cases"
     }

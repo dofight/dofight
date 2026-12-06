@@ -177,7 +177,7 @@
   },
   "5676": {
    "tags": [],
-   "detail": "Statique, 200 PV. Les monstres la mangent au contact pour se soigner de 5 % de leurs PV max et gagner un bonus. Sa mort donne à tes personnages en croix de 1 case autour d'elle +50 Puissance et un bouclier pour 2 tours, cumulable 4 fois."
+   "detail": "Statique, 200 PV. Les monstres la mangent au contact pour se soigner de 5 % de leurs PV max et gagner un bonus. Sa mort (ou celle de son invocateur) donne à tes personnages au contact +50 Puissance et un bouclier 2 tours, cumulable 4 fois."
   }
  },
  "bossSummons": {
