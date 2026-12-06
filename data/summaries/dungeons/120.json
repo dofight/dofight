@@ -4,59 +4,111 @@
  "guide": "https://www.dofuspourlesnoobs.com/trone-de-sang.html",
  "guideUpdated": "21/01/2026",
  "status": "draft",
- "strategy": "L'Olgoth est invulnérable au CaC au-dessus de 50 % PV et à distance en dessous. Le Trancharnier se téléporte sur toi ; chaque coup reçu accélère la Frappe Cardinale du Ravalame.",
+ "strategy": "Macabrateur repousse et attire, Fléaunide attire vers sa cible. Séisme d'Olgoth touche tes personnages à 7 cases ou plus de lui. Frappe Cardinale de Ravalame touche un personnage puis rebondit sur trois autres.",
  "monsters": {
   "6014": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "tant que des monstres vivent"
+     "param": "tant qu'un autre monstre vit"
     },
     {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pacifiste",
-     "source": "spells"
+     "id": "phase",
+     "param": "à la mort des autres monstres"
     },
     {
      "id": "summons",
-     "param": "une arme tous les 20 % PV"
+     "param": "une arme à 80/60/40/20 % PV"
     },
     {
-     "id": "state",
-     "param": "Brave : une seule cible 2 tours"
+     "id": "inflicts",
+     "param": "Pesanteur et Insoignable"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste si frappé sans Brave"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place"
     }
    ],
-   "detail": "Avant chaque seuil de 20 % PV, se placer hors de portée de l'arme qui apparaît et la tuer avant le tour de Guerre (sinon résistances, PM, soins). En Brave, seul le Brave la tape sans être Pacifiste. Hors Brave, elle échange avec ses armes."
-  },
-  "6025": {
-   "tags": [
+   "detail": "Invulnérable au début du combat ; les autres monstres ont l'état Compagnon de combat. Au début de son tour, quand plus aucun monstre ne l'a, l'état Invulnérable est retiré et il passe en phase 2. Qui le soigne perd 99 % de ses PV actuels.",
+   "mechanics": [
+    "gen-120-6014"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "Critique",
-     "source": "spells"
+     "text": "Magmaléfice de phase 2 : pendant 2 tours, à la fin du tour de chaque personnage touché, ce personnage et ceux à 2 cases de lui subissent des dommages Feu.",
+     "status": "à vérifier"
     },
     {
-     "id": "buffs_allies",
-     "param": "Dommages finaux autour"
+     "text": "tant qu'un autre monstre vit",
+     "status": "validé"
     },
     {
-     "id": "moves_self",
-     "param": "se téléporte à PO infinie"
+     "text": "à la mort des autres monstres",
+     "status": "validé"
     }
    ]
   },
-  "6024": {
+  "6010": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Guerre, si tué après son tour"
+    }
+   ],
+   "detail": "Statique. Elle frappe tes personnages en étoile de 5 cases autour d'elle (Feu) à son invocation, puis au début de chacun de ses tours. Tuée après un tour de Guerre, elle lui donne des bonus cumulables pour le combat."
+  },
+  "6011": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Guerre, si tué après son tour"
+    }
+   ],
+   "detail": "Statique. Il frappe tes personnages en cercle de 3 cases autour de lui (Terre) à son invocation, puis au début de chacun de ses tours. Tué après un tour de Guerre, il lui donne des bonus cumulables pour le combat."
+  },
+  "6012": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Guerre, si tué après son tour"
+    }
+   ],
+   "detail": "Statique. Elle frappe tes personnages en carré sans diagonales de 4 cases autour d'elle (Air) à son invocation, puis au début de chacun de ses tours. Tuée après un tour de Guerre, elle lui donne des bonus cumulables pour le combat."
+  },
+  "6013": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Guerre, si tué après son tour"
+    }
+   ],
+   "detail": "Statique. Il frappe tes personnages en une case sur deux jusqu'à 5 cases autour de lui (Eau) à son invocation, puis au début de chacun de ses tours. Tué après un tour de Guerre, il lui donne des bonus cumulables pour le combat."
+  },
+  "6021": {
+   "tags": [
+    {
+     "id": "team_damage",
+     "param": "Frappe Cardinale, rebondit"
+    }
+   ],
+   "detail": "Frappe Cardinale touche en Feu un personnage en ligne de vue n'importe où, puis rebondit sur trois autres (Air, Terre, Eau). Chaque fois qu'un personnage inflige des dommages à Ravalame, la relance de Frappe Cardinale baisse d'un tour."
+  },
+  "6022": {
    "tags": [
     {
      "id": "moves",
-     "param": "pousse, attire",
-     "source": "spells"
+     "param": "attire vers sa cible"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA autour de soi"
     }
-   ]
+   ],
+   "detail": "Cérébrute attire d'une case vers sa cible tes personnages en étoile de 4 cases autour de cette cible. Esprit Destructeur donne 2 PA aux monstres à 4 cases de Fléaunide ou moins."
   },
   "6023": {
    "tags": [
@@ -65,41 +117,53 @@
      "param": "au CaC au-dessus de 50 % PV"
     },
     {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    }
-   ],
-   "detail": "Réduit les dommages de sa cible sur les Olgoth."
-  },
-  "6022": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Résistances au CaC"
+     "id": "invulnerable",
+     "param": "à distance sous 50 % PV"
     },
     {
-     "id": "buffs_allies",
+     "id": "team_damage",
+     "param": "à 7 cases ou plus de lui"
+    },
+    {
+     "id": "steals",
+     "param": "PM"
+    }
+   ],
+   "detail": "Sous 50 % de ses PV, il passe de l'état Invulnérable en Mêlée à l'état Invulnérable à Distance. Pendant les 2 prochains tours du personnage touché par Olguropoing, Olgoth subit moitié moins de dommages."
+  },
+  "6024": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse et attire"
+    }
+   ],
+   "detail": "Découpe repousse de 2 cases tes personnages à 2 cases de lui ou moins. Hache-Tirante attire sa cible de 2 cases. Timber touche un personnage n'importe où : plus ce personnage a perdu de PV, plus Timber fait de dommages."
+  },
+  "6025": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "steals",
      "param": "PA autour de soi"
     },
     {
-     "id": "moves",
-     "param": "attire vers sa cible"
-    }
-   ]
-  },
-  "6021": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PO"
-    },
-    {
-     "id": "steals",
-     "param": "Fuite"
+     "id": "buffs_allies",
+     "param": "Dommages finaux autour de soi"
     }
    ],
-   "detail": "Chaque coup reçu réduit la relance de Frappe Cardinale, qui touche les 4 personnages les plus proches."
+   "detail": "Euphorage et Catacombe le téléportent n'importe où sur la carte. Puis Euphorage donne 30 % de Dommages finaux aux monstres à 2 cases de lui ; Catacombe vole 2 PA à tes personnages à 2 cases de lui."
   }
+ },
+ "bossSummons": {
+  "6014": [
+   6010,
+   6011,
+   6012,
+   6013
+  ]
  }
 }

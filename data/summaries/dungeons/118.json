@@ -4,104 +4,130 @@
  "guide": "https://www.dofuspourlesnoobs.com/fers-de-la-tyrannie.html",
  "guideUpdated": "26/03/2024",
  "status": "draft",
- "strategy": "Les Écaptifs gagnent 3 PM et 100 % de dommages au tour 4. Taper 3 fois le Boularbin retire les résistances qu'il donne. Le Tambourreau booste ses alliés à mesure qu'il perd des PV.",
+ "strategy": "Tant qu'il vit et n'a pas été frappé 3 fois, le Boularbin donne à un autre monstre 100 % de résist. L'Ecaptif renvoie 30 % des dommages au CaC. Domestication de l'Armécréante ramène sa cible à sa case de début de tour.",
  "monsters": {
   "5955": {
    "tags": [
     {
      "id": "reflect",
-     "param": "200 %, sauf en état Traître"
-    },
-    {
-     "id": "steals",
-     "param": "PA, PM",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Armécréante, tours impairs"
+     "param": "200 % sans état Traître"
     },
     {
      "id": "phase",
-     "param": "monture à 50 %, soin 25 % à 1 PV"
+     "param": "sous 50 % PV"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même, 25 % PV à 0 PV"
+    },
+    {
+     "id": "glyphs",
+     "param": "Traître 1 en fin de tour dessus"
+    },
+    {
+     "id": "summons",
+     "param": "Armécréante tous les 2 tours"
     },
     {
      "id": "moves",
-     "param": "attire, échange de place"
+     "param": "attire de 9 cases"
     },
     {
      "id": "buffs_allies",
-     "param": "bouclier et PM"
+     "param": "bouclier de 1000 et 1 PM"
     }
    ],
-   "detail": "Traître : finir son tour sur un glyphe blanc ; taper ensuite un de ses alliés ajoute 1 charge (5 max), chaque coup sur Servitude en consomme une. À 1 PV, ramène tout le monde au départ et se soigne de 25 %, sauf s'il est Insoignable."
-  },
-  "5989": {
-   "tags": [
+   "detail": "Frappé par un personnage sans état Traître, il lui renvoie 200 % des dommages ; chaque coup lui retire aussi un cumul de l'état Traître. Sous 50 % de ses PV, phase 2. À 0 PV, il se soigne de 25 % de ses PV max et replace tout le monde.",
+   "mechanics": [
+    "gen-118-5955"
+   ],
+   "deductions": [
     {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "reflect",
-     "param": "au CaC"
+     "text": "Prendre l'état Traître avant de le frapper : sinon il renvoie 200 % des dommages à celui qui frappe.",
+     "status": "validé"
     }
    ]
   },
-  "5983": {
+  "5978": {
    "tags": [
     {
-     "id": "steals",
-     "param": "Résistances au CaC"
-    },
-    {
      "id": "buffs_allies",
-     "param": "100 % Résistances à un allié"
-    },
-    {
-     "id": "removes",
-     "param": "Fuite"
+     "param": "selon ses PV"
     }
    ],
-   "detail": "Ses résistances données se retirent en tapant 3 fois le Boularbin."
-  },
-  "5980": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Tacle et Fuite",
-     "source": "spells"
-    }
+   "detail": "Tous les 2 tours, Décadanse donne pour 2 tours à lui et à tous ses alliés dommages finaux, PO, PM et critique, d'autant plus qu'il a perdu de PV. Sous 20 % de ses PV : +40 % de dommages finaux, +3 PO, +3 PM, +30 % de critique.",
+   "mechanics": [
+    "gen-118-5978"
    ]
   },
   "5979": {
    "tags": [
     {
      "id": "summons",
-     "param": "Iopprimé si pas tapé"
+     "param": "Iopprimé s'il n'est pas frappé"
     },
     {
      "id": "moves",
-     "param": "pousse, te ramène au départ"
+     "param": "ramène à sa case de départ"
+    },
+    {
+     "id": "moves",
+     "param": "attire 1 et repousse 3 cases"
     }
    ],
-   "detail": "La taper une fois par tour l'empêche d'invoquer un Iopprimé (2 max). Pesanteur, Enraciné ou Indéplaçable empêchent le renvoi au début du tour."
+   "detail": "Escarmouche lui donne l'état Appel de renforts : au début de son tour suivant, il invoque un Iopprimé, sauf s'il a été frappé entre-temps. Domestication ramène sa cible à sa case de début de tour, à la fin du tour de cette cible."
   },
-  "5978": {
+  "5981": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire 1 et repousse 5 cases"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ]
+  },
+  "5980": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "un autre monstre"
+    }
+   ],
+   "detail": "Fouet Palliatif soigne un autre monstre et lui donne du Tacle et de la Fuite. Fouet Cadencé frappe trois fois une cible qui a au moins 90 % de ses PV. Fouet Dopant donne au Gentyran 10 % de critique par personnage touché, désenvoûtable."
+  },
+  "5983": {
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "plus il perd de PV"
+     "param": "un autre monstre à 100 % résist."
+    }
+   ],
+   "detail": "Renfortiche donne à un autre monstre 100 % de résistances et l'état Protégé tant que le Boularbin vit. Ces effets sont retirés quand le Boularbin a été frappé 3 fois. Au début de son tour, il gagne 1 PM par personnage au CaC."
+  },
+  "5989": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "30 % au CaC"
     },
     {
-     "id": "removes",
-     "param": "PO et Critique"
+     "id": "phase",
+     "param": "au tour 4 : +100 % dommages"
+    },
+    {
+     "id": "erodes",
+     "param": "30 % en ligne"
     }
-   ]
+   ],
+   "detail": "Au tour 4, Mégalérien lui donne pour tout le combat +4 PA, +3 PM et +100 % de dommages finaux."
   }
+ },
+ "bossSummons": {
+  "5979": [
+   5981
+  ]
  }
 }

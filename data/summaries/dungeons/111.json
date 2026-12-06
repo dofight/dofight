@@ -3,8 +3,6 @@
  "dungeon": "Temple du dieu Kao",
  "guide": "https://www.dofuspourlesnoobs.com/temple-du-dieu-kao.html",
  "guideUpdated": "25/04/2025",
- "status": "draft",
- "strategy": "Taper un Éclat Kao donne Chocolathée 3 tours (les monstres te frappent plus fort) : l'achever d'un coup, au poison ou par une bombe l'évite.",
  "roomTags": [
   {
    "id": "summons",
@@ -15,98 +13,64 @@
    "param": "Chocolathée si on tape l'Éclat"
   }
  ],
+ "status": "draft",
+ "strategy": "Au début de son tour, un monstre invoque un Éclat Kao : tant qu'il vit, son invocateur est invulnérable et les monstres subissent 50 % des dommages. Le frapper met en état Chocolathée : leurs sorts te frappent plus fort.",
  "monsters": {
   "5666": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "tuer 3 Éclats Kao"
+     "param": "jusqu'au 3e Éclat Kao tué"
     },
     {
      "id": "team_damage",
-     "param": "tours impairs, selon Chocolathée"
+     "param": "+50 par personnage Chocolathée"
+    },
+    {
+     "id": "phase",
+     "param": "quand tu tues un Éclat Kao"
     },
     {
      "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "param": "monstres à 6 cases ou moins"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages",
-     "source": "spells"
+     "param": "Dommages au-delà de 6 cases"
+    },
+    {
+     "id": "summons",
+     "param": "Éclat Kao"
     }
    ],
-   "detail": "Chaque Éclat tué augmente ses dommages : en tuer 3 une fois les monstres morts. Elle en invoque un tous les 2 tours, qui la rend de nouveau invulnérable : après 3 Éclats tués (compteur III), tuer le nouveau suffit à la rendre vulnérable."
-  },
-  "5672": {
-   "tags": [
+   "detail": "Invulnérable au début du combat. Quand tu tues un Éclat Kao, elle prend l'état suivant : Forastero (+52 % dommages finaux), Trinitario (+74 %), puis Criollo (+99 %), qui retire son état Invulnérable. Cloches du Kao touche toute l'équipe.",
+   "deductions": [
     {
-     "id": "moves",
-     "param": "attire (4 cases si Chocolathée)"
-    },
-    {
-     "id": "glyphs",
-     "param": "piège invisible, frappe en zone"
+     "text": "quand tu tues un Éclat Kao",
+     "status": "validé"
     }
    ]
   },
-  "5671": {
+  "5667": {
    "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pacifiste si ses 2 états cumulés"
-    },
-    {
-     "id": "glyphs",
-     "param": "Pesanteur et poison"
-    }
-   ]
-  },
-  "5670": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
-    },
     {
      "id": "buffs_allies",
-     "param": "-20 % dégâts subis, bouclier"
-    }
-   ]
-  },
-  "5669": {
-   "tags": [
-    {
-     "id": "erodes",
-     "source": "spells"
+     "param": "-50 % dommages subis"
     },
     {
      "id": "inflicts",
-     "param": "Insoignable au CaC"
+     "param": "Chocolathée à qui le frappe"
     },
     {
-     "id": "moves_self",
-     "param": "s'attire"
-    },
+     "id": "state",
+     "param": "son invocateur invulnérable"
+    }
+   ],
+   "detail": "Statique. 1000 PV, plus 500 par personnage pendant 1 tour. Tant qu'il vit, son invocateur est invulnérable et les monstres subissent 50 % des dommages. Au 3e tué par un personnage, la Prêtresse de Kao perd son état Invulnérable.",
+   "deductions": [
     {
-     "id": "moves",
-     "param": "repousse"
+     "text": "tué par un personnage",
+     "status": "validé"
     }
    ]
   },
@@ -114,14 +78,90 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PM et PO"
+     "param": "PM (4 sous Chocolathée), PO"
     },
     {
      "id": "moves",
      "param": "pousse, échange de place"
+    },
+    {
+     "id": "heals",
+     "param": "un autre monstre"
     }
    ],
-   "detail": "La Pesanteur l'empêche d'échanger de place (Ganache)."
+   "detail": "Sur un personnage en état Chocolathée, Cacaobstruction retire 4 PM au lieu de 2 et frappe plus fort. Ganache échange sa place avec sa cible, un personnage ou un autre monstre, et la soigne si c'est un monstre."
+  },
+  "5669": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "30 % sous Chocolathée"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable au CaC"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 4 cases"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    }
+   ],
+   "detail": "Torréador le fait avancer de 4 cases vers sa cible, la repousse de 1 case et le remet en état Indéplaçable, comme tant qu'un Éclat Kao vit. Torréfaction peut toucher un autre monstre et augmente ses propres dommages, cumulable 5 fois."
+  },
+  "5670": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "bouclier, -20 % dommages subis"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même (vol de vie)"
+    }
+   ],
+   "detail": "Chococlier donne un bouclier désenvoûtable aux monstres en croix de 1 case autour de sa cible. Glaçage, 2 tours : lui et les monstres à 2 cases subissent 20 % de dommages en moins une fois frappés ; il gagne 1 PM par coup subi à distance."
+  },
+  "5671": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA (4 sous Chocolathée)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste par Choc Thermique"
+    },
+    {
+     "id": "glyphs",
+     "param": "Pesanteur, dommages Feu et Air"
+    }
+   ],
+   "detail": "Un personnage en état Surchauffe frappé par le sort Refroidissement, ou en Refroidissement frappé par Surchauffe, subit Choc Thermique : dommages et Pacifiste (1 tour). En état Refroidissement, il subit des dommages Air s'il est déplacé."
+  },
+  "5672": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire 2 cases, 4 si Chocolathée"
+    },
+    {
+     "id": "removes",
+     "param": "Esquive PM (piège)"
+    }
+   ],
+   "detail": "Piège à gourmands pose un piège qui frappe en cercle de 2 cases et baisse l'Esquive PM. Éclabossage frappe en croix diagonale de 1 case, monstres compris, et frappe plus fort pour chaque personnage dans la zone."
   }
+ },
+ "mechanics": [
+  "gen-111-room"
+ ],
+ "bossSummons": {
+  "5666": [
+   5667
+  ]
  }
 }

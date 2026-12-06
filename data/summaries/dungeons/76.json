@@ -3,8 +3,6 @@
  "dungeon": "Palais du roi Nidas",
  "guide": "https://www.dofuspourlesnoobs.com/palais-du-roi-nidas.html",
  "guideUpdated": "21/06/2026",
- "status": "draft",
- "strategy": "Jouer à distance. Le personnage visé par Reflets placides doit être le premier à frapper le Lévitrof avant son propre tour suivant.",
  "roomTags": [
   {
    "id": "phase",
@@ -15,35 +13,106 @@
   "dimension-waves",
   "enurado-modifiers"
  ],
+ "status": "draft",
+ "strategy": "Le Lévitrof marque un personnage et le tue au tour suivant, sauf s'il meurt avant ou si sa cible le frappe 1re. Au début de son tour, le Kamasterisk attire tes personnages en croix de 4 cases et les met en Pesanteur.",
  "monsters": {
   "3648": {
    "tags": [
     {
-     "id": "dispels_you",
-     "param": "via la Zizanie"
+     "id": "moves",
+     "param": "attire puis échange de place"
     },
     {
-     "id": "moves",
-     "param": "attire, échange de place",
-     "source": "spells"
+     "id": "dispels_you",
+     "param": "réduit tes effets de 2 tours"
+    },
+    {
+     "id": "moves_self",
+     "param": "échange avec le Boubourse"
     }
    ],
-   "detail": "La Boubourse booste les monstres. À 1 PV, elle passe dans ton camp 2 tours, puis revient au contact du Roi Nidas."
+   "detail": "Liquidation ajoute des dommages Eau égaux à 20 % de ses PV érodés. Au début de son tour, le Boubourse le booste ; à 0 PV, le Boubourse change de camp (voir la fiche).",
+   "mechanics": [
+    "gen-76-3648"
+   ],
+   "deductions": [
+    {
+     "text": "Dans ton camp, ses bonus de début de tour (bouclier, Puissance, critique) vont à tes personnages.",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Mettre le Boubourse à 0 PV avant son tour prive le Roi Nidas de ses bonus pendant 2 tours.",
+     "status": "à vérifier"
+    }
+   ]
   },
-  "3657": {
+  "3650": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "bouclier, Puissance, critique"
+    },
+    {
+     "id": "phase",
+     "param": "change de camp à 0 PV"
+    }
+   ],
+   "detail": "Au début de son tour, il donne 500 bouclier, de la Puissance et du critique à son camp, davantage au Roi Nidas. À 0 PV, il passe 2 tours dans ton camp, soigné entièrement et Invulnérable, puis revient près du Roi Nidas."
+  },
+  "3649": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Boubourse à sa mort"
+    }
+   ],
+   "detail": "Autre version du Boubourse, à 3000 PV. À sa mort, il change de camp et un Boubourse est invoqué."
+  },
+  "3653": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire en croix de 4 cases"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur en croix de 4 cases"
+    },
+    {
+     "id": "erodes",
+     "param": "Assomnolence, 1 tour"
+    }
+   ],
+   "detail": "Au début de son tour, il attire de 3 cases vers lui tes personnages en croix de 4 cases autour de lui, les met en Pesanteur 1 tour et repousse de 3 cases les invocations de tes personnages en croix de 1 case autour de lui."
+  },
+  "3654": {
+   "tags": [
+    {
+     "id": "state",
+     "param": "Intaclable par Super saillant"
+    }
+   ],
+   "detail": "Chaque Barbe à trucs qu'il lance ajoute 15 dégâts de base au sort jusqu'à la fin du combat. Super saillant (au plus tous les 3 tours) lui donne au tour suivant 2 PM, 300 Puissance et l'état Intaclable, désenvoûtables."
+  },
+  "3655": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "invocations au CaC"
+     "param": "sauf si sa cible le frappe 1re"
     },
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "id": "swaps_on_hit",
+     "param": "1er coup après Reflets Placides"
     },
     {
-     "id": "buffs_allies",
-     "param": "bouclier autour s'il est frappé"
+     "id": "flees"
+    }
+   ],
+   "detail": "Reflets Placides marque le personnage visé, qui est tué au tour suivant. Le premier qui frappe ensuite le Lévitrof échange de place avec lui ; si c'est le personnage marqué, il perd la marque. Seul ce premier coup compte.",
+   "deductions": [
+    {
+     "text": "sauf si sa cible le frappe 1re",
+     "status": "validé"
     }
    ]
   },
@@ -51,53 +120,32 @@
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "Invulnérabilité, Puissance"
+     "param": "Invulnérable, désenvoûtable"
     },
     {
      "id": "flees"
     }
    ],
-   "detail": "Le tacler : taclé, il ne joue pas."
+   "detail": "Clémence donne l'état Invulnérable (1 tour, désenvoûtable) aux monstres en croix de 1 case autour du personnage qu'il frappe. Guidéal donne 400 Puissance (1 tour) à tous ceux à 1 à 3 cases de lui, tes personnages compris."
   },
-  "3655": {
+  "3657": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "si la cible ne le frappe pas"
+     "id": "no_summon",
+     "param": "Claque tue celles qu'il frappe"
     },
     {
-     "id": "flees"
+     "id": "buffs_allies",
+     "param": "bouclier à 2 cases si frappé"
     }
    ],
-   "detail": "Reflets placides : le personnage marqué (vert) doit être le premier à frapper le Lévitrof avant son propre tour suivant, sinon ce personnage meurt au tour du Lévitrof. Tuer le Lévitrof annule l'effet."
-  },
-  "3654": {
-   "tags": [
-    {
-     "id": "state",
-     "param": "Super saillant : PM, Puissance"
-    }
-   ]
-  },
-  "3653": {
-   "tags": [
-    {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte"
-    },
-    {
-     "id": "moves",
-     "param": "attire en ligne"
-    },
-    {
-     "id": "state",
-     "param": "Pesanteur à 4 PO de lui"
-    }
-   ]
+   "detail": "Quand il subit des dommages, lui et tous ceux à 2 cases ou moins de lui, tes personnages compris, gagnent 1000 bouclier (1 tour, ne se cumule pas). Sourire Ravageur donne +2 PA et -3 PM (1 tour) au personnage qu'il frappe."
   }
+ },
+ "bossSummons": {
+  "3648": [
+   3649,
+   3650
+  ]
  }
 }

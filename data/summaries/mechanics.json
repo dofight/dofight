@@ -1844,5 +1844,82 @@
    "Uniquement en Songes : la mort d'une Charogne inflige des dommages Neutre aux personnages à 4 cases ou moins d'elle."
   ],
   "status": "draft"
+ },
+ "gen-111-room": {
+  "title": "Éclat Kao",
+  "gist": "Un Éclat Kao statique protège les monstres ; le frapper met en état Chocolathée, le tuer rapproche la Prêtresse de Kao de la fin de son état Invulnérable.",
+  "points": [
+   "Au début de son tour, un monstre sans l'état Éclat Kao invoqué tue l'Éclat Kao, en invoque un autre et met les monstres dans cet état (1 tour).",
+   "Un seul Éclat Kao à la fois. Il est statique : 1000 PV, plus 500 par personnage pendant 1 tour.",
+   "Tant qu'il vit, son invocateur est invulnérable et tous les monstres subissent 50 % des dommages.",
+   "Tant qu'il vit : Chocoligarque +2 PM, Cabosseur +4 PO, Températurge +50 Dommages, Pralicienne +50 Tacle.",
+   "Tant qu'il vit : Torréfactueur en état Indéplaçable, Prêtresse de Kao en état Intaclable. À sa mort, l'état Indéplaçable du Torréfactueur est retiré.",
+   "Qui le frappe prend l'état Chocolathée (3 tours) : les sorts des monstres lui font plus de dommages, de retraits et l'attirent plus loin.",
+   "Quand un personnage tue un Éclat Kao, la Prêtresse de Kao passe à l'état suivant : Forastero, Trinitario, puis Criollo, où son état Invulnérable est retiré."
+  ],
+  "status": "draft"
+ },
+ "gen-76-3648": {
+  "title": "Le Boubourse",
+  "gist": "Le Boubourse booste les monstres au début de chacun de ses tours ; ramené à 0 PV, il ne meurt pas mais passe 2 tours dans ton camp.",
+  "points": [
+   "Le Boubourse est Lourd et Insoignable.",
+   "Au début de son tour : 500 bouclier aux autres monstres (désenvoûtable), 300 Puissance et 50 % de critique au Roi Nidas, 200 et 30 % aux autres (1 tour).",
+   "Ramené à 0 PV, il passe dans ton camp : il est soigné entièrement, prend l'état Invulnérable 2 tours et se téléporte près d'une cible.",
+   "Dans ton camp, ses bonus de début de tour (bouclier, Puissance, critique) vont à tes personnages.",
+   "2 tours plus tard, il repasse dans le camp des monstres et se téléporte à côté du Roi Nidas.",
+   "Mon précieux (dès le tour 3, au plus tous les 2 tours, sans ligne de vue) : le Roi Nidas peut échanger de place avec le Boubourse.",
+   "Mettre le Boubourse à 0 PV avant son tour prive le Roi Nidas de ses bonus pendant 2 tours."
+  ],
+  "status": "draft"
+ },
+ "gen-118-5955": {
+  "title": "Traître et Esclavagisme",
+  "gist": "Servitude renvoie 200 % des dommages à un personnage qui le frappe sans état Traître ; chaque coup lui retire aussi un cumul de l'état Traître.",
+  "points": [
+   "À son premier tour puis tous les 2 tours, au début de son tour, il invoque une Armécréante et pose un glyphe Esclavagisme sous un de tes personnages.",
+   "Un personnage qui finit son tour sur le glyphe prend l'état Traître 1 s'il n'a aucun état Traître ; le glyphe est alors dissipé.",
+   "Frapper un de ses alliés (pas une invocation) donne un cumul de l'état Traître (5 au plus), seulement à qui a déjà l'état Traître.",
+   "Trahison attire sa cible d'une case et lui fait frapper un de ses alliés ; en phase 2, il le fait à tous tes personnages qui ont l'état Traître.",
+   "Frappé par un personnage sans état Traître, il lui renvoie 200 % des dommages finaux subis ; chaque coup lui retire aussi un cumul de l'état Traître.",
+   "Prendre l'état Traître avant de le frapper : sinon il renvoie 200 % des dommages à celui qui frappe.",
+   "Sous 50 % de ses PV, il passe en phase 2 (l'état Servitude Phase 2) et prend l'état Servitude Blocage Seuil pour 1 tour.",
+   "Phase 2 : Asservissement vole aussi 1 PM, Joug Protecteur lui donne aussi 1000 de bouclier et 1 PM, Tyrannie vole 1 PA autour de lui.",
+   "Phase 2 : quand il lance Tyrannie, chaque monstre à 1 ou 2 cases de lui échange sa place avec un de tes personnages pas encore échangé, où qu'il soit.",
+   "Quand ses PV tombent à 0 sans l'état Servitude Blocage Seuil, il se soigne de 25 % de ses PV max et téléporte tout le monde à sa position de début de combat."
+  ],
+  "status": "draft"
+ },
+ "gen-118-5978": {
+  "title": "Décadanse",
+  "gist": "Tous les 2 tours, Décadanse donne pour 2 tours un bonus à lui et à tous ses alliés : plus le Tambourreau a perdu de PV, plus le bonus est grand.",
+  "points": [
+   "Toujours : +10 % de dommages finaux, auxquels s'ajoute le bonus du palier de ses PV.",
+   "À 80 % de ses PV et plus : +10 % de dommages finaux, +1 PO.",
+   "Entre 60 et 80 % de ses PV : +10 % de dommages finaux, +1 PO, +1 PM.",
+   "Entre 40 et 60 % de ses PV : +10 % de dommages finaux, +1 PO, +1 PM, +10 % de critique.",
+   "Entre 20 et 40 % de ses PV : +20 % de dommages finaux, +2 PO, +2 PM, +20 % de critique.",
+   "Sous 20 % de ses PV : +30 % de dommages finaux, +3 PO, +3 PM, +30 % de critique."
+  ],
+  "status": "draft"
+ },
+ "gen-120-6014": {
+  "title": "Guerre et ses armes géantes",
+  "gist": "Guerre est invulnérable tant que les autres monstres vivent, puis invoque une arme géante sous 80, 60, 40 et 20 % de ses PV.",
+  "points": [
+   "Au début du combat, il a les états Invulnérable et Indéplaçable ; les autres monstres reçoivent l'état Compagnon de combat.",
+   "Au début de son tour, quand plus aucun monstre n'a l'état Compagnon de combat, l'état Invulnérable est retiré et il passe en phase 2.",
+   "Phase 1 : Magmaléfice touche tes personnages à 2 cases de la case visée, Martyre frappe au CaC.",
+   "Sous 80, 60, 40 et 20 % de ses PV, il invoque une arme statique : Épée Géante, Marteau Géant, Hache Géante, puis Morgenstern Géant.",
+   "Chaque arme frappe tes personnages dans sa zone à son invocation, puis au début de chaque tour de l'arme (Feu, Terre, Air, Eau).",
+   "Une arme tuée après un tour de Guerre lui donne pour le combat des bonus cumulables (PA, PM, Dommages finaux, Résistances, Bouclier, Tacle, Fuite) et un soin.",
+   "Phase 2, dès son tour 3 : Bravoure lui donne l'état Brave, ainsi qu'à sa cible, qui passe aussi en Pesanteur et Insoignable 2 tours.",
+   "Pendant les 2 tours qui suivent Bravoure, un personnage sans l'état Brave qui frappe Guerre passe en état Pacifiste 1 tour.",
+   "Avec l'état Brave, il peut lancer Impact (Érosion) et Lynchage au CaC ; sans l'état Brave, Magmaléfice et Martyre, en vol de vie.",
+   "Magmaléfice de phase 2 : pendant 2 tours, à la fin du tour de chaque personnage touché, ce personnage et ceux à 2 cases de lui subissent des dommages Feu.",
+   "Célérité (phase 2, sans Brave) : il échange sa place avec une arme géante, qui frappe aussitôt, et avec un personnage n'importe où ; glyphe Feu autour de lui.",
+   "Qui soigne Guerre perd 99 % de ses PV actuels."
+  ],
+  "status": "draft"
  }
 }
