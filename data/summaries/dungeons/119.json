@@ -3,8 +3,6 @@
  "dungeon": "Sentence de la Balance",
  "guide": "https://www.dofuspourlesnoobs.com/sentence-de-la-balance.html",
  "guideUpdated": "17/06/2020",
- "status": "draft",
- "strategy": "Retirer PA, PM ou PO donne 10 Esquive PA et PM au monstre visé. Une entité qui meurt laisse une Charogne, qui soigne un monstre commençant son tour à 4 PO ou moins d'elle.",
  "roomTags": [
   {
    "id": "state",
@@ -15,45 +13,93 @@
    "param": "retrait : +Esquive au monstre"
   }
  ],
+ "status": "draft",
+ "strategy": "Les monstres de Misère volent chacun à leur cible une caractéristique pour tout le combat, sans limite de cumul. Tous gagnent 10 en Esquive PA et PM quand on tente de leur retirer PA ou PM, ou qu'on leur retire de la PO.",
  "monsters": {
   "5990": {
    "tags": [
     {
-     "id": "steals",
-     "param": "Puissance, en zone"
-    },
-    {
-     "id": "removes",
-     "param": "PA, PM, Puissance",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire tout le monde vers soi"
     },
     {
      "id": "phase",
-     "param": "à 50 % PV, monte sur son vautour"
+     "param": "sous 50 % PV : état Cavalier"
     },
     {
-     "id": "moves",
-     "param": "attire tous à chaque coup reçu"
+     "id": "removes",
+     "param": "PA et PM à 0 (Dakhma)"
+    },
+    {
+     "id": "steals",
+     "param": "Puissance"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM à ses monstres"
+    },
+    {
+     "id": "summons",
+     "param": "Charogne"
     }
    ],
-   "detail": "En début de tour, vole les stats des monstres en état Collecte qu'elle voit ; elle les perd à leur mort. Les Charognes lui donnent du bouclier. Dakhma (2 PO) retire tes PA et PM : taper l'allié touché l'annule. Sous 50 % PV, la finir vite."
+   "detail": "Dakhma met sa cible à 0 PA et 0 PM, en état Invulnérable et Tour du Silence pour 1 tour, et la renvoie à sa case de début de tour. Si un autre joueur lui inflige des dommages pendant ce tour, les effets de Dakhma sont retirés.",
+   "mechanics": [
+    "gen-119-5990"
+   ],
+   "deductions": [
+    {
+     "text": "Couper la ligne de vue entre Misère et un de ses monstres empêche Misère de prendre à ce monstre ce qu'il a collecté.",
+     "status": "validé"
+    }
+   ]
   },
-  "5995": {
+  "5997": {
+   "tags": [],
+   "detail": "Statique. Misère l'invoque à chaque mort. Elle est tuée au début du tour de Misère ou d'un de ses monstres. Sa mort soigne les monstres de Misère de 25 % PV max, les met en état Nécrophage Rassasié et donne un bouclier à Misère."
+  },
+  "5991": {
    "tags": [
     {
      "id": "steals",
-     "param": "Critique et Force"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pacifiste par dommages poussée"
+     "param": "Dommages et PV max"
     },
     {
      "id": "moves",
-     "param": "pousse, attire",
-     "source": "spells"
+     "param": "attire de 4 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier autour de soi"
     }
-   ]
+   ],
+   "detail": "Terminal Gris vole 50 Dommages à sa cible pour tout le combat, sans limite de cumul. Démantèlement réduit de 10 % les PV max de sa cible pour tout le combat. Le bouclier d'Assembricolage est désenvoûtable."
+  },
+  "5992": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "1 PA et Chance"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    }
+   ],
+   "detail": "Pouilleux Massacreur vole 1 PA à sa cible pour tout le combat, sans limite de cumul. Crache-Misère touche aussi les monstres de la zone."
+  },
+  "5993": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "1 PM et Agilité"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 2 cases"
+    }
+   ],
+   "detail": "Désossage vole 1 PM à sa cible pour tout le combat, sans limite de cumul."
   },
   "5994": {
    "tags": [
@@ -63,51 +109,32 @@
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 1 case"
     }
-   ]
+   ],
+   "detail": "Grenade Aveuglante vole 2 PO aux personnages de la zone pour tout le combat, sans limite de cumul. Elle touche aussi les monstres de la zone."
   },
-  "5993": {
+  "5995": {
    "tags": [
     {
      "id": "steals",
-     "param": "PM et Agilité"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte au CaC de sa cible"
-    }
-   ]
-  },
-  "5992": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PA et Chance"
+     "param": "Critique et Force"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "5991": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Vitalité et Dommages"
+     "param": "repousse puis attire"
     },
     {
-     "id": "buffs_allies",
-     "param": "bouclier autour de soi"
-    },
-    {
-     "id": "moves",
-     "param": "attire en ligne"
+     "id": "inflicts",
+     "param": "Pacifiste si dommages de poussée"
     }
-   ]
+   ],
+   "detail": "Fouet Gadderfi repousse sa cible de 2 cases puis l'attire de 4. Si elle subit des dommages de poussée, elle passe en état Pacifiste pour 1 tour."
   }
+ },
+ "bossSummons": {
+  "5990": [
+   5997
+  ]
  }
 }

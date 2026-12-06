@@ -1792,5 +1792,57 @@
    "Une poussée peut envoyer un personnage sur le glyphe de l'Eskoglyphe : qui finit son tour dessus meurt."
   ],
   "status": "draft"
+ },
+ "gen-109-5100": {
+  "title": "Cycle Solaire",
+  "gist": "Solar change d'état tous les 3 tours, avec ses sorts, ses glyphes et ses effets sur les monstres et tes personnages ; seul l'état Nadir le rend vulnérable.",
+  "points": [
+   "Il commence en état Aurore, passe en Zénith à son tour 4, en Crépuscule au 7, en Nadir au 10, et le cycle recommence tous les 12 tours.",
+   "Aurore, Zénith et Crépuscule le protègent de tous les dommages. En état Nadir, il peut être tué.",
+   "À chaque changement d'état, il remplace ses glyphes sur 52 cases fixes au bord : dégâts à qui y commence son tour, et une aura tant qu'on y reste.",
+   "Aurore : soigne les monstres au début de son tour, +1 PA à tes personnages. Glyphes Terre, aura -300 Puissance.",
+   "Zénith : +200 Puissance aux monstres, +2 PA à tes personnages. Glyphes Feu, aura 20 % d'Érosion.",
+   "Crépuscule : les monstres renvoient 20 % des dommages subis à qui les frappe ; -1 PA non esquivable à tes personnages. Glyphes Air, aura -2 PA.",
+   "Nadir : +2 PM aux monstres, -2 PA non esquivables à tes personnages. Glyphes Eau, aura -4 PO.",
+   "En état Nécronyx, il passe à l'état suivant au début de son prochain tour, et l'état Nécronyx lui est retiré.",
+   "À partir de son 2e tour, à la fin de son tour, il repousse de 12 cases tes personnages à 7 cases ou plus de lui, sauf en état Nécronyx.",
+   "Au début de son tour, il ressuscite deux monstres morts, avec tous leurs PV, entre 3 et 5 cases de lui.",
+   "S'il meurt sans l'état Nécronyx, il tue tous tes personnages.",
+   "Lui mettre l'état Nécronyx en Nadir après son tour, et le tuer avant le suivant : à son tour, il passerait en Aurore, protégé des dommages."
+  ],
+  "status": "draft"
+ },
+ "gen-109-room": {
+  "title": "Pyrozomb",
+  "gist": "Frappés, les monstres blessent tes personnages autour d'eux et se ressuscitent entre eux ; en état Nécronyx, ils ne blessent plus et reviennent neutralisés.",
+  "points": [
+   "Quand un monstre subit des dommages, tes personnages en carré de 1 case autour de lui subissent 50 % de ces dommages en Feu, sauf s'il est en état Nécronyx.",
+   "Un monstre qui meurt sans l'état Nécronyx inflige des dommages Terre à tes personnages en cercle de 2 cases autour de lui.",
+   "Au début de son tour, un monstre ressuscite un monstre mort entre 3 et 5 cases de lui, avec tous ses PV et en état Zombi. Solar en ressuscite deux.",
+   "Un monstre en état Zombi ne ressuscite personne, et il meurt quand le monstre qui l'a ressuscité meurt.",
+   "Ressuscité sans l'état Nécronyx, il est invulnérable 1 tour ; avec, il est neutralisé : il ne joue plus et reste Invulnérable, Indéplaçable et Intacleur.",
+   "Le personnage qui met l'état Nécronyx à un monstre subit 20 % d'Érosion pendant 3 tours ; cette Érosion se cumule sans limite.",
+   "Mettre l'état Nécronyx à un monstre avant de le tuer : il ne blesse plus autour de lui, n'inflige rien à sa mort et revient neutralisé."
+  ],
+  "status": "draft"
+ },
+ "gen-119-5990": {
+  "title": "Épreuve de la Balance",
+  "gist": "Misère prend pour lui ce que ses monstres ont volé à tes personnages, attire tout le monde vers lui et change de sorts sous 50 % de ses PV.",
+  "points": [
+   "Ferrailleur, Krèvladal, Désosseur, Skentu et Dawaj volent une caractéristique à tes personnages et prennent l'état Collecte en lançant leurs sorts.",
+   "Au début de son tour, Misère prend pour tout le combat à chacun d'eux en ligne de vue et en état Collecte, puis l'état Collecte de ce monstre est retiré :",
+   "Ferrailleur : 50 Dommages et 10 % Vitalité ; Krèvladal : 1 PA et 200 Chance ; Désosseur : 1 PM et 200 Agilité.",
+   "Skentu : 2 PO et 200 Intelligence ; Dawaj : 15 % Critique et 200 Force. Le monstre perd ce que Misère gagne, et cela se cumule à chaque tour de Misère.",
+   "Couper la ligne de vue entre Misère et un de ses monstres empêche Misère de prendre à ce monstre ce qu'il a collecté.",
+   "S'il n'a pas l'état Collecte, il lance Gabelle : ses monstres sans état Collecte gagnent 1 PM et perdent 5 % de résistances (1 tour) ; il gagne 5 % par monstre.",
+   "Au début de son tour et quand il subit des dommages, il attire tout le monde vers lui : 1 case, 2 sous 75 %, 3 sous 50 %, 4 sous 25 % de ses PV.",
+   "Ses monstres perdent 2 PM pour tout le combat et gagnent 4 PM au début de chacun de leurs tours, sauf en état Nécrophage Rassasié.",
+   "Quand un personnage ou un monstre meurt, il invoque une Charogne. Les Charognes sont tuées au début de son tour et du tour de chacun de ses monstres.",
+   "La mort d'une Charogne soigne ses monstres de 25 % de leurs PV max, les met en état Nécrophage Rassasié et donne un bouclier à Misère pour tout le combat.",
+   "Sous 50 % PV : Invulnérable 1 tour, 4 PM, Intaclable, Cavalier. Au lieu de Dakhma : Funérailles Célestes (échange), Grand Urubu (-150 rés. poussée, repousse 6).",
+   "Uniquement en Songes : la mort d'une Charogne inflige des dommages Neutre aux personnages à 4 cases ou moins d'elle."
+  ],
+  "status": "draft"
  }
 }

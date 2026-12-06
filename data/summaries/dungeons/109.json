@@ -3,8 +3,6 @@
  "dungeon": "Tour de Solar",
  "guide": "https://www.dofuspourlesnoobs.com/tour-de-solar.html",
  "guideUpdated": "05/10/2026",
- "status": "draft",
- "strategy": "Nécronyx sur chaque monstre avant de le tuer : sans lui ils ressuscitent et renvoient les dégâts autour d'eux.",
  "roomTags": [
   {
    "id": "state",
@@ -19,99 +17,134 @@
    "param": "à la mort d'un monstre"
   }
  ],
+ "status": "draft",
+ "strategy": "Frappé, un monstre blesse en Feu tes personnages autour de lui. Mort, il est ressuscité au début du tour d'un autre monstre. En état Nécronyx, il ne blesse plus autour de lui et revient neutralisé.",
  "monsters": {
   "5100": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "équipe, s'il meurt sans Nécronyx"
+     "param": "s'il meurt sans l'état Nécronyx"
     },
     {
      "id": "invulnerable",
-     "param": "hors état Nadir"
+     "param": "sauf en état Nadir"
     },
     {
-     "id": "heals",
-     "param": "soi et ses alliés (Aurore)"
+     "id": "moves_you",
+     "param": "pousse vers les glyphes du bord"
     },
     {
-     "id": "removes",
-     "param": "PO à toute l'équipe (Zénith)"
-    },
-    {
-     "id": "poison_ap",
-     "param": "Air",
-     "source": "spells"
+     "id": "reflect",
+     "param": "tous les monstres en Crépuscule"
     },
     {
      "id": "phase",
-     "param": "tous les 3 tours ou Nécronyx"
-    }
-   ],
-   "detail": "4 états de 3 tours (Aurore, Zénith, Crépuscule, Nadir) ; Nécronyx : état suivant. Zénith : la Pesanteur l'immobilise ; rester hors de sa poussée. Nadir : lui remettre Nécronyx, le tuer avant son tour. Le glyphe du bord frappe qui y débute."
-  },
-  "5105": {
-   "tags": [
+     "param": "tous les 3 tours"
+    },
     {
-     "id": "erodes",
-     "source": "spells"
-    }
-   ]
-  },
-  "5104": {
-   "tags": [
+     "id": "revives",
+     "param": "deux par tour, tous leurs PV"
+    },
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "glyphs",
+     "param": "au bord, effet selon son état"
+    },
+    {
+     "id": "removes",
+     "param": "PA en Crépuscule et Nadir"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur, Lourd, Affaibli"
     },
     {
      "id": "buffs_allies",
-     "param": "bouclier autour de soi"
+     "param": "soins, Puissance ou PM"
     }
-   ]
-  },
-  "5103": {
-   "tags": [
+   ],
+   "detail": "S'il meurt sans l'état Nécronyx, il tue tous tes personnages. Il n'est vulnérable qu'en état Nadir. En état Nécronyx, il passe à l'état suivant au début de son prochain tour, et l'état Nécronyx lui est retiré.",
+   "mechanics": [
+    "gen-109-5100"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PO, Puissance, Soins reçus"
-    }
-   ]
-  },
-  "5102": {
-   "tags": [
-    {
-     "id": "invulnerable",
-     "param": "à distance : le taper au CaC"
+     "text": "pousse vers les glyphes du bord",
+     "status": "à vérifier"
     },
     {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "text": "Lui mettre l'état Nécronyx en Nadir après son tour, et le tuer avant le suivant : à son tour, il passerait en Aurore, protégé des dommages.",
+     "status": "validé"
     },
     {
-     "id": "moves_self",
-     "param": "s'attire sur sa cible"
+     "text": "En état Nécronyx, il ne blesse plus autour de lui et revient neutralisé.",
+     "status": "validé"
     }
    ]
   },
   "5101": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
      "id": "moves",
-     "param": "attire ceux à plus de 4 PO"
+     "param": "attire ceux à 6 cases ou plus"
     },
     {
      "id": "buffs_allies",
-     "param": "-50 % dégâts subis à son CaC"
+     "param": "dommages de sort subis x50 %"
+    },
+    {
+     "id": "removes",
+     "param": "PM au CaC"
     }
-   ]
+   ],
+   "detail": "Magmagique : lui et les monstres en croix de 1 case autour de lui subissent 50 % des dommages de sort pendant 2 tours, désenvoûtable. Conjuration Volcanique blesse tes personnages à 6 cases ou plus de lui et les attire de 2 cases."
+  },
+  "5102": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "à distance, pendant 2 tours"
+    },
+    {
+     "id": "moves_self",
+     "param": "charge de 4 cases"
+    }
+   ],
+   "detail": "Avancée Inexorable lui donne les états Invulnérable à Distance et Indéplaçable pendant 2 tours."
+  },
+  "5103": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PO, Puissance si déplacé"
+    }
+   ],
+   "detail": "Visiosoufre retire 6 PO pendant 2 tours ; si le personnage touché est déplacé pendant ces 2 tours, il perd 200 Puissance. Haleine Enflammée divise par deux les soins reçus par tes personnages qu'elle touche."
+  },
+  "5104": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "bouclier 20 % PV max"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    }
+   ],
+   "detail": "Chaudière : bouclier de 20 % des PV max pour lui et les monstres en cercle de 2 cases autour de lui, pendant 2 tours, désenvoûtable. Grenade Collante : sa cible subit 150 % des dommages à distance pendant 2 tours."
+  },
+  "5105": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "30 %, 2 tours"
+    }
+   ],
+   "detail": "Lance-flammes inflige aussi des dommages Feu à tes personnages touchés au début de leurs 2 tours suivants. Chauffard : +200 Puissance et +3 PM pour son tour, désenvoûtable."
   }
- }
+ },
+ "mechanics": [
+  "gen-109-room"
+ ]
 }
