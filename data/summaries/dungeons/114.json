@@ -3,8 +3,6 @@
  "dungeon": "Sanctuaire de Torkélonia",
  "guide": "https://www.dofuspourlesnoobs.com/sanctuaire-de-torkelonia.html",
  "guideUpdated": "05/10/2026",
- "status": "draft",
- "strategy": "",
  "roomTags": [
   {
    "id": "state",
@@ -12,73 +10,78 @@
   }
  ],
  "mechanics": [
-  "lunar-cycle"
+  "lunar-cycle",
+  "gen-114-room"
  ],
+ "status": "draft",
+ "strategy": "Chaque monstre a une phase de lune (Cycle lunaire). À sa mort, il donne aux autres monstres le bonus de sa phase ; mort en Nouvelle lune ou en Pleine lune, il les soigne de tous leurs PV : le tuer dans une autre phase.",
  "monsters": {
   "5806": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "frapper depuis le glyphe bleu"
+     "param": "tant que la Lunorbe vit"
     },
     {
      "id": "one_shot",
-     "param": "qui le tue, hors Nouvelle/Pleine"
+     "param": "tueur, hors Nouvelle/Pleine lune"
     },
     {
-     "id": "erodes",
-     "param": "sur Cible lunaire"
+     "id": "summons",
+     "param": "Lunorbe"
+    },
+    {
+     "id": "phase",
+     "param": "sorts selon sa phase de lune"
+    },
+    {
+     "id": "moves",
+     "param": "l'attaquant à sa case précédente"
     },
     {
      "id": "removes",
-     "param": "PA sur Cible lunaire"
+     "param": "PA en Cible lunaire"
     }
    ],
-   "detail": "Sa Lunorbe rend tout ennemi invulnérable : une ligne de dégâts depuis le glyphe bleu lève cet état sur la cible pour ton tour. La tuer en Nouvelle ou Pleine lune, ou par une invocation, évite le one-shot ; morte, tout devient vulnérable."
-  },
-  "5811": {
-   "tags": []
-  },
-  "5810": {
-   "tags": [
+   "detail": "Tant que la Lunorbe vit, les monstres sont immunisés aux dommages (Protégé d'Ixchélonia). Depuis l'aura de la Lunorbe (état Anti-lune), un premier coup sans dégâts lève l'immunité du monstre frappé jusqu'à la fin de ton tour.",
+   "mechanics": [
+    "gen-114-5806"
+   ],
+   "deductions": [
     {
-     "id": "heals",
-     "param": "ses alliés"
+     "text": "le tuer dans l'une de ces deux phases",
+     "status": "validé"
     },
     {
-     "id": "steals",
-     "param": "PO",
-     "source": "spells"
+     "text": "tueur, hors Nouvelle/Pleine lune",
+     "status": "validé"
     },
     {
-     "id": "buffs_allies",
-     "param": "Critique"
+     "text": "le tuer dans une autre phase",
+     "status": "validé"
     }
    ]
   },
-  "5809": {
+  "5812": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA et PM"
+     "id": "invulnerable",
+     "param": "sauf attaquant en état Anti-lune"
     },
     {
      "id": "glyphs",
-     "param": "-20 % Résistances autour de toi"
+     "param": "aura : Anti-lune, soin monstres"
     },
     {
-     "id": "state",
-     "param": "Cible lunaire : sorts renforcés"
-    }
-   ]
-  },
-  "5808": {
-   "tags": [
+     "id": "buffs_allies",
+     "param": "si frappé, monstres +1 phase"
+    },
     {
-     "id": "moves_self",
-     "param": "se téléporte au CaC de sa cible"
+     "id": "removes",
+     "param": "1 PA ou PM par cycle, cumulé"
     }
-   ]
+   ],
+   "detail": "Statique et indéplaçable. Tant qu'elle vit, elle et les autres monstres ont l'état Protégé d'Ixchélonia : immunisés aux dommages. Frappée, elle fait avancer d'une phase tous les autres monstres. Elle avance d'une phase à chaque tour."
   },
   "5807": {
    "tags": [
@@ -87,15 +90,72 @@
      "param": "Eau"
     },
     {
+     "id": "poison_ap",
+     "param": "Eau, en Cible lunaire"
+    },
+    {
      "id": "moves",
-     "param": "attire en ligne et diagonale"
+     "param": "attire, téléporte l'empoisonné"
+    }
+   ],
+   "detail": "Attirance de l'invisible attire jusqu'à lui. Poison pétrifiant (2 tours) : dommages Eau par PM utilisé (PA en Cible lunaire) ; sans en utiliser, sa cible est téléportée près d'une entité. Son piège Traquenard reptilien attire de 2 cases."
+  },
+  "5808": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "se téléporte près de sa cible"
+    }
+   ],
+   "detail": "Saut à l'aveugle : il se téléporte à côté de sa cible, sans ligne de vue. Tornade sanglante, autour de lui, frappe deux fois un personnage en état Cible lunaire."
+  },
+  "5809": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Cible lunaire"
+    },
+    {
+     "id": "removes",
+     "param": "PM, et PA en Cible lunaire"
     },
     {
      "id": "glyphs",
-     "param": "piège qui repousse"
+     "param": "Prison sanguine"
     }
    ],
-   "detail": "Poison pétrifiant (2 tours, désenvoûtable) : dégâts Eau en fin de tour selon tes PA/PM utilisés, et te téléporte au CaC du monstre le plus proche. En Cible lunaire, utiliser des PA ou PM l'évite."
+   "detail": "Dagyde ensorcelée met sa cible en état Cible lunaire, qui renforce les sorts des monstres. Prison sanguine : au début du tour de sa cible, glyphes autour d'elle ; si elle finit son tour sur sa case, -20 % résistances et état Cible lunaire."
+  },
+  "5810": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "PO, cumulable"
+    },
+    {
+     "id": "heals",
+     "param": "monstres près de sa cible"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "critique, désenvoûtable"
+    }
+   ],
+   "detail": "Régénération sacrificielle soigne de 10 % de leurs PV max les monstres à 1 ou 2 cases de sa cible. Tir de précision vole 2 PO, 4 à un personnage en état Cible lunaire, et se cumule sans limite."
+  },
+  "5811": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "vie"
+    }
+   ],
+   "detail": "Sauvagerie reptilienne gagne des dégâts à chaque lancer, pour tout le combat ; il la relance plus tôt sur une Cible lunaire. Cronnibalisme sur un personnage en Cible lunaire : les monstres en ligne avec lui subissent les mêmes dommages."
   }
+ },
+ "bossSummons": {
+  "5806": [
+   5812
+  ]
  }
 }

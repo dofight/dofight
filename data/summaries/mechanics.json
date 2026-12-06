@@ -1924,5 +1924,39 @@
    "Étoile de Mer : il se téléporte à 3 cases ou moins et pose un glyphe de 53 cases : dommages Eau en début de tour dessus, -4 PA et -2 PM non esquivables dedans."
   ],
   "status": "draft"
+ },
+ "gen-114-5806": {
+  "title": "Lunorbe et Anti-lune",
+  "gist": "La Lunorbe rend tous les monstres immunisés aux dommages ; seul un personnage dans son aura (état Anti-lune) peut les frapper.",
+  "points": [
+   "Au début du combat, il invoque la Lunorbe sur une case fixe. Tant qu'elle vit, elle et les monstres ont l'état Protégé d'Ixchélonia : immunisés aux dommages.",
+   "La Lunorbe pose une aura en ligne : un personnage qui s'y tient a l'état Anti-lune, et les monstres qui s'y tiennent sont soignés de 10 % de leurs PV max.",
+   "Un personnage en état Anti-lune qui frappe un monstre lui retire l'état Protégé d'Ixchélonia jusqu'à la fin de son tour ou jusqu'à la perte de l'état Anti-lune.",
+   "Le coup qui retire l'état ne fait pas de dégâts : le monstre est encore immunisé quand il le reçoit. Seuls les coups suivants le touchent.",
+   "Chaque fois que la Lunorbe est frappée, tous les autres monstres avancent d'une phase de lune (voir Cycle lunaire).",
+   "La Lunorbe avance d'une phase par tour. Chaque fois qu'elle quitte Dernier croissant, tes personnages perdent 1 PA ou 1 PM au hasard, cumulé tout le combat.",
+   "Faisceau lunaire : en diagonale en croissant et en gibbeuse, en croix en quartier, les deux en Nouvelle et Pleine lune. Goutte lunaire : croix, cône, carré.",
+   "Carapace lunaire (2 tours, désenvoûtable) : il subit des dommages x75 %, et qui le frappe en état Cible lunaire revient à sa case précédente.",
+   "Sur un personnage en état Cible lunaire, Ricochet sacré retire 2 PA à chaque rebond et Goutte lunaire l'érode de 10 %.",
+   "À sa mort, Torkélonia tue celui qui l'a tué, sauf si Torkélonia est en Nouvelle lune ou en Pleine lune : le tuer dans l'une de ces deux phases."
+  ],
+  "status": "draft"
+ },
+ "gen-114-room": {
+  "title": "Cycle lunaire",
+  "gist": "Chaque monstre passe d'une phase de lune à la suivante ; sa phase lui donne un bonus, qu'il donne à sa mort aux autres monstres pour tout le combat.",
+  "points": [
+   "Dans l'ordre : Nouvelle lune, Premier croissant, Premier Quartier, Gibbeuse montante, Pleine lune, Gibbeuse descendante, Dernier quartier, Dernier croissant.",
+   "Au début du combat, chaque monstre lance Cycle lunaire sur lui et les autres monstres : chacun avance d'une phase par lancer, puis repart de Nouvelle lune.",
+   "En entrant dans une phase, le monstre gagne pour 1 tour : Premier croissant, dommages subis x80 % ; Premier Quartier, 500 bouclier ; Gibbeuse montante, +2 PM.",
+   "Pleine lune, 200 dommages renvoyés ; Gibbeuse descendante, +2 PA ; Dernier quartier, +50 dommages ; Dernier croissant, +20 % dommages finaux.",
+   "Nouvelle lune : quand un personnage le frappe, tes personnages à 1 ou 2 cases de ce personnage subissent aussi 20 % des dommages.",
+   "À sa mort, un monstre donne aux autres le bonus de sa phase pour tout le combat ; bouclier, PM, PA, dommages et dommages finaux se cumulent de mort en mort.",
+   "Mort en Premier croissant : quand un autre monstre est frappé, il subit des dommages x80 % pour 1 tour.",
+   "Mort en Nouvelle lune ou en Pleine lune : les autres monstres sont soignés de tous leurs PV et prennent l'état Invulnérable 1 tour, plus le bonus de sa phase :",
+   "en Pleine lune, ils renvoient 200 dommages ; en Nouvelle lune, tes personnages à 1 ou 2 cases d'un monstre frappé subissent aussi 20 % de ses dommages.",
+   "Contre Torkélonia, chaque fois que la Lunorbe est frappée, tous les autres monstres avancent d'une phase et regagnent le bonus de leur nouvelle phase."
+  ],
+  "status": "draft"
  }
 }
