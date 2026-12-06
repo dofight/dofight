@@ -3,27 +3,18 @@
  "dungeon": "Trône de la Cour Sombre",
  "guide": "https://www.dofuspourlesnoobs.com/trone-de-la-cour-sombre.html",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "Garder les monstres à distance. Éloigner la Bombe Illicale des alliés.",
  "mechanics": [
   "dimension-waves",
   "srambad-modifiers"
  ],
+ "status": "draft",
+ "strategy": "La Bombe Illicale du Terristocrate meurt au début de son 2e tour, ou avec lui, et tue alors tout personnage ou invocation jusqu'à 2 cases d'elle. Le Bourôliste tue les invocations au corps à corps et retire 10 PM.",
  "monsters": {
   "3726": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "Mort en sursis, après 6 tours"
-    },
-    {
-     "id": "poison_mp",
-     "param": "Eau",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "s'attire"
+     "param": "Mort en Sursis, dans 6 tours"
     },
     {
      "id": "moves",
@@ -31,124 +22,146 @@
     },
     {
      "id": "invisible",
-     "param": "dans sa Brume"
-    },
-    {
-     "id": "state",
-     "param": "-10 % dégâts par Bonbombe"
-    }
-   ],
-   "detail": "Mort en sursis se lève si une Bonbombe bleue soigne le personnage ou si la Reine meurt. À sa mort, l'équipe subit plus de dégâts.",
-   "mechanics": [
-    "bonbombs"
-   ]
-  },
-  "3750": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "tous autour de sa cible"
-    },
-    {
-     "id": "glyphs",
-     "param": "piège : -10 PM et soin"
-    },
-    {
-     "id": "state",
-     "param": "frapper ses alliés empoisonne"
-    }
-   ]
-  },
-  "3749": {
-   "tags": [
-    {
-     "id": "one_shot",
-     "param": "invocations au CaC"
-    },
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "param": "dans sa Brume, dès son 4e tour"
     },
     {
      "id": "dispels_you",
-     "source": "spells"
-    },
+     "param": "4 tours, en coup critique"
+    }
+   ],
+   "detail": "Mort en Sursis : elle échange de place avec sa cible et la tue 6 tours plus tard ; une Bonbombe désamorcée qui explose lui retire ce sort. Chaque Bonbombe réduit ses dommages subis. À sa mort, tes personnages subissent 150 % des dommages.",
+   "mechanics": [
+    "gen-83-3726"
+   ],
+   "deductions": [
     {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "text": "Aligner un personnage sous Mort en Sursis avec une Bonbombe désamorcée : son explosion lui retire le sort.",
+     "status": "validé"
     }
    ]
   },
-  "3748": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place, pousse",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "un double qui explose"
-    },
-    {
-     "id": "invisible",
-     "source": "spells"
-    }
-   ]
-  },
-  "3747": {
+  "3725": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "Bombe Illicale (2 PO autour)"
+     "param": "en ligne, si non désamorcé"
     },
     {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Bombe Illicale",
-     "source": "spells"
+     "id": "heals",
+     "param": "tes personnages, si désamorcé"
     }
    ],
-   "detail": "La Bombe Illicale explose à son tour suivant ou à sa mort ; elle se rapproche de 3 cases de qui frappe un monstre. Retirer des PM au Terristocrate."
+   "detail": "Invoquée par tes personnages, invulnérable et statique. Elle explose à la fin de son tour suivant : en ligne jusqu'à 10 cases, elle tue tes personnages et leurs invocations ; désamorcée, elle les soigne et leur retire Mort en Sursis."
   },
   "3746": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "param": "3 PA, à distance en ligne"
+    }
+   ],
+   "detail": "Piège à Le Ours pose des pièges Feu en croix, à exactement 2 cases autour de sa cible."
+  },
+  "3747": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Bombe Illicale"
     },
     {
-     "id": "glyphs",
-     "param": "pièges autour de la cible"
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "removes",
+     "param": "4 PO en zone"
     }
-   ]
+   ],
+   "detail": "Sa Bombe Illicale meurt au début de son 2e tour, ou avec lui, et tue alors tout personnage ou invocation jusqu'à 2 cases d'elle. Quand lui ou un autre monstre subit des dommages, la Bombe Illicale est attirée de 2 cases vers l'attaquant."
+  },
+  "3745": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "à sa mort, jusqu'à 2 cases"
+    },
+    {
+     "id": "invulnerable",
+     "param": "meurt au début de son 2e tour"
+    }
+   ],
+   "detail": "Statique. Au début de son 2e tour, ou à la mort du Terristocrate, elle meurt et tue alors tout personnage ou invocation jusqu'à 2 cases d'elle. Elle est attirée de 2 cases vers l'attaquant quand un monstre subit des dommages."
+  },
+  "3748": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "un double de soi"
+    },
+    {
+     "id": "invisible",
+     "param": "1 tour, en invoquant"
+    },
+    {
+     "id": "steals",
+     "param": "2 PM autour de soi"
+    },
+    {
+     "id": "moves",
+     "param": "attire, repousse"
+    }
+   ],
+   "detail": "Son double gagne 100 Puissance chaque fois qu'il est touché et partage ses dommages avec elle. Il meurt 3 tours plus tard en infligeant des dommages Terre jusqu'à 2 cases autour de lui. Il relance Coupe Circulaire et Subtilité après elle."
+  },
+  "3749": {
+   "tags": [
+    {
+     "id": "no_summon",
+     "param": "tue les invocations au CaC"
+    },
+    {
+     "id": "removes",
+     "param": "10 PM au CaC, non esquivables"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur 2 tours, au CaC"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 6 cases"
+    },
+    {
+     "id": "dispels_you",
+     "param": "2 tours, au CaC"
+    }
+   ],
+   "detail": "Tournoyade : pendant 2 tours, le personnage touché subit des dommages Air s'il est déplacé."
+  },
+  "3750": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "riposte Eau, jusqu'à 8 cases"
+    },
+    {
+     "id": "removes",
+     "param": "10 PM par piège"
+    },
+    {
+     "id": "heals",
+     "param": "monstres et personnages, en zone"
+    }
+   ],
+   "detail": "Avertissement : pendant 1 tour, qui frappe Magouille ou un monstre jusqu'à 8 cases d'elle subit des dommages Eau au début de son tour, cumulable 3 fois. Ses pièges Crâmes retirent 10 PM et soignent monstres et personnages jusqu'à 2 cases."
   }
+ },
+ "bossSummons": {
+  "3726": [
+   3725
+  ],
+  "3747": [
+   3745
+  ]
  }
 }

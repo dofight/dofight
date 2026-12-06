@@ -1958,5 +1958,39 @@
    "Contre Torkélonia, chaque fois que la Lunorbe est frappée, tous les autres monstres avancent d'une phase et regagnent le bonus de leur nouvelle phase."
   ],
   "status": "draft"
+ },
+ "gen-83-3726": {
+  "title": "Bonbombes",
+  "gist": "Au début de son tour, chaque personnage invoque une Bonbombe qui réduit les dommages subis par la Reine des Voleurs, puis explose en ligne.",
+  "points": [
+   "Au début de son tour, chaque personnage (pas les invocations) invoque une Bonbombe invulnérable et statique, à 2 cases ou plus de lui.",
+   "Chaque Bonbombe en jeu réduit de 10 % les dommages que subit la Reine des Voleurs, poisons de début et de fin de tour compris.",
+   "Une Bonbombe se détruit à la fin de son tour suivant ; elle explose à sa mort.",
+   "Son explosion inflige des dommages Feu aux monstres en ligne jusqu'à 10 cases, sauf à la Reine des Voleurs.",
+   "Son explosion met dans l'état Désamorcée les autres Bonbombes sur ses diagonales, jusqu'à 10 cases.",
+   "Son explosion tue tes personnages et invocations en ligne jusqu'à 10 cases ; désamorcée, elle les soigne de tous leurs PV et retire Mort en Sursis à la place.",
+   "Son explosion tue aussi les autres Bonbombes en ligne jusqu'à 10 cases, qui explosent à leur tour : une explosion en chaîne.",
+   "Mort en Sursis : la Reine des Voleurs échange de place avec sa cible, qui meurt 6 tours plus tard si rien ne lui retire ce sort.",
+   "Aligner un personnage sous Mort en Sursis avec une Bonbombe désamorcée : son explosion lui retire le sort.",
+   "À la mort de la Reine des Voleurs, tes personnages subissent 150 % des dommages jusqu'à la fin du combat."
+  ],
+  "status": "draft"
+ },
+ "gen-84-3828": {
+  "title": "Déphasage",
+  "gist": "Le Protozorreur reste invulnérable. Il meurt seul après 6 tours dans l'état Infection, qu'il prend dans son propre glyphe.",
+  "points": [
+   "Sans l'état Infection, il gagne de la Puissance au début de chacun de ses tours, et Jet Proto gagne des dommages chaque fois qu'il le lance, sans limite.",
+   "Quand un personnage subit des dommages, un Protoglyphe infectieux (1 tour) est posé sous lui. Il inflige des dommages Air à tes personnages qui s'y trouvent.",
+   "Une fois par tour, à la première frappe reçue, même non alignée : si son auteur est aligné avec lui, il est attiré jusqu'à lui, malgré l'état Indéplaçable.",
+   "S'il est dans un Protoglyphe infectieux, il prend l'état Infection pour 3 tours.",
+   "Pour lui donner l'état Infection, l'amener dans un Protoglyphe infectieux : frappé depuis une case alignée, il est attiré vers son attaquant.",
+   "Quand il prend l'état Infection, il entre en Déphasage : la Puissance gagnée est retirée, il gagne 2 PM et meurt seul au bout de 6 tours.",
+   "Quand il prend l'état Infection, son passif repart du début : une nouvelle frappe alignée l'attire encore.",
+   "S'il n'a plus l'état Infection à la fin de son tour, le Déphasage s'arrête et le délai de 6 tours repart.",
+   "Avec l'état Infection, Électrocution retire des PA, pas des PM. Jet Proto attire sa cible. Le sort Infection fait des dommages Eau à toute l'équipe et attire.",
+   "Sans l'état Infection, le sort Infection érode toute l'équipe et repousse ceux autour de lui. Dans les deux cas, il tue les invocations à son contact."
+  ],
+  "status": "draft"
  }
 }

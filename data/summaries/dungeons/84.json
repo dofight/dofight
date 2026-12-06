@@ -3,8 +3,6 @@
  "dungeon": "Ventre de la Baleine",
  "guide": "https://www.dofuspourlesnoobs.com/ventre-de-la-baleine.html",
  "guideUpdated": "05/10/2026",
- "status": "draft",
- "strategy": "Les Krobes sont invulnérables : les taper blesse à leur place la Malamibe, à tuer avant qu'elle ait vécu 2 tours complets, sinon elle tue ton équipe. Un Krobe ne meurt que si sa condition est tenue 3 tours de suite.",
  "roomTags": [
   {
    "id": "one_shot",
@@ -18,121 +16,200 @@
  "mechanics": [
   "krobes"
  ],
+ "status": "draft",
+ "strategy": "Les Krobes sont invulnérables et, hors Protozorreur, meurent seuls au début de leur 4e tour, sauf si leur délai repart. Une Malamibe tue toute l'équipe 2 tours après son invocation ; frapper un Krobe la touche aussi.",
  "monsters": {
-  "3827": {
-   "tags": [
-    {
-     "id": "area_damage",
-     "param": "plus fort par élément reçu"
-    },
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "kill_condition",
-     "param": "4 éléments par tour, 3 tours"
-    }
-   ],
-   "detail": "Brûlure d'estomac frappe une fois de plus pour chaque élément reçu au tour précédent : remplir sa condition le rend plus dangereux, s'écarter de lui avant son tour."
-  },
   "3828": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "tes invocations, au CaC"
-    },
-    {
-     "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "tout le combat"
     },
     {
      "id": "kill_condition",
-     "param": "6 tours en Infection"
+     "param": "6 tours en état Infection"
+    },
+    {
+     "id": "team_damage",
+     "param": "Infection, avec l'état Infection"
+    },
+    {
+     "id": "erodes",
+     "param": "toute l'équipe"
+    },
+    {
+     "id": "glyphs",
+     "param": "Air ; état Infection s'il y est"
+    },
+    {
+     "id": "summons",
+     "param": "Malamibe"
+    },
+    {
+     "id": "moves_self",
+     "param": "attiré vers un attaquant aligné"
     },
     {
      "id": "moves",
-     "param": "attire, pousse",
-     "source": "spells"
+     "param": "attire, repousse"
+    },
+    {
+     "id": "removes",
+     "param": "PM ; PA avec l'état Infection"
+    },
+    {
+     "id": "no_summon",
+     "param": "tuées à son contact"
     }
    ],
-   "detail": "Indéplaçable, sauf par le premier coup du tour donné en ligne, qui l'attire au contact : le faire passer dans un glyphe violet le met en Infection 3 tours. L'y remettre au moins tous les 2 tours."
+   "detail": "Invulnérable et Indéplaçable. Au début de son tour, il invoque une Malamibe s'il n'y en a aucune. Les dommages qu'il subit sont répercutés à 200 % sur la Malamibe. Il meurt seul après 6 tours dans l'état Infection (voir Déphasage).",
+   "mechanics": [
+    "gen-84-3828"
+   ],
+   "deductions": [
+    {
+     "text": "Pour lui donner l'état Infection, l'amener dans un Protoglyphe infectieux : frappé depuis une case alignée, il est attiré vers son attaquant",
+     "status": "validé"
+    }
+   ]
   },
   "3823": {
    "tags": [
     {
-     "id": "dispels_you",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "tout le combat"
     },
     {
      "id": "kill_condition",
      "param": "3 tours sans aucun soin"
     },
     {
+     "id": "summons",
+     "param": "Malamibe"
+    },
+    {
      "id": "moves",
-     "param": "échange de place, alliés aussi"
+     "param": "échange de positions"
+    },
+    {
+     "id": "dispels_you",
+     "param": "-1 tour aux effets de sa cible"
     }
    ],
-   "detail": "Sans soin, il gagne de la Puissance à chaque tour. Il échange de place en ligne jusqu'à 4 PO, alliés compris, sauf s'il est en Pesanteur : le tenir loin de la Virustine."
+   "detail": "Il meurt seul au début de son 4e tour, sauf si son délai repart. Le délai repart dès qu'un personnage est soigné. Il gagne de la Puissance au début de chacun de ses tours, sans limite, et la perd quand le délai repart."
   },
   "3824": {
    "tags": [
     {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
      "id": "kill_condition",
-     "param": "3 tours un perso à son contact"
+     "param": "un personnage à son contact"
+    },
+    {
+     "id": "summons",
+     "param": "Malamibe"
     },
     {
      "id": "moves",
      "param": "attire autour de soi"
     }
    ],
-   "detail": "Le personnage doit être à son contact au début du tour du Verminocule ; une invocation ne compte pas. Ce personnage peut changer d'un tour à l'autre."
+   "detail": "Elle meurt seule au début de son 4e tour, sauf si son délai repart. Le délai repart au début de son tour si aucun personnage n'est à son contact (une invocation ne compte pas), ou si elle est portée."
   },
   "3825": {
    "tags": [
     {
-     "id": "dispels_you",
-     "param": "1 tour, de 6 à 10 PO"
-    },
-    {
-     "id": "removes",
-     "param": "PM, PO",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "tout le combat"
     },
     {
      "id": "kill_condition",
-     "param": "3 tours sans perso à 5 PO"
+     "param": "personne à 5 cases ou moins"
+    },
+    {
+     "id": "summons",
+     "param": "Malamibe"
+    },
+    {
+     "id": "dispels_you",
+     "param": "à 6 cases ou plus de lui"
+    },
+    {
+     "id": "removes",
+     "param": "PM et PO, à distance"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse"
     }
    ],
-   "detail": "Ses sorts ne se lancent qu'entre 6 et 10 PO. Sa condition se vérifie au début de son tour : aucun de tes personnages à 5 PO ou moins."
+   "detail": "Elle meurt seule au début de son 4e tour, sauf si son délai repart. Le délai repart au début de son tour si un personnage est à 5 cases ou moins d'elle. À ce moment, les effets de tes personnages à 6 cases ou plus d'elle perdent 1 tour."
   },
   "3826": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "tes invocations, au CaC"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "tout le combat"
     },
     {
      "id": "kill_condition",
-     "param": "3 tours ni bougé ni -PM"
+     "param": "3 tours sans être déplacé"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "retrait de PM : le délai repart"
+    },
+    {
+     "id": "summons",
+     "param": "Malamibe"
+    },
+    {
+     "id": "no_summon",
+     "param": "tuées à son contact"
+    },
+    {
+     "id": "erodes"
     }
    ],
-   "detail": "La pousser contre un obstacle lui retire 1 PM pour le combat sans casser sa condition ; à 0 PM elle passe ses tours. Un échange de place du Tabacille remet sa condition à zéro et lui rend ses PM."
+   "detail": "Il meurt seul au début de son 4e tour, sauf si son délai repart. Le délai repart s'il est déplacé, porté, ou visé par un retrait de PM. Quand il subit des dommages de poussée, il perd 1 PM jusqu'à ce que le délai reparte."
+  },
+  "3827": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "kill_condition",
+     "param": "frappé en Terre, Feu, Eau et Air"
+    },
+    {
+     "id": "summons",
+     "param": "Malamibe"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    }
+   ],
+   "detail": "Il meurt seul au début de son 4e tour, sauf si son délai repart. Le délai repart s'il n'a pas été frappé en Terre, Feu, Eau et Air depuis son tour précédent, ou s'il est porté. Chaque élément subi s'ajoute à Brûlure d'estomac."
+  },
+  "3822": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "toute l'équipe, 2 tours après"
+    }
+   ],
+   "detail": "Statique. Elle tue toute l'équipe 2 tours après son invocation. Elle subit deux fois moins de dommages. Ceux qu'un Krobe subit lui sont répercutés à 200 %. Elle gagne 2000 Vitalité par personnage (hors invocations)."
   }
+ },
+ "bossSummons": {
+  "3823": [
+   3822
+  ]
  }
 }
