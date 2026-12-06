@@ -3,40 +3,108 @@
  "dungeon": "Temple de Gargandyas",
  "guide": "https://www.dofuspourlesnoobs.com/temple-de-gargandyas.html",
  "guideUpdated": "09/12/2025",
- "status": "draft",
- "strategy": "Les monstres de la saison arrivent par vagues de 3, 4 puis 5 : les garder à distance. En phase 4, un boss de saison et 5 monstres.",
  "mechanics": [
   "osavora-seasons"
  ],
+ "status": "draft",
+ "strategy": "",
  "monsters": {
   "8062": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "hors du glyphe bleu de Bénidyas"
+     "param": "sans l'état Bénidyas"
+    },
+    {
+     "id": "one_shot",
+     "param": "fin de tour sur glyphe d'Impact"
+    },
+    {
+     "id": "one_shot",
+     "param": "cases fixes après des morts"
     },
     {
      "id": "invulnerable",
-     "param": "tant que ses monstres vivent"
+     "param": "sauf 2 tours, à 3 puis 4 morts"
     },
     {
-     "id": "removes",
-     "param": "Résistance ; PM ou PO (saison)"
-    },
-    {
-     "id": "erodes",
-     "param": "saison du Repos"
-    },
-    {
-     "id": "dispels_you",
-     "param": "1 tour devant lui, 3 au réveil"
+     "id": "team_damage",
+     "param": "Gargameha et Éboulement"
     },
     {
      "id": "phase",
-     "param": "4 vagues, allié en phase 4"
+     "param": "sous 50 % puis 1 % PV ou 2 tours"
+    },
+    {
+     "id": "moves",
+     "param": "repousse puis attire de 6 cases"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 7 cases, forcé"
+    },
+    {
+     "id": "removes",
+     "param": "résistances, PA, PM, PO"
+    },
+    {
+     "id": "erodes"
+    },
+    {
+     "id": "dispels_you",
+     "param": "réduit la durée de tes effets"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "soin, Puissance ou bouclier"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "summons",
+     "param": "Sceaux telluriques"
     }
    ],
-   "detail": "Sa vague tuée, il tombe 2 tours : le taper jusqu'à son seuil, sinon il tape toute l'équipe en se relevant. Coups de patte annoncés par un glyphe rouge : ne pas finir dedans (OS). Rester sur les côtés : la Rafale Bestiale ramène au milieu."
+   "detail": "L'état Gargandyas l'empêche de regagner de la vie et d'être déplacé. En phases I et II, à la mort de 3 puis 4 monstres de son camp, l'état Invulnérable lui est retiré 2 tours. En phase III, la 5e mort le fait passer dans ton camp.",
+   "mechanics": [
+    "gen--1001-8062"
+   ],
+   "deductions": [
+    {
+     "text": "Rester dans l'aura du personnage visé par Rituel Primordial : sans l'état Bénidyas qu'elle donne, un personnage meurt au tour suivant.",
+     "status": "validé"
+    },
+    {
+     "text": "Frapper pendant les 2 tours où il est vulnérable : passer sous le seuil de PV évite l'Éboulement.",
+     "status": "validé"
+    }
+   ]
+  },
+  "8065": {
+   "tags": [],
+   "detail": "Statique. Gargandyas tue ses Sceaux telluriques au tour qui suit leur invocation, et chaque fois qu'il en invoque de nouveaux."
+  },
+  "8064": {
+   "tags": [],
+   "detail": "Statique. Gargandyas tue ses Sceaux telluriques au tour qui suit leur invocation, et chaque fois qu'il en invoque de nouveaux."
+  },
+  "8066": {
+   "tags": [],
+   "detail": "Statique. Gargandyas tue ses Sceaux telluriques au tour qui suit leur invocation, et chaque fois qu'il en invoque de nouveaux."
+  },
+  "8067": {
+   "tags": [],
+   "detail": "Statique. Gargandyas tue ses Sceaux telluriques au tour qui suit leur invocation, et chaque fois qu'il en invoque de nouveaux."
   }
+ },
+ "bossSummons": {
+  "8062": [
+   8064,
+   8065,
+   8066,
+   8067
+  ]
  }
 }

@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/aquadocircme-de-merkator.html",
  "guideUpdated": "04/10/2025",
  "status": "draft",
- "strategy": "Ne jamais finir dans le glyphe de l'Eskoglyphe.",
+ "strategy": "Tous les monstres sont Indéplaçables. Quand un monstre est frappé au CaC, il repousse de 3 cases, en poussée forcée, ceux autour de lui. Qui tente de retirer des PM à un monstre se fait voler de la vie en Feu.",
  "monsters": {
   "3534": {
    "tags": [
@@ -13,73 +13,60 @@
      "param": "50 %"
     },
     {
-     "id": "revives",
-     "param": "avec 50 % de leurs PV, tour 7"
+     "id": "moves",
+     "param": "attire en croix vers soi"
     },
     {
      "id": "removes",
-     "param": "PV",
-     "source": "spells"
+     "param": "PM et 50 % des PV max"
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "Pesanteur au CaC"
     },
     {
-     "id": "moves",
-     "param": "attire en ligne, tours impairs"
+     "id": "revives",
+     "param": "le dernier mort, à 50 % PV"
     }
    ],
-   "detail": "Lui et ses monstres sont Indéplaçables tout le combat ; tenter de leur retirer des PM te blesse (Feu, vol de vie). Sous Baphe Thysca, chaque coup reçu renforce Sondage de Bronze : ne pas le taper à ce moment, ou rester hors de sa portée."
+   "detail": "Il subit moitié moins de dommages à distance et gagne 2 % de Dommages finaux pour 3 tours par coup à distance reçu, sans limite de cumul. Torpillage de glace (CaC) retire 50 % des PV max de sa cible pour 1 tour et la met en Pesanteur.",
+   "mechanics": [
+    "gen-73-3534"
+   ],
+   "deductions": [
+    {
+     "text": "Le frapper au CaC plutôt qu'à distance : à distance, il subit moitié moins de dommages et cumule des Dommages finaux. Au CaC, gare à la poussée de Mer Kantile.",
+     "status": "validé"
+    }
+   ]
   },
-  "3544": {
+  "3535": {
    "tags": [
     {
-     "id": "erodes",
-     "source": "spells"
+     "id": "moves_you",
+     "param": "attire près de soi, -4 PM"
     },
     {
      "id": "moves",
-     "param": "attire, pousse",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "bouclier si frappé au CaC"
-    }
-   ]
-  },
-  "3543": {
-   "tags": [
-    {
-     "id": "one_shot",
-     "param": "fin de tour dans son glyphe"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM s'il est frappé à distance"
-    },
-    {
-     "id": "glyphs",
-     "param": "croix autour de soi, 3 tours"
-    }
-   ]
-  },
-  "3542": {
-   "tags": [
-    {
-     "id": "reflect",
-     "param": "à distance, sur ceux à 4 PO"
+     "param": "échange de place"
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "Pesanteur"
+    }
+   ],
+   "detail": "Par ici échange sa place avec sa cible et attire tes personnages en croix de 10 cases autour de la case visée, mis en Pesanteur et à -4 PM. Au tour suivant, Les feux de la mer frappe en Feu tous ceux de 1 à 4 cases de lui, monstres compris.",
+   "mechanics": [
+    "gen-73-3535"
+   ],
+   "deductions": [
+    {
+     "text": "attire près de soi, -4 PM",
+     "status": "validé"
     },
     {
-     "id": "moves",
-     "param": "attire, renvoie si frappé"
+     "text": "À 5 cases de lui, ni Les feux de la mer (1 à 4 cases) ni Perforage (6 cases et plus) ne touchent.",
+     "status": "validé"
     }
    ]
   },
@@ -87,35 +74,82 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PO",
-     "source": "spells"
+     "param": "PO"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse"
+    },
+    {
+     "id": "heals",
+     "param": "tous à 5 cases ou plus de lui"
     }
-   ]
+   ],
+   "detail": "Le tour après Campeur et sans reproches, il a -10 PM, Moule Chote +210 dégâts de base et lui 1000 Dommages Poussée (désenvoûtable). Pendant 1 tour dès ce sort, s'il subit des dommages de poussée, il soigne de 10 % ceux à 5 cases ou plus."
   },
-  "3535": {
+  "3542": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "id": "moves_you",
+     "param": "à ta case de début de tour"
+    },
+    {
+     "id": "team_damage",
+     "param": "à 4 cases si frappé à distance"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place, attire",
-     "source": "spells"
+     "param": "Pesanteur"
     }
    ],
-   "detail": "Par ici attire l'équipe en croix ; au tour suivant il tape fort en zone autour de lui. Le tuer en un tour une fois entamé."
+   "detail": "Pendant 2 tours après Flou de mer, qui le frappe à distance est téléporté à sa case de début de tour et mis en état Indéplaçable pour 1 tour. Les dommages de ce coup sont répercutés en Neutre sur tous ceux à exactement 4 cases de lui.",
+   "deductions": [
+    {
+     "text": "à ta case de début de tour",
+     "status": "validé"
+    }
+   ]
+  },
+  "3543": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "finir son tour sur son glyphe"
+    },
+    {
+     "id": "glyphs",
+     "param": "tue qui y finit son tour"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "si frappé à distance"
+    }
+   ],
+   "detail": "Glycol Roulé pose pour 3 tours un glyphe en croix de 6 cases : un personnage qui finit son tour dessus meurt. Pendant 2 tours après Prédateur de gloire, chaque coup à distance reçu donne 100 Dommages et 1 PM aux monstres à 8 cases ou plus."
+  },
+  "3544": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire puis repousse"
+    },
+    {
+     "id": "erodes",
+     "param": "30 %"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier si frappé au CaC"
+    }
+   ],
+   "detail": "Relou de mer lui donne 1000 Dommages Poussée pour 2 tours (désenvoûtable). Pendant ces 2 tours, quand il est frappé au CaC, les monstres à 1, 3 ou 5 cases de lui gagnent 1500 de bouclier, tes personnages à ces distances 500."
   }
- }
+ },
+ "mechanics": [
+  "gen-73-room"
+ ]
 }

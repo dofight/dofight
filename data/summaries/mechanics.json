@@ -1701,5 +1701,96 @@
    "Les amener bas tous les deux et les tuer dans le même tour : sinon le survivant tue un personnage par tour avec Fission."
   ],
   "status": "draft"
+ },
+ "gen--1001-8062": {
+  "title": "Phases de Gargandyas",
+  "gist": "Quatre phases : en phases I et II, la mort de monstres de son camp le rend vulnérable 2 tours ; en phase III, elle le fait passer dans ton camp.",
+  "points": [
+   "Au début du combat, il est en phase I avec l'état Invulnérable, et dans un état de saison : Naissance, Chasse ou Repos.",
+   "Rituel Primordial : le personnage visé prend l'état Bénidyas ; son aura le donne à ceux qui s'y tiennent. Au tour suivant, tout personnage sans Bénidyas meurt.",
+   "Rester dans l'aura du personnage visé par Rituel Primordial : sans l'état Bénidyas qu'elle donne, un personnage meurt au tour suivant.",
+   "Tous les 2 tours, en Feu, Impact Sauvagial (phase I, bande fixe de 5 × 64 cases) et Impact Primobestial (phase II, 2 bandes de 127 × 5) : y finir son tour tue.",
+   "Tous les 2 tours dès le tour 2, Rafale Bestiale repousse tes personnages de 7 cases, même Indéplaçables (forcé), sur 5 × 64 : Air, -20 % résistances 3 tours.",
+   "Phase III : tous les 3 tours, Souffle Cataclysmique repousse tes personnages de 6 cases, puis les attire de 6 cases au tour suivant.",
+   "Quand un monstre de son camp meurt, un compteur baisse : 3 morts en phase I, 4 en phase II retirent l'état Invulnérable 2 tours ; il lui est ensuite rendu.",
+   "Vulnérable (phases I et II), il ne joue pas et subit des dommages doublés. Tout combattant sur 6 cases fixes meurt ; glyphes et état Bénidyas sont retirés.",
+   "Sous 50 % de ses PV en phase I, puis 1 % en phase II, il change de phase. Sinon, il en change après 2 tours ; Éboulement frappe et réduit de 3 tours tes effets.",
+   "Frapper pendant les 2 tours où il est vulnérable : passer sous le seuil de PV évite l'Éboulement.",
+   "Phase III, 5 morts : tout combattant sur 9 et 8 cases fixes meurt. Il passe dans ton camp, invulnérable, et ne joue plus tant que la Corruption du graogarm vit.",
+   "Phase IV : il se bat dans ton camp ; l'aura de son Rituel Primordial donne +10 % de dommages finaux à tes personnages."
+  ],
+  "status": "draft"
+ },
+ "gen-67-3409": {
+  "title": "Chambranle",
+  "gist": "Sylargh est en état Invulnérable : l'état lui est retiré pour 1 tour quand un monstre revenu en Zombi meurt à 5 à 10 cases de lui.",
+  "points": [
+   "Sylargh est en état Invulnérable et Lourd tout le combat.",
+   "Au début du tour de Sylargh ou d'un autre monstre, le dernier monstre mort revient en Zombi avec 10 % de ses PV, à 6 à 10 cases de celui dont le tour commence.",
+   "Le Zombi gagne 300 Dommages (2 tours) et l'état Indéplaçable, et son prochain tour est annulé.",
+   "Quand ce Zombi meurt à 5 à 10 cases de Sylargh, l'état Invulnérable de Sylargh est retiré pendant 1 tour.",
+   "Sa mort inflige aussi des dommages Feu à tous à 1 à 5 cases de lui, personnages et monstres, et leur donne +100 dommages infligés (2 tours, jusqu'à 3 cumuls).",
+   "Sa mort tue aussi les autres monstres en état Zombi à 1 à 5 cases de lui.",
+   "Achever un monstre achève aussi les Zombis qu'il a ramenés au début de son tour, et ceux-ci les leurs : achever le premier Zombi tue toute la chaîne.",
+   "Sa mort met aussi en Pacifiste (1 tour) tes personnages à 90 % de leurs PV ou plus, pas tes invocations.",
+   "Garder sous 90 % de ses PV le personnage qui frappera Sylargh : sinon la mort du Zombi le met en Pacifiste pendant le tour où Sylargh peut être frappé."
+  ],
+  "status": "draft"
+ },
+ "gen-70-3397": {
+  "title": "Mélange Instable",
+  "gist": "Nileza change les règles du combat selon ses PV, punit les coups à distance et réduit tour après tour la zone où l'on peut attaquer.",
+  "points": [
+   "Au début de ses tours, tes personnages (pas les invocations) prennent un état selon ses PV : Acide (75 % et plus), Amer (40 à 75 %), Aigre (sous 40 %).",
+   "Sous l'état Acide, un personnage qui lance un sort de dommages gagne +1 % de dommages finaux et perd 2 % de résistances (2 tours).",
+   "Sous l'état Amer, +10 % de soins finaux, mais un personnage qui soigne subit des dégâts Neutre (5 % de ses PV actuels).",
+   "Sous l'état Aigre, +30 % de Critique, mais un personnage qui fait un coup critique perd 1 PM non esquivable (2 tours).",
+   "Frappé à distance, il échange sa place avec l'attaquant (forcé) et pose sur la case qu'il quitte un glyphe pour tout le combat : l'attaquant y arrive.",
+   "Au même moment, tous ceux à 1 ou 2 cases de sa nouvelle case (monstres compris) prennent 40 % d'érosion et 200 % des dommages finaux qu'il a subis, en Air.",
+   "Le glyphe inflige des dégâts Neutre (10 % des PV érodés) et retire 100 Fuite et 100 Tacle ; les glyphes se cumulent sans limite.",
+   "À la fin du tour d'un joueur, les joueurs en croix de 1 case autour de ce joueur sont tués : ne jamais finir son tour collé à un autre joueur.",
+   "Tours 3, 5, 7 puis 9 (qui revient tous les 2 tours) : tes personnages prennent -200 Fuite, puis -200 Tacle, puis Pesanteur, puis Insoignable (2 tours).",
+   "Aux mêmes tours, tes personnages à 12, 10, 8 puis 6 cases ou plus de lui prennent l'état Pacifiste (2 tours).",
+   "Avec Liqueur de Fée Ling, pendant 2 tours, quand il est frappé au CaC, il se soigne de 5 % de ses PV max et gagne +300 Dommages (1 tour).",
+   "Le Nessil peut lui donner 50 Dommages Renvoyés à distance, le Krakal +200 Dommages."
+  ],
+  "status": "draft"
+ },
+ "gen-73-3534": {
+  "title": "Marée et Bouche-à-Bouche",
+  "gist": "Merkator attire vers lui tes personnages en croix et ressuscite le dernier monstre mort.",
+  "points": [
+   "À distance, il subit moitié moins de dommages et gagne 2 % de Dommages finaux par coup à distance reçu (3 tours, sans limite de cumul).",
+   "Dès son tour 2, il lance Baphe Thysca : au tour suivant, il attire de 11 cases tes personnages en croix de 12 cases autour de lui et leur retire 4 PM.",
+   "Si Merkator subit des dommages pendant le tour de Baphe Thysca, Sondage de Bronze gagne 30 dégâts de base pour 1 tour.",
+   "Torpillage de glace (au CaC) retire 50 % des PV max de sa cible pour 1 tour et la met en Pesanteur.",
+   "Dès son tour 7, Bouche-à-Bouche ressuscite le dernier monstre mort avec 50 % de sa vie, en état Zombi : ce monstre meurt quand Merkator meurt.",
+   "Le frapper au CaC plutôt qu'à distance : à distance, il subit moitié moins de dommages et cumule des Dommages finaux. Au CaC, gare à la poussée de Mer Kantile."
+  ],
+  "status": "draft"
+ },
+ "gen-73-3535": {
+  "title": "Par ici",
+  "gist": "Le Pikoleur regroupe tes personnages autour de lui, puis les frappe en Feu au tour suivant.",
+  "points": [
+   "Dès son tour 2, Par ici : il échange sa place avec sa cible (un personnage ou un monstre).",
+   "Tes personnages en croix de 10 cases autour de la case visée sont attirés de 9 cases, mis en Pesanteur et perdent 4 PM pour 1 tour.",
+   "Au tour suivant, Les feux de la mer frappe en Feu tous ceux de 1 à 4 cases de lui, monstres compris.",
+   "Perforage frappe en Air tes personnages à 6 cases ou plus de lui, selon les PV qui manquent au Pikoleur.",
+   "À 5 cases de lui, ni Les feux de la mer (1 à 4 cases) ni Perforage (6 cases et plus) ne touchent."
+  ],
+  "status": "draft"
+ },
+ "gen-73-room": {
+  "title": "Mer Kantile",
+  "gist": "Le passif de Merkator, donné à tous les monstres du donjon sauf les invocations.",
+  "points": [
+   "Tous les monstres sont Indéplaçables tout le combat, même après la mort de Merkator.",
+   "Quand un monstre est frappé au CaC, il repousse de 3 cases en poussée forcée les monstres en croix autour de lui et tes personnages en diagonale.",
+   "Quand un de tes personnages subit des dommages d'arme, poussée forcée de 3 cases : tes personnages en croix autour de lui, les monstres en diagonale.",
+   "Qui tente de retirer des PM à un monstre, esquivé ou non, se fait voler de la vie en Feu.",
+   "Une poussée peut envoyer un personnage sur le glyphe de l'Eskoglyphe : qui finit son tour dessus meurt."
+  ],
+  "status": "draft"
  }
 }
