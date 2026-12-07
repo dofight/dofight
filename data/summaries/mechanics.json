@@ -3066,5 +3066,66 @@
    "Frapper un seul des trois avec le bon état suffit : ses dommages se reportent sur les deux autres et sa mort les tue."
   ],
   "status": "draft"
+ },
+ "gen-wh-02-2909": {
+  "title": "Remise à zéro",
+  "gist": "Six tours après le début du combat, tout revient à l'état de départ, ses PV compris.",
+  "points": [
+   "Il esquive les coups d'arme au corps à corps en reculant d'une case.",
+   "Poussé, il gagne 2 PM pour 1 tour ; une tentative de retrait de PM lui donne 2 PM pour 2 tours.",
+   "Une tentative de retrait de PA, esquivée ou non, lui donne 300 Dommages pendant 2 tours.",
+   "Courant d'air retire 3 PO et 20 Fuite à tes personnages autour de lui pendant 2 tours.",
+   "Vibration moléculaire échange sa place avec une invocation statique de tes personnages et la frappe en vol de vie.",
+   "S'il est en état Pacifiste, il peut lancer Amende : il perd l'état, désenvoûte tes personnages, les frappe tous en vol de vie et soigne ses alliés.",
+   "Au bout de 6 tours : invocations tuées, retour aux cases de départ, désenvoûtement, soin complet de tous, -4 PA non esquivables 2 tours à tes personnages."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-8063": {
+  "title": "Saisons et Ganorage",
+  "gist": "Ses sorts suivent sa saison, qui change à 70 % et 40 % de ses PV, et ses dommages montent à chaque tour.",
+  "points": [
+   "Il commence dans la saison du combat ; à 70 % puis 40 % de ses PV, Naissance passe à Chasse, Chasse à Repos, Repos à Naissance.",
+   "Quand il passe un seuil de PV, il ne peut plus être frappé jusqu'au début de son tour suivant.",
+   "Au début de son tour, il repousse de 20 cases un de tes personnages en ligne et en ligne de vue avec lui.",
+   "Au début de son tour, l'état Ganorage gagne un cumul (1 à 9), puis devient Ganorage Ultime.",
+   "Dommages finaux du tour selon le cumul : Ganorage 1 à 4 : +5, +10, +20, +30 % ; Ganorage 7 : +70 % ; Ultime : +150 %.",
+   "Naissance : Matatak frappe selon ses PV manquants et attire ; Sanglinglin lui donne un bouclier et 100 Puissance ; Sabotage vole 1 PM tout le combat.",
+   "Chasse : Sanglissade vole de la Vitalité tout le combat à 3 cases ou moins de lui ; Lardage lui donne 1 PO et des dommages de poussée tout le combat.",
+   "Chasse : Taure Ture frappe à nouveau sa cible chaque fois qu'elle est déplacée.",
+   "Repos : Rugibier le soigne et lui donne 10 % Critique ; Groincision retire 50 Dommages Critiques à ceux touchés et les lui donne."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-3761": {
+  "title": "Feux des âmes perdues",
+  "gist": "Gein n'est vulnérable que par ses Feux des âmes perdues, avant que l'équipe meure au tour 11.",
+  "points": [
+   "À la fin du tour de chaque personnage, les invocations de tes personnages sont tuées et changées en Feu des âmes perdues.",
+   "Gein est invulnérable et reprend l'état Invulnérable au début de son tour.",
+   "Frapper un Feu quand Gein est à 2 cases ou moins de ce Feu le rend visible et vulnérable pendant le tour de ce personnage.",
+   "Quand l'état Invulnérable lui est retiré, il gagne 100 Puissance pour 1 tour.",
+   "Le frapper vulnérable érode de 10 % celui qui frappe, pendant 1 tour.",
+   "Frapper un Feu donne 5 PA pour 1 tour à celui qui frappe.",
+   "Substitution Funèbre attire de 3 cases tes personnages en croix de 4 cases vers la case visée ; si un Feu y est, Gein échange sa place avec lui.",
+   "Dès le tour 3, il peut lancer Éveil des âmes perdues : chaque Feu frappe tes personnages à 2 cases ou moins de lui.",
+   "Paralysie frappe à la fin du tour de sa cible pour chaque PA et PM qu'elle a utilisé.",
+   "Au tour 11, toute l'équipe meurt."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-5086": {
+  "title": "Baks et Voyage de Rohichi",
+  "gist": "Ses Baks frappent l'équipe et le soignent, et il se renforce à chaque tour de tes personnages.",
+  "points": [
+   "Il peut invoquer un Bak par tour ; le Bak est statique, invulnérable à distance, avec un bouclier.",
+   "Au début de son tour, chaque Bak attire d'une case tes personnages en ligne avec lui.",
+   "Puis chaque Bak frappe tous tes personnages, le soigne, lui donne 4 PA et 40 % Critique 1 tour, et meurt.",
+   "Au début de son tour, Voyage de Rohichi le rend invisible et Enraciné 1 tour, réduit ses dommages subis et retire 6 PO à tes personnages à 2 cases ou moins.",
+   "À la fin du tour de chacun de tes personnages, il gagne 10 % de Vitalité, de l'Esquive PA et PM, des dommages et de la portée, tout le combat.",
+   "Quand il lance Rage Avide, il gagne 2 tours 400 Puissance, 3 PM, un bouclier, les états Intaclable, Lourd, Inébranlable, Pesanteur, et perd Voyage de Rohichi.",
+   "Il peut alors lancer Rage Foudroyante (vol de vie, -4 PM) au lieu d'Air Électrifiant."
+  ],
+  "status": "draft"
  }
 }
