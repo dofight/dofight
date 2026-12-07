@@ -2897,5 +2897,174 @@
    "Dès son tour 2, elle peut échanger sa place avec un autre monstre jusqu'à 6 cases (Permutation Inquiétante)."
   ],
   "status": "draft"
+ },
+ "gen-w-01-3525": {
+  "title": "Les Guman",
+  "gist": "Ambi Guman et Exi Guman se renforcent l'un l'autre : frapper Ambi Guman booste Exi Guman, la mort d'Exi Guman soigne Ambi Guman.",
+  "points": [
+   "Au début du combat, Ambi Guman invoque Exi Guman.",
+   "Chaque fois qu'Ambi Guman subit des dommages, Exi Guman gagne 50 Puissance et 1 PO pour 4 tours, cumulables sans limite.",
+   "Quand Exi Guman meurt, Ambi Guman récupère 100 % de ses PV max et gagne 100 Puissance pour tout le combat.",
+   "Exi Guman meurt avec Ambi Guman : tuer Ambi Guman emporte les deux, sans le soin que donne la mort d'Exi Guman.",
+   "Enfant de la terre : au tour suivant, le personnage touché invoque une Citwouillette dans ton camp, à 4 cases ou moins de lui.",
+   "À la fin de son tour, la Citwouillette vole 2 PA et 50 Agilité, Chance, Force, Intelligence (2 tours) à tes personnages à 2 cases ou moins, pour les monstres."
+  ],
+  "status": "draft"
+ },
+ "gen-w-02-3524": {
+  "title": "Rage Électrique",
+  "gist": "Ali Grothor se rend invulnérable et électrise tes personnages ; l'état Foudroyé renforce ses autres sorts.",
+  "points": [
+   "Dès son tour 2, tous les 3 tours : il prend l'état Invulnérable 2 tours.",
+   "Pendant 2 tours, au début du tour de chaque personnage : dommages Feu (20 % des PV actuels d'Ali Grothor) à 2 cases de ce personnage, et état Foudroyé 3 tours.",
+   "Au même moment, si Ali Grothor est à 2 cases de ce personnage, son état Invulnérable est retiré.",
+   "Un soin reçu retire l'état Foudroyé.",
+   "Sur un personnage Foudroyé : Ture frappe plus, Hida met en Pesanteur, Risation retire 15 % de résistances 2 tours."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-4017": {
+  "title": "Puissance de la Foudre",
+  "gist": "Un cycle de 4 tours qui finit en Bretteur Céleste, où Coup de Foudre tue.",
+  "points": [
+   "Tour 1 du cycle : il gagne 500 Puissance pendant 3 tours.",
+   "Tour 2 : il gagne 1000 Puissance et 10 % de Critique pendant 2 tours.",
+   "Sans l'état Bretteur Céleste, Coup de Foudre met l'état Foudroyé à sa cible, pour tout le combat.",
+   "Avec ou sans l'état Bretteur Céleste, Lame-tempête met Insoignable 1 tour à tes personnages à 3 cases ou moins de lui.",
+   "Tour 3 : il prend l'état Bretteur Céleste 1 tour. Coup de Foudre tue alors au CaC une cible en état Foudroyé.",
+   "En Bretteur Céleste, Frappe purificatrice le téléporte en ligne et met à 0 PM tes personnages en croix de 2 cases.",
+   "Tour 4 : l'état Foudroyé est retiré à tes personnages, puis le cycle recommence."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-2906": {
+  "title": "Goulaf' et l'état Invulnérable",
+  "gist": "Il a l'état Invulnérable tout le combat, sauf 1 tour après chaque Goulaf', qui tue sa cible au CaC.",
+  "points": [
+   "Il commence le combat avec l'état Invulnérable, pour tout le combat.",
+   "Invulnérable, il peut lancer Che tout fraîque (ligne sans limite : repousse de 3 cases, Pesanteur), Ch'est du lèque mes louppes et Avoir maux à ches dints.",
+   "Invulnérable, il peut aussi invoquer des Cromignons (Ptio quinquin).",
+   "Dès son tour 2, 1 fois par tour, Goulaf' tue au CaC un personnage ou une invocation ; YeCh'Ti se soigne de 200, est Enraciné et perd l'état Invulnérable 1 tour.",
+   "Sans l'état Invulnérable, il peut lancer Ti t'as bou (retire PA et PM au CaC) et Ch'est vraimint abominap' (désenvoûte, repousse de 2 cases).",
+   "Sans l'état Invulnérable, I fait cru frappe toute la carte, retire 3 PO et de l'esquive PA et PM, et met un poison Eau 2 tours.",
+   "Une invocation au CaC peut servir de cible à Goulaf' : l'état Invulnérable est alors retiré sans perdre un personnage."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-4737": {
+  "title": "Trois yeux",
+  "gist": "Ses PV au début de son tour choisissent son état, et cet état choisit ce que font ses sorts.",
+  "points": [
+   "Triple oeil (70 % de ses PV ou plus) : Liquide gastrique, à 5 cases, inflige 30 % des PV actuels, Affaibli, -10 PM, -10 PO et l'état Déjection salissante.",
+   "Triple oeil : Mâche Ouille (cône au CaC) retire 25 % de résistances, 50 % sur l'état Déjection salissante ; Pas-sage le téléporte et attire de 3 cases.",
+   "Double oeil (40 à 70 %) : Liquide gastrique inflige 20 % des PV actuels et donne PM, Portée, Puissance et Critique à lui et ses alliés, désenvoûtable.",
+   "Double oeil : Mâche Ouille (ligne de 6 cases) le soigne de 6 % de ses PV max par personnage touché ; Pas-sage repousse de 2 cases et retire 3 PA.",
+   "Cyclope (sous 40 %) : Liquide gastrique, à 3 cases, inflige 10 % des PV actuels, le booste, et met l'état Déjection acide 1 tour.",
+   "Cyclope : Pas-sage le téléporte et attire de 3 cases ; Mâche Ouille tue au CaC une cible en état Déjection acide.",
+   "Sous 40 % de ses PV, ne pas finir son tour à 3 cases ou moins de lui : Liquide gastrique y met l'état Déjection acide, que Mâche Ouille rend mortel."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-2908": {
+  "title": "Zombis et Germes",
+  "gist": "Il a l'état Invulnérable tant qu'il n'a pas changé une cible en état Zombi en Germe de Dremoan.",
+  "points": [
+   "Tout le combat, chacun de tes personnages subit des dommages Terre en vol de vie au début de son tour.",
+   "Il commence le combat avec l'état Invulnérable.",
+   "Dès son tour 3, puis tous les 5 tours, Pourrissement accéléré met tes personnages à 0 PM, en Pesanteur et en état Corrompu, et tes invocations en état Zombi.",
+   "Zombification putride ramène le dernier monstre mort avec 50 % de ses PV, en état Zombi.",
+   "Graine de Dremoan tue une cible en état Zombi, de tout camp, et la remplace par un Germe ; Dremoan perd alors l'état Invulnérable pour tout le combat.",
+   "Tes invocations en état Zombi sont les cibles que Graine de Dremoan peut changer en Germes.",
+   "Le Germe est invulnérable. Dès son tour 5, il peut soigner Dremoan de 200 % de ses propres PV ; Pourriture Explosive frappe à 6 cases et le tue.",
+   "Un Germe meurt avec Dremoan ; à la mort d'un Germe, tes personnages à 2 cases ou moins de lui meurent.",
+   "À ses tours 6, 11 et 16, il se soigne de 900 et gagne 100 Dommages pour tout le combat.",
+   "À la fin de chacun de ses tours, il se désenvoûte.",
+   "À sa mort, tes personnages à 3 cases ou moins de lui meurent."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-4016": {
+  "title": "Lignes mortelles",
+  "gist": "Être en ligne ou en diagonale avec lui tue, et sa cible de Massacre doit finir son tour loin des monstres.",
+  "points": [
+   "Quand lui ou un autre monstre subit des dommages, tes personnages en ligne ou en diagonale avec ce monstre, à toute distance, meurent.",
+   "Massacre à retardement le fait avancer de 8 cases vers sa cible ; à la fin de son tour, la cible meurt si un monstre est à 6 cases ou moins d'elle.",
+   "Carnageddon tue tes personnages sous 50 % de leurs PV en ligne avec lui, à toute distance, ou en croix autour d'un autre monstre.",
+   "Tremblement de guerre attire de 2 cases vers sa cible ceux à 3 cases ou moins d'elle, et leur donne un bouclier de 15 % de leurs PV max.",
+   "Le frapper seulement d'une case qui n'est ni en ligne ni en diagonale avec lui : sinon le personnage meurt."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-4816": {
+  "title": "Siphonage élémentaire",
+  "gist": "Il est invulnérable ; seuls les PA qu'il te vole lui permettent de lancer le sort qui retire cet état.",
+  "points": [
+   "Il commence le combat avec l'état Invulnérable.",
+   "Au début de chacun de ses tours, il gagne 2 % de dommages finaux (4 tours) par personnage de ton équipe et vole 3 PA (2 tours) à ceux à 3 cases ou moins.",
+   "Assimilation d'énergies coûte 16 PA, plus que ses 11 PA : il ne la lance qu'après avoir gagné au moins 5 PA.",
+   "Assimilation d'énergies retire son état Invulnérable 2 tours, lui retire 300 Puissance, en retire 150 à tes personnages, lui rend 16 PA et le téléporte.",
+   "Mue démoniaque coûte 20 PA : il ne la lance qu'après avoir gagné au moins 9 PA. Il se soigne entièrement, gagne 20 PA et se téléporte.",
+   "Mettre 2 personnages à 3 cases ou moins de lui au début de son tour : 6 PA volés lui permettent de lancer Assimilation d'énergies, pas Mue démoniaque."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-5084": {
+  "title": "Brouillard",
+  "gist": "Invulnérable à distance, il s'entoure d'un Brouillard qui grandit à chaque tour.",
+  "points": [
+   "Il est invulnérable aux dommages à distance tout le combat et ne se déplace pas.",
+   "Au début de chacun de ses tours, il pose autour de lui un glyphe-aura et un glyphe Brouillard, pour 1 tour.",
+   "Leur zone grandit d'une case à chaque tour : croix de 1 case, puis cercle de 2, 3… jusqu'à 12 cases.",
+   "Dans l'aura, tes personnages perdent 300 Puissance, 30 % de résistance à tous les éléments et 6 PO.",
+   "Le glyphe Brouillard inflige des dommages Air à qui commence son tour dessus.",
+   "À la fin de chacun de ses tours, il invoque un Champignon de Carter (1 PV, statique) à 4 cases ou plus de lui.",
+   "À sa mort, un Champignon donne 300 Puissance pendant 2 tours à tes personnages à 1 case de lui en croix.",
+   "Dès son tour 2, Dans les vapes pose un glyphe à 3 cases : qui finit son tour dessus perd son tour suivant et subit des dommages Eau.",
+   "Souffle embrumé (cône de 4 cases) : 2 tours durant, chaque dommage subi a 25 % de chances de soigner du montant, sinon il est doublé.",
+   "Tuer un Champignon de Carter en se tenant à 1 case de lui en croix, avant de frapper Carter : ses 300 Puissance compensent celles que retire l'aura.",
+   "Le tuer vite : le Brouillard couvre un peu plus de terrain à chaque tour."
+  ],
+  "status": "draft"
+ },
+ "gen-w-04-3373": {
+  "title": "Bienjouay Noube",
+  "gist": "Glourdorak est invulnérable ; le personnage qu'il vise avec Gloursofulgur peut lui retirer cet état.",
+  "points": [
+   "Gloursofulgur met le personnage visé en état Fonso Cacnoob pour 1 tour, puis Pacette Foinoube pour 2 tours.",
+   "Si ce personnage finit son tour collé à Glourdorak (croix de 1 case), l'état Invulnérable de Glourdorak est retiré pendant 1 tour.",
+   "Au début du tour suivant de ce personnage, Glourdorak redevient invulnérable.",
+   "Un personnage en état Pacette Foinoube ne peut plus être visé ainsi.",
+   "Au début de son tour 5, il tue toutes les invocations des joueurs.",
+   "À son tour 5, toute l'équipe est désenvoûtée."
+  ],
+  "status": "draft"
+ },
+ "gen-w-04-4507": {
+  "title": "Folie",
+  "gist": "Takotak fait monter l'état Folie de sa cible, cumul par cumul, jusqu'à la tuer.",
+  "points": [
+   "Chaque Takotak ajoute un cumul de l'état Folie à sa cible (Folie 1/10 au premier).",
+   "Dès Folie 4/10 : soins reçus x50 %.",
+   "Dès Folie 6/10 : dommages subis x125 %.",
+   "Un Takotak sur un personnage déjà en Folie 9/10 le tue.",
+   "Un tour sans nouveau Takotak retire un cumul.",
+   "Être frappé par un autre de tes personnages retire aussi un cumul.",
+   "Il gagne 1 PM à chaque tour ; Takotak frappe selon ses PM restants."
+  ],
+  "status": "draft"
+ },
+ "gen-w-05-4329": {
+  "title": "Chi fou mi",
+  "gist": "Chi, Fou et Mi ne se frappent qu'avec le bon état, et meurent ensemble.",
+  "points": [
+   "Au début du tour de Chi, chacun de tes personnages (pas les invocations) reçoit au hasard l'état Pierre, Feuille ou Ciseaux, gardé jusqu'au tour de Chi.",
+   "Fou se frappe en état Pierre, Chi en état Feuille, Mi en état Ciseaux.",
+   "Frapper l'un d'eux sans le bon état met tes personnages en état Pacifiste 3 tours. Les dommages de poussée, de début ou de fin de tour comptent aussi.",
+   "Frappé avec le bon état, il fait subir les mêmes dommages aux deux autres, sauf si l'attaquant est en état Pacifiste.",
+   "Pour 1 tour : Fou frappé, Mi gagne 3 PO et 50 Fuite, Chi 3 PM ; Chi frappé, Mi 3 PO et 50 Fuite, Fou 50 % critique ; Mi frappé, Chi 3 PM, Fou 50 % critique.",
+   "Quand l'un des trois meurt, les deux autres meurent aussi.",
+   "Frapper un seul des trois avec le bon état suffit : ses dommages se reportent sur les deux autres et sa mort les tue."
+  ],
+  "status": "draft"
  }
 }
