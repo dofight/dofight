@@ -3,39 +3,29 @@
  "dungeon": "Donjon des Larves",
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-larves.html",
  "guideUpdated": "21/06/2026",
- "status": "reviewed",
- "strategy": "La Larve Saphir soigne beaucoup un allié par tour.",
+ "status": "draft",
+ "strategy": "Larvement retire 1 PA à sa cible (2 en coup critique) ; ces retraits se cumulent sans limite. Retour de flamme réduit de 20 % les dommages que subit la Larve qui le lance pendant 2 tours, désenvoûtable.",
  "monsters": {
   "457": {
    "tags": [
     {
+     "id": "removes",
+     "param": "6 PM, toute la carte"
+    },
+    {
      "id": "summons",
-     "param": "larve Émeraude, Rubis ou Saphir"
+     "param": "Larves"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "+4 PA, tes personnages aussi"
     }
    ],
-   "detail": "Enlisement (tour 2 puis tous les 3 tours) : 0 PM mais +4 PA pour tout le monde. Se placer le tour d'avant pour en profiter."
-  },
-  "456": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    }
-   ]
-  },
-  "414": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    }
-   ]
-  },
-  "413": {
-   "tags": [],
-   "harmless": true
+   "detail": "À son tour 2, puis tous les 3 tours, Enlisement retire 6 PM à tes personnages et leurs invocations, et donne 4 PA à tous, eux compris, pour 1 tour. À son tour 2, puis tous les 2 tours, il invoque une Larve Saphir, Émeraude, Rubis ou Dorée."
   },
   "412": {
    "tags": [
@@ -43,14 +33,36 @@
      "id": "heals",
      "param": "ses alliés"
     }
-   ]
+   ],
+   "detail": "Larvure soigne un autre monstre ; en coup critique, elle lui donne aussi 1 PA pour 4 tours, désenvoûtable."
+  },
+  "413": {
+   "tags": [],
+   "detail": "Carapace lui donne un bouclier pour 2 tours, tous les 3 tours. Retour de flamme réduit de 20 % les dommages qu'elle subit pendant 2 tours. Les deux sont désenvoûtables."
+  },
+  "414": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA, se cumule"
+    }
+   ],
+   "detail": "Larvage retire ses envoûtements à un autre monstre, dont tes malus ; en coup critique, elle lui donne aussi 1 PA pour 4 tours. Retour de flamme réduit de 20 % les dommages qu'elle subit pendant 2 tours. Les deux sont désenvoûtables."
+  },
+  "456": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA, se cumule"
+    }
+   ],
+   "detail": "Carapace lui donne un bouclier pour 2 tours, tous les 3 tours. Retour de flamme réduit de 20 % les dommages qu'elle subit pendant 2 tours. Les deux sont désenvoûtables."
   },
   "3358": {
    "tags": [
     {
      "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "param": "PA, se cumule"
     }
    ]
   },
@@ -58,8 +70,7 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "param": "PA, se cumule"
     }
    ]
   }

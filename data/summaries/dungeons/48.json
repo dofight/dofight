@@ -3,154 +3,152 @@
  "dungeon": "Donjon des Tofus",
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-tofus.html",
  "guideUpdated": "16/05/2025",
- "status": "reviewed",
- "strategy": "Dès son 2e tour, le Tofukaz rend invisibles lui et ses alliés autour de lui. Reculer pour attirer les Tofus fuyards.",
+ "status": "draft",
+ "strategy": "Les Tofus se renforcent : le Tofu Ventripotent donne Vitalité, PA et Agilité à tous les monstres de la carte ; les Tofounes soignent et donnent des PA aux monstres en cercle de 2 cases. Ces bonus sont désenvoûtables.",
  "monsters": {
   "800": {
    "tags": [
     {
      "id": "summons",
-     "param": "Tofu Fugace et Tofu Noir"
+     "param": "Tofu Noir, Tofu Fugace"
+    },
+    {
+     "id": "moves",
+     "param": "repousse"
     },
     {
      "id": "flees"
     }
    ],
-   "detail": "Ses Tofus Fugaces meurent seuls à la fin de leur 2e tour."
+   "detail": "Liberté repousse de 2 cases tout ce qui est en croix de 1 case autour de lui, personnages comme monstres. Lancer de Tofu Fugace repousse d'1 case tes personnages touchés et invoque un Tofu Fugace. Il invoque aussi des Tofus Noirs."
+  },
+  "4876": {
+   "tags": [],
+   "detail": "Il meurt de lui-même à la fin de son deuxième tour. Béco du Tofu peut toucher un personnage comme un monstre."
+  },
+  "796": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "20 %, se cumule"
+    },
+    {
+     "id": "steals",
+     "param": "2 PM"
+    },
+    {
+     "id": "moves",
+     "param": "repousse d'1 case"
+    }
+   ],
+   "detail": "Béco Rosif t'érode de 20 % pendant 2 tours ; se cumule sans limite. Fougue Tofuesque vole 2 PM à sa cible, personnage ou autre monstre, et repousse d'1 case un personnage ciblé ; le Tofu Noir se soigne et recule d'1 case."
+  },
+  "5223": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "20 %, se cumule"
+    },
+    {
+     "id": "steals",
+     "param": "2 PM"
+    },
+    {
+     "id": "moves",
+     "param": "repousse d'1 case"
+    }
+   ],
+   "detail": "Béco Rosif t'érode de 20 % pendant 2 tours ; se cumule sans limite. Fougue Tofuesque vole 2 PM à sa cible, personnage ou autre monstre, et repousse d'1 case un personnage ciblé ; le Tofu Noir Agressif se soigne et recule d'1 case."
+  },
+  "5222": {
+   "tags": []
+  },
+  "98": {
+   "tags": [],
+   "detail": "Chaque Béco qu'il lance ajoute des dégâts de base à ses Béco du tour suivant. Tofulekan donne de la Fuite pendant 1 tour à lui et aux autres monstres en croix de 1 case autour de lui."
+  },
+  "804": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "Neutre"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA en cercle de 2 cases"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    }
+   ],
+   "detail": "Graine Empoisonnée : 5 tours de dommages Neutre à la fin de ton tour, par PA utilisé ; se cumule sans limite. Mot de Jeunesse soigne elle ou un autre monstre et réduit d'1 tour tous les effets qu'il porte, tes malus compris."
+  },
+  "5224": {
+   "tags": [
+    {
+     "id": "poison_ap",
+     "param": "Neutre"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA en cercle de 2 cases"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    }
+   ],
+   "detail": "Graine Empoisonnée : 5 tours de dommages Neutre à la fin de ton tour, par PA utilisé ; se cumule sans limite. Mot de Jeunesse soigne elle ou un autre monstre et réduit d'1 tour tous les effets qu'il porte, tes malus compris."
   },
   "806": {
    "tags": [
     {
      "id": "invisible",
-     "param": "soi et ses alliés, dès le tour 2"
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "removes",
+     "param": "PM au début de ton tour"
     }
-   ]
-  },
-  "804": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "poison_ap",
-     "param": "Neutre",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA",
-     "source": "spells"
-    }
-   ]
-  },
-  "5224": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "poison_ap",
-     "param": "Neutre",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "À partir de son deuxième tour, Disparition groupée rend invisibles 2 tours, de façon désenvoûtable, lui et les autres monstres en cercle de 2 cases. Provocation te retire 1 PM au début de tes 2 tours suivants ; se cumule sans limite."
   },
   "808": {
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "Vitalité, PA, Agilité, 4 tours"
-    }
-   ]
-  },
-  "796": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi-même",
-     "source": "spells"
+     "param": "Vitalité, PA, Agilité"
     },
     {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
+     "id": "summons",
+     "param": "Bomberfu"
     }
    ],
-   "detail": "Érode : ceux invoqués par le Batofu valent la peine d'être tués si le combat dure."
+   "detail": "Bénédiction du Tofulailler donne Vitalité, 1 PA et Agilité pendant 4 tours à lui et à tous les autres monstres de la carte. Ces bonus sont désenvoûtables ; ses lancers se cumulent sans limite."
   },
-  "5223": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi-même",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    }
-   ],
-   "detail": "Érode : à tuer si le combat dure."
+  "802": {
+   "tags": [],
+   "detail": "Détonation du poulailler inflige des dommages Feu à tes personnages en cercle de 2 cases autour de lui, et le tue."
   },
   "4824": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi-même",
-     "source": "spells"
+     "id": "removes",
+     "param": "PO"
     },
     {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
+     "id": "heals",
+     "param": "soi-même"
     }
-   ]
-  },
-  "98": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Fuite",
-     "source": "spells"
-    }
-   ]
-  },
-  "5222": {
-   "tags": []
-  },
-  "4876": {
-   "tags": []
+   ],
+   "detail": "Bigle retire 4 PO pendant 2 tours à tes personnages sur une ligne de 3 cases. Mutation Prolifique le soigne et lui donne 2 PM et de la Puissance pendant 2 tours ; ces bonus sont désenvoûtables."
   }
  },
  "bossSummons": {
+  "808": [
+   802
+  ],
   "800": [
    4876
   ]

@@ -2,97 +2,90 @@
  "dungeonId": 19,
  "dungeon": "Château Ensablé",
  "guide": "https://www.dofuspourlesnoobs.com/chateau-ensable.html",
- "status": "reviewed",
- "strategy": "",
+ "status": "draft",
+ "strategy": "Chaque Pichon de couleur retire une caractéristique à tes personnages à 2 cases de lui et booste ou soigne lui et les autres monstres à 2 cases, pendant 2 tours. Ces bonus et soins sont désenvoûtables.",
  "monsters": {
-  "928": {
+  "920": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
+     "param": "soi et ses alliés autour de soi"
     },
     {
      "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "dispels_you",
-     "param": "autour de soi",
-     "source": "spells"
+     "param": "Intelligence autour de soi"
     }
    ],
-   "detail": "Son attaque en ligne ignore la ligne de vue : ne pas s'aligner avec lui, même derrière un obstacle."
-  },
-  "924": {
-   "tags": [
-    {
-     "id": "reflect",
-     "param": "un peu, 1 tour"
-    }
-   ]
-  },
-  "923": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Force autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "922": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Agilité autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Fuite, Tacle",
-     "source": "spells"
-    }
-   ]
+   "detail": "Sel Marin soigne le Pichon Orange et les autres monstres à 2 cases au début de leur tour, pendant 2 tours, désenvoûtable. Sable Brûlant frappe à nouveau chaque personnage touché à la fin du tour de ce personnage."
   },
   "921": {
    "tags": [
     {
      "id": "removes",
-     "param": "PM, Chance",
-     "source": "spells"
+     "param": "PM ; Chance autour de soi"
     },
     {
      "id": "buffs_allies",
-     "param": "Résistance",
-     "source": "spells"
+     "param": "résistances"
     }
-   ]
+   ],
+   "detail": "Le retrait de 1 PM de Vaguelette se cumule sans limite, d'un lancer ou d'un Pichon Bleu à l'autre. Résistivité donne 10 % de résistance à tous les éléments au Pichon Bleu et aux autres monstres à 2 cases pendant 2 tours, désenvoûtable."
   },
-  "920": {
+  "922": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
+     "id": "buffs_allies",
+     "param": "Fuite et Tacle"
     },
     {
      "id": "removes",
-     "param": "Intelligence autour de soi",
-     "source": "spells"
+     "param": "Agilité autour de soi"
     }
-   ]
+   ],
+   "detail": "Nage Terrestre donne 5 Fuite et 5 Tacle au Pichon Blanc et aux autres monstres à 2 cases pendant 2 tours, désenvoûtable. Bouffée d'Air baisse l'Esquive PM du personnage touché."
+  },
+  "923": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Puissance"
+    },
+    {
+     "id": "moves",
+     "param": "pousse de 1 case"
+    },
+    {
+     "id": "removes",
+     "param": "Force autour de soi"
+    }
+   ],
+   "detail": "Onde Enrageante donne 50 Puissance au Pichon Vert et aux autres monstres à 2 cases pendant 2 tours, désenvoûtable. Reflux pousse de 1 case le personnage qu'il frappe au corps à corps."
+  },
+  "924": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "1 tour, désenvoûtable"
+    }
+   ],
+   "detail": "À partir de son tour 2, Klounerie lui donne un renvoi de dommages pendant 1 tour, désenvoûtable. Blag frappe à son lancer, puis au début et à la fin du tour suivant du personnage touché."
+  },
+  "928": {
+   "tags": [
+    {
+     "id": "dispels_you",
+     "param": "2 tours de moins autour de soi"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "PO"
+    }
+   ],
+   "detail": "Rinçage réduit de 2 tours les bonus et malus de tes personnages à 2 cases de lui. Dégraissage vole de la vie sur la case visée et les 8 derrière, et retire 2 PO ; ce retrait se cumule sans limite. Les Pichons le soignent et le boostent."
   }
  }
 }
