@@ -2532,5 +2532,36 @@
    "Ne pas rester collé à un autre personnage après Archi-Pelle : les dommages Eau du Comte Razof ou du Nemroz toucheraient aussi le voisin."
   ],
   "status": "draft"
+ },
+ "gen-43-939": {
+  "title": "Terre, Neutre et soins",
+  "gist": "Les dommages Terre ou Neutre tuent les personnages sous Kackitu et soignent les monstres sous Kackisoigne ; soigné, un personnage sous Peste Noire est frappé.",
+  "points": [
+   "Kackitu marque pour 1 tour les personnages en croix de 1 case autour de lui.",
+   "Un personnage marqué par Kackitu qui subit des dommages Terre ou Neutre, de qui que ce soit, est tué.",
+   "Rafale, au CaC, frappe Air, Eau, Feu, Neutre et Terre : un personnage collé à lui et marqué par Kackitu en meurt.",
+   "Le Rat Li, le Rat Plapla, la Rate Iboisée et le Rat Sio infligent aussi des dommages Terre ou Neutre.",
+   "Kackisoigne (jusqu'à 3 fois par tour) marque d'autres monstres pour 3 tours : des dommages Terre ou Neutre sur un monstre marqué le soignent de 2001 à 2500 PV.",
+   "Kackisoigne est désenvoûtable : désenvoûter le monstre marqué retire ce soin.",
+   "Peste Noire (jusqu'à 2 fois par tour) marque un personnage pour 6 tours : soigné, il subit des dommages Air égaux à 50 % des PV actuels du Rat Noir.",
+   "Ne pas soigner un personnage sous Peste Noire : le coup vaut la moitié des PV actuels du Rat Noir et peut le tuer.",
+   "Radar du Rat Plapla lui donne +10 % de dommages finaux et -5 % de résistances ; Rapiat de la Rate Atinée le soigne."
+  ],
+  "status": "draft"
+ },
+ "gen-43-937": {
+  "title": "Rançon",
+  "gist": "Un état à trois cumuls, sur le Rat Sio et sur les personnages qu'il touche au CaC, qui explose en dommages Neutre au tour qui suit Rançon III.",
+  "points": [
+   "Au début de chacun de ses tours, le Rat Sio passe en Rançon I, puis II, puis III ; dans ces états, il a -10 % de résistances.",
+   "Au tour qui suit Rançon III, l'état est retiré et il inflige des dommages Neutre fixes en cercle de 2 cases autour de lui ; le cycle reprend.",
+   "Ratissage, en croix de 1 case autour de lui : dommages Neutre et -1 PM (2 tours) ; un personnage touché sans l'état Rançon prend l'état Rançon I.",
+   "Un personnage en état Rançon a -10 % de résistances ; au début de chacun de ses propres tours, il passe en Rançon II, puis III.",
+   "Au tour qui suit son Rançon III, l'état lui est retiré : dommages Neutre fixes à tes personnages en cercle de 2 cases autour de lui, puis l'explosion rebondit.",
+   "Les dommages de Ratissage et Rayonnage et le retrait de PO de Rapace baissent de Rançon I à Rançon III.",
+   "À la mort du Rat Sio, l'état Rançon est retiré de tous les personnages.",
+   "Éloigner un personnage en Rançon III de tes autres personnages : l'explosion touche ceux en cercle de 2 cases autour de lui."
+  ],
+  "status": "draft"
  }
 }

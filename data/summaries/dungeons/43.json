@@ -3,95 +3,133 @@
  "dungeon": "Sousouricière du Rat Noir",
  "guide": "https://www.dofuspourlesnoobs.com/sousouriciere-du-rat-noir.html",
  "status": "draft",
- "strategy": "",
+ "strategy": "Le Rat Sio met l'état Rançon aux personnages collés à lui : trois tours plus tard, l'état explose en dommages Neutre sur les personnages proches, puis rebondit. Le Rat Plapla booste les monstres, sauf le Rat Molo.",
  "monsters": {
   "939": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "Kackitu puis dégâts Terre/Neutre"
+     "param": "Terre ou Neutre sous Kackitu"
+    },
+    {
+     "id": "one_shot",
+     "param": "soigné sous Peste Noire"
     },
     {
      "id": "heals",
-     "param": "allié tapé Terre ou Neutre"
+     "param": "monstres frappés Terre ou Neutre"
     }
    ],
-   "detail": "Kackitu (au CaC, tous les 7 tours) tue sa cible si elle subit du Terre ou Neutre ce tour-là : lui laisser une invocation au CaC. Ne pas soigner sous Peste Noire (le vol de vie ne compte pas). Ne pas taper Terre/Neutre sous Kackisoigne."
-  },
-  "6742": {
-   "tags": [
+   "detail": "Kackitu marque pour 1 tour les personnages en croix de 1 case autour de lui : des dommages Terre ou Neutre les tuent. Peste Noire : soigné, un personnage marqué subit des dommages Air égaux à 50 % des PV actuels du Rat Noir.",
+   "mechanics": [
+    "gen-43-939"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "text": "soigné sous Peste Noire",
+     "status": "validé"
     },
     {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "text": "Rafale, au CaC, frappe Air, Eau, Feu, Neutre et Terre : un personnage collé à lui et marqué par Kackitu en meurt.",
+     "status": "validé"
     },
     {
-     "id": "glyphs",
-     "param": "augmente les Dommages mêlée",
-     "source": "spells"
-    }
-   ]
-  },
-  "6739": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Rat Molo",
-     "source": "spells"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "text": "Ne pas soigner un personnage sous Peste Noire : le coup vaut la moitié des PV actuels du Rat Noir et peut le tuer.",
+     "status": "validé"
     }
    ]
   },
   "937": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA, PM, PO",
-     "source": "spells"
-    }
-   ]
-  },
-  "936": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "id": "team_damage",
+     "param": "explosion de l'état Rançon"
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "Rançon au CaC, explose après III"
+    }
+   ],
+   "detail": "L'état Rançon du Rat Sio gagne un cumul au début de chacun de ses tours (I, II, III), puis explose en dommages Neutre autour de lui. Ratissage met l'état Rançon aux personnages collés à lui ; sa mort le retire de tes personnages.",
+   "mechanics": [
+    "gen-43-937"
+   ],
+   "deductions": [
+    {
+     "text": "Éloigner un personnage en Rançon III de tes autres personnages : l'explosion touche ceux en cercle de 2 cases autour de lui.",
+     "status": "à vérifier"
     },
     {
-     "id": "moves",
-     "param": "attire, te téléporte",
-     "source": "spells"
+     "text": "explosion de l'état Rançon",
+     "status": "à vérifier"
     }
    ]
   },
   "935": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
+     "id": "buffs_allies",
+     "param": "Dommages finaux, désenvoûtable"
+    }
+   ],
+   "detail": "Radar donne à lui et aux autres monstres, sauf au Rat Molo, +10 % de dommages finaux et -5 % de résistances (2 tours) ; désenvoûtable, cumulable sans limite. Raclage divise par deux les soins reçus par sa cible."
+  },
+  "936": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire et repousse de 3 cases"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Rapport le téléporte, puis frappe et repousse de 3 cases les personnages en croix de 1 case autour de lui. Rappel à l'ordre attire sa cible de 3 cases et la met en état Pesanteur."
+  },
+  "6739": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Rat Molo"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages finaux",
-     "source": "spells"
+     "param": "Rat Molo"
     }
-   ]
+   ],
+   "detail": "Rapiat frappe les personnages et soigne les autres monstres en carré de 1 case autour de sa cible. Ratatouille donne +2 % de dommages finaux à chaque Rat Molo."
+  },
+  "6740": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "+1 PM pour tout le combat"
+    }
+   ],
+   "detail": "Rajusteur donne +1 PM pour tout le combat à un autre monstre ; pas de cumul sur un même monstre."
+  },
+  "6742": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "+30 % mêlée aux autres monstres"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Raffinage pose une aura sur les 4 cases en croix autour de la case visée : +30 % de dommages mêlée aux autres monstres qui s'y tiennent (2 tours, sans cumul). Rapprochement la téléporte et lui donne l'état Indéplaçable (1 tour)."
   }
+ },
+ "bossSummons": {
+  "6739": [
+   6740
+  ]
  }
 }
