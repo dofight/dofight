@@ -3,169 +3,54 @@
  "dungeon": "Tempête de l'Eliocalypse",
  "guide": "https://www.dofuspourlesnoobs.com/tempete-de-l-eliocalypse.html",
  "guideUpdated": "08/07/2024",
- "status": "draft",
- "strategy": "Le Feu Primordial booste l'équipe : son invocateur (1er en initiative) ne doit pas mourir.",
  "roomTags": [
   {
    "id": "state",
    "param": "Peau pourrissante : se soigner"
   }
  ],
+ "status": "draft",
+ "strategy": "Avec Corruption ou le Pistilangue, tes personnages commencent en Peau Pourrissante (-90 % de dommages finaux) jusqu'au premier soin. Le Feu primordial meurt avec son invocateur, et sa mort tue toute ton équipe.",
  "monsters": {
-  "6026": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA et Puissance"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
-    },
-    {
-     "id": "glyphs",
-     "param": "maladie au hasard s'il est monté"
-    },
-    {
-     "id": "phase",
-     "param": "démonte si on soigne à son CaC"
-    },
-    {
-     "id": "moves",
-     "param": "pousse, échange de place"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Bouclier",
-     "source": "spells"
-    }
-   ],
-   "detail": "Lui retirer Kissiphrot le retire à tous les ennemis et le fait descendre de sa monture 3 tours. La Pesanteur l'empêche alors d'échanger de place. Soigner retire les maladies.",
-   "mechanics": [
-    "kissiphrot"
-   ]
-  },
-  "6014": {
-   "tags": [
-    {
-     "id": "invulnerable",
-     "param": "tant qu'il n'est pas seul"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pacifiste",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "une arme tous les 20 % PV"
-    },
-    {
-     "id": "state",
-     "param": "Brave : une seule cible 2 tours"
-    }
-   ],
-   "detail": "Une arme tuée après le tour de Guerre lui donne résistances, PM et soins. Brave se lance jusqu'à 3 PO : rester plus loin l'évite. En Brave, les autres deviennent Pacifistes en la tapant."
-  },
-  "5990": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Puissance, en zone"
-    },
-    {
-     "id": "removes",
-     "param": "PA, PM, Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "phase",
-     "param": "à 50 % PV, monte sur son vautour"
-    },
-    {
-     "id": "moves",
-     "param": "attire tous à chaque coup reçu"
-    }
-   ],
-   "detail": "Invulnérable 1 tour en montant sur sa monture, puis à finir avant qu'elle rejoue. Dakhma (2 PO) retire tes PA et PM : taper l'allié touché l'annule. Coincée avec des invocations à son contact, elle les tue en Charognes qui la bloquent."
-  },
   "5955": {
    "tags": [
     {
      "id": "reflect",
-     "param": "200 %, sauf en état Traître"
+     "param": "200 % sans l'état Traître"
     },
     {
-     "id": "steals",
-     "param": "PA, PM",
-     "source": "spells"
+     "id": "moves_you",
+     "param": "t'amène près de lui (Tyrannie)"
+    },
+    {
+     "id": "glyphs",
+     "param": "Esclavagisme : état Traître"
     },
     {
      "id": "summons",
-     "param": "Armécréante, tours impairs"
+     "param": "Armécréante"
     },
     {
      "id": "phase",
-     "param": "monture à 50 %, soin 25 % à 1 PV"
+     "param": "à 50 % PV"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même, 25 % PV max à 0 PV"
     },
     {
      "id": "moves",
-     "param": "attire, échange de place"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "bouclier et PM"
+     "param": "attire, ramène au départ"
     }
    ],
-   "detail": "Traître : finir son tour sur un glyphe blanc ; taper ensuite un de ses alliés ajoute 1 charge (5 max), chaque coup sur Servitude en consomme une. Insoignable avant 1 PV évite son soin."
-  },
-  "6027": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PV, Puissance, Critique, Tacle"
-    },
-    {
-     "id": "redirects",
-     "param": "ses alliés autour de soi"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM et Vitalité"
-    }
-   ]
-  },
-  "6023": {
-   "tags": [
-    {
-     "id": "invulnerable",
-     "param": "au CaC au-dessus de 50 % PV"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    }
+   "detail": "Chaque ligne de dommages qu'un personnage lui inflige consomme un cumul d'état Traître de ce personnage ; sans cumul, Servitude lui renvoie 200 % des dommages. Le premier cumul s'obtient en finissant le tour sur son glyphe blanc.",
+   "mechanics": [
+    "gen-121-5955"
    ],
-   "detail": "Invulnérable au CaC au-dessus de 50 % PV, à distance en dessous."
-  },
-  "5991": {
-   "tags": [
+   "deductions": [
     {
-     "id": "steals",
-     "param": "Vitalité et Dommages"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "bouclier autour de soi"
-    },
-    {
-     "id": "moves",
-     "param": "attire en ligne"
+     "text": "t'amène près de lui (Tyrannie)",
+     "status": "à vérifier"
     }
    ]
   },
@@ -173,14 +58,348 @@
    "tags": [
     {
      "id": "summons",
-     "param": "Iopprimé si pas tapé"
+     "param": "Iopprimé"
     },
     {
      "id": "moves",
-     "param": "pousse, te ramène au départ"
+     "param": "attire, repousse, ramène"
     }
    ],
-   "detail": "La taper une fois par tour l'empêche d'invoquer un Iopprimé (2 max). Pesanteur, Enraciné ou Indéplaçable empêchent le renvoi au début du tour."
+   "detail": "Après avoir lancé Escarmouche, il invoque un Iopprimé si aucun de tes personnages ne lui a infligé de dommages avant son tour suivant. Domestication : à la fin de son tour, le personnage touché revient à sa case de début de tour."
+  },
+  "5981": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 5 cases, attire"
+    }
+   ],
+   "detail": "Invoqué par une Armécréante. Moribond : il se téléporte à côté de sa cible, puis frappe autour de lui. Barbarie : vol de vie, et attire de 1 case."
+  },
+  "5990": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire tous, repousse de 6"
+    },
+    {
+     "id": "inflicts",
+     "param": "Tour du Silence (Dakhma)"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance, cumulable 5 fois"
+    },
+    {
+     "id": "phase",
+     "param": "à 50 % PV"
+    },
+    {
+     "id": "summons",
+     "param": "Charogne quand quelqu'un meurt"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "+10 Esquive PA et PM par essai"
+    }
+   ],
+   "detail": "Au début de son tour, chaque Miséreux en état Collecte et en ligne de vue lui cède pour tout le combat ce qu'il a volé à tes personnages.",
+   "mechanics": [
+    "gen-121-5990"
+   ],
+   "deductions": [
+    {
+     "text": "Couper la ligne de vue entre Misère et ses Miséreux en Collecte : il ne prend leurs vols qu'en ligne de vue.",
+     "status": "validé"
+    }
+   ]
+  },
+  "5997": {
+   "tags": [],
+   "detail": "Statique. Laissée par chaque personnage ou monstre qui meurt. Misère et ses Miséreux la tuent au début de leur tour : Misère gagne un bouclier, un Miséreux se soigne de 25 % de ses PV max."
+  },
+  "5992": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "PA et Chance, tout le combat"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "+10 Esquive PA et PM par essai"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    }
+   ],
+   "detail": "Ses vols lui donnent l'état Collecte : au début du tour de Misère, s'il est en ligne de vue de Misère, il cède à Misère ce qu'il a volé."
+  },
+  "5993": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "PM et Agilité, tout le combat"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "+10 Esquive PA et PM par essai"
+    }
+   ],
+   "detail": "Ses vols lui donnent l'état Collecte : au début du tour de Misère, s'il est en ligne de vue de Misère, il cède à Misère ce qu'il a volé."
+  },
+  "5994": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "Portée et Intelligence"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "+10 Esquive PA et PM par essai"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    }
+   ],
+   "detail": "Ses vols lui donnent l'état Collecte : au début du tour de Misère, s'il est en ligne de vue de Misère, il cède à Misère ce qu'il a volé."
+  },
+  "5995": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "Critique et Force"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste si poussé"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "+10 Esquive PA et PM par essai"
+    },
+    {
+     "id": "moves",
+     "param": "repousse puis attire"
+    }
+   ],
+   "detail": "Ses vols lui donnent l'état Collecte : au début du tour de Misère, s'il est en ligne de vue de Misère, il cède à Misère ce qu'il a volé. Fouet Gadderfi : sa cible devient Pacifiste si elle subit des dommages de poussée."
+  },
+  "5991": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "Dommages, sans limite"
+    },
+    {
+     "id": "removes",
+     "param": "10 % PV max (Démantèlement)"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "+10 Esquive PA et PM par essai"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier autour de soi"
+    }
+   ],
+   "detail": "Terminal Gris vole 50 Dommages à sa cible, cumulable sans limite. Dans le combat de Misère, ce qu'il vole lui donne l'état Collecte et passe à Misère au début du tour de Misère, s'il est en ligne de vue de Misère."
+  },
+  "6023": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "au CaC, à distance sous 50 %"
+    }
+   ],
+   "detail": "Invulnérable au corps à corps jusqu'à 50 % de ses PV, puis à distance. Pendant les tours du personnage touché par Olguropoing, Olgoth subit 50 % des dommages. Séisme frappe tes personnages à 7 cases ou plus de lui."
+  },
+  "6027": {
+   "tags": [
+    {
+     "id": "redirects",
+     "param": "monstres à 2 cases, 2 tours"
+    },
+    {
+     "id": "inflicts",
+     "param": "Flemingyte"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "2 PM, 10 % Vitalité"
+    }
+   ],
+   "detail": "Il porte le même passif que Corruption (Peau Pourrissante, infections). Spore Addikt : pendant 2 tours, les dommages subis par les autres monstres dans un carré de 2 cases autour de lui lui sont redirigés."
+  },
+  "6033": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 2 cases"
+    }
+   ],
+   "detail": "Il apparaît dans ton camp quand un de tes personnages atteint l'état Corruption 4. Il a 1 PV."
+  },
+  "6014": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tant qu'un autre monstre vit"
+    },
+    {
+     "id": "summons",
+     "param": "armes géantes à 80, 60, 40, 20 %"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur, Insoignable"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "phase",
+     "param": "quand Invulnérable est retiré"
+    }
+   ],
+   "detail": "Au début du combat, les autres monstres prennent l'état Compagnon de combat. À son tour, si plus aucun monstre ne l'a, l'état Invulnérable lui est retiré. Une arme qui meurt le renforce s'il a fini un tour pendant qu'elle vivait.",
+   "mechanics": [
+    "gen-121-6014"
+   ],
+   "deductions": [
+    {
+     "text": "une arme tuée avant la fin de son tour suivant ne lui donne rien",
+     "status": "validé"
+    }
+   ]
+  },
+  "6010": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Guerre, à sa mort"
+    }
+   ],
+   "detail": "Statique. Au début de son tour, elle frappe Feu en étoile de 5 cases autour d'elle. Si elle meurt alors qu'elle était en vie à la fin d'un tour de Guerre, Guerre gagne des bonus pour tout le combat."
+  },
+  "6011": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Guerre, à sa mort"
+    }
+   ],
+   "detail": "Statique. Au début de son tour, il frappe Terre en cercle de 3 cases autour de lui. S'il meurt alors qu'il était en vie à la fin d'un tour de Guerre, Guerre gagne des bonus pour tout le combat."
+  },
+  "6012": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Guerre, à sa mort"
+    }
+   ],
+   "detail": "Statique. Au début de son tour, elle frappe Air en carré sans diagonales de 4 cases autour d'elle. Si elle meurt alors qu'elle était en vie à la fin d'un tour de Guerre, Guerre gagne des bonus pour tout le combat."
+  },
+  "6013": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Guerre, à sa mort"
+    }
+   ],
+   "detail": "Statique. Au début de son tour, il frappe Eau une case sur deux jusqu'à 5 cases autour de lui. S'il meurt alors qu'il était en vie à la fin d'un tour de Guerre, Guerre gagne des bonus pour tout le combat."
+  },
+  "6026": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Peau Pourrissante, infections"
+    },
+    {
+     "id": "phase",
+     "param": "avec ou sans Monture"
+    },
+    {
+     "id": "glyphs",
+     "param": "aura d'infections, monté"
+    },
+    {
+     "id": "moves",
+     "param": "téléporte, échange de place"
+    },
+    {
+     "id": "dispels_you",
+     "param": "réduit la durée des effets"
+    },
+    {
+     "id": "removes",
+     "param": "PA (Bêche corrompue)"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Monté (état Monture), il pose à la fin de son tour une aura de 3 cases qui donne une infection au hasard. Qui le frappe subit des dommages Terre à la fin de son propre tour. Un soin reçu par un personnage collé à lui le désarçonne.",
+   "mechanics": [
+    "gen-121-6026"
+   ],
+   "deductions": [
+    {
+     "text": "États 1, 2, 3 : soins reçus x85, x70, x55 %, dommages subis x125, x150, x175 %, Érosion 10, 20, 30 %",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "6120": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "toute ton équipe à sa mort"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "tes personnages, tant qu'il vit"
+    },
+    {
+     "id": "invulnerable",
+     "param": "meurt avec son invocateur"
+    }
+   ],
+   "detail": "Invoqué dans ton camp par le premier de tes personnages qui joue. Il meurt avec son invocateur, et sa mort tue tous tes personnages et invocations. Vivant, il donne PA, PM, Vitalité, Puissance et résistances à ton équipe."
   }
+ },
+ "mechanics": [
+  "gen-121-room"
+ ],
+ "bossSummons": {
+  "5979": [
+   5981
+  ],
+  "5955": [
+   5992,
+   5993,
+   5994,
+   5995
+  ],
+  "5990": [
+   5997
+  ],
+  "6014": [
+   6010,
+   6011,
+   6012,
+   6013
+  ],
+  "6026": [
+   6033,
+   6120
+  ]
  }
 }

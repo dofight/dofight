@@ -2413,5 +2413,90 @@
    "Frappée à distance, une Bombombre à Eau attire l'attaquant d'1 case. Si elle subit des dommages de poussée, elle se téléporte en ligne."
   ],
   "status": "draft"
+ },
+ "gen-121-5955": {
+  "title": "Traître",
+  "gist": "Frapper Servitude sans subir de renvoi demande l'état Traître, gagné sur son glyphe puis en frappant un autre de tes personnages.",
+  "points": [
+   "Tous les 2 tours, au début de son tour, il invoque une Armécréante et pose un glyphe blanc (Esclavagisme) sous un de tes personnages.",
+   "Un personnage obtient son premier état Traître seulement en finissant son tour sur ce glyphe blanc ; le glyphe disparaît alors.",
+   "Ensuite, un personnage déjà Traître qui frappe un autre de tes personnages gagne un cumul par ligne de dommages, jusqu'à 5. Le personnage frappé ne gagne rien.",
+   "Chaque ligne de dommages qu'un personnage inflige à Servitude consomme un de ses cumuls de Traître ; sans aucun cumul, Servitude lui renvoie 200 % des dommages.",
+   "À 50 % de ses PV, il passe en phase 2 : Asservissement vole 1 PM, Joug Protecteur lui donne 1000 Bouclier, Trahison attire tous les personnages en état Traître.",
+   "Tyrannie en phase 2 : les monstres à 1 ou 2 cases de lui échangent leur place avec tes personnages, puis il frappe Eau autour de lui et vole 1 PA.",
+   "La première fois que ses PV tombent à 0, il se soigne de 25 % de ses PV max et chaque combattant est téléporté à sa propre case de début de combat."
+  ],
+  "status": "draft"
+ },
+ "gen-121-5990": {
+  "title": "Sentence de la Balance",
+  "gist": "Misère attire tout le monde, prend ce que volent ses Miséreux et change de sorts sous 50 % de ses PV.",
+  "points": [
+   "Au début de son tour et chaque fois qu'il subit des dommages, il attire tout le monde vers lui : 1 case au-dessus de 75 % de ses PV, puis 2, 3, et 4 sous 25 %.",
+   "Ses Miséreux (Ferrailleur, Krèvladal, Désosseur, Skentu, Dawaj) prennent l'état Collecte en volant les caractéristiques de tes personnages.",
+   "Au début du tour de Misère, chaque Miséreux en état Collecte et en ligne de vue lui cède ses vols pour tout le combat (Dommages, PA, PM, Portée, Critique…).",
+   "Si Misère n'a pas l'état Collecte, chaque autre monstre sans l'état Collecte gagne 1 PM et lui cède 5 % de résistances, pour 1 tour.",
+   "Qui meurt laisse une Charogne, tuée par Misère ou un Miséreux au début de son tour : Misère gagne un bouclier, un Miséreux se soigne de 25 % de ses PV max.",
+   "Chaque tentative de lui retirer des PA ou des PM, et chaque retrait de Portée, lui donne 10 Esquive PA et 10 Esquive PM pour tout le combat.",
+   "À 50 % de ses PV : Invulnérable 1 tour, 4 PM, Intaclable et état Cavalier ; il lance alors Funérailles Célestes et Grand Urubu au lieu de Dakhma.",
+   "Phase 2 : Grand Urubu repousse sa cible de 6 cases (-150 Résistances Poussée) ; Funérailles Célestes échange sa place avec sa cible, attire et repousse.",
+   "Dakhma : sa cible perd PA et PM, devient Invulnérable, revient à sa case de début de tour, en Tour du Silence ; un autre personnage qui la frappe l'en libère.",
+   "Barchan : sa cible a soins reçus x50 % et -100 Soins pendant 1 tour.",
+   "Couper la ligne de vue entre Misère et ses Miséreux en Collecte : il ne prend leurs vols qu'en ligne de vue."
+  ],
+  "status": "draft"
+ },
+ "gen-121-6014": {
+  "title": "Arsenal",
+  "gist": "Guerre est Invulnérable tant qu'un autre monstre a l'état Compagnon de combat, puis invoque des armes géantes dont la mort le renforce.",
+  "points": [
+   "Au début du combat, il est Invulnérable et Indéplaçable ; les autres monstres reçoivent l'état Compagnon de combat.",
+   "Au début de son tour, si plus aucun monstre n'a l'état Compagnon de combat, l'état Invulnérable est retiré et il passe en phase 2.",
+   "À 80, 60, 40 et 20 % de ses PV, il invoque une Épée, un Marteau, une Hache puis un Morgenstern Géant, statiques, qui frappent autour d'eux à leur tour.",
+   "Célérité : il échange sa place avec une arme, qui frappe aussitôt ; en phase 2, il échange aussi sa place avec un de tes personnages, n'importe où.",
+   "Une arme qui meurt lui donne pour tout le combat 2 PM, 3 PA, 100 Tacle, 100 Fuite, 10 % de dommages finaux et de résistances, 1000 Bouclier, et 5 % de soin.",
+   "Ce bonus ne vient que si l'arme était déjà en vie à la fin d'un tour de Guerre : une arme tuée avant la fin de son tour suivant ne lui donne rien.",
+   "Bravoure (phase 2, dès son tour 3) : lui et sa cible sont Brave 2 tours, sa cible en Pesanteur et Insoignable ; qui le frappe sans être Brave devient Pacifiste.",
+   "Avec Brave, il lance Impact et Lynchage au lieu de Magmaléfice, Célérité et Martyre.",
+   "Celui qui le soigne subit des dommages Neutre égaux à 99 % de ses PV actuels."
+  ],
+  "status": "draft"
+ },
+ "gen-121-6026": {
+  "title": "Monture",
+  "gist": "Corruption change de sorts selon qu'il est monté ou non, et un soin reçu par un personnage collé à lui le désarçonne.",
+  "points": [
+   "Au début du combat, il a l'état Monture.",
+   "Monté : à la fin de son tour, une aura de 3 cases autour de lui donne une infection au hasard à tes personnages qui n'ont plus l'état Peau Pourrissante.",
+   "Monté : celui qui le frappe subit des dommages Terre à la fin de son propre tour.",
+   "Monté, il lance Incu-Batteur (sa cible frappée revient à sa case précédente), Convalescence Prolifique (repousse de 2) et Bombe Bactériologique de loin.",
+   "Un soin reçu par un de tes personnages retire l'état Monture aux monstres collés à lui (croix de 1 case) et les repousse de 1 case.",
+   "Désarçonné, il reprend l'état Monture 3 tours plus tard. À pied, il lance Liquéfaction, Putréfaction, Bombe Bactériologique et Éclosion germinal.",
+   "Bombe Bactériologique : un monstre prend bouclier et infection ; à la fin de son tour, il frappe Terre tes personnages à 3 cases et leur transmet l'infection.",
+   "Liquéfaction : téléporte ou échange de place, et donne une infection au hasard une fois sur deux.",
+   "Bêche corrompue : réduit de 1 tour la durée de tous les effets de ses cibles ; -3 PA si la cible a déjà l'état Bêche Corrompue.",
+   "Le Feu primordial invoqué dans ton camp meurt avec son invocateur, et sa mort tue toute ton équipe (fiche du donjon).",
+   "Chaque infection ajoute un cumul de l'état Corruption. États 1, 2, 3 : soins reçus x85, x70, x55 %, dommages subis x125, x150, x175 %, Érosion 10, 20, 30 %."
+  ],
+  "status": "draft"
+ },
+ "gen-121-room": {
+  "title": "Peau Pourrissante et infections",
+  "gist": "Passif de Corruption, que porte aussi le Pistilangue : tes personnages commencent en Peau Pourrissante, puis chaque infection les rapproche de l'état GERMINAL.",
+  "points": [
+   "Au début du combat, tes personnages prennent l'état Peau Pourrissante : -90 % de dommages finaux, dommages Feu fixes et PV max réduits à la fin de leurs tours.",
+   "Le premier soin qu'un personnage reçoit lui retire l'état Peau Pourrissante. Une invocation de ton camp arrive elle aussi en état Peau Pourrissante.",
+   "Sans Peau Pourrissante, on s'infecte en subissant un essai de retrait de PA (Péhatyte) ou PM (Péhaimyte), un retrait de Portée (Péhotyte), un tacle (Taclyte).",
+   "Péhatyte, Péhaimyte, Péhotyte, Taclyte : dommages fixes en début de tour, et dans l'ordre -40 Esquive PA, -30 Esquive PM, -20 % dommages distance, -20 Fuite.",
+   "Brutalyte : +20 % de dommages finaux, dommages subis x120 %, ses attaques frappent aussi tes personnages à 3 cases. Tétanyte : dommages fixes si déplacé.",
+   "Gangrainyte : dommages Terre à la fin de son tour, -200 Soins. Parasityte : dommages Feu à tous tes personnages au début de son tour. Flemingyte : -25 % PV max.",
+   "Une infection arrive avec 3 cumuls. Chaque soin qu'un personnage reçoit lui retire un cumul de chacune de ses infections et un cumul de l'état Corruption.",
+   "Chaque infection ajoute un cumul de l'état Corruption. États 1, 2, 3 : soins reçus x85, x70, x55 %, dommages subis x125, x150, x175 %, Érosion 10, 20, 30 %.",
+   "À Corruption 4, l'état GERMINAL remplace tout : soins reçus x40 %, dommages subis x200 %, Érosion 40 %, et un Germinial apparaît dans ton camp.",
+   "Au début de son premier tour, le premier de tes personnages qui joue invoque le Feu primordial (état Feu primordial invocateur), qui renforce toute ton équipe.",
+   "Le Feu primordial est Invulnérable et meurt avec son invocateur. Sa mort tue tous tes personnages et invocations : garder son invocateur en vie.",
+   "Uniquement en Songes : -10 % à -40 % de Vitalité selon l'état Corruption, et les monstres gagnent des dommages finaux quand un de tes personnages s'infecte."
+  ],
+  "status": "draft"
  }
 }
