@@ -3,8 +3,6 @@
  "dungeon": "Mégalithe de Fraktale",
  "guide": "https://www.dofuspourlesnoobs.com/meacutegalithe-de-fraktale.html",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "Chaque monstre renvoie 50 % des dommages qu'il subit à tous ceux à 2 cases ou moins de lui, ses alliés compris. Ne pas finir au CaC du Gromorso.",
  "roomTags": [
   {
    "id": "phase",
@@ -15,56 +13,80 @@
   "dimension-waves",
   "xelorium-modifiers"
  ],
+ "status": "draft",
+ "strategy": "Chaque monstre, sauf l'Auroraire, ne subit que 70 % des dommages et en répercute 50 % aux personnages et aux monstres à 2 cases ou moins de lui. Rester à plus de 2 cases d'un monstre que tu frappes.",
  "monsters": {
   "3852": {
    "tags": [
     {
-     "id": "phase",
-     "param": "à 50 % PV"
+     "id": "team_damage",
+     "param": "à 7 cases ou plus, dès le tour 5"
+    },
+    {
+     "id": "heals",
+     "param": "tous, quand l'heure recule"
     },
     {
      "id": "summons",
      "param": "Auroraire"
     }
    ],
-   "detail": "Au-dessus de 50 % PV : garder Fraktale à plus de 4 cases de l'Auroraire, sinon tes sorts de frappe soignent au lieu de blesser. Sous 50 % PV, l'inverse : la garder à 4 cases ou moins."
-  },
-  "3858": {
-   "tags": [
+   "detail": "Chaleur fugace tape selon ses PM restants ; il gagne 1 PM si déplacé. Frakasse touche aussi les personnages à 2 cases ou moins de sa cible, au début de leur tour. Dès le tour 5, Instabilité temporelle tape ceux à 7 cases ou plus de lui.",
+   "mechanics": [
+    "gen-85-3852"
+   ],
+   "deductions": [
     {
-     "id": "erodes",
-     "source": "spells"
+     "text": "Fraktale à 50 % de ses PV ou plus, l'éloigner à plus de 4 cases de l'Auroraire avant de le frapper ; sous 50 %, le ramener à 4 cases ou moins.",
+     "status": "validé"
+    },
+    {
+     "text": "Rester à plus de 2 cases d'un monstre que tu frappes.",
+     "status": "validé"
     }
    ]
   },
-  "3857": {
+  "3853": {
    "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "heals",
+     "param": "tous, quand l'heure recule"
+    },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "avance",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "frappé en ligne : te recule"
+     "param": "échange de place"
     }
-   ]
+   ],
+   "detail": "Statique, dans l'état Indéplaçable. Au début du tour de chaque personnage, son heure avance ou recule selon les PV de Fraktale et la distance entre Fraktale et lui (fiche de Fraktale)."
   },
-  "3856": {
+  "3854": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "jusqu'à 3 cases, dès le tour 2"
     },
     {
-     "id": "heals",
-     "param": "ceux qui frappent sa cible"
+     "id": "moves",
+     "param": "échange de place"
+    }
+   ],
+   "detail": "Dès le tour 2, Massassine tue au contact : avec 2 PM, il t'atteint à 3 cases, 5 après Echauffement songeur (Indéplaçable 1 tour, puis 2 PM). Ne pas finir ton tour à sa portée. Il échange sa place avec un personnage ou un monstre à 3 cases.",
+   "deductions": [
+    {
+     "text": "jusqu'à 3 cases, dès le tour 2",
+     "status": "validé"
+    },
+    {
+     "text": "avec 2 PM, il t'atteint à 3 cases, 5 après Echauffement songeur",
+     "status": "validé"
+    },
+    {
+     "text": "Ne pas finir ton tour à sa portée.",
+     "status": "validé"
     }
    ]
   },
@@ -72,27 +94,54 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "sa cible subit 150 % des dégâts"
-    }
-   ]
-  },
-  "3854": {
-   "tags": [
-    {
-     "id": "one_shot",
-     "param": "au CaC"
+     "param": "PM, se cumule"
     },
     {
      "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "param": "repousse qui le frappe au CaC"
     }
-   ]
+   ],
+   "detail": "Cercle de lumière : pendant 1 tour, les personnages touchés subissent 150 % des dommages. Farce cachée, 1 tour : réduit les dommages qu'il reçoit à distance (désenvoûtable) et repousse de 4 cases qui le frappe au corps à corps."
+  },
+  "3856": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ceux qui frappent sa cible"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "PM : soigne soi et ses alliés"
+    }
+   ],
+   "detail": "Attaque surprise : pendant 1 tour, qui frappe sa cible (personnage ou monstre) est soigné de 50 % des dommages. Assurance : pendant 2 tours, lui ou un monstre à 3 cases à qui tu tentes de retirer des PM est soigné de 10 % de ses PV max."
+  },
+  "3857": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse"
+    }
+   ],
+   "detail": "Bulle agrippante : pendant 2 tours, quand il est frappé, il avance en ligne vers qui l'a frappé et le repousse de 10 cases (sauf une invocation). Éklatlatête repousse de 6 cases, Secoust de 4 cases en croix de 2 cases autour de lui."
+  },
+  "3858": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "20 %, se cumule"
+    }
+   ],
+   "detail": "Segmentation érode de 20 % et se cumule sans limite. Feu usé tape selon les PV qu'il a perdus. Anti-soin : pendant 1 tour, quand il est frappé, il prend l'état Insoignable 1 tour (désenvoûtable)."
   }
+ },
+ "bossSummons": {
+  "3852": [
+   3853
+  ]
  }
 }

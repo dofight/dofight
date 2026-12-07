@@ -2673,5 +2673,197 @@
    "Ses champignons peuvent le soigner, lui donner Dommages, PM ou Portée, ou un renvoi de dommages."
   ],
   "status": "draft"
+ },
+ "gen-32-2995": {
+  "title": "Kwayauté",
+  "gist": "Quand un Kwak, un Kwakere ou un Bwak meurt, le Kwakwa perd de la résistance dans l'élément de ce monstre et gagne des Dommages Poussée.",
+  "points": [
+   "Au début du combat, les 4 Bwaks (un par élément) sont déjà en jeu.",
+   "Il ne réinvoque les 4 Bwaks qu'une fois les 4 morts : tant qu'un de ses Bwaks vit, il a l'état Kwarmée Kwayal. Les Kwaks et les Kwakeres ne le lui donnent pas.",
+   "Quand un Kwak, un Kwakere ou un Bwak meurt : -40 % de résistance dans l'élément du mort, +40 Dommages Poussée, cumulés tout le combat (80 %, 40 %, 0 %…).",
+   "Quand il subit des dommages de poussée : -10 % de résistance dans tous les éléments et +10 Dommages Poussée pendant 3 tours, cumulables sans limite.",
+   "À partir de son tour 2, au plus une fois tous les 4 tours, Kwaristocratie donne 2 PA et 30 Puissance pendant 1 tour à ses alliés, désenvoûtables."
+  ],
+  "status": "draft"
+ },
+ "gen-85-3852": {
+  "title": "Horloge de l'Auroraire",
+  "gist": "Au début du tour de chaque personnage, l'heure de l'Auroraire avance ou recule selon les PV de Fraktale et sa distance à l'Auroraire.",
+  "points": [
+   "Au début du combat, Fraktale invoque l'Auroraire sur une case fixe : statique, Invulnérable et Indéplaçable tout le combat, il commence en Douzième heure.",
+   "Au début du tour de chaque personnage (pas des invocations), l'Auroraire mesure la distance entre Fraktale et lui.",
+   "Fraktale à 50 % de ses PV ou plus : à plus de 4 cases de l'Auroraire, l'heure avance (sens horaire) ; à 4 cases ou moins, elle recule.",
+   "Fraktale sous 50 % de ses PV, l'inverse : à 4 cases ou moins de l'Auroraire, l'heure avance ; à plus de 4 cases, elle recule.",
+   "Quand l'heure recule, les dommages subis par tous, personnages et monstres, sur toute la carte, sont convertis en soins : frapper Fraktale le soigne.",
+   "Quand l'heure avance, cette conversion est retirée de tous : tu peux frapper Fraktale.",
+   "Quand son heure change, l'Auroraire se téléporte sur une case fixe de la carte et échange sa place avec le personnage ou le monstre qui s'y trouve.",
+   "Fraktale gagne 1 PM chaque fois qu'il est déplacé.",
+   "Fraktale à 50 % de ses PV ou plus, l'éloigner à plus de 4 cases de l'Auroraire avant de le frapper ; sous 50 %, le ramener à 4 cases ou moins."
+  ],
+  "status": "draft"
+ },
+ "gen-102-4726": {
+  "title": "Digestion Lente",
+  "gist": "Son passif érode tes personnages, blesse ceux qui sont déplacés et lui donne l'état Invulnérable à Distance tout le combat.",
+  "points": [
+   "Au début du combat, tes personnages prennent 10 % d'Érosion, et lui et ses monstres l'état Intaclable, tout le combat.",
+   "Il est Indéplaçable. Un personnage déplacé (poussé, attiré, échangé de place) subit environ 200 dommages Eau.",
+   "Au début du tour de chaque personnage, un glyphe Digestion Lente est posé : qui finit son tour dessus est soigné de 15 % de ses PV max.",
+   "Il a l'état Invulnérable à Distance tout le combat : une fois ses monstres morts, il faut aller à son contact.",
+   "Au début de son tour, il frappe en Terre tes personnages en croix de 1 case autour de lui.",
+   "À la fin de son tour, il attire de 4 cases tes personnages en ligne de vue (chacun subit alors les dommages Eau du déplacement) et dévoile les invisibles.",
+   "Coup d'Œil (tous les 2 tours) : tes personnages en ligne de vue subissent, à la fin de leur tour, des dommages Neutre par PM utilisé.",
+   "Paternalisme : pendant 1 tour, il partage les dommages avec un de ses monstres, qui est soigné de 10 % au début de son tour (seul le soin est désenvoûtable).",
+   "Bien vu l'Aveugle donne à un de ses monstres 2 PM et 200 Puissance pour 1 tour (désenvoûtable).",
+   "Quand un de ses monstres meurt : 500 dommages Feu à tes personnages en vue du mort ; lui est soigné de 20 % de ses PV max et perd 10 % de résistances (cumulés).",
+   "Digestion Accélérée ne vient qu'à sa propre mort : ensuite seulement, tes personnages subissent un poison Eau de fin de tour (environ 200)."
+  ],
+  "status": "draft"
+ },
+ "gen-102-4731": {
+  "title": "Lasccar",
+  "gist": "Tous les 4 tours, il s'enracine, frappe autour de lui, pose son glyphe et attire tes personnages dedans.",
+  "points": [
+   "Lasccar vient au tour qui suit le début du combat, puis revient tous les 4 tours.",
+   "Pendant 2 tours, il a l'état Enraciné, ne peut plus se déplacer et subit 120 % des dommages.",
+   "Il frappe en Feu (vol de vie) tes personnages en carré de 1 case autour de lui : -6 PM et l'état Pesanteur.",
+   "Il pose le glyphe Lasccar (2 tours, carré de 1 case) : qui commence son tour dessus subit les mêmes effets.",
+   "Pendant Lasccar, il ne lance qu'Aspiration Gourmande : il attire de 8 cases tes personnages en étoile de 15 cases autour de lui et dévoile les invisibles.",
+   "Aspiration Gourmande : un personnage dans le glyphe quand le Cycloporth la lance intercepte 1 tour ses dommages ; désenvoûter le Cycloporth y met fin."
+  ],
+  "status": "draft"
+ },
+ "gen-131-6394": {
+  "title": "Kitsounebi et phase 2",
+  "gist": "Le Koumiho reste invulnérable tant que ses 2 Kitsounebi ne meurent pas entre deux de ses tours, puis il change de sorts.",
+  "points": [
+   "Au début du combat : état Invulnérable et phase 1 ; il invoque 2 Kitsounebi.",
+   "Quand un Kitsounebi meurt, seul le personnage qui l'a tué reçoit l'état Komihoz tu.",
+   "Au début de son tour, un seul Kitsounebi mort : 35 % des PV actuels en Air à chaque personnage en état Komihoz tu, qui le perd, puis il réinvoque ce Kitsounebi.",
+   "Tuer les 2 Kitsounebi entre deux tours du Koumiho : sinon le Kitsounebi mort revient et le personnage qui l'a tué est frappé.",
+   "Les 2 Kitsounebi morts avant son tour : l'état Invulnérable est retiré, il passe en phase 2 et gagne 20 % de dommages mêlée.",
+   "Phase 1 : Hoshi no tama soigne un monstre de 20 %, et de 10 % tout le monde à 2 cases de chaque Kitsounebi ; No raj retire 4 PM et 3 PO.",
+   "Phase 2 : il invoque au hasard un monstre du donjon (Kaonashi 40 %, Onigori 30 %, Madura, Bakazako ou Tsume-bozu 10 % chacun), invulnérable 1 tour.",
+   "Supāku : il invoque un Kitsounebi qui frappe en Air à 2 cases puis meurt ; le Koumiho se soigne de 50 % des dommages subis par les personnages touchés.",
+   "Kaiyo : en plus, 15 % des PV actuels de la cible en Terre, sauf si elle est en état Lueur d'Externam.",
+   "Retraite, sous 50 % de ses PV : invisible, +3 PM, état Pacifiste ; au tour suivant, soin de 15 %, bouclier de 30 % de ses PV max et +250 Puissance 2 tours."
+  ],
+  "status": "draft"
+ },
+ "gen-131-6393": {
+  "title": "Kimon",
+  "gist": "À la fin de chacun de ses tours, l'Onigori tire une des quatre directions Kimon, qui décide de ce qu'il fait au début de son tour suivant.",
+  "points": [
+   "Kimon - NE : il frappe tout le monde en ligne avec lui, gagne 3 PM et 25 % de dommages finaux.",
+   "Kimon - SE : bouclier à ses alliés en ligne avec lui, +200 Chance et +200 Force à tout le monde.",
+   "Kimon - SO : +2 PA et +2 PM aux personnages en ligne avec lui ; il subit 15 % de dommages en plus.",
+   "Kimon - NO : soin de 15 % à ses alliés en ligne avec lui, +200 Intelligence et +200 Chance à tout le monde.",
+   "Quand il gagne l'état Lueur d'Externam, il tire au hasard une nouvelle direction."
+  ],
+  "status": "draft"
+ },
+ "gen-131-room": {
+  "title": "Lanterne des Spiritueurs",
+  "gist": "Un sort de personnage facultatif dont la lueur (l'état Lueur d'Externam) affaiblit chaque monstre du donjon à sa façon.",
+  "points": [
+   "Obtenu auprès d'une PNJ. Lancé sur soi, il agit à 3 cases autour du lanceur ; sur une case libre, il invoque la Lanterne (1312 PV) et son glyphe de 3 cases.",
+   "Madura : s'il a lancé Negai, la lueur lui retire son renvoi de dommages. S'il ne l'a pas lancé, la Lanterne ne change rien et le renvoi reste.",
+   "Tsume-bozu : chaque effet de la Lanterne lui retire 2 cumuls. Un personnage en état Lueur d'Externam ne lui donne pas de cumul.",
+   "Tsume-bozu : Bozoeil ne soigne pas un monstre en état Lueur d'Externam.",
+   "Bakaza kopi : il meurt dès qu'il gagne l'état Lueur d'Externam.",
+   "Kitsounebi : il perd son passif (glyphe, invisibilité) et 25 % de ses PV actuels.",
+   "Kaonashi : il n'est pas invisible en état Lueur d'Externam. Noroi ne touche pas un personnage dans cet état, Kaonashi no numa le frappe moins.",
+   "Onigori : il tire au hasard une nouvelle direction Kimon.",
+   "Koumiho : Kaiyo ne frappe pas de 15 % des PV actuels un personnage en état Lueur d'Externam ; gagné juste après Retraite, l'état en enlève les effets."
+  ],
+  "status": "draft"
+ },
+ "gen-96-1195": {
+  "title": "Pentacle et Diablotins",
+  "gist": "Qu'Tan a l'état Invulnérable. Chaque Diablotin qu'il invoque peut déclencher un Pentagramme : l'état Invulnérable de Qu'Tan est alors retiré 2 tours.",
+  "points": [
+   "À la fin de son tour, Qu'Tan pose un glyphe Pentacle sur sa case et prend l'état Pentacle. Passer sur ce glyphe ou y commencer son tour tue un personnage.",
+   "Pentagramme : l'état Invulnérable de Qu'Tan est retiré 2 tours, seulement s'il a l'état Pentacle et est en croix de 1 case de celui qui le déclenche.",
+   "Tous les 4 tours, Qu'Tan invoque un Diablotin au hasard : Tain (20 %), Tamarre (40 %) ou Beurlaik (40 %). Tain et Beurlaik meurent avec lui.",
+   "Mort du Diablotin Tain en croix de 1 case de Qu'Tan : Pentagramme. Sa mort tue les invocations des joueurs et rend Silencieux les personnages à 1 case.",
+   "Le Diablotin Tamarre lance Vacarme sur un personnage. S'il commence et termine son tour au contact de Qu'Tan : Pentagramme.",
+   "Sinon, au début du tour de ce personnage, il perd 30 % de résistances et les personnages à 1 case de lui perdent 300 Puissance.",
+   "Pousser le Diablotin Beurlaik au contact d'un personnage donne à ce personnage l'état Sync pour 1 tour.",
+   "Ce personnage se met au contact de Qu'Tan, puis un autre personnage le frappe avec une arme de corps à corps : Pentagramme.",
+   "Le Diablotin Beurlaik se tue en fin de tour, 2 tours après son arrivée. Sa mort tue les personnages à 3 cases ou moins et donne 200 Puissance à ceux à 4 cases.",
+   "Brûlures impies : si le personnage touché est déplacé, porté, désenvoûté ou échange de place, le tour de ce personnage est annulé.",
+   "Brûlures impies : quand sa cible subit des dommages, les personnages en croix de 1 case autour d'elle en subissent aussi 30 %.",
+   "Dès son tour 4, une fois, Qu'Tan ressuscite le dernier monstre mort (100 % PV, Zombi, +200 Puissance) : ce monstre meurt avec lui et tape en Air autour de soi."
+  ],
+  "status": "draft"
+ },
+ "gen-106-4882": {
+  "title": "Goulification",
+  "gist": "Anerice met tes personnages en état Goule : chaque personnage en état Goule la rend plus vulnérable, mais subit lui-même plus de dommages.",
+  "points": [
+   "Goulification (2 par tour) frappe en Eau et met le personnage touché en état Goule pour tout le combat.",
+   "En état Goule, un personnage subit 50 % de dommages en plus.",
+   "Un personnage perd l'état Goule et ses effets s'il se frappe lui-même ou si un autre joueur lui inflige des dommages.",
+   "Anerice ne subit que 10 % des dommages, poisons de début et de fin de tour compris.",
+   "Pour chaque personnage en état Goule, les dommages qu'elle subit sont doublés (x200 %), jusqu'à 4 fois.",
+   "Tant qu'un personnage est en état Goule, elle l'est aussi et peut lancer Coopération : elle se téléporte sur lui et attire de 2 cases tes personnages autour.",
+   "Dès son tour 2, tous les 3 tours, Appétit sanguinaire : +50 % dommages finaux et +2 PM (1 tour) aux monstres (désenvoûtable) et aux personnages en état Goule.",
+   "Pendant Chauffetage du Kérigoule, les dommages qu'elle subit sont partagés avec les autres monstres. Le Goultime la soigne si elle est près de sa cible."
+  ],
+  "status": "draft"
+ },
+ "gen-117-6026": {
+  "title": "Monture de Corruption",
+  "gist": "Corruption commence monté ; ses sorts changent selon l'état Monture, qu'il perd quand un personnage collé à lui reçoit un soin.",
+  "points": [
+   "Au début du combat, il a l'état Monture. Il peut lancer Bêche corrompue monté comme à pied.",
+   "Monté, à la fin de son tour, il pose un glyphe-aura en cercle de 3 cases : maladie au hasard et dommages Air à qui est dedans. Il le repose s'il est déplacé.",
+   "Monté : qui le frappe subit des dommages Terre à la fin de son propre tour, et les états Invulnérable de l'attaquant sont désactivés 1 tour.",
+   "Monté, il peut lancer Incu-Batteur (si sa cible subit des dommages dans le tour, elle revient à sa case précédente) et Convalescence Prolifique (repousse de 2).",
+   "Un personnage soigné retire l'état Monture aux monstres en croix de 1 case autour de lui, repoussés d'1 case. Démonté, Corruption le rend à tous 3 tours après.",
+   "À pied, il peut lancer Liquéfaction (téléporte ou échange de place, maladie au hasard une fois sur deux), Putréfaction et Éclosion germinal (-200 Puissance).",
+   "Bombe Bactériologique : bouclier et maladie à lui ou un autre monstre ; à la fin du tour de ce monstre, dommages Terre et cette maladie en cercle de 3 cases.",
+   "Bêche corrompue réduit d'1 tour les effets des personnages touchés, et retire 3 PA (4 en coup critique) à ceux qui ont déjà l'état Bêche Corrompue.",
+   "Démonté, il retire l'état Kissiphrot Sipique à tous les monstres pendant 3 tours, puis le leur rend à tous."
+  ],
+  "status": "draft"
+ },
+ "gen-117-room": {
+  "title": "Corruption et maladies",
+  "gist": "Chaque maladie ajoute un cumul de l'état Corruption à un personnage ; les soins font reculer les maladies, et 4 cumuls donnent l'état GERMINAL.",
+  "points": [
+   "Au début du combat, tout personnage prend l'état Peau Pourrissante : -90 % dommages finaux, -5 % PV max ; à chaque fin de son tour, dommages Feu, -10 % PV max.",
+   "Seul un soin retire l'état Peau Pourrissante, pour tout le combat. Une invocation de tes personnages le prend à son arrivée.",
+   "Tant qu'un personnage a l'état Peau Pourrissante ou GERMINAL, il ne prend aucune maladie : ne retirer la Peau Pourrissante qu'aux personnages qui frappent.",
+   "Tout monstre a l'état Kissiphrot Sipique : qui le frappe prend un poison Terre. Soigner un personnage collé à un monstre le retire à ce monstre.",
+   "Les maladies viennent des sorts des monstres et de ce que subit le personnage : retrait de PA (Péhatyte), de PO (Péhotyte), de PM (Péhaimyte), tacle (Taclyte).",
+   "Une maladie monte au stade 3 et ajoute un cumul de l'état Corruption. Chaque soin la baisse d'un stade ; au 3e elle disparaît, l'état Corruption perd un cumul.",
+   "Dans les états Corruption 1 à 3 : soins reçus x85, x70, x55 % ; dommages subis x125, x150, x175 % ; érosion 10, 20, 30 %.",
+   "Péhatyte, Péhotyte, Péhaimyte, Taclyte : dommages fixes au début du tour du porteur ; -40 Esquive PA, -20 % dommages distance, -30 Esquive PM, -20 Fuite.",
+   "Brutalyte : dommages subis x120 %, +20 % dommages finaux ; chaque sort de dommages ou coup d'arme du porteur touche tes personnages en cercle de 3 cases.",
+   "Tétanyte : dommages fixes à chaque déplacement. Gangrainyte : fixes en fin de tour, -200 Soins. Parasityte : fixes au porteur seul en début de tour.",
+   "Au 4e cumul de l'état Corruption d'un personnage : maladies retirées, état GERMINAL (soins reçus x40 %, dommages subis x200 %, érosion 40 %), Germinial invoqué.",
+   "Chaque soin retire un cumul de l'état GERMINAL (3 au départ) ; au dernier, tous ses effets sont retirés. Uniquement en Songes : Vitalité -10, -20, -30, -40 %."
+  ],
+  "status": "draft"
+ },
+ "gen-87-3835": {
+  "title": "Les Heures de Vortex",
+  "gist": "Un monstre tué revient avec le bonus de l'Heure de l'Auroraire, jusqu'à l'Action, où l'état Invulnérable de Vortex est retiré.",
+  "points": [
+   "Jusqu'à l'Action, Vortex a les états Invulnérable et Indéplaçable et -100 PM. Au début du combat, il invoque l'Auroraire sur la 12e Heure.",
+   "L'Auroraire avance d'une Heure au début du tour de chaque personnage, et quand un personnage déclenche le Glyphe téléporteur d'un monstre.",
+   "Un monstre tué revient au début du tour suivant en état Zombi, avec 20 % de ses PV : lui et Vortex gagnent le bonus de l'Heure en cours, une fois par Heure.",
+   "Heures I à VI : +10 % Critique et +200 Dommages Critiques ; Intaclable ; +400 Intelligence ; +2 PM ; dommages subis x70 % ; +400 Chance.",
+   "Heures VII à XII : +150 Résistances Critiques ; +4 PA ; +400 Force ; Inébranlable ; +30 % Vitalité ; +400 Agilité.",
+   "Un monstre tué de nouveau à la même Heure (état Même heure) n'est plus ressuscité. Si Vortex meurt, les monstres en état Zombi meurent aussi.",
+   "Avant l'Action, tous les 3 tours dès son tour 4, Heurage donne aux autres monstres le bonus de l'Heure en cours ; ces bonus se cumulent tant que Vortex vit.",
+   "Avant l'Action, Vortex met en état Insoignable (1 tour) tes personnages à 2 cases ou moins du monstre en état Zombi qu'il vise.",
+   "L'Action vient après 25 tours, quand plus aucun monstre n'accompagne Vortex : tout le monde est téléporté à sa position de début de combat.",
+   "À l'Action, les états Invulnérable et Indéplaçable et le malus de PM de Vortex sont retirés, et les monstres encore en vie meurent (sauf l'Auroraire).",
+   "Vortex reprend l'état Invulnérable 1 tour et passe son tour : on le frappe au tour suivant. Ensuite, Heurage le téléporte au corps à corps de l'Auroraire.",
+   "À l'Action, si un monstre a été tué à chacune des 12 Heures, tes personnages subissent ensuite x75 % de dommages."
+  ],
+  "status": "draft"
  }
 }

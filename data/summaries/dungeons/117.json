@@ -3,96 +3,106 @@
  "dungeon": "Arbre de Mort",
  "guide": "https://www.dofuspourlesnoobs.com/arbre-de-mort.html",
  "guideUpdated": "05/10/2026",
- "status": "draft",
- "strategy": "Peau pourrissante (-90 % de tes dégâts) part au 1er soin reçu. Maladies : 3 soins ou vol de vie.",
  "roomTags": [
   {
    "id": "state",
    "param": "Peau pourrissante : 1 soin l'ôte"
   }
  ],
+ "mechanics": [
+  "rotting-skin",
+  "gen-117-room"
+ ],
+ "status": "draft",
+ "strategy": "Seul un soin retire l'état Peau Pourrissante (-90 % dommages finaux), qui protège des maladies : ne la retirer qu'aux personnages qui frappent. Chaque monstre a l'état Kissiphrot Sipique : qui le frappe est empoisonné.",
  "monsters": {
   "6026": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA et Puissance"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
+     "id": "phase",
+     "param": "soin d'un personnage collé à lui"
     },
     {
      "id": "glyphs",
-     "param": "maladie au hasard s'il est monté"
+     "param": "monté : maladie au hasard"
     },
     {
-     "id": "phase",
-     "param": "démonte si on soigne à son CaC"
+     "id": "inflicts",
+     "param": "maladie au hasard"
+    },
+    {
+     "id": "dispels_you",
+     "param": "-1 tour à tes effets"
+    },
+    {
+     "id": "removes",
+     "param": "PA"
     },
     {
      "id": "moves",
-     "param": "pousse, échange de place"
+     "param": "téléporte, pousse"
     },
     {
      "id": "buffs_allies",
-     "param": "Bouclier",
-     "source": "spells"
+     "param": "bouclier"
+    },
+    {
+     "id": "flees"
     }
    ],
-   "detail": "Descend de sa monture 3 tours, puis remet Kissiphrot à tous. Bombe Bactériologique donne bouclier et maladie à un monstre, qui explose autour de lui en fin de tour. La Pesanteur l'empêche d'échanger de place.",
+   "detail": "Soigner un personnage collé à lui retire l'état Monture à Corruption ; tous les monstres le reprennent 3 tours plus tard. Démonté, il retire l'état Kissiphrot Sipique aux monstres pendant 3 tours, puis le leur rend : le démonter en dernier.",
    "mechanics": [
-    "kissiphrot"
+    "gen-117-6026"
+   ],
+   "deductions": [
+    {
+     "text": "monté : maladie au hasard",
+     "status": "validé"
+    }
    ]
   },
-  "6031": {
+  "6027": {
    "tags": [
     {
-     "id": "state",
-     "param": "Gangrainyte : -Soins, contagieux"
+     "id": "redirects",
+     "param": "carré de 2 cases autour de soi"
+    },
+    {
+     "id": "inflicts",
+     "param": "Flemingyte"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "2 PM"
+    }
+   ],
+   "detail": "Flemingysme fait subir des dommages Terre à sa cible à la fin du tour de celle-ci et lui donne la maladie Flemingyte : -30 Tacle, -25 % PV max, -35 % Critique, -250 Puissance."
+  },
+  "6028": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Tétanyte"
     },
     {
      "id": "heals",
      "param": "ses alliés"
     },
     {
-     "id": "steals",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "6030": {
-   "tags": [
-    {
      "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "param": "PM à qui le frappe au CaC"
     },
     {
-     "id": "buffs_allies",
-     "param": "PM et bouclier"
-    },
-    {
-     "id": "moves",
-     "param": "téléporte symétriquement"
+     "id": "flees"
     }
-   ]
+   ],
+   "detail": "Tétanysme donne la maladie Tétanyte : dommages fixes chaque fois que le personnage est déplacé ou téléporté. Quand un personnage frappe Dolid au CaC, il subit des dommages Terre et -2 PM, puis Dolid recule d'1 case."
   },
   "6029": {
    "tags": [
     {
-     "id": "state",
-     "param": "Brutalyte, blesse tes alliés"
-    },
-    {
-     "id": "removes",
-     "param": "PA autour de soi"
+     "id": "inflicts",
+     "param": "Brutalyte"
     },
     {
      "id": "summons",
@@ -100,51 +110,76 @@
     },
     {
      "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "param": "attire"
+    },
+    {
+     "id": "removes",
+     "param": "PA autour de soi"
     }
-   ]
+   ],
+   "detail": "Brutalysme donne la maladie Brutalyte : dommages subis x120 %, +20 % dommages finaux ; chaque sort de dommages ou coup d'arme du personnage touche tes personnages en cercle de 3 cases. Crachacide : dommages Air à la fin du tour de sa cible."
   },
-  "6028": {
+  "6030": {
    "tags": [
+    {
+     "id": "inflicts",
+     "param": "Parasityte"
+    },
+    {
+     "id": "moves",
+     "param": "téléportation symétrique"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier et 3 PM"
+    }
+   ],
+   "detail": "Parasitysme donne la maladie Parasityte : dommages Feu fixes au début de chaque tour du porteur, à lui seul. Quand Tentaclaque subit des dommages de poussée, il retire 3 PO à tes personnages en cercle de 2 cases."
+  },
+  "6031": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Gangrainyte"
+    },
     {
      "id": "heals",
      "param": "ses alliés"
     },
     {
-     "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
+     "id": "steals",
+     "param": "PO"
     },
     {
-     "id": "removes",
-     "param": "PM si tapé au CaC"
-    },
+     "id": "moves",
+     "param": "pousse"
+    }
+   ],
+   "detail": "Gangraine donne la maladie Gangrainyte : dommages Terre fixes à la fin de chaque tour du porteur et -200 Soins."
+  },
+  "6032": {
+   "tags": [
     {
-     "id": "state",
-     "param": "Tétanyte : dégâts si déplacé"
+     "id": "moves",
+     "param": "attire"
     }
    ]
   },
-  "6027": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PV, Puissance, Critique, Tacle"
-    },
-    {
-     "id": "redirects",
-     "param": "ses alliés autour de soi"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM et Vitalité"
-    }
-   ],
-   "detail": "S'il a encore Kissiphrot, taper un allié qu'il protège donne quand même le poison."
+  "6033": {
+   "tags": [],
+   "detail": "Un personnage l'invoque quand il atteint 4 cumuls de l'état Corruption. Le Germinial est dans le camp des joueurs, avec 1 PV."
   }
  },
- "mechanics": [
-  "rotting-skin"
- ]
+ "bossSummons": {
+  "6029": [
+   6032
+  ],
+  "6026": [
+   6033
+  ]
+ }
 }

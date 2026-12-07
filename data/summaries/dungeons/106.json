@@ -3,97 +3,127 @@
  "dungeon": "Manoir des Katrepat",
  "guide": "https://www.dofuspourlesnoobs.com/manoir-des-katrepat.html",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "Taper un seul monstre à la fois : les autres avancent vers qui frappe.",
  "roomTags": [
   {
    "id": "moves",
    "param": "les monstres avancent si on tape"
   }
  ],
+ "status": "draft",
+ "strategy": "Marche des goules : quand un monstre subit des dommages, il attire d'une case les autres monstres vers celui qui l'a frappé, une fois par tour par monstre frappé. En frapper plusieurs d'un coup les rapproche d'autant.",
  "monsters": {
-  "4882": {
-   "tags": [
-    {
-     "id": "invulnerable",
-     "param": "sauf à 3 Goules ou si érodé"
-    },
-    {
-     "id": "state",
-     "param": "te change en Goule à 3 PO"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM et Dommages finaux"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte au CaC d'une Goule"
-    }
-   ],
-   "detail": "À 3 PO, elle change un personnage en Goule (+50 % dégâts subis) ; un coup d'un allié ou de lui-même l'en sort. Chaque Goule augmente ses dégâts subis : normaux à 3 Goules. Sinon, la garder loin et l'éroder."
-  },
-  "4881": {
+  "4877": {
    "tags": [
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "param": "+4 PM à ses tours 2, 5, 8…"
     },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
-   ]
-  },
-  "4880": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "ses alliés près de sa cible"
-    },
-    {
-     "id": "moves",
-     "param": "attire en ligne vers sa cible"
-    }
-   ],
-   "detail": "Le plus dangereux des monstres. Rester loin de lui et ne pas invoquer près des monstres qu'on tape."
-  },
-  "4879": {
-   "tags": [
     {
      "id": "removes",
-     "param": "PA"
-    },
-    {
-     "id": "state",
-     "param": "Pacifiste en ligne de sa cible"
+     "param": "dommages finaux au CaC"
     }
-   ]
+   ],
+   "detail": "À la fin de son tour, tous les 2 tours, il gagne 4 PM pour son tour suivant : il a 4 PM de plus à son tour 2, puis à son tour 5, etc. Au corps à corps, Bidonnage réduit de 50 % les dommages finaux de sa cible pendant 1 tour."
   },
   "4878": {
    "tags": [
     {
-     "id": "steals",
-     "param": "PM autour de soi"
+     "id": "swaps_on_hit",
+     "param": "pendant Chauffetage"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "partage des dommages"
+    },
+    {
+     "id": "removes",
+     "param": "5 PM autour de soi"
+    }
+   ],
+   "detail": "À partir de son tour 2, tous les 3 tours, Chauffetage lie le Kérigoule et les autres monstres pendant 2 tours (désenvoûtable) : les dommages subis par l'un d'eux sont partagés avec les autres, et le Kérigoule échange sa place avec lui.",
+   "deductions": [
+    {
+     "text": "pendant Chauffetage",
+     "status": "validé"
+    }
+   ]
+  },
+  "4879": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Pacifiste autour de sa cible"
+    },
+    {
+     "id": "removes",
+     "param": "4 PA à distance"
+    }
+   ],
+   "detail": "Gouli gouli met en état Pacifiste pendant 1 tour tes personnages en croix de 3 cases autour de sa cible, sans la case centrale. Griffouille retire 4 PA pendant 1 tour, à distance."
+  },
+  "4880": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire vers sa cible"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    }
+   ],
+   "detail": "Poings vire-goule frappe un personnage, puis attire de 2 cases vers ce personnage tes autres personnages en croix de 3 cases autour de lui, et les frappe. Dantagoule soigne les monstres en cercle de 1 à 2 cases autour de sa cible."
+  },
+  "4881": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 3 cases"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Sans l'état Pipisteuse, elle peut se téléporter jusqu'à 4 cases en ligne ; elle prend alors l'état Pipisteuse pour 2 tours. Chauffe kipeu attire sa cible de 3 cases, puis l'état Pipisteuse est retiré à la Pipisteuse."
+  },
+  "4882": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Goule : +50 % dommages subis"
+    },
+    {
+     "id": "kill_condition",
+     "param": "des personnages en état Goule"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "+50 % dommages finaux, +2 PM"
     },
     {
      "id": "moves",
-     "param": "échange avec le monstre tapé"
-    }
-   ],
-   "detail": "Dès le tour 2, partage les dommages entre tous les monstres (2 tours, relance 3 tours). Désenvoûter : partage des dommages."
-  },
-  "4877": {
-   "tags": [
+     "param": "attire de 2 cases"
+    },
     {
-     "id": "removes",
-     "param": "Dommages finaux",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "se téléporte sur une Goule"
     }
    ],
-   "detail": "Gagne 4 PM tous les 3 tours."
+   "detail": "Elle ne subit que 10 % des dommages, poisons compris, et davantage pour chaque personnage en état Goule. En état Goule, un personnage subit 50 % de dommages en plus ; il perd l'état s'il se frappe lui-même ou si un autre joueur le frappe.",
+   "mechanics": [
+    "gen-106-4882"
+   ],
+   "deductions": [
+    {
+     "text": "des personnages en état Goule",
+     "status": "validé"
+    },
+    {
+     "text": "En frapper plusieurs d'un coup les rapproche d'autant.",
+     "status": "validé"
+    }
+   ]
   }
  }
 }

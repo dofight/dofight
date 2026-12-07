@@ -4,100 +4,155 @@
  "guide": null,
  "guideUpdated": null,
  "status": "draft",
- "strategy": "",
+ "strategy": "Le Shushu Yneur renvoie des dommages et attire. Crac boum hue, du Shushu Bidou, donne un renvoi de dommages aux monstres à 2 cases (désenvoûtable) ; il repousse. Le Shushu Picca tue les invocations qu'il frappe.",
  "monsters": {
-  "3519": {
+  "1195": {
    "tags": [
     {
+     "id": "invulnerable",
+     "param": "sauf après un Pentagramme"
+    },
+    {
+     "id": "one_shot",
+     "param": "sur son glyphe Pentacle"
+    },
+    {
+     "id": "removes",
+     "param": "1 PM à la fin de ton tour"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance si frappé"
+    },
+    {
      "id": "heals",
-     "param": "soi-même",
-     "source": "spells"
+     "param": "ceux qui frappent sa cible"
+    },
+    {
+     "id": "no_summon",
+     "param": "tue celles au CaC (50 %)"
+    },
+    {
+     "id": "summons",
+     "param": "un Diablotin au hasard"
+    },
+    {
+     "id": "revives",
+     "param": "le dernier mort, avec 100 % PV"
+    },
+    {
+     "id": "glyphs",
+     "param": "Pentacle, qui tue"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages, PO, PA",
-     "source": "spells"
+     "param": "Dommages autour de soi"
     }
+   ],
+   "detail": "Il a l'état Invulnérable tout le combat. Les dommages subis par lui ou un autre monstre sont partagés entre eux. Tes personnages gagnent 6 PM au début du combat et en perdent 1 à la fin de chacun de leurs tours, tout le combat.",
+   "mechanics": [
+    "gen-96-1195"
    ]
   },
-  "3518": {
+  "3502": {
+   "tags": [
+    {
+     "id": "no_summon",
+     "param": "tue les invocations à sa mort"
+    },
+    {
+     "id": "inflicts",
+     "param": "Silencieux à sa mort"
+    },
+    {
+     "id": "removes",
+     "param": "30 % des PV max"
+    }
+   ],
+   "detail": "Quand il meurt en croix de 1 case de Qu'Tan, l'état Invulnérable de Qu'Tan est retiré 2 tours, si Qu'Tan a l'état Pentacle. Castrafiore : sa cible perd 30 % de ses PV max mais gagne 50 aux dommages qu'il inflige, 1 tour."
+  },
+  "3503": {
    "tags": [
     {
      "id": "removes",
-     "param": "Résistance, Tacle",
-     "source": "spells"
+     "param": "PM (3, 4 en coup critique)"
     },
     {
-     "id": "erodes",
-     "source": "spells"
+     "id": "inflicts",
+     "param": "Bruyant"
     }
-   ]
+   ],
+   "detail": "Il lance Vacarme sur un personnage. Si ce personnage commence et termine son tour au contact de Qu'Tan, l'état Invulnérable de Qu'Tan est retiré 2 tours. Sinon, il perd 30 % de résistances et ceux à 1 case de lui 300 Puissance."
   },
-  "3517": {
+  "3504": {
    "tags": [
     {
-     "id": "removes",
-     "param": "les 4 caractéristiques",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "à sa mort, en cercle de 3 cases"
     },
     {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "id": "inflicts",
+     "param": "Sync si poussé au contact"
     }
-   ]
+   ],
+   "detail": "Il se tue après 2 tours. Poussé au contact d'un personnage, il lui donne l'état Sync 1 tour. Ce personnage au contact de Qu'Tan, frappé à l'arme de corps à corps par un autre personnage : l'état Invulnérable de Qu'Tan est retiré 2 tours."
   },
   "3516": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PO, Puissance",
-     "source": "spells"
+     "id": "poison_mp",
+     "param": "Terre"
     },
     {
      "id": "reflect",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "poison_mp",
-     "param": "Terre",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "1195": {
-   "tags": [
-    {
-     "id": "revives",
-     "param": "avec 100 % de leurs PV"
-    },
-    {
-     "id": "heals",
-     "param": "ceux qui frappent sa cible",
-     "source": "spells"
+     "param": "donné aux monstres à 2 cases"
     },
     {
      "id": "removes",
-     "param": "Fuite autour de soi",
-     "source": "spells"
+     "param": "PO et Puissance"
     },
     {
-     "id": "summons",
-     "param": "Diablotins ; ressuscite un mort",
-     "source": "spells"
+     "id": "moves",
+     "param": "repousse autour de soi"
+    }
+   ],
+   "detail": "Il gagne 50 Puissance au début de chacun de ses tours, cumulable sans limite et désenvoûtable. Crac boum hue donne un renvoi de dommages aux monstres à 2 cases de lui, désenvoûtable."
+  },
+  "3517": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "200 dommages"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
+    }
+   ]
+  },
+  "3518": {
+   "tags": [],
+   "detail": "Galéjade tape en Air au début du tour de sa cible pendant 3 tours, cumulable 3 fois. Humour noir : si sa cible reçoit des soins dans les 2 tours, elle perd 10 % de résistances."
+  },
+  "3519": {
+   "tags": [
+    {
+     "id": "no_summon",
+     "param": "tue celles qu'il frappe"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages, Puissance",
-     "source": "spells"
+     "param": "Dommages et PO"
     }
-   ]
+   ],
+   "detail": "Tonne Air inflige aux personnages en croix de 1 case des dommages Air égaux à 20 % de leurs PV actuels. Kaouaïe donne Dommages et PO à lui et aux autres monstres à 2 cases de lui, désenvoûtable."
   }
+ },
+ "bossSummons": {
+  "1195": [
+   3502,
+   3503,
+   3504
+  ]
  }
 }

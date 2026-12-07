@@ -4,124 +4,97 @@
  "guide": "https://www.dofuspourlesnoobs.com/demeure-des-esprits.html",
  "guideUpdated": "26/03/2024",
  "status": "draft",
- "strategy": "La Lanterne des Spiritueurs (sort spécial du donjon) agit sur les monstres : elle révèle le Kaonashi, retire l'état du Madura et tue les copies du Bakazako dans son glyphe.",
+ "strategy": "La Lanterne des Spiritueurs, un sort de personnage facultatif, met en état Lueur d'Externam : le Madura qui a lancé Negai perd son renvoi, le Tsume-bozu perd 2 cumuls, le Bakaza kopi meurt.",
  "monsters": {
   "6394": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "tuer les 2 Kitsounebi même tour"
+     "param": "tant qu'un Kitsounebi vit"
     },
     {
-     "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "removes",
-     "param": "PM, PO, Intelligence"
+     "id": "phase",
+     "param": "à la mort des 2 Kitsounebi"
     },
     {
      "id": "summons",
-     "param": "2 Kitsounebi, poison, invisibles"
+     "param": "Kitsounebi, monstres du donjon"
     },
-    {
-     "id": "invisible",
-     "source": "spells"
-    }
-   ],
-   "detail": "Sous 50 % PV en début de tour, il devient invisible puis se soigne et gagne un bouclier : le laisser à 55-60 % PV puis le tuer au tour suivant, ou le rendre Insoignable. Marcher sur un glyphe bleu révèle le Kitsounebi."
-  },
-  "6393": {
-   "tags": [
-    {
-     "id": "inflicts",
-     "param": "Insoignable (At-oni)"
-    },
-    {
-     "id": "glyphs",
-     "param": "ligne, boost selon la couleur"
-    }
-   ],
-   "detail": "Son glyphe traverse la carte : selon sa couleur, il boost tout le monde, lui-même ou les personnages dedans. La Lanterne change son orientation."
-  },
-  "6392": {
-   "tags": [
     {
      "id": "heals",
      "param": "soi et ses alliés"
     },
     {
      "id": "removes",
-     "param": "PM, PO"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire"
-    }
-   ],
-   "detail": "Chaque personnage dans sa ligne de vue lui donne PO, dommages et PV (3 fois max). Chaque effet de Lanterne lui retire 2 de ces boosts."
-  },
-  "6391": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Vitalité"
-    },
-    {
-     "id": "summons",
-     "param": "tas d'or au CaC d'un ennemi"
+     "param": "PM et PO"
     },
     {
      "id": "invisible",
-     "param": "si son tas d'or est tué"
-    },
-    {
-     "id": "moves",
-     "param": "échange avec son tas d'or"
-    }
-   ],
-   "detail": "Ne pas tuer son tas d'or : il devient invisible, gagne des PM et peut retirer une grosse part des PV du tueur. La Lanterne le révèle."
-  },
-  "6390": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "copies qui partagent ses dégâts"
-    },
-    {
-     "id": "glyphs",
-     "param": "dégâts à distance réduits dedans"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "bouclier"
+     "param": "sous 50 % PV"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte"
+     "param": "téléportation symétrique"
     }
    ],
-   "detail": "Le pousser ou l'attirer annule Hogo et retire son glyphe. La Lanterne tue ses copies présentes dans son glyphe."
+   "detail": "Invulnérable tant que ses 2 Kitsounebi vivent. Un Kitsounebi tué seul revient au début du tour du Koumiho, et son tueur subit 35 % de ses PV actuels en Air. Les 2 morts avant ce tour : l'état Invulnérable est retiré, phase 2.",
+   "mechanics": [
+    "gen-131-6394"
+   ],
+   "deductions": [
+    {
+     "text": "Tuer les 2 Kitsounebi entre deux tours du Koumiho : sinon le Kitsounebi mort revient et le personnage qui l'a tué est frappé.",
+     "status": "validé"
+    }
+   ]
+  },
+  "6415": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "Eau, échange avec le Koumiho"
+    },
+    {
+     "id": "inflicts",
+     "param": "Komihoz tu à qui le tue"
+    },
+    {
+     "id": "invisible",
+     "param": "dès la fin de son 2e tour"
+    }
+   ],
+   "detail": "Seul le personnage qui le tue reçoit l'état Komihoz tu, que le Koumiho frappe. Au début de son tour, il pose un glyphe sur sa case : un personnage touché subit des dommages Eau, puis ce Kitsounebi échange sa place avec le Koumiho."
+  },
+  "6416": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "Eau, échange avec le Koumiho"
+    },
+    {
+     "id": "inflicts",
+     "param": "Komihoz tu à qui le tue"
+    },
+    {
+     "id": "invisible",
+     "param": "dès la fin de son 2e tour"
+    }
+   ],
+   "detail": "Seul le personnage qui le tue reçoit l'état Komihoz tu, que le Koumiho frappe. Au début de son tour, il pose un glyphe sur sa case : un personnage touché subit des dommages Eau, puis ce Kitsounebi échange sa place avec le Koumiho."
   },
   "6389": {
    "tags": [
     {
      "id": "reflect",
-     "param": "soi et sa cible de Negai"
+     "param": "50 % à qui le frappe"
+    },
+    {
+     "id": "swaps_on_hit",
+     "param": "avec le monstre sous Negai"
+    },
+    {
+     "id": "moves",
+     "param": "pousse, téléporte en symétrie"
     },
     {
      "id": "heals",
@@ -129,14 +102,136 @@
     },
     {
      "id": "buffs_allies",
-     "param": "PM"
+     "param": "renvoi et PM"
+    }
+   ],
+   "detail": "Il renvoie 50 % des dommages à qui le frappe. Negai lie un autre monstre à lui pour 2 tours : ce monstre renvoie aussi, et le Madura et lui échangent leur place quand l'un des deux est frappé. Seul monstre en vie, +20 % de dommages finaux."
+  },
+  "6390": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Bakaza kopi chaque tour"
+    },
+    {
+     "id": "ranged_resist",
+     "param": "60 % dans son aura"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "removes",
+     "param": "PA"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier, aura"
+    }
+   ],
+   "detail": "Au début de chacun de ses tours, il invoque un Bakaza kopi, et il partage ses dommages avec ses Bakaza kopi. Hogo : il ne bouge plus, et son aura donne 60 % de résistance à distance à lui et à ses alliés dedans. Déplacé, il perd l'aura."
+  },
+  "6396": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "son Bakazako"
+    }
+   ],
+   "detail": "Dorobo soigne le Bakazako qui l'a invoqué de 70 % des dommages infligés. Le Bakazako et lui partagent leurs dommages. Il meurt dès qu'il gagne l'état Lueur d'Externam."
+  },
+  "6391": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Kaokurimono près d'un personnage"
+    },
+    {
+     "id": "state",
+     "param": "Ryōshi si Kaokurimono tué"
+    },
+    {
+     "id": "invisible",
+     "param": "en état Ryōshi"
+    },
+    {
+     "id": "removes",
+     "param": "Vitalité"
+    }
+   ],
+   "detail": "En fin de tour, il invoque un Kaokurimono près d'un personnage. Qui tue le Kaokurimono entre en état Emono ; le Kaonashi passe en état Ryōshi 3 tours, invisible et +4 PM ; Noroi frappe de 75 % des PV actuels un personnage en état Emono."
+  },
+  "6401": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Emono à qui le tue"
+    }
+   ],
+   "detail": "Statique. Qui le tue gagne un bouclier, +250 Puissance et un soin de 20 % de ses PV max, mais entre en état Emono 3 tours : le Kaonashi le frappe de 75 % de ses PV actuels. Le Kaonashi passe en état Ryōshi."
+  },
+  "6392": {
+   "tags": [
+    {
+     "id": "state",
+     "param": "cumul par personnage en vue"
     },
     {
      "id": "moves",
-     "param": "téléporte symétriquement"
+     "param": "attire, rapproche"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    },
+    {
+     "id": "removes",
+     "param": "PM et PO"
     }
    ],
-   "detail": "Hitomi réduit ses dégâts subis et en renvoie une partie. Après Negai, lui et sa cible échangent de place dès que l'un est frappé : la Lanterne sur eux retire l'état."
+   "detail": "Rester hors de sa ligne de vue : chaque personnage en vue au début de son tour lui donne un cumul (10 au plus). Par cumul : bouclier de 10 % de ses PV max, +10 % de dommages finaux, +2 PO. À 6 cumuls, états Lourd et Indéplaçable.",
+   "deductions": [
+    {
+     "text": "Rester hors de sa ligne de vue : chaque personnage en vue au début de son tour lui donne un cumul.",
+     "status": "validé"
+    }
+   ]
+  },
+  "6393": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Insoignable"
+    },
+    {
+     "id": "state",
+     "param": "Kimon : direction au hasard"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier, soin"
+    }
+   ],
+   "detail": "À la fin de son tour, il tire au hasard une direction Kimon (NE, SE, SO, NO) qui agit au début de son tour suivant. En état Kimon - SO, il subit 15 % de dommages en plus et donne +2 PA et +2 PM aux personnages en ligne.",
+   "mechanics": [
+    "gen-131-6393"
+   ]
   }
+ },
+ "mechanics": [
+  "gen-131-room"
+ ],
+ "bossSummons": {
+  "6390": [
+   6396
+  ],
+  "6391": [
+   6401
+  ],
+  "6394": [
+   6415,
+   6416
+  ]
  }
 }

@@ -3,175 +3,185 @@
  "dungeon": "Nid du Kwakwa",
  "guide": "https://www.dofuspourlesnoobs.com/nid-du-kwakwa.html",
  "guideUpdated": "17/06/2024",
- "status": "draft",
- "strategy": "Tous les monstres du donjon, Kwakwa compris : chaque dommage de poussée subi leur retire 10 % de résistances et leur donne 10 dommages de poussée pendant 3 tours (cumulable, non désenvoûtable).",
  "roomTags": [
   {
    "id": "state",
    "param": "poussés, perdent 10 % de Rés."
   }
  ],
+ "status": "draft",
+ "strategy": "Le Kwakwa, un Kwak, Kwakere ou Bwak qui subit des dommages de poussée perd 10 % de résistance dans tous les éléments et gagne 10 Dommages Poussée pendant 3 tours, cumulables sans limite. Tous repoussent tes personnages.",
  "monsters": {
-  "2995": {
+  "81": {
    "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 3 cases"
+    },
     {
      "id": "removes",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "4 Bwaks, un par élément"
-    },
-    {
-     "id": "state",
-     "param": "-40 % Rés. par monstre tué"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA, Puissance",
-     "source": "spells"
+     "param": "Agilité"
     }
    ],
-   "detail": "Kwayauté : chaque monstre tué (invocations comprises) lui retire 40 % de résistance dans son élément et lui donne 40 dommages de poussée. Repousse de 4 cases en ligne jusqu'à 7 PO : éviter ses lignes et les murs."
+   "detail": "À sa mort, le Kwakwa perd 40 % de résistance Air et gagne 40 Dommages Poussée, pour tout le combat."
   },
-  "3284": {
+  "83": {
    "tags": [
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 3 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Intelligence"
     }
-   ]
+   ],
+   "detail": "À sa mort, le Kwakwa perd 40 % de résistance Feu et gagne 40 Dommages Poussée, pour tout le combat."
   },
-  "3283": {
+  "84": {
    "tags": [
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 3 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Chance"
     }
-   ]
+   ],
+   "detail": "À sa mort, le Kwakwa perd 40 % de résistance Eau et gagne 40 Dommages Poussée, pour tout le combat."
   },
-  "3282": {
+  "235": {
    "tags": [
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 3 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Force"
     }
-   ]
+   ],
+   "detail": "À sa mort, le Kwakwa perd 40 % de résistance Terre et gagne 40 Dommages Poussée, pour tout le combat."
+  },
+  "269": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance"
+    }
+   ],
+   "detail": "Wakolanterne : sa cible subit 10 % de dommages en plus pendant 1 tour. Wakzefeute : il gagne de la Puissance (3 cumuls, désenvoûtable). À sa mort, le Kwakwa perd 40 % de résistance Feu et gagne 40 Dommages Poussée, pour tout le combat."
+  },
+  "270": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance"
+    }
+   ],
+   "detail": "Wakolanterne : sa cible subit 10 % de dommages en plus pendant 1 tour. Wakzefeute : il gagne de la Puissance (3 cumuls, désenvoûtable). À sa mort, le Kwakwa perd 40 % de résistance Terre et gagne 40 Dommages Poussée, pour tout le combat."
+  },
+  "271": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance"
+    }
+   ],
+   "detail": "Wakolanterne : sa cible subit 10 % de dommages en plus pendant 1 tour. Wakzefeute : il gagne de la Puissance (3 cumuls, désenvoûtable). À sa mort, le Kwakwa perd 40 % de résistance Eau et gagne 40 Dommages Poussée, pour tout le combat."
+  },
+  "272": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance"
+    }
+   ],
+   "detail": "Wakolanterne : sa cible subit 10 % de dommages en plus pendant 1 tour. Wakzefeute : il gagne de la Puissance (3 cumuls, désenvoûtable). À sa mort, le Kwakwa perd 40 % de résistance Air et gagne 40 Dommages Poussée, pour tout le combat."
   },
   "3281": {
    "tags": [
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 2 cases"
     }
-   ]
+   ],
+   "detail": "Quand le Kwakwa l'invoque, le Bwak a 20 % de Vitalité en moins. Le Kwakwa ne réinvoque les Bwaks qu'une fois les 4 Bwaks morts. À sa mort, le Kwakwa perd 40 % de résistance Air et gagne 40 Dommages Poussée, pour tout le combat."
   },
-  "272": {
+  "3282": {
    "tags": [
     {
-     "id": "steals",
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Quand le Kwakwa l'invoque, le Bwak a 20 % de Vitalité en moins. Le Kwakwa ne réinvoque les Bwaks qu'une fois les 4 Bwaks morts. À sa mort, le Kwakwa perd 40 % de résistance Eau et gagne 40 Dommages Poussée, pour tout le combat."
+  },
+  "3283": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Quand le Kwakwa l'invoque, le Bwak a 20 % de Vitalité en moins. Le Kwakwa ne réinvoque les Bwaks qu'une fois les 4 Bwaks morts. À sa mort, le Kwakwa perd 40 % de résistance Feu et gagne 40 Dommages Poussée, pour tout le combat."
+  },
+  "3284": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Quand le Kwakwa l'invoque, le Bwak a 20 % de Vitalité en moins. Le Kwakwa ne réinvoque les Bwaks qu'une fois les 4 Bwaks morts. À sa mort, le Kwakwa perd 40 % de résistance Terre et gagne 40 Dommages Poussée, pour tout le combat."
+  },
+  "2995": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "4 Bwaks, un par élément"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA et Puissance"
+    },
+    {
+     "id": "removes",
      "param": "Puissance"
     },
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "flees"
     }
-   ]
-  },
-  "271": {
-   "tags": [
+   ],
+   "detail": "Quand un Kwak, Kwakere ou Bwak meurt, le Kwakwa perd 40 % de résistance dans l'élément du mort et gagne 40 Dommages Poussée. Tuer ceux de l'élément que frappe ton équipe baisse sa résistance dans cet élément, mais renforce ses poussées.",
+   "mechanics": [
+    "gen-32-2995"
+   ],
+   "deductions": [
     {
-     "id": "steals",
-     "param": "Puissance"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "270": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Puissance"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "269": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Puissance"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "235": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Force"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "84": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Chance"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "83": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Intelligence"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "81": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Agilité"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "text": "Tuer ceux de l'élément que frappe ton équipe baisse sa résistance dans cet élément, mais renforce ses poussées.",
+     "status": "validé"
     }
    ]
   }

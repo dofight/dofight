@@ -3,8 +3,6 @@
  "dungeon": "Œil de Vortex",
  "guide": "https://www.dofuspourlesnoobs.com/oeil-de-vortex.html",
  "guideUpdated": "05/10/2026",
- "status": "draft",
- "strategy": "",
  "roomTags": [
   {
    "id": "phase",
@@ -15,39 +13,158 @@
   "dimension-waves",
   "xelorium-modifiers"
  ],
+ "status": "draft",
+ "strategy": "Au début de son tour, chaque monstre sauf Vortex pose un Glyphe téléporteur sur sa case. Un personnage qui y entre échange sa place avec ce monstre : tous deux en gagnent le bonus et l'Auroraire avance d'une Heure.",
  "monsters": {
   "3835": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "toutes les vagues éliminées"
+     "param": "jusqu'à l'Action, après 25 tours"
     },
     {
-     "id": "dispels_you",
-     "source": "spells"
+     "id": "phase",
+     "param": "l'Action, après 25 tours"
     },
     {
-     "id": "inflicts",
-     "param": "Pacifiste en ligne, 8 PO"
+     "id": "revives",
+     "param": "avec 20 % de leurs PV"
     },
     {
-     "id": "moves_self",
-     "param": "se téléporte sur l'Auroraire"
-    }
-   ],
-   "detail": "Vulnérable, le jouer à distance, hors de ses lignes. Ressuscite chaque monstre tué ; un monstre tué deux fois à la même heure de l'Auroraire reste mort (étoile jaune). Tous les 3 tours, il se téléporte contre l'Auroraire : s'en éloigner."
-  },
-  "3839": {
-   "tags": [
+     "id": "erodes",
+     "param": "en ligne avec l'Auroraire"
+    },
     {
-     "id": "removes",
-     "param": "PM, Résistances Poussée",
-     "source": "spells"
+     "id": "summons",
+     "param": "Auroraire"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "selon l'Heure de l'Auroraire"
     },
     {
      "id": "moves",
-     "param": "pousse, te téléporte",
-     "source": "spells"
+     "param": "téléporte"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste, Insoignable"
+    },
+    {
+     "id": "dispels_you",
+     "param": "-2 tours à tes effets"
+    }
+   ],
+   "detail": "Dès son tour 2, Vortex fait frapper l'Auroraire une fois par tour : dommages Terre (plus 50 % des PV érodés) et 20 % d'érosion en croix sans limite autour d'elle ; rester hors de sa ligne et de sa colonne évite ces dommages.",
+   "mechanics": [
+    "gen-87-3835"
+   ],
+   "deductions": [
+    {
+     "text": "rester hors de sa ligne et de sa colonne évite ces dommages",
+     "status": "validé"
+    }
+   ]
+  },
+  "3833": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "si téléfragué"
+    },
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "moves",
+     "param": "téléporte qui frappe, échange"
+    }
+   ],
+   "detail": "Frappée, l'Auroraire téléporte l'attaquant à l'opposé d'elle. Si ce saut provoque un téléfrag, elle lui renvoie les dommages et avance d'une Heure. En changeant d'Heure, elle échange sa place avec qui occupe la case suivante."
+  },
+  "3834": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 3 cases vers soi"
+    },
+    {
+     "id": "removes",
+     "param": "PM et PA"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "steals",
+     "param": "Agilité, Intelligence, Force"
+    },
+    {
+     "id": "kill_condition",
+     "param": "le retuer à la même Heure"
+    }
+   ],
+   "detail": "Son Glyphe téléporteur donne +1 PM (1 tour) à lui et au personnage qui y entre. Le tour après Attraction ailée, il frappe en Air à 3 cases ou moins autour de lui et perd 10 PM (1 tour) par personnage dans la zone.",
+   "deductions": [
+    {
+     "text": "le retuer à la même Heure",
+     "status": "validé"
+    }
+   ]
+  },
+  "3836": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange, repousse de 2 cases"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste"
+    },
+    {
+     "id": "inflicts",
+     "param": "dommages subis x150 % (1 tour)"
+    },
+    {
+     "id": "kill_condition",
+     "param": "le retuer à la même Heure"
+    }
+   ],
+   "detail": "Son Glyphe téléporteur soigne lui et le personnage qui y entre de 10 % de leurs PV max. Plumière : sa cible subit x150 % de dommages (1 tour). Envolupté l'échange avec un autre monstre et repousse tes personnages autour de la case visée.",
+   "deductions": [
+    {
+     "text": "le retuer à la même Heure",
+     "status": "validé"
+    }
+   ]
+  },
+  "3837": {
+   "tags": [
+    {
+     "id": "team_damage",
+     "param": "Petit poison, 3 tours"
+    },
+    {
+     "id": "inflicts",
+     "param": "dommages subis x200 % (1 tour)"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    },
+    {
+     "id": "kill_condition",
+     "param": "le retuer à la même Heure"
+    }
+   ],
+   "detail": "Petit poison : pendant 3 tours, dommages Eau à tes personnages au début de leur tour ; un soin le retire. Tirs optiques : sa cible subit x200 % de dommages jusqu'au premier coup (1 tour). Son Glyphe téléporteur donne +200 Puissance.",
+   "deductions": [
+    {
+     "text": "le retuer à la même Heure",
+     "status": "validé"
     }
    ]
   },
@@ -59,65 +176,52 @@
     },
     {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    }
-   ]
-  },
-  "3837": {
-   "tags": [
-    {
-     "id": "team_damage",
-     "param": "poison"
+     "param": "PM"
     },
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "prochain coup reçu doublé"
+     "id": "kill_condition",
+     "param": "le retuer à la même Heure"
     }
    ],
-   "detail": "Le poison de Petit poison se retire en étant soigné."
-  },
-  "3836": {
-   "tags": [
+   "detail": "Son Glyphe téléporteur réduit les dommages subis (x50 %, 1 tour) de lui et du personnage qui y entre. Sous Bouclier absorbant, chaque coup à distance qu'il reçoit lui donne 100 Puissance et 1 PM (2 tours), cumulable 3 fois.",
+   "deductions": [
     {
-     "id": "inflicts",
-     "param": "Pacifiste, en ligne à 3 PO"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place, pousse",
-     "source": "spells"
+     "text": "le retuer à la même Heure",
+     "status": "validé"
     }
    ]
   },
-  "3834": {
+  "3839": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "Agilité, Intelligence, Force",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
      "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "param": "repousse, attire, téléporte"
+    },
+    {
+     "id": "removes",
+     "param": "Résistances Poussée"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même"
+    },
+    {
+     "id": "kill_condition",
+     "param": "le retuer à la même Heure"
+    }
+   ],
+   "detail": "Décollage : tes personnages perdent 300 Résistances Poussée (1 tour) et il se soigne de 15 % de ses PV max quand l'un d'eux subit des dommages de poussée. Son Glyphe téléporteur donne +200 Dommages Poussée.",
+   "deductions": [
+    {
+     "text": "le retuer à la même Heure",
+     "status": "validé"
     }
    ]
   }
+ },
+ "bossSummons": {
+  "3835": [
+   3833
+  ]
  }
 }
