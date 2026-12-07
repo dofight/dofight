@@ -2,75 +2,161 @@
  "dungeonId": 165,
  "dungeon": "Autel de la Déchireuse",
  "guide": "https://www.dofuspourlesnoobs.com/autel-de-la-dechireuse.html",
- "status": "draft",
- "strategy": "Après 5 attaques subies, chaque monstre déclenche un effet selon la saison. Vagues aux tours 1, 6, 11…",
  "mechanics": [
   "seasonal-reaction",
   "dimension-waves",
-  "osavora-seasons"
+  "osavora-seasons",
+  "gen-165-room"
  ],
+ "status": "draft",
+ "strategy": "Au 5e coup subi, chaque monstre lance sa réaction de saison : il déplace, renvoie les sorts ou termine le tour. En fin de tour, l'Autel de la Chasse rejoue, réduits, les sorts des monstres sur l'entité la plus proche.",
  "monsters": {
   "8037": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "2e téléportation sur un perso"
+     "param": "2e saut sur un même personnage"
     },
     {
      "id": "invulnerable",
-     "param": "sauf réaction de saison (Autel)"
-    },
-    {
-     "id": "poison_mp",
-     "param": "Feu",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
+     "param": "retiré une fois, selon la saison"
     },
     {
      "id": "phase",
-     "param": "à 1 PV, récupère tous ses PV"
-    }
-   ],
-   "detail": "Vulnérable quand l'Autel rejoue sur elle la réaction (5 coups) du Voracle en Naissances, de la Domptueuse en Chasse, de l'Ébourifauve en Repos. +1 PM définitif par monstre en ligne avec elle. Désenvoûter le partage de Brutank. Inérodable."
-  },
-  "8040": {
-   "tags": [
+     "param": "à 0 PV, soin complet"
+    },
     {
-     "id": "heals",
-     "param": "ses alliés"
-    }
-   ],
-   "detail": "Ses sorts sont à PO modifiable : lui retirer de la PO réduit fortement son efficacité."
-  },
-  "8039": {
-   "tags": [
+     "id": "moves_self",
+     "param": "saute sur un personnage"
+    },
     {
-     "id": "buffs_allies",
-     "param": "Vitalité",
-     "source": "spells"
+     "id": "dispels_you",
+     "param": "tes personnages, en saison Repos"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable si rendu Insoignable"
+    },
+    {
+     "id": "poison_mp",
+     "param": "Feu"
+    },
+    {
+     "id": "erodes",
+     "param": "en état Barbarisme, cumulable"
+    },
+    {
+     "id": "steals",
+     "param": "Vitalité, en état Barbarisme"
     },
     {
      "id": "moves",
-     "param": "échange de place"
+     "param": "attire, repousse"
     }
    ],
-   "detail": "Martignasse échange de place, puis te ramène en fin de tour (Pesanteur ou désenvoûtement l'empêchent). Sa réaction passe ton tour (Naissances) ou échange de place (Chasse). Désenvoûter : échange de Martignasse."
+   "detail": "L'état Invulnérable lui est retiré une fois, par une réaction de saison que l'Autel de la Chasse rejoue. Au début de son tour, elle saute sur un personnage en ligne de vue : il prend l'état Espèce Menacée, ou meurt s'il l'a déjà.",
+   "mechanics": [
+    "gen-165-8037"
+   ],
+   "deductions": [
+    {
+     "text": "Rompre la ligne de vue avec elle au début de son tour : chaque saut marque ou tue un personnage.",
+     "status": "validé"
+    }
+   ]
   },
   "8038": {
    "tags": [
     {
      "id": "reflect",
-     "param": "réaction en saison du Repos"
+     "param": "1er sort qui le vise, en Repos"
+    },
+    {
+     "id": "glyphs",
+     "param": "-50 % PV actuels, saison Chasse"
+    },
+    {
+     "id": "removes",
+     "param": "PO à tes personnages, Naissance"
+    },
+    {
+     "id": "state",
+     "param": "Ripochet, en saison Repos"
+    },
+    {
+     "id": "steals",
+     "param": "PM"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
     },
     {
      "id": "buffs_allies",
-     "param": "Résistances"
+     "param": "résistances"
     }
    ],
-   "detail": "Ne pas placer d'invocation près de lui : son coup au CaC touche aussi l'entité la plus proche de la cible. Désenvoûter : Résistances données."
+   "detail": "En saison Repos, sa réaction lui donne les états Ripochet et Pesanteur, et il renvoie les sorts qui le visent jusqu'au premier renvoyé. En Chasse, qui finit son tour sur son glyphe perd 50 % de ses PV actuels."
+  },
+  "8039": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place, téléporte"
+    },
+    {
+     "id": "inflicts",
+     "param": "dommages subis x170 %, une fois"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "1000 Vitalité"
+    }
+   ],
+   "detail": "Martignasse échange sa place avec sa cible, qui la reprend à la fin de son propre tour. Braconatte attire tes personnages vers la Déchireuse et l'Ébourifauve, les repousse de la Voracle et d'elle. En Naissance, sa réaction termine le tour."
+  },
+  "8040": {
+   "tags": [
+    {
+     "id": "invisible",
+     "param": "en saison Naissance"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "glyphs",
+     "param": "dégâts Eau, soin des monstres"
+    },
+    {
+     "id": "moves",
+     "param": "repousse"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Critique, en saison Chasse"
+    }
+   ],
+   "detail": "En saison Naissance, sa réaction la soigne de 10 % de ses PV max et la rend invisible ; elle redevient visible quand elle subit des dommages. Hauspice soigne de 5 % des PV max, 2 tours, personnages et monstres à 3 cases de sa cible."
+  },
+  "8041": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "moves",
+     "param": "attire, avec Recentrage"
+    }
+   ],
+   "detail": "Statique. À la fin de chaque tour, il rejoue, avec des effets réduits, sur l'entité la plus proche de lui, les sorts et les réactions de saison que les monstres ont lancés pendant le tour."
   }
+ },
+ "bossSummons": {
+  "8037": [
+   8041
+  ]
  }
 }

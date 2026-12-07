@@ -2333,5 +2333,40 @@
    "Instabilité Chaotique : un monstre touché par un élément perd 5 % de résistance à cet élément et gagne une autre résistance au hasard, pour tout le combat."
   ],
   "status": "draft"
+ },
+ "gen-165-8037": {
+  "title": "Invulnérabilité et saut de la Déchireuse",
+  "gist": "L'état Invulnérable lui est retiré par une réaction de saison que l'Autel de la Chasse rejoue, et son saut marque puis tue tes personnages.",
+  "points": [
+   "Elle est Invulnérable. L'état lui est retiré une seule fois, par une réaction de saison que l'Autel de la Chasse rejoue sur l'entité la plus proche.",
+   "Naissance : l'Autel rejoue sur elle la réaction de la Voracle, qui la rend invisible ; les dommages qui la rendent visible lui retirent l'état Invulnérable.",
+   "Chasse : l'Autel rejoue sur un personnage ou la Domptueuse sa réaction (échange à 4 cases ou plus) ; échangée, la Déchireuse perd l'état Invulnérable.",
+   "Repos : l'Autel rejoue sur un personnage la réaction de l'Ébourifauve (Ripochet, renvoi des sorts) ; son saut est renvoyé, elle perd l'état Invulnérable.",
+   "Au début de son tour, elle se téléporte à côté d'un personnage en ligne de vue (jamais une invocation), le frappe en Feu et lui donne l'état Espèce Menacée.",
+   "Le saut rebondit ensuite sur d'autres cibles, une fois sur chacune.",
+   "Un personnage qui a déjà l'état Espèce Menacée est tué ; elle saute alors sur un autre personnage pas encore visé ce tour.",
+   "Rompre la ligne de vue avec elle au début de son tour : chaque saut marque ou tue un personnage.",
+   "Si on la rend Insoignable, tes personnages sont Insoignables 1 tour à sa place.",
+   "Au début de son tour, elle gagne 1 PM pour tout le combat par autre monstre en ligne avec elle ; ces PM s'additionnent de tour en tour.",
+   "À 0 PV, elle ne meurt pas : elle prend l'état Barbarisme, perd les effets de son passif et récupère tous ses PV.",
+   "En état Barbarisme : Recentrage érode (cumulable) et l'Autel attire sa cible ; Proxicaire avance de 4 cases ; Musculot vole 500 Vitalité autour d'elle."
+  ],
+  "status": "draft"
+ },
+ "gen-165-room": {
+  "title": "Réaction saisonnière",
+  "gist": "Chaque monstre porte la saison du combat et lance la réaction de cette saison au 5e coup qu'il subit.",
+  "points": [
+   "Le combat a une saison : Naissance, Chasse ou Repos. Chaque monstre prend l'état de cette saison pour tout le combat.",
+   "En Naissance, chaque monstre gagne 1 PM ; en Chasse, 20 % de dommages finaux ; en Repos, 20 % de Vitalité.",
+   "Quand un monstre subit des dommages, il gagne un cumul de l'état Réaction Saisonnière ; au 5e cumul, il lance sa réaction de saison et repart de zéro.",
+   "Déchireuse : en Naissance, attire un personnage de 1 case ; en Chasse, 200 Puissance 3 tours, cumulable ; en Repos, désenvoûte tous tes personnages.",
+   "Ébourifauve : en Naissance, -1 PO à tes personnages 2 tours, cumulable ; en Chasse, glyphe sur sa case ; en Repos, Ripochet, Pesanteur, renvoi des sorts.",
+   "Domptueuse : en Naissance, termine le tour en cours ; en Chasse, échange avec l'entité la plus proche à au moins 4 cases ; en Repos, téléportation symétrique.",
+   "Voracle : en Naissance, se soigne de 10 % de ses PV max et devient invisible ; en Chasse, 10 % de Critique aux monstres 3 tours ; en Repos, repousse de 3 cases.",
+   "À la fin de chaque tour, l'Autel de la Chasse rejoue, avec des effets réduits, sur l'entité la plus proche, les sorts et réactions des monstres du tour.",
+   "Une réaction de saison rejouée par l'Autel retire une fois l'état Invulnérable à la Déchireuse, selon la saison (voir la fiche de la Déchireuse)."
+  ],
+  "status": "draft"
  }
 }
