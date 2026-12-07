@@ -2563,5 +2563,50 @@
    "Éloigner un personnage en Rançon III de tes autres personnages : l'explosion touche ceux en cercle de 2 cases autour de lui."
   ],
   "status": "draft"
+ },
+ "gen-72-3476": {
+  "title": "Les Marionnettes",
+  "gist": "Le Maître des Pantins reste invulnérable tant qu'une de ses cinq Marionnettes est en vie.",
+  "points": [
+   "Au début du combat, il invoque les Marionnettes Blanche, Bleue, Rouge, Verte et Grise, et prend l'état Invulnérable.",
+   "Chaque Marionnette a 200 % de résistance dans un élément. Quand l'une d'elles meurt, le Maître des Pantins perd l'état Acte qui lui est lié (1 à 5).",
+   "Au début de son tour, s'il n'a plus aucun état Acte, l'état Invulnérable est retiré pendant 2 tours, puis revient.",
+   "Invulnérable, il peut lancer Ensecret dès son tour 5, tous les 4 tours : il réinvoque chaque Marionnette morte.",
+   "Vulnérable, Tirer les ficelles : en croix de 1 case, les effets sur tes personnages perdent 2 tours ; il leur vole 100 d'une caractéristique et les frappe.",
+   "Bunraku : dans 1 tour, une Petite Marionnette apparaît près du personnage visé, dans ton camp, sauf si un autre de tes personnages frappe celui-ci avant.",
+   "Au début de son tour, la Petite Marionnette frappe et repousse tes personnages collés à elle ; à sa mort, elle leur inflige 50 % de ses propres PV."
+  ],
+  "status": "draft"
+ },
+ "gen-72-3482": {
+  "title": "Le Pantin",
+  "gist": "L'invulnérabilité de Dramak ne se retire qu'avec le Dénouement du Pantin qu'il invoque, joué par un de tes personnages.",
+  "points": [
+   "Dramak est invulnérable tout le combat ; ni un coup d'arme ni l'état Corps à corps ne retirent cette invulnérabilité.",
+   "Il invoque un Pantin à 1 ou 2 cases de lui, tous les 3 tours au plus.",
+   "Quand le Pantin passe sous 10 % de ses PV, le personnage le plus proche du Pantin en prend le contrôle 2 tours, et le Pantin prend l'état Invulnérable 2 tours.",
+   "Approcher du Pantin le personnage qui doit le jouer avant de le passer sous 10 % de ses PV : c'est le plus proche qui en prend le contrôle.",
+   "Contrôlé, le Pantin peut lancer Dénouement à 1 ou 2 PO, sur la case de Dramak : l'état Invulnérable de Dramak est retiré 2 tours, puis revient.",
+   "Le Pantin meurt après son Dénouement, au bout de 2 tours, ou dès qu'il n'est plus contrôlé.",
+   "Marionnette : le personnage visé perd tous ses PA et PM 1 tour ; au début de son tour, il soigne les monstres et frappe tes personnages à 2 cases de lui.",
+   "Écarter tes personnages de celui en état Marionnette : au début de son tour, il frappe ceux à 2 cases de lui."
+  ],
+  "status": "draft"
+ },
+ "gen-52-180": {
+  "title": "Wa Wabbit solo",
+  "gist": "Quand il ne reste aucun autre monstre, le Wa Wabbit prend l'état Wa Wabbit solo : ses sorts ont des effets en plus.",
+  "points": [
+   "Awmuwe Woyale : il subit 30 % de dommages en moins pendant 2 tours ; désenvoûtable.",
+   "Tant qu'un autre monstre vit, Awmuwe Woyale réduit aussi de 30 % pendant 2 tours les dommages subis par un autre monstre (pas une invocation).",
+   "Abwutissement : tes personnages perdent 150 Puissance pendant 1 tour, sur toute la carte ; se cumule sans limite.",
+   "Il invoque une Cawotte Woyale, statique.",
+   "Sur le glyphe de la Cawotte Woyale (carré de 1 case), qui commence ou finit son tour : un monstre est soigné, un personnage rendu insoignable 2 tours.",
+   "Tant que la Cawotte Woyale vit, il a 10 % Critique en plus.",
+   "Quand il ne reste aucun autre monstre, il prend l'état Wa Wabbit solo ; il le perd dès qu'un autre monstre revient.",
+   "Dans l'état Wa Wabbit solo, Abwutissement retire 300 Puissance au lieu de 150 et inflige des dommages Eau à tes personnages sur toute la carte.",
+   "Dans l'état Wa Wabbit solo, Awmuwe Woyale lui donne aussi un bouclier de 200 % de son niveau pendant 2 tours ; désenvoûtable."
+  ],
+  "status": "draft"
  }
 }

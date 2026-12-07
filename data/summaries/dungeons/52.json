@@ -3,58 +3,75 @@
  "dungeon": "Château du Wa Wabbit",
  "guide": "https://www.dofuspourlesnoobs.com/chateau-du-wa-wabbit.html",
  "guideUpdated": "21/06/2026",
- "status": "reviewed",
- "strategy": "Se disperser : les Grand Pa Wabbit tapent et entravent en cercle de 2.",
+ "status": "draft",
+ "strategy": "Plusieurs Wabbits repoussent, le Wo Wabbit de 6 cases au CaC. Les Wabbits se boostent entre eux (PA, PM, PO, Puissance ; désenvoûtables) et se soignent. Le Tiwabbit Kiafin tape tes personnages au début de leur tour.",
  "monsters": {
   "180": {
    "tags": [
+    {
+     "id": "team_damage",
+     "param": "Eau, quand il est seul"
+    },
+    {
+     "id": "phase",
+     "param": "quand il reste seul"
+    },
     {
      "id": "removes",
      "param": "Puissance à toute l'équipe"
     },
     {
+     "id": "summons",
+     "param": "Cawotte Woyale"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "dommages subis réduits"
+    },
+    {
      "id": "flees"
     }
    ],
-   "detail": "Ne fait mal qu'en critique : sa Cawotte Woyale lui en donne (+10 %) et pose un glyphe qui soigne les monstres et rend insoignable : ne pas commencer ni finir son tour dedans. Désenvoûter : malus de Puissance."
+   "detail": "Quand il ne reste aucun autre monstre, il prend l'état Wa Wabbit solo. Abwutissement retire alors 300 Puissance au lieu de 150 et inflige des dommages Eau à tes personnages. Awmuwe Woyale lui donne en plus un bouclier.",
+   "mechanics": [
+    "gen-52-180"
+   ]
   },
-  "99": {
+  "3458": {
    "tags": [
     {
-     "id": "area_damage",
-     "param": "cercle de 2, dégâts et entrave"
+     "id": "glyphs",
+     "param": "carré de 1 case autour de soi"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable 2 tours"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés, via son glyphe"
     }
    ],
-   "detail": "Beaucoup de PV pour leur niveau, mais peu de dégâts."
+   "detail": "Statique. Sur son glyphe (carré de 1 case autour d'elle), qui commence ou finit son tour : un monstre est soigné, un personnage rendu insoignable 2 tours. Tant qu'elle vit, le Wa Wabbit a 10 % Critique en plus."
   },
-  "97": {
+  "64": {
    "tags": [
     {
-     "id": "summons",
-     "param": "Tiwabbits, 2 au maximum"
+     "id": "buffs_allies",
+     "param": "PA, PM et PO autour de soi"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
     }
-   ]
+   ],
+   "detail": "Fawandole de cawottes donne 1 PA, 1 PM et 1 PO pendant 1 tour à lui et aux autres monstres en cercle de 2 cases autour de lui. Au tour suivant, elle les soigne de 20 % de leurs PV max. Désenvoûtable ; se cumule sans limite."
   },
   "65": {
    "tags": [
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "64": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA, PM, PO",
-     "source": "spells"
+     "param": "repousse de 1 case, en ligne"
     }
    ]
   },
@@ -62,32 +79,57 @@
    "tags": [
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "96": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Puissance, Dommages",
-     "source": "spells"
+     "param": "repousse de 1 case"
     }
    ]
   },
   "72": {
    "tags": [
     {
+     "id": "team_damage",
+     "param": "4 tours, au début de ton tour"
+    },
+    {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 1 case autour de soi"
     }
-   ]
+   ],
+   "detail": "Vent de panique : pendant 4 tours, chacun de tes personnages subit des dommages Neutre au début de son tour, sur toute la carte. Se cumule sans limite. Panique lui donne 20 Fuite."
   },
-  "3458": {
-   "tags": [],
-   "harmless": true
+  "96": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Puissance et Dommages"
+    }
+   ],
+   "detail": "Envoie la patate donne 100 Puissance et 10 Dommages pendant 1 tour à un autre monstre et aux monstres en croix de 1 case autour de ce monstre. Désenvoûtable ; se cumule sans limite."
+  },
+  "97": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 6 cases au CaC"
+    },
+    {
+     "id": "summons",
+     "param": "Tiwabbits"
+    }
+   ],
+   "detail": "Il peut invoquer un Tiwabbit Kiafin dès son 1er tour, un Tiwabbit dès le tour 2 et un Black Tiwabbit dès le tour 3, puis chacun tous les 4 tours. Ventwoboom repousse de 6 cases sa cible, un personnage ou un autre monstre."
+  },
+  "99": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA et PM en zone"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    }
+   ],
+   "detail": "Cawotte Pawalysante retire 2 PA et 2 PM pendant 1 tour à tes personnages en cercle de 2 cases, jusqu'à 12 PO. Cawotte Vitaminée soigne les monstres en cercle de 2 cases."
   }
  },
  "bossSummons": {

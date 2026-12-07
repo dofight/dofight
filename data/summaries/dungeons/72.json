@@ -3,7 +3,7 @@
  "dungeon": "Théâtre de Dramak",
  "guide": "https://www.dofuspourlesnoobs.com/theacuteacirctre-de-dramak.html",
  "status": "draft",
- "strategy": "",
+ "strategy": "Rhinoféroce, Dramak et Gobvious repoussent. Molette (soin, bouclier) et Gobvious (Puissance) boostent les monstres proches ; bouclier et Puissance se désenvoûtent. Morzyloeil (Bouledogre) frappe sa cible par PM utilisé.",
  "monsters": {
   "3476": {
    "tags": [
@@ -12,113 +12,220 @@
      "param": "tant qu'une Marionnette vit"
     },
     {
+     "id": "summons",
+     "param": "Marionnettes, Petite Marionnette"
+    },
+    {
      "id": "dispels_you",
-     "param": "quand il est vulnérable"
+     "param": "réduit tes effets de 2 tours"
     },
     {
      "id": "steals",
-     "param": "caractéristiques"
-    },
-    {
-     "id": "summons",
-     "param": "5 Marionnettes"
+     "param": "100 d'une caractéristique"
     }
    ],
-   "detail": "Réinvoque les Marionnettes dès le tour 5 puis tous les 4 tours. Bunraku : taper l'allié ciblé, sinon une Petite Marionnette (copie de ses stats) apparaît à son contact."
+   "detail": "Invulnérable dès le début du combat, il invoque 5 Marionnettes. Si elles sont toutes mortes au début de son tour, l'état Invulnérable est retiré 2 tours. Invulnérable, il peut réinvoquer les mortes tous les 4 tours dès son tour 5.",
+   "mechanics": [
+    "gen-72-3476"
+   ]
+  },
+  "3477": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire, échange de place"
+    },
+    {
+     "id": "removes",
+     "param": "Fuite, PM si frappé"
+    }
+   ],
+   "detail": "À sa mort, le Maître des Pantins perd l'état Acte 1. Croix d'attelle attire tes personnages en croix et en diagonale de 5 cases autour d'elle ; chacun d'eux perd 1 PM s'il est frappé dans le tour."
+  },
+  "3478": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "removes",
+     "param": "100 Puissance"
+    }
+   ],
+   "detail": "À sa mort, le Maître des Pantins perd l'état Acte 2. Catharsis retire 100 Puissance 2 tours à tes personnages en cercle de 2 cases autour de la case visée."
+  },
+  "3479": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "dommages Feu"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place"
+    }
+   ],
+   "detail": "À sa mort, le Maître des Pantins perd l'état Acte 3. Scène en flammes frappe tes personnages en cercle de 2 cases autour d'elle et y pose un glyphe de 2 tours, qui frappe tes personnages qui commencent leur tour dessus."
+  },
+  "3480": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Affaibli"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place"
+    }
+   ],
+   "detail": "À sa mort, le Maître des Pantins perd l'état Acte 4. Fantoche met en état Affaibli tes personnages en croix de 1 case ; soignés dans le tour, ils ne reçoivent que 25 % des soins. Les monstres de la zone prennent l'état Indéplaçable."
+  },
+  "3481": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "30 % de résistances, cumulable"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place"
+    }
+   ],
+   "detail": "À sa mort, le Maître des Pantins perd l'état Acte 5. Marivaudage retire 30 % de résistances 1 tour à tes personnages en croix de 1 case autour de la case visée ; se cumule sans limite."
+  },
+  "3522": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 2 autour de soi"
+    }
+   ],
+   "detail": "Dans ton camp, mais au début de son tour, elle frappe et repousse de 2 cases tes personnages collés à elle. À sa mort, elle inflige à tes personnages collés à elle 50 % de ses propres PV (élément au hasard)."
   },
   "3482": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "Dénouement du Pantin contrôlé"
-    },
-    {
-     "id": "removes",
-     "param": "tous les PA et PM"
+     "param": "sauf par le Dénouement du Pantin"
     },
     {
      "id": "summons",
      "param": "Pantin"
     },
     {
+     "id": "inflicts",
+     "param": "Marionnette, 0 PA et 0 PM"
+    },
+    {
      "id": "moves",
-     "param": "pousse autour de soi"
+     "param": "repousse de 4 autour de soi"
     }
    ],
-   "detail": "Taper le Pantin jusqu'à 10 % PV : le personnage le plus proche le contrôle et lance Dénouement sur le Dramak (2 PO) pour le rendre vulnérable 2 tours."
+   "detail": "Invulnérable tout le combat ; un coup d'arme ne retire pas cet état. Sous 10 % de ses PV, le Pantin est contrôlé par le personnage le plus proche de lui. S'il lance Dénouement sur Dramak, l'état Invulnérable de Dramak est retiré 2 tours.",
+   "mechanics": [
+    "gen-72-3482"
+   ],
+   "deductions": [
+    {
+     "text": "Approcher du Pantin le personnage qui doit le jouer avant de le passer sous 10 % de ses PV : c'est le plus proche qui en prend le contrôle.",
+     "status": "validé"
+    },
+    {
+     "text": "Écarter tes personnages de celui en état Marionnette : au début de son tour, il frappe ceux à 2 cases de lui.",
+     "status": "validé"
+    }
+   ]
+  },
+  "3483": {
+   "tags": [
+    {
+     "id": "phase",
+     "param": "sous 10 % PV, joué par toi"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 2"
+    }
+   ],
+   "detail": "Sous 10 % de ses PV, il prend l'état Invulnérable et le personnage le plus proche de lui le contrôle 2 tours. Si son Dénouement vise la case de Dramak, l'état Invulnérable de Dramak est retiré 2 tours ; puis le Pantin meurt."
   },
   "3484": {
    "tags": [
     {
-     "id": "moves_self",
-     "param": "fonce sur sa cible"
-    },
-    {
      "id": "moves",
-     "param": "pousse"
+     "param": "repousse de 1 à 3, 5 en critique"
     },
     {
-     "id": "state",
-     "param": "ni poussé ni attiré"
+     "id": "moves_self",
+     "param": "avance de 4 cases"
     }
-   ]
+   ],
+   "detail": "Rhinoplastie : il avance vers sa cible, un de tes personnages ou un autre monstre, puis la repousse de 3 cases (5 en coup critique). Rhinopharyngite repousse de 1 case tes personnages en croix de 1 case autour de la case visée."
   },
   "3485": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "param": "soi et ses alliés"
     },
     {
      "id": "buffs_allies",
-     "param": "Bouclier",
-     "source": "spells"
+     "param": "bouclier 10 % PV max"
     }
-   ]
+   ],
+   "detail": "Clef plate soigne lui et les autres monstres en cercle de 2 cases, et leur donne 2 tours un bouclier de 10 % de leurs PV max ; le bouclier est désenvoûtable."
   },
   "3486": {
    "tags": [
     {
-     "id": "dispels_you"
-    },
-    {
-     "id": "removes",
-     "param": "Résistances Poussée",
-     "source": "spells"
-    },
-    {
      "id": "buffs_allies",
-     "param": "Puissance"
+     "param": "200 Puissance"
+    },
+    {
+     "id": "dispels_you",
+     "param": "réduit tes effets de 4 tours"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 1"
     }
-   ]
+   ],
+   "detail": "Alareskouss donne 200 Puissance 2 tours aux monstres en cercle de 2 cases autour de lui ; c'est désenvoûtable. Kaptène réduit de 4 tours les effets sur ton personnage ciblé et le repousse de 1 case, sauf s'il est en état Marionnette."
   },
   "3487": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PO"
+     "id": "poison_mp",
+     "param": "Eau"
     },
     {
-     "id": "poison_mp",
-     "param": "Eau",
-     "source": "spells"
+     "id": "removes",
+     "param": "3 PO"
     },
     {
      "id": "glyphs",
-     "param": "poison Eau en fin de tour"
+     "param": "dommages Eau"
     },
     {
      "id": "moves_self",
-     "param": "fonce sur sa cible en ligne"
+     "param": "avance de 5 cases"
     }
    ],
-   "detail": "Morzyloeil : poison qui blesse selon les PM utilisés."
+   "detail": "Morzyloeil retire 3 PO 2 tours à ton personnage ciblé. Pendant 2 tours, à la fin de son tour, il subit 10 dommages Eau pour chaque PM qu'il a utilisé."
   }
+ },
+ "bossSummons": {
+  "3476": [
+   3477,
+   3478,
+   3479,
+   3480,
+   3481,
+   3522
+  ],
+  "3482": [
+   3483
+  ]
  }
 }
