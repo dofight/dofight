@@ -2498,5 +2498,38 @@
    "Uniquement en Songes : -10 % à -40 % de Vitalité selon l'état Corruption, et les monstres gagnent des dommages finaux quand un de tes personnages s'infecte."
   ],
   "status": "draft"
+ },
+ "gen-136-6792": {
+  "title": "L'Éternel Conflit",
+  "gist": "Le Bonraphin et le Brâklotin le protègent ; une fois leurs deux états à 10 cumuls sur lui, il devient tuable pendant 2 tours.",
+  "points": [
+   "Au début du combat, il invoque le Bonraphin et le Brâklotin. Tant que le Bonraphin vit, il est invulnérable à distance ; tant que le Brâklotin vit, au CaC.",
+   "Ses PV ne descendent pas sous 20 % (seuil).",
+   "Quand le Bonraphin subit des dommages à distance ou lance Colonne de Lumière, il gagne un cumul de l'état Colère Bontarienne (jusqu'à 10).",
+   "Quand le Brâklotin subit des dommages au CaC ou lance Colonne de Flammes, il gagne un cumul de l'état Haine Brâkmarienne (jusqu'à 10).",
+   "L'état Colère Bontarienne l'immunise contre les dommages à distance. Par cumul : +1 PO et des dégâts à Poing de la Cité Blanche.",
+   "L'état Haine Brâkmarienne l'immunise au CaC. Par cumul : des dégâts à Poing de la Cité Sombre et +75 dommages de poussée ; +1 PM aux cumuls 1, 3, 5, 7 et 9.",
+   "Quand le Bonraphin ou le Brâklotin meurt, ses cumuls sont retirés ; hors Songes, il invoque un Cauchemar des Ravageurs. Le mort revient 2 tours après.",
+   "Tant que ce Cauchemar vit, il n'est pas invulnérable mais garde 1 PV. Frappé jusqu'à 1 PV, il passe son tour suivant et meurt avec lui ; sinon il survit.",
+   "À 10 cumuls de Colère Bontarienne et 10 de Haine Brâkmarienne, au début de son tour, il tue le Bonraphin et le Brâklotin, et son seuil de 20 % est retiré.",
+   "Pendant 2 tours : bouclier de 9000, +5 PM, +400 Fuite, état Paroxysme (immunisé au retrait de PM), état Pacifiste retiré, +110 dégâts de base à ses deux Poings.",
+   "Poing de la Cité Sombre repousse alors de 4 cases avec +750 dommages de poussée : ne pas rester à son CaC dos à un obstacle.",
+   "Massacre de l'Aurore Pourpre : il se téléporte ; les monstres autour de lui voient tous leurs effets réduits de 4 tours et deviennent Lourds et Indéplaçables."
+  ],
+  "status": "draft"
+ },
+ "gen-136-room": {
+  "title": "Ahcos",
+  "gist": "Au début du combat, chaque monstre sauf L'Éternel Conflit reçoit au hasard un des six effets d'Ahcos (17 % chacun), qu'il garde tout le combat.",
+  "points": [
+   "Nature Chaotique : 100 % critique, effets aléatoires maximisés. Déplacé ou poussé : bouclier (2 tours), et un de tes personnages devient Insoignable (1 tour).",
+   "Déferlante Chaotique : +2 PM, +30 Esquive PM, -4 PA, -60 Esquive PA. Quand il tente de retirer des PM, il gagne 3 PA (1 tour).",
+   "Support Chaotique : au début de son tour, il se soigne de 10 % de ses PV max ; le monstre le plus proche, s'il est blessé, est soigné de 10 % des siens.",
+   "Ce monstre soigné ne subit alors que 15 % des dommages pendant 1 tour (désenvoûtable). Le porteur de Support Chaotique, lui, subit 120 % des dommages.",
+   "Pression Chaotique : +15 % de dommages finaux et 50 % d'érosion. À la fin de son tour, ton personnage le plus proche perd 2 PM et prend 20 % d'érosion (1 tour).",
+   "Pugnacité Chaotique : bouclier de 7 % de ses PV max au début de son tour (désenvoûtable). Bloqué une fois à 50 % de PV, il attire un personnage de 4 cases.",
+   "Endurance Chaotique : +10 % de Vitalité et -250 Résistances Poussée : il subit plus de dommages de poussée."
+  ],
+  "status": "draft"
  }
 }

@@ -9,7 +9,7 @@
  "roomTags": [
   {
    "id": "summons",
-   "param": "Cauchemar si aucun ennemi en vue"
+   "param": "Cauchemar sans monstre en vue"
   },
   {
    "id": "invisible",
