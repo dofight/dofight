@@ -14,7 +14,7 @@
   "enurado-modifiers"
  ],
  "status": "draft",
- "strategy": "Les monstres poussent et attirent. Dispersion : quand le Métaphorreur ou un autre monstre à 3 cases de lui subit des dommages à distance, celui-ci réduit d'environ 4250 chaque dégât reçu pendant 1 tour. Désenvoûtable.",
+ "strategy": "Les monstres poussent et attirent. Dispersion : pendant 1 tour, le Métaphorreur et les monstres à 3 cases de lui réduisent d'environ 4250 chaque dégât reçu à distance. Désenvoûtable.",
  "monsters": {
   "3651": {
    "tags": [
@@ -91,7 +91,7 @@
      "param": "attire"
     }
    ],
-   "detail": "Dispersion : quand lui ou un autre monstre à 3 cases de lui subit des dommages à distance, celui-ci réduit d'environ 4250 chaque dégât reçu pendant 1 tour. Désenvoûtable. Phormol retire 20 Fuite."
+   "detail": "Dispersion : pendant 1 tour, lui et les monstres à 3 cases de lui réduisent d'environ 4250 chaque dégât reçu à distance. Désenvoûtable. Phormol retire 20 Fuite."
   },
   "3660": {
    "tags": [

@@ -17,6 +17,9 @@
    "param": "à la mort d'un monstre"
   }
  ],
+ "mechanics": [
+  "gen-109-room"
+ ],
  "status": "draft",
  "strategy": "Frappé, un monstre blesse en Feu tes personnages autour de lui. Mort, il est ressuscité au début du tour d'un autre monstre. En état Nécronyx, il ne blesse plus autour de lui et revient neutralisé.",
  "monsters": {
@@ -143,8 +146,5 @@
    ],
    "detail": "Lance-flammes inflige aussi des dommages Feu à tes personnages touchés au début de leurs 2 tours suivants. Chauffard : +200 Puissance et +3 PM pour son tour, désenvoûtable."
   }
- },
- "mechanics": [
-  "gen-109-room"
- ]
+ }
 }

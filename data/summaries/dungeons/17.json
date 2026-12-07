@@ -135,7 +135,7 @@
      "param": "soigne, Insoignable 2 tours"
     }
    ],
-   "detail": "Statique. Son glyphe, posé sur sa propre case, agit sur qui commence ou finit son tour dessus : il soigne les monstres et met l'état Insoignable pour 2 tours aux personnages. Le Wa Wobot peut la changer en Wobot Tamponneur."
+   "detail": "Statique. Son glyphe, en carré de 1 case autour d'elle, agit sur qui commence ou finit son tour dessus : il soigne les monstres et met l'état Insoignable pour 2 tours aux personnages. Le Wa Wobot peut la changer en Wobot Tamponneur."
   },
   "3463": {
    "tags": [

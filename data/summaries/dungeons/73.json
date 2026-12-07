@@ -3,6 +3,9 @@
  "dungeon": "Aquadôme de Merkator",
  "guide": "https://www.dofuspourlesnoobs.com/aquadocircme-de-merkator.html",
  "guideUpdated": "04/10/2025",
+ "mechanics": [
+  "gen-73-room"
+ ],
  "status": "draft",
  "strategy": "Tous les monstres sont Indéplaçables. Quand un monstre est frappé au CaC, il repousse de 3 cases, en poussée forcée, ceux autour de lui. Qui tente de retirer des PM à un monstre se fait voler de la vie en Feu.",
  "monsters": {
@@ -67,6 +70,10 @@
     {
      "text": "À 5 cases de lui, ni Les feux de la mer (1 à 4 cases) ni Perforage (6 cases et plus) ne touchent.",
      "status": "validé"
+    },
+    {
+     "text": "Plus il a perdu de PV, plus Perforage frappe fort : une fois qu'on l'attaque, le tuer dans le même tour.",
+     "status": "à vérifier"
     }
    ]
   },
@@ -85,7 +92,16 @@
      "param": "tous à 5 cases ou plus de lui"
     }
    ],
-   "detail": "Le tour après Campeur et sans reproches, il a -10 PM, Moule Chote +210 dégâts de base et lui 1000 Dommages Poussée (désenvoûtable). Pendant 1 tour dès ce sort, s'il subit des dommages de poussée, il soigne de 10 % ceux à 5 cases ou plus."
+   "detail": "Le tour après Campeur et sans reproches, il a -10 PM, Moule Chote +210 dégâts de base et lui 1000 Dommages Poussée (désenvoûtable). Pendant 1 tour dès ce sort, s'il subit des dommages de poussée, il soigne de 10 % ceux à 5 cases ou plus.",
+   "mechanics": [
+    "gen-73-3538"
+   ],
+   "deductions": [
+    {
+     "text": "Le tour suivant, se cacher de sa ligne de vue ou rester à moins de 5 cases de lui : Moule Chote (+210 dégâts de base) se lance de 5 à 12 cases et il a -10 PM.",
+     "status": "à vérifier"
+    }
+   ]
   },
   "3542": {
    "tags": [
@@ -148,8 +164,5 @@
    ],
    "detail": "Relou de mer lui donne 1000 Dommages Poussée pour 2 tours (désenvoûtable). Pendant ces 2 tours, quand il est frappé au CaC, les monstres à 1, 3 ou 5 cases de lui gagnent 1500 de bouclier, tes personnages à ces distances 500."
   }
- },
- "mechanics": [
-  "gen-73-room"
- ]
+ }
 }

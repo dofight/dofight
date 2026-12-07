@@ -137,7 +137,7 @@
      "param": "avance de 4 cases"
     }
    ],
-   "detail": "Harpon-éclair tue un personnage en état Affaibli. Chaque Harpon-éclair ou Charge Frontale laisse sur la case du Rilur, pour tout le combat, un glyphe qui met en Pesanteur et un glyphe-aura qui inflige des dommages Feu."
+   "detail": "Harpon-éclair tue un personnage en état Affaibli. Chaque Harpon-éclair ou Charge Frontale laisse sur la case du Rilur un glyphe qui met en Pesanteur (tout le combat) et un glyphe-aura qui inflige des dommages Feu (tant qu'il vit)."
   },
   "4443": {
    "tags": [

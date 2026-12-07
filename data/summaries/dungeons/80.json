@@ -15,7 +15,7 @@
     },
     {
      "id": "melee_resist",
-     "param": "se cumule à chaque coup au CaC"
+     "param": "-15 dommages reçus au CaC"
     },
     {
      "id": "inflicts",

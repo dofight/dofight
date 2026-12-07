@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/pyramide-dombre.html",
  "guideUpdated": "22/04/2025",
  "status": "draft",
- "strategy": "Le Sombléro booste les autres monstres 1 tour, désenvoûtable : le Brutopak devient Invulnérable, le Panterreur gagne 200 Puissance, le Noctulule du retrait PM et de la portée, le Caznoar du retrait PA et de la portée.",
+ "strategy": "Le Sombléro booste 1 tour, désenvoûtable : le Brutopak devient Invulnérable, le Panterreur gagne 200 Puissance, le Noctulule du retrait PM et la portée de Bouligane, le Caznoar du retrait PA et la portée d'Aigriffure.",
  "monsters": {
   "3564": {
    "tags": [

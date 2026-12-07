@@ -9,6 +9,9 @@
    "param": "Peau pourrissante : se soigner"
   }
  ],
+ "mechanics": [
+  "gen-121-room"
+ ],
  "status": "draft",
  "strategy": "Avec Corruption ou le Pistilangue, tes personnages commencent en Peau Pourrissante (-90 % de dommages finaux) jusqu'au premier soin. Le Feu primordial meurt avec son invocateur, et sa mort tue toute ton équipe.",
  "monsters": {
@@ -346,7 +349,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Monté (état Monture), il pose à la fin de son tour une aura de 3 cases qui donne une infection au hasard. Qui le frappe subit des dommages Terre à la fin de son propre tour. Un soin reçu par un personnage collé à lui le désarçonne.",
+   "detail": "Monté (état Monture), il pose à la fin de son tour une aura de 3 cases qui donne une infection au hasard. Qui frappe un monstre subit des dommages Terre à la fin de son propre tour. Un soin reçu par un personnage collé à lui le désarçonne.",
    "mechanics": [
     "gen-121-6026"
    ],
@@ -375,9 +378,6 @@
    "detail": "Invoqué dans ton camp par le premier de tes personnages qui joue. Il meurt avec son invocateur, et sa mort tue tous tes personnages et invocations. Vivant, il donne PA, PM, Vitalité, Puissance et résistances à ton équipe."
   }
  },
- "mechanics": [
-  "gen-121-room"
- ],
  "bossSummons": {
   "5979": [
    5981

@@ -3,6 +3,9 @@
  "dungeon": "Vallée de la Dame des eaux",
  "guide": "https://www.dofuspourlesnoobs.com/vallee-de-la-dame-des-eaux.html",
  "guideUpdated": "?",
+ "mechanics": [
+  "gen-123-room"
+ ],
  "status": "draft",
  "strategy": "Entrer dans la croix de 1 case d'un Bombombre le fait exploser, sur tous à 1 ou 2 cases de qui y entre. Frappée au CaC sans être tuée, une Bombombre à Eau téléporte l'attaquant derrière elle, malgré l'état Pesanteur.",
  "monsters": {
@@ -129,7 +132,7 @@
      "param": "explose si un personnage y entre"
     }
    ],
-   "detail": "Statique. Un personnage qui entre dans la croix de 1 case autour de lui le fait exploser : dégâts à tous, personnages et monstres, de 1 à 2 cases autour de ce personnage. Le glyphe reste tout le combat."
+   "detail": "Statique. Un personnage qui entre dans la croix de 1 case autour de lui le fait exploser : dégâts à tous, personnages et monstres, de 1 à 2 cases autour de ce personnage. Le glyphe reste tant qu'il est en vie."
   },
   "6234": {
    "tags": [
@@ -145,9 +148,6 @@
    "detail": "Statique. Frappée au corps à corps sans être tuée, elle recule d'1 case et téléporte l'attaquant en ligne, de l'autre côté d'elle, malgré l'état Pesanteur : c'est par elle qu'on atteint l'îlot de Nagate."
   }
  },
- "mechanics": [
-  "gen-123-room"
- ],
  "bossSummons": {
   "6203": [
    6233,

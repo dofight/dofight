@@ -131,7 +131,7 @@
      "param": "éclot en Balebz à l'état Bébé"
     }
    ],
-   "detail": "Statique. Tué, il échange de place avec le plus proche, personnage ou monstre, et le frappe en Feu. En Naissance, il lui donne un bouclier ; un monstre gagne dommages en Chasse, résistances en Repos. Le Supervizœuf gagne un cumul de Zœuf'd."
+   "detail": "Statique. Tué, il échange de place avec le plus proche, personnage ou monstre, et le frappe en Feu. En Naissance, il lui donne un bouclier ; un monstre gagne dommages en Chasse, résistances en Repos. Si c'est le boss : un cumul de Zœuf'd."
   },
   "8054": {
    "tags": [

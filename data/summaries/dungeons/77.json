@@ -108,7 +108,7 @@
      "param": "repousse de 2 cases"
     }
    ],
-   "detail": "Chaque Morsurprise lui donne 10 dégâts de base de plus pour tout le combat, jusqu'à 5 fois. Bondulations repousse de 2 cases, loin de la case visée, tes personnages à 1 ou 2 cases d'elle."
+   "detail": "Chaque Morsurprise donne 10 dégâts de base de plus à ce sort seulement, pour tout le combat, jusqu'à 5 fois. Bondulations repousse de 2 cases, loin de la case visée, tes personnages à 1 ou 2 cases d'elle."
   }
  }
 }

@@ -13,7 +13,7 @@
   "dimension-waves"
  ],
  "status": "draft",
- "strategy": "Sous 10 % de ses PV, un monstre autre que le Roi Imagami invoque sa créature de papier, devient Invulnérable, ne joue plus et se soigne de 25 % puis 50 % de ses PV max. Au bout de 3 tours, sa créature meurt et il rejoue.",
+ "strategy": "Sous 10 % de ses PV, un monstre autre que le Roi Imagami invoque sa créature de papier, devient Invulnérable, ne joue plus et se soigne de 25 puis 50 % de ses PV max. La tuer le tue, sinon il rejoue 3 tours après.",
  "monsters": {
   "6472": {
    "tags": [
@@ -44,6 +44,14 @@
     {
      "id": "moves",
      "param": "téléporte (Kami no Jishin)"
+    },
+    {
+     "id": "erodes",
+     "param": "40 %, au hasard"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier (Papetuerie)"
     }
    ],
    "detail": "Dès son 2e tour, Papetuerie pose une rune sous chaque combattant et les déclenche au tour suivant : un personnage hors du centre d'une rune subit des dommages Neutre. Chaque personnage touché par une rune lui donne +100 Puissance (2 tours).",
@@ -111,7 +119,7 @@
      "param": "Puissance"
     }
    ],
-   "detail": "Tessellation : pendant 2 tours, les dommages que subissent les monstres à 3 cases de lui sont redirigés vers lui, et il gagne 20 Tacle par monstre. L'effet s'arrête quand il prend l'état Lotus."
+   "detail": "Tessellation : pendant 2 tours, les dommages que subissent les monstres à 3 cases de lui sont redirigés vers lui, et il gagne 20 Tacle par monstre. L'effet s'arrête quand il prend l'état Lotus. Bouclier par tour : de 20 à 5 % de ses PV max."
   },
   "6495": {
    "tags": [

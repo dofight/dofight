@@ -71,7 +71,7 @@
      "param": "-Fuite et dommages Eau"
     }
    ],
-   "detail": "Tronc Commun, désenvoûtable, pendant 2 tours : un coup à distance réduit presque tous ses dommages reçus ; un coup au corps à corps lui fait subir 40 % de dommages en plus. Le désenvoûter retire Tronc Commun.",
+   "detail": "Tronc Commun, désenvoûtable, pendant 2 tours : il ne subit presque aucun dommage à distance ; un coup au corps à corps lui fait subir 40 % de dommages en plus. Le désenvoûter retire Tronc Commun.",
    "deductions": [
     {
      "text": "à distance, sous Tronc Commun",

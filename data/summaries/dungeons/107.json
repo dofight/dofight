@@ -32,7 +32,7 @@
     },
     {
      "id": "moves",
-     "param": "attire toute l'équipe"
+     "param": "attire l'équipe tous les 3 tours"
     },
     {
      "id": "glyphs",
@@ -71,7 +71,7 @@
      "param": "Critique si état Brûlure"
     }
    ],
-   "detail": "Flâmi met l'état Flâmi sur lui et un autre monstre : 2 tours, ils partagent les dommages subis ; l'autre gagne +400 Puissance (2 tours), désenvoûtable. Sur un personnage qui a l'état Brûlure, Doublâme lui retire 50 % de Critique et l'état."
+   "detail": "Flâmi met l'état Flâmi sur lui et un autre monstre, Ilyzaelle comprise : 2 tours, ils partagent les dommages subis. Sur un personnage qui a l'état Brûlure, Doublâme lui retire 50 % de Critique et l'état."
   },
   "4969": {
    "tags": [

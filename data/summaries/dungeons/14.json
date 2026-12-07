@@ -3,6 +3,9 @@
  "dungeon": "Grotte du Bworker",
  "guide": "https://www.dofuspourlesnoobs.com/grotte-du-bworker.html",
  "guideUpdated": "19/08/2018",
+ "mechanics": [
+  "gen-14-room"
+ ],
  "status": "draft",
  "strategy": "Les Flammèches attirent un personnage de 4 cases puis explosent autour d'elles. Chaque Bwork Élémental met un état Bwork à tes personnages ; le sort de l'élément suivant le retire et ajoute un effet (voir la fiche).",
  "monsters": {
@@ -145,7 +148,7 @@
      "param": "2 PM à distance"
     }
    ],
-   "detail": "Don de Soi : pendant 2 tours, il prend à leur place les dommages subis par les monstres en cercle de 2 cases autour de la case visée, désenvoûtable. Cybarmure : bouclier de 10 % de ses PV max et dommages reçus réduits s'il est frappé."
+   "detail": "Don de Soi : pendant 2 tours, il prend à leur place les dommages subis par les monstres en cercle de 2 cases autour de la case visée, désenvoûtable. Cybarmure : dommages reçus réduits 2 tours, bouclier de 10 % de ses PV max si frappé."
   },
   "4871": {
    "tags": [
@@ -190,9 +193,6 @@
    "detail": "Elle attire un personnage de 4 cases. Immolation inflige des dommages Terre égaux à 150 % de ses PV actuels en cercle de 1 case autour d'elle, puis elle meurt. Le Bwork Élémental de Terre lui donne 30 % de Résistance."
   }
  },
- "mechanics": [
-  "gen-14-room"
- ],
  "bossSummons": {
   "484": [
    4871

@@ -77,7 +77,7 @@
     },
     {
      "id": "buffs_allies",
-     "param": "sorts des monstres renforcés"
+     "param": "un sort par monstre renforcé"
     }
    ],
    "detail": "Au début de son tour, il prend un bouclier de 20 % de ses PV, vole de la vie aux invocations à son contact et donne +200 Puissance à toutes les invocations, des deux camps. Sa mort tue le Dagon des Profondeurs."

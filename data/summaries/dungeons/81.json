@@ -86,7 +86,7 @@
      "param": "repousse"
     }
    ],
-   "detail": "Chaque Tir progressif lui donne +5 dégâts de base pour tout le combat, sans limite. Amorce explose au tour suivant : elle touche tes personnages et les monstres à 2 cases ou moins du personnage touché.",
+   "detail": "Chaque Tir progressif augmente de 5 les dégâts de base de ce sort pour tout le combat, sans limite. Amorce explose au tour suivant : elle touche tes personnages et les monstres à 2 cases ou moins du personnage touché.",
    "deductions": [
     {
      "text": "Amorce explose au tour suivant : elle touche tes personnages et les monstres à 2 cases ou moins du personnage touché",

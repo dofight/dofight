@@ -37,7 +37,7 @@
      "param": "échange de place avec sa cible"
     }
    ],
-   "detail": "Au début du tour de chaque joueur, il prend l'état Invulnérable. Un coup au CaC le lui retire et repousse de 4 cases tes personnages et invocations en croix autour de lui. Tout le combat, un joueur qui subit des dommages de poussée est tué.",
+   "detail": "Au début du tour de chaque joueur, il prend l'état Invulnérable. Un coup au CaC, sans dégâts, le lui retire et repousse de 4 cases tes personnages et invocations en croix autour de lui. Un joueur qui subit des dommages de poussée est tué.",
    "mechanics": [
     "gen-61-2864"
    ],

@@ -96,7 +96,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Pendant 1 tour, le personnage touché par Griffes enflammées perd son tour s'il est poussé ou subit des dommages de poussée. Après Motivation captivante du Kanigroula, Griffes enflammées se lance sans ligne de vue."
+   "detail": "Griffes enflammées frappe à 10 % de ses PV actuels ; pendant 1 tour, le personnage touché perd son tour s'il est poussé ou subit des dommages de poussée. Après Motivation captivante du Kanigroula, elle se lance sans ligne de vue."
   },
   "3562": {
    "tags": [
@@ -113,7 +113,7 @@
      "param": "Force"
     }
    ],
-   "detail": "Avec Boubou, s'il est frappé au CaC, les dommages qu'il subit sont réduits d'environ 224 pendant 2 tours (désenvoûtable). Tranchlame érode sa cible et le soigne."
+   "detail": "Avec Boubou, les dommages qu'il subit au CaC sont réduits d'environ 224 pendant 2 tours (désenvoûtable). Tranchlame érode sa cible et le soigne."
   }
  }
 }

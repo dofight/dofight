@@ -82,7 +82,7 @@
      "param": "Dommages, cercle de 3 cases"
     }
    ],
-   "detail": "Entêtement Obsessionnel, au CaC, lui donne des dégâts de base pour 3 tours (désenvoûtable). Le bonus se cumule sans limite. Après Attraction Stabilisante, il est en état Indéplaçable 1 tour."
+   "detail": "Entêtement Obsessionnel, au CaC, augmente les dégâts de base de ce sort pour 3 tours (désenvoûtable). Le bonus se cumule sans limite. Après Attraction Stabilisante, il est en état Indéplaçable 1 tour."
   },
   "3152": {
    "tags": [

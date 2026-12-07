@@ -248,7 +248,7 @@
      "param": "Dommages, autour de soi"
     }
    ],
-   "detail": "Entêtement Obsessionnel : chaque lancer lui donne 12 dégâts de base pour 3 tours, sans limite de cumul."
+   "detail": "Entêtement Obsessionnel : chaque lancer augmente de 12 les dégâts de base de ce sort pour 3 tours, sans limite de cumul."
   },
   "3152": {
    "tags": [

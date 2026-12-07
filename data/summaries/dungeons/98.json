@@ -9,6 +9,9 @@
    "param": "en Folie 10"
   }
  ],
+ "mechanics": [
+  "gen-98-room"
+ ],
  "status": "draft",
  "strategy": "Des sorts des monstres ajoutent un cumul de Folie : au 10e, le personnage est tué. Dès Folie 2, se tenir à plus de 2 cases de tes autres personnages avant de frapper un monstre : sinon ils subissent les mêmes dommages.",
  "monsters": {
@@ -165,7 +168,7 @@
      "param": "copie d'un monstre proche"
     }
    ],
-   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
+   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui, sauf la Larve ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
   },
   "4499": {
    "tags": [
@@ -186,7 +189,7 @@
      "param": "copie d'un monstre proche"
     }
    ],
-   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
+   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui, sauf la Larve ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
   },
   "4487": {
    "tags": [
@@ -207,12 +210,9 @@
      "param": "copie d'un monstre proche"
     }
    ],
-   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
+   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui, sauf la Larve ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
   }
  },
- "mechanics": [
-  "gen-98-room"
- ],
  "bossSummons": {
   "4449": [
    4454

@@ -102,7 +102,7 @@
      "param": "Fuite, se cumule"
     }
    ],
-   "detail": "Morsure de soie fait plus de dommages à mesure qu'il perd des PV. Avec Pelage de glace, pendant 2 tours, s'il est déplacé, il met en Pesanteur tes personnages à 3 cases et donne +200 Dommages à lui et aux monstres à 3 cases."
+   "detail": "Morsure de soie fait plus de dommages à mesure qu'il perd des PV. Avec Pelage de glace, pendant 2 tours, s'il est déplacé, à 3 cases : tes personnages passent en Pesanteur mais ont +50 dommages infligés ; lui et les monstres, +200 Dommages."
   },
   "3394": {
    "tags": [

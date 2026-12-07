@@ -158,7 +158,7 @@
      "param": "si tu subis des dommages au CaC"
     }
    ],
-   "detail": "Esprit de Meute, pour 1 tour sur toute la carte : 100 Puissance aux Krokilles Insipides, à Grozilla et à Grasmera, Tacle aux Boueuses, Soins aux Incandescentes, Retrait PA aux Humides, Fuite aux Sèches."
+   "detail": "Esprit de Meute, pour 1 tour sur toute la carte : 100 Puissance aux Krokilles Insipides, à Grozilla et à Grasmera, Tacle aux Boueuses, Soins aux Incandescentes, Retrait PA aux Humides, Fuite aux Sèches. Septicémie : poison Neutre 3 tours."
   },
   "3146": {
    "tags": [
@@ -179,7 +179,7 @@
      "param": "ceux qui frappent sa cible"
     }
    ],
-   "detail": "Curée, au CaC : pendant 2 tours, qui frappe le personnage visé est soigné de 100 % des dommages qu'il lui fait."
+   "detail": "Curée, au CaC : pendant 2 tours, qui frappe le personnage visé est soigné de 100 % des dommages qu'il lui fait. Incubation soigne elle-même ou un monstre au contact."
   },
   "3148": {
    "tags": [
@@ -208,6 +208,10 @@
   },
   "3150": {
    "tags": [
+    {
+     "id": "poison_mp",
+     "param": "Neutre"
+    },
     {
      "id": "buffs_allies",
      "param": "Krokilles, Grozilla, Grasmera"
@@ -268,6 +272,10 @@
   },
   "3155": {
    "tags": [
+    {
+     "id": "poison_mp",
+     "param": "Neutre"
+    },
     {
      "id": "buffs_allies",
      "param": "selon l'élément qui frappe"

@@ -168,6 +168,10 @@
      "param": "échange de place"
     },
     {
+     "id": "removes",
+     "param": "Fuite au contact"
+    },
+    {
      "id": "flees"
     }
    ],
@@ -184,7 +188,7 @@
      "param": "attire, échange de place"
     }
    ],
-   "detail": "Avec Cyclaustrophobe, pendant 1 tour, toute entité à 1 à 6 cases de lui qui subit des dommages au CaC retourne à sa position de début de tour et gagne +100 aux dommages infligés (1 tour) ; lui aussi gagne ce bonus."
+   "detail": "Avec Cyclaustrophobe, pendant 1 tour, toute entité à 1 à 6 cases de lui qui subit des dommages au CaC retourne à sa position de début de tour et gagne +100 aux dommages infligés (1 tour, 3 cumuls max) ; lui aussi gagne ce bonus."
   },
   "3414": {
    "tags": [
@@ -208,7 +212,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Avec Brumidité, pendant 1 tour, s'il est frappé à distance : toutes les entités à 3 cases de lui subissent 100 % des dommages initiaux et deviennent invisibles (1 tour), tes personnages compris."
+   "detail": "Avec Brumidité, pendant 1 tour, s'il est frappé à distance : toutes les entités à 3 cases de lui, lui compris, subissent 100 % des dommages initiaux et deviennent invisibles (1 tour), tes personnages compris."
   },
   "3415": {
    "tags": [
@@ -223,6 +227,10 @@
     {
      "id": "moves_self",
      "param": "avance vers sa cible"
+    },
+    {
+     "id": "removes",
+     "param": "Fuite"
     }
    ],
    "detail": "Frappé au CaC, il répercute 100 % des dommages initiaux sur tes personnages à 1 à 6 cases de lui, et 50 % sur les monstres à cette distance."

@@ -21,12 +21,20 @@
      "param": "repousse de 5 autour de soi"
     },
     {
+     "id": "buffs_allies",
+     "param": "Agilité et PM, croix de 1 case"
+    },
+    {
      "id": "heals",
      "param": "soi et ses alliés"
     },
     {
      "id": "steals",
      "param": "PA et vie"
+    },
+    {
+     "id": "summons",
+     "param": "Tofu lancé"
     }
    ],
    "detail": "Destinos, en croix de 1 case autour de lui : il désenvoûte tes personnages, leur retire tous leurs PA pendant 3 tours et leur inflige des dommages Feu au début de chacun de leurs tours. Il repousse aussi de 5 cases tout le monde.",
