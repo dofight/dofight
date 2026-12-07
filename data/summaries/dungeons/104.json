@@ -61,6 +61,10 @@
     {
      "text": "Tué ainsi, un Minikrone n'a plus l'état Minikrone 1 : pas de remplaçant, et tes personnages et invocations perdent 2 PA et 20 % de résistances tout le combat.",
      "status": "validé"
+    },
+    {
+     "text": "Le tacler : un tacleur entre lui et tes invocations l'empêche d'aller les tuer au CaC avec Trophée de Chasse.",
+     "status": "à vérifier"
     }
    ]
   },

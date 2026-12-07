@@ -1837,23 +1837,6 @@
   ],
   "status": "draft"
  },
- "gen-104-4803": {
-  "title": "Jeu Dangereux",
-  "gist": "Ses résistances sont de 100 % ou plus : les invocations non statiques des joueurs, Minikrone compris, les font baisser, et il les tue au CaC.",
-  "points": [
-   "Au début du combat, un Minikrone apparaît dans ton camp, à 1 à 5 cases d'un personnage. Il a l'état Invulnérable et l'état Minikrone 1 tout le combat.",
-   "Au début de son tour, il repousse de 1 case une Bouteille de Pandanois ou une Lampe Bleue collée à lui.",
-   "À la fin du tour du Comte Razof, chaque invocation non statique des joueurs en jeu lui retire 20 % de résistances jusqu'à son tour suivant.",
-   "Pour pouvoir le blesser, garder des invocations non statiques en jeu.",
-   "Dès son tour 2, Trophée de Chasse tue au CaC une invocation des joueurs (5 par tour). À chaque lancer, il gagne 1 PM et 200 Puissance (2 tours), cumulables.",
-   "Tué ainsi, un Minikrone n'a plus l'état Minikrone 1 : pas de remplaçant, et tes personnages et invocations perdent 2 PA et 20 % de résistances tout le combat.",
-   "Garder le Minikrone loin du Comte Razof, pour qu'il ne le tue pas au CaC avec Trophée de Chasse.",
-   "Un Minikrone qui meurt avec l'état Minikrone 1 est remplacé : un autre Minikrone apparaît à 1 à 5 cases d'un personnage.",
-   "Archi-Pelle : pendant 1 tour, un personnage touché qui subit des dommages Eau les fait subir aussi aux personnages en croix de 1 case autour de lui.",
-   "Ne pas rester collé à un autre personnage après Archi-Pelle : les dommages Eau du Comte Razof ou du Nemroz toucheraient aussi le voisin."
-  ],
-  "status": "draft"
- },
  "gen--101-7222": {
   "title": "Âmes Hurlantes",
   "gist": "Cire Momore n'est vulnérable que pendant le tour d'un personnage à 2 cases ou moins de lui, et il tue au début de son tour tous ceux qui y sont restés.",
@@ -2529,6 +2512,24 @@
    "Pression Chaotique : +15 % de dommages finaux et 50 % d'érosion. À la fin de son tour, ton personnage le plus proche perd 2 PM et prend 20 % d'érosion (1 tour).",
    "Pugnacité Chaotique : bouclier de 7 % de ses PV max au début de son tour (désenvoûtable). Bloqué une fois à 50 % de PV, il attire un personnage de 4 cases.",
    "Endurance Chaotique : +10 % de Vitalité et -250 Résistances Poussée : il subit plus de dommages de poussée."
+  ],
+  "status": "draft"
+ },
+ "gen-104-4803": {
+  "title": "Jeu Dangereux",
+  "gist": "Ses résistances sont de 100 % ou plus : les invocations non statiques des joueurs, Minikrone compris, les font baisser, et il les tue au CaC.",
+  "points": [
+   "Au début du combat, un Minikrone apparaît dans ton camp, à 1 à 5 cases d'un personnage. Il a l'état Invulnérable et l'état Minikrone 1 tout le combat.",
+   "Au début de son tour, il repousse de 1 case une Bouteille de Pandanois ou une Lampe Bleue collée à lui.",
+   "À la fin du tour du Comte Razof, chaque invocation non statique des joueurs en jeu lui retire 20 % de résistances jusqu'à son tour suivant.",
+   "Pour pouvoir le blesser, garder des invocations non statiques en jeu.",
+   "Dès son tour 2, Trophée de Chasse tue au CaC une invocation des joueurs (5 par tour). À chaque lancer, il gagne 1 PM et 200 Puissance (2 tours), cumulables.",
+   "Tué ainsi, un Minikrone n'a plus l'état Minikrone 1 : pas de remplaçant, et tes personnages et invocations perdent 2 PA et 20 % de résistances tout le combat.",
+   "Garder le Minikrone loin du Comte Razof, pour qu'il ne le tue pas au CaC avec Trophée de Chasse.",
+   "Le tacler : un tacleur entre lui et tes invocations l'empêche d'aller les tuer au CaC avec Trophée de Chasse.",
+   "Un Minikrone qui meurt avec l'état Minikrone 1 est remplacé : un autre Minikrone apparaît à 1 à 5 cases d'un personnage.",
+   "Archi-Pelle : pendant 1 tour, un personnage touché qui subit des dommages Eau les fait subir aussi aux personnages en croix de 1 case autour de lui.",
+   "Ne pas rester collé à un autre personnage après Archi-Pelle : les dommages Eau du Comte Razof ou du Nemroz toucheraient aussi le voisin."
   ],
   "status": "draft"
  }

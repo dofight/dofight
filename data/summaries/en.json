@@ -7222,7 +7222,8 @@
   "Au début du combat, chaque monstre sauf L'Éternel Conflit reçoit au hasard un des six effets d'Ahcos (17 % chacun), qu'il garde tout le combat.": "At the start of the fight, each monster except The Eternal Conflict randomly gets one of Ahcos's six effects (17% each), which it keeps for the whole fight.",
   "Nature Chaotique : 100 % critique, effets aléatoires maximisés. Déplacé ou poussé : bouclier (2 tours), et un de tes personnages devient Insoignable (1 tour).": "Chaotic Nature: 100% critical, random effects maximised. Moved or pushed: shield (2 turns), and one of your characters becomes Unhealable (1 turn).",
   "Pression Chaotique : +15 % de dommages finaux et 50 % d'érosion. À la fin de son tour, ton personnage le plus proche perd 2 PM et prend 20 % d'érosion (1 tour).": "Chaotic Pressure: +15% final damage and 50% erosion. At the end of its turn, your nearest character loses 2 MP and takes 20% erosion (1 turn).",
-  "Pugnacité Chaotique : bouclier de 7 % de ses PV max au début de son tour (désenvoûtable). Bloqué une fois à 50 % de PV, il attire un personnage de 4 cases.": "Chaotic Pugnacity: shield of 7% of its max HP at the start of its turn (dispellable). Stopped once at 50% HP, it pulls a character 4 cells."
+  "Pugnacité Chaotique : bouclier de 7 % de ses PV max au début de son tour (désenvoûtable). Bloqué une fois à 50 % de PV, il attire un personnage de 4 cases.": "Chaotic Pugnacity: shield of 7% of its max HP at the start of its turn (dispellable). Stopped once at 50% HP, it pulls a character 4 cells.",
+  "Le tacler : un tacleur entre lui et tes invocations l'empêche d'aller les tuer au CaC avec Trophée de Chasse.": "Tackle him: a tackler between him and your summons stops him from reaching them to kill them in melee with Hunting Trophy."
  },
  "token": {
   "il les change en ennemis": "turns them into enemies",
