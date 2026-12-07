@@ -2865,5 +2865,24 @@
    "À l'Action, si un monstre a été tué à chacune des 12 Heures, tes personnages subissent ensuite x75 % de dommages."
   ],
   "status": "draft"
+ },
+ "gen-140-7210": {
+  "title": "Les phases de Belladone",
+  "gist": "Invulnérable sur son îlot tant que des monstres vivent, elle descend se battre quand ils sont tous morts, et les ramène tous à 50 % de ses PV.",
+  "points": [
+   "Phase 1 : elle reste sur son îlot, invulnérable. Le glyphe noir de son îlot tue sur place un personnage qui s'y trouve.",
+   "Enchantement fatal donne bouclier, PM et PO à tous les monstres. Charme maléfique soigne un monstre et lui donne des dommages finaux.",
+   "Quand un monstre meurt, elle gagne un cumul d'Ensorcellement (I, II, III) : ses boucliers, soins, bonus et explosions grandissent.",
+   "Sans Ensorcellement, puis I, II, III : bouclier 2, 4, 6, 8 % des PV max ; +1, 2, 3, 4 PM et PO ; soin 10, 12, 14, 18 % ; dommages finaux +10, 13, 16, 22 %.",
+   "Ensorcellement explosif (état désenvoûtable) marque un monstre : 2 tours plus tard, au début de son tour, il explose (Feu, cercle de 1 à 2 cases autour de lui).",
+   "Le premier tour, le premier personnage qui frappe le monstre marqué échange sa place avec lui, au centre de l'explosion. Pesanteur ou Enraciné l'en empêchent.",
+   "Un personnage en ligne de vue quand elle joue reçoit le Glyphe de condamnation : un poison Neutre par PA utilisé et un glyphe en étoile autour de lui.",
+   "Ce glyphe en étoile ne couvre pas sa case : il tue un personnage qui y commence son tour. La ligne de vue ne tue pas directement.",
+   "Phase 2, quand tous les monstres sont morts : elle entre au contact du personnage le plus proche ; l'état Invulnérable lui est retiré à la fin de ce tour.",
+   "Téléportation enivrante la met au contact du personnage le plus éloigné et ne frappe que lui.",
+   "Maléfice immobile pose un glyphe sur sa case et échange sa place avec sa cible, mise à 0 PM : finir son tour sur ce glyphe tue, il faut la déplacer.",
+   "À 50 % PV : tes personnages reviennent à leur case de départ, tous les monstres morts reviennent (état Zombi), invulnérables 1 tour, et la phase 1 reprend."
+  ],
+  "status": "draft"
  }
 }

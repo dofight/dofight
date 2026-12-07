@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/chambre-des-malefices.html",
  "guideUpdated": "02/03/2026",
  "status": "draft",
- "strategy": "Un monstre qui voit un personnage à plus de 4 PO en début de tour se téléporte sur lui et se booste : rester hors de sa vue, ou à 4 PO ou moins.",
+ "strategy": "Au début de son tour, un Protecteur qui voit un personnage à 5 cases ou plus se téléporte à son contact, le met en Pesanteur et gagne l'état Férocité des Protecteurs. Rester à moins de 5 cases ou hors de sa vue l'évite.",
  "monsters": {
   "7210": {
    "tags": [
@@ -14,75 +14,176 @@
     },
     {
      "id": "one_shot",
-     "param": "glyphes noirs"
+     "param": "début de tour dans l'étoile"
     },
     {
-     "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "fin de tour sur son glyphe"
+    },
+    {
+     "id": "moves_you",
+     "param": "au centre de l'explosion"
     },
     {
      "id": "poison_ap",
-     "param": "Neutre",
-     "source": "spells"
+     "param": "Neutre"
     },
     {
      "id": "phase",
      "param": "à 50 % PV"
-    }
-   ],
-   "detail": "À 50 % PV, retour sur son îlot, monstres revenus. Elle se téléporte sur le plus éloigné : y mettre le tank. Ensorcellement explosif : ne pas frapper le monstre à flamèche « 2 » (échange de place), puis s'en écarter (gros dégâts feu)."
-  },
-  "7209": {
-   "tags": [
+    },
     {
-     "id": "glyphs",
-     "param": "retire les PM en fin de tour"
+     "id": "revives",
+     "param": "tous, au seuil de 50 % PV"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier, PM, PO, soin"
+    },
+    {
+     "id": "moves_self",
+     "param": "au contact du plus éloigné"
     },
     {
      "id": "moves",
      "param": "échange de place"
-    }
-   ]
-  },
-  "7208": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "attire en croix (Poing aqueux)"
     },
-    {
-     "id": "flees"
-    }
-   ],
-   "detail": "Ne pas laisser d'invocation en ligne avec un personnage : il la frappe et attire tout le monde dessus, en vue des autres monstres."
-  },
-  "7207": {
-   "tags": [],
-   "detail": "Partage Épineux : partage ses dégâts avec un allié en ligne et gagne de la vitalité à chaque coup reçu. Désenvoûter : Partage Épineux."
-  },
-  "7206": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "pousse"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte"
-    }
-   ],
-   "detail": "L'état Pesanteur l'empêche de se téléporter sur tes personnages."
-  },
-  "7205": {
-   "tags": [
     {
      "id": "removes",
      "param": "PA et PM"
     },
     {
+     "id": "erodes"
+    },
+    {
      "id": "inflicts",
-     "param": "Enraciné (casse le Tacle)"
+     "param": "Insoignable"
+    }
+   ],
+   "detail": "Invulnérable sur son îlot tant que des monstres vivent, elle les renforce. Ensuite elle entre au contact du personnage le plus proche et l'état Invulnérable lui est retiré à la fin de ce tour. À 50 % PV, tous les monstres morts reviennent.",
+   "mechanics": [
+    "gen-140-7210"
+   ],
+   "deductions": [
+    {
+     "text": "Maléfice immobile pose un glyphe sur sa case et échange sa place avec sa cible, mise à 0 PM : finir son tour sur ce glyphe tue, il faut la déplacer.",
+     "status": "validé"
+    },
+    {
+     "text": "fin de tour sur son glyphe",
+     "status": "validé"
+    },
+    {
+     "text": "au centre de l'explosion",
+     "status": "à vérifier"
+    },
+    {
+     "text": "et la phase 1 reprend",
+     "status": "validé"
+    },
+    {
+     "text": "Rester à moins de 5 cases ou hors de sa vue l'évite",
+     "status": "validé"
+    }
+   ]
+  },
+  "7205": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire vers la case visée"
+    },
+    {
+     "id": "removes",
+     "param": "PM et PA"
+    },
+    {
+     "id": "inflicts",
+     "param": "Enraciné, Insoignable"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier et soin"
+    }
+   ],
+   "detail": "Liane attirante attire tes personnages vers la case visée ; ceux en croix de 1 case autour de cette case perdent 3 PM et prennent l'état Enraciné. Liane adaptive réduit à 25 % les soins reçus par sa cible et protège un autre monstre."
+  },
+  "7206": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "pousse et attire"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte au contact"
+    },
+    {
+     "id": "erodes"
+    }
+   ],
+   "detail": "Bond tactique lui donne des Dommages Poussée pour chaque personnage à 2 cases ou moins de son arrivée (désenvoûtable) ; l'état Férocité des Protecteurs lui en donne 150. Choc infini le téléporte au contact d'un personnage en ligne de vue."
+  },
+  "7207": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 5 cases"
+    },
+    {
+     "id": "removes",
+     "param": "PM et Fuite"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "partage des dommages"
+    }
+   ],
+   "detail": "Partage épineux le lie à un autre monstre (état Lien Liant, 2 tours) : les dommages subis par l'un sont partagés avec l'autre. Quand il subit des dommages, il gagne 5 % de Vitalité (10 cumuls au plus). Les deux sont désenvoûtables."
+  },
+  "7208": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire au contact de sa cible"
+    },
+    {
+     "id": "steals",
+     "param": "Portée"
+    },
+    {
+     "id": "removes",
+     "param": "Dommages"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Poing aqueux attire au contact de sa cible les personnages en ligne avec elle et ne frappe qu'eux et la cible. Elle peut être une invocation : n'en laisser aucune en ligne avec un personnage. Poing destructeur le renforce pour le combat."
+  },
+  "7209": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "PM à 0 en ligne et diagonale"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "steals",
+     "param": "Puissance"
+    },
+    {
+     "id": "erodes"
+    }
+   ],
+   "detail": "Son Glyphe des protecteurs (2 tours) frappe tes personnages en ligne et en diagonale de sa case. Finir ton tour hors de ces lignes : sinon tu perds tous tes PM tant que tu restes dans l'aura.",
+   "deductions": [
+    {
+     "text": "Finir ton tour hors de ces lignes : sinon tu perds tous tes PM tant que tu restes dans l'aura",
+     "status": "validé"
     }
    ]
   }
