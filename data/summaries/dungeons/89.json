@@ -3,101 +3,160 @@
  "dungeon": "Antre de la Reine Nyée",
  "guide": "https://www.dofuspourlesnoobs.com/antre-de-la-reine-nyeacutee.html",
  "status": "draft",
- "strategy": "Libérer un Cocon en tapant l'allié enfermé, sinon l'Arapex peut le tuer. Garder la Dardalaine et la Néfileuse à distance.",
+ "strategy": "La Néfileuse met un personnage en état Cocon (0 PA et 0 PM, 2 tours), que l'Arapex tue. Si un autre personnage le frappe, la Prison de soie est enlevée : sinon l'Arapex peut le tuer.",
  "monsters": {
-  "3996": {
+  "3991": {
    "tags": [
     {
-     "id": "summons",
-     "param": "Oeufs de Trégénaire"
-    }
-   ],
-   "detail": "La taper quand des Trégénaires vivent les rend Dévouées : elles viennent exploser en zone au CaC d'un personnage. Taper un Oeuf te soigne de la moitié des dégâts infligés."
-  },
-  "3995": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Tacle",
-     "source": "spells"
-    }
-   ]
-  },
-  "3994": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "sur un personnage en état Cocon"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "attire autour de soi"
+    }
+   ],
+   "detail": "Exécution tue un personnage en état Cocon, donné par la Néfileuse. Tourbillon mortel attire de 1 case tes personnages jusqu'à 2 cases de lui ; chaque personnage touché lui donne +10 dommages de base sur ce sort au tour suivant."
+  },
+  "3992": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Empoisonné"
     },
     {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "id": "removes",
+     "param": "Puissance et Fuite"
+    }
+   ],
+   "detail": "Le frapper à distance : frappé au corps à corps, il frappe tes personnages à 1 case de lui, environ deux fois plus fort sur ceux en état Empoisonné. Ses sorts les mettent en état Empoisonné et les refrappent à leur tour suivant.",
+   "deductions": [
+    {
+     "text": "Le frapper à distance",
+     "status": "validé"
     }
    ]
   },
   "3993": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA et PM (Cocon, 2 tours)"
+     "id": "inflicts",
+     "param": "Cocon : 0 PA et 0 PM"
     },
     {
      "id": "moves",
-     "param": "attire en ligne"
+     "param": "attire de 5 cases"
     },
     {
      "id": "summons",
-     "param": "Toile, glyphe qui retire les PM"
+     "param": "Toile"
     }
    ],
-   "detail": "Un Cocon se retire en tapant l'allié une fois avec un sort faible. Tuer la Toile supprime son glyphe. Rester loin et hors de ses lignes."
+   "detail": "Prison de soie met un personnage (pas une invocation) en état Cocon (0 PA et 0 PM, 2 tours), enlevé si un autre personnage le frappe. L'Arapex tue un personnage en état Cocon. Elle invoque une Toile, dont l'aura retire tous les PM."
   },
-  "3992": {
+  "3999": {
    "tags": [
     {
-     "id": "reflect",
-     "param": "si tapé au CaC"
+     "id": "glyphs",
+     "param": "Pesanteur, 0 PM à 2 cases"
+    }
+   ],
+   "detail": "Statique et indéplaçable. Tant qu'elle est en vie, son aura de 2 cases met tes personnages dedans en état Pesanteur et Inébranlable ; ils perdent tous leurs PM et 10 % de résistances. La tuer (400 PV) enlève l'aura."
+  },
+  "3994": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte, avance"
     },
     {
      "id": "removes",
-     "param": "Puissance (Sécrétion acide)"
-    },
-    {
-     "id": "inflicts",
-     "param": "Empoisonné",
-     "source": "spells"
+     "param": "PA"
     }
    ],
-   "detail": "La taper à distance. Sorts surtout en ligne : rester hors de ses lignes et lui retirer des PM."
+   "detail": "Pressage le téléporte sur la case visée et repousse de 3 cases tes personnages jusqu'à 2 cases de cette case. Bond étourdissant repousse sa cible de 1 case et lui retire 2 PA ; il avance de 3 cases vers elle."
   },
-  "3991": {
+  "3995": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "sur un personnage en Cocon"
+     "id": "removes",
+     "param": "Tacle"
     }
    ],
-   "detail": "Exécution se lance à 2 PO sans ligne de vue : la repousser loin d'un Cocon et lui retirer des PM."
+   "detail": "Chaque Mastication lui donne 20 Dommages pour tout le combat, jusqu'à 5 cumuls. Blindage frappe un autre monstre (pas un Oeuf de Trégénaire ni une Toile), puis il gagne un bouclier de 25 % de ses PV max et 2 PM (2 tours, désenvoûtables)."
+  },
+  "3996": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Oeuf de Trégénaire"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Trégénaires, si frappé"
+    },
+    {
+     "id": "removes",
+     "param": "résistances, se cumule"
+    },
+    {
+     "id": "moves",
+     "param": "repousse"
+    }
+   ],
+   "detail": "Chaque fois qu'elle subit des dommages, les Trégénaires prennent l'état Dévoué, 2 PM et 50 Puissance. Dévoué, un Trégénaire frappe tes personnages autour d'une case à son contact et se tue ; sinon, il la soigne.",
+   "mechanics": [
+    "gen-89-3996"
+   ],
+   "deductions": [
+    {
+     "text": "Frapper la Reine Nyée quand aucun Trégénaire n'est en jeu : sinon chaque fois qu'elle subit des dommages, ils gagnent 2 PM et 50 Puissance, cumulés.",
+     "status": "validé"
+    },
+    {
+     "text": "Si un autre personnage le frappe, la Prison de soie est enlevée : sinon l'Arapex peut le tuer.",
+     "status": "validé"
+    }
+   ]
   },
   "3997": {
    "tags": [
     {
+     "id": "team_damage",
+     "param": "en vol de vie"
+    },
+    {
      "id": "hit_to_heal",
-     "param": "la moitié des dégâts infligés"
+     "param": "50 % des dommages"
     }
-   ]
+   ],
+   "detail": "Statique. Au début de ses 2 premiers tours, il frappe tous tes personnages en vol de vie. 2 tours après sa ponte, il est remplacé par un Trégénaire. Secondaire : le tuer avant qu'il éclose ne sert qu'au succès « On ne peut la Nyée »."
+  },
+  "3998": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "la Reine Nyée"
+    },
+    {
+     "id": "state",
+     "param": "Dévoué : se sacrifie"
+    }
+   ],
+   "detail": "Sans l'état Dévoué, il soigne la Reine Nyée à toute distance. Chaque fois qu'elle subit des dommages, il prend l'état Dévoué, 2 PM et 50 Puissance. Dévoué, il frappe tes personnages autour d'une case à son contact et se tue."
   }
  },
  "bossSummons": {
   "3996": [
-   3997
+   3997,
+   3998
+  ],
+  "3993": [
+   3999
   ]
  }
 }

@@ -2608,5 +2608,70 @@
    "Dans l'état Wa Wabbit solo, Awmuwe Woyale lui donne aussi un bouclier de 200 % de son niveau pendant 2 tours ; désenvoûtable."
   ],
   "status": "draft"
+ },
+ "gen-89-3996": {
+  "title": "Oeufs et Trégénaires",
+  "gist": "Ses Oeufs deviennent des Trégénaires, qui la soignent ou se sacrifient selon les coups qu'elle subit.",
+  "points": [
+   "Elle invoque des Oeufs de Trégénaire statiques.",
+   "Chaque Oeuf, au début de ses 2 premiers tours, frappe tous tes personnages en vol de vie, sur toute la carte.",
+   "Celui qui frappe un Oeuf est soigné de 50 % des dommages qu'il lui inflige.",
+   "À la fin de son tour, l'Oeuf prend l'état Maturité ; 2 tours après sa ponte, il est tué et remplacé par un Trégénaire.",
+   "Les Oeufs sont secondaires : mieux vaut tuer la Reine Nyée et ses monstres d'abord et ignorer les Trégénaires.",
+   "Sans l'état Dévoué, un Trégénaire soigne la Reine Nyée, à toute distance.",
+   "Chaque fois que la Reine Nyée subit des dommages, les Trégénaires prennent l'état Dévoué, 2 PM (tout le combat) et 50 Puissance (2 tours), cumulés.",
+   "En état Dévoué, un Trégénaire vise une case à son contact, frappe tes personnages jusqu'à 2 cases de cette case et se tue.",
+   "Frapper la Reine Nyée quand aucun Trégénaire n'est en jeu : sinon chaque fois qu'elle subit des dommages, ils gagnent 2 PM et 50 Puissance, cumulés."
+  ],
+  "status": "draft"
+ },
+ "gen-115-5819": {
+  "title": "Assourdi et Mort sûre",
+  "gist": "Le Kharnozor met l'état Assourdi autour de lui ; sa Mort sûre rend ensuite Insoignable et met en Pesanteur les personnages qui ont cet état.",
+  "points": [
+   "Cri déchirant : dommages Air et -3 PA (1 tour) à tes personnages dans un cercle de 7 cases autour de lui.",
+   "Tes personnages à 3 cases ou moins de lui prennent aussi l'état Assourdi (1 tour) : ils ne peuvent plus être poussés ni attirés.",
+   "Les invocations des joueurs dans ce cercle de 7 cases prennent des dommages Air plus forts et sont repoussées de 5 cases.",
+   "Mort sûre, au corps à corps : un personnage qui a l'état Assourdi prend aussi les états Insoignable et Pesanteur (2 tours).",
+   "Être à plus de 3 cases de lui quand il lance Cri déchirant évite l'état Assourdi, donc l'Insoignable et la Pesanteur de Mort sûre.",
+   "Kharnage : frappé par un personnage à 2 cases ou moins de lui, il lui lance Mort sûre et l'attire de 2 cases ; Insoignable et Pesanteur s'il a l'état Assourdi.",
+   "Emplafonnement : il fonce en ligne jusqu'à 15 cases sur sa cible, qui est repoussée de 6 cases et perd 150 Puissance (1 tour).",
+   "Quand un Dragoss meurt, le Kharnozor gagne 10 % de dommages finaux et 10 % de vitalité, cumulés tout le combat.",
+   "Les Offrandes des Dragoss le soignent par personnage touché : 10 % de ses PV max (Dragoss Charbon), 6 % (Ardoise), 4 % (Argile), 2 % (Calcaire)."
+  ],
+  "status": "draft"
+ },
+ "gen-115-5820": {
+  "title": "Caméléomanie",
+  "gist": "Au début de son tour, le Dragoss Protéiforme copie un autre monstre du combat et prend l'état qui lui correspond, qui change l'élément et l'effet de ses sorts.",
+  "points": [
+   "Il prend l'état Calcaire, Charbon, Argile ou Ardoise selon le Dragoss qu'il copie, ou l'état Gardien s'il copie le Kharnozor.",
+   "Calcaire : Hyoïde en Terre attire de 1 case vers sa cible tes personnages à 2 cases d'elle ; Engouement donne de la Force aux autres monstres (1 tour).",
+   "Charbon : Hyoïde en Feu attire sa cible de 2 cases ; Engouement donne de l'Intelligence aux autres monstres (1 tour).",
+   "Argile : Hyoïde en Air téléporte en symétrie autour de lui tes personnages à 2 cases de sa cible ; Engouement donne de l'Agilité aux autres monstres (1 tour).",
+   "Ardoise : Hyoïde en Eau attire de 2 cases chacun de tes personnages à 2 cases de sa cible ; Engouement donne de la Chance aux autres monstres (1 tour).",
+   "Gardien : Hyoïde en Neutre frappe plus fort par personnage à 2 cases de sa cible ; Engouement donne de la Puissance aux autres monstres (1 tour).",
+   "Sans aucun de ces états, Hyoïde frappe dans son meilleur élément et Engouement vole de la vie dans son meilleur élément.",
+   "À sa mort, les autres monstres gagnent 200 de la caractéristique de son état (Force, Intelligence, Agilité, Chance ou Puissance) pour tout le combat, cumulés."
+  ],
+  "status": "draft"
+ },
+ "gen-22-1159": {
+  "title": "Spores de l'Ougah",
+  "gist": "L'Ougah invoque des champignons, peut se soigner entièrement après Spore Hanchambre et booste les monstres frappés près de sa cible.",
+  "points": [
+   "Dès son tour 2, il peut invoquer un champignon au hasard parmi six (Champ à Gnons, Champaknyde, Champbis, Champmane, Champodonte, Tromperelle), un par tour.",
+   "Spore Hanchambre (dès son tour 2, tous les 3 tours) : pendant 1 tour, chaque coup qu'il subit lui donne 50 % de Critique pendant 2 tours.",
+   "Le même sort lui donne, pendant 1 tour, un soin complet sur un déclencheur tiré au hasard : subir des dommages, une tentative de retrait de PA, ou de PM.",
+   "Ces effets sont désenvoûtables : le désenvoûter retire le soin complet et le Critique.",
+   "Attendre la fin de ce tour pour le frapper ou lui retirer PA et PM, ou le désenvoûter d'abord : sinon il peut se soigner entièrement.",
+   "Bizarrerie : pendant 2 tours, chaque monstre en croix de 2 cases du personnage visé gagne 300 Puissance (1 tour) à chaque coup qu'il subit, désenvoûtable.",
+   "Le personnage visé par Bizarrerie gagne lui-même 50 Puissance (1 tour) à chaque coup qu'il subit, pendant 2 tours.",
+   "Ne pas frapper les monstres proches du personnage visé par Bizarrerie : chaque coup qu'ils subissent leur donne 300 Puissance.",
+   "Opiniâtreté : sa cible perd 20 % de Résistance Air pendant 4 tours (cumulable sans limite) et subit un poison Air en vol de vie au début de ses tours.",
+   "Sirop Spore (dès son tour 3, tous les 3 tours) : pendant 4 tours, à la fin de chaque tour de sa cible, elle subit des dommages Neutre pour chaque PA utilisé.",
+   "Ses champignons peuvent le soigner, lui donner Dommages, PM ou Portée, ou un renvoi de dommages."
+  ],
+  "status": "draft"
  }
 }

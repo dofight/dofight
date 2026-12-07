@@ -4,122 +4,151 @@
  "guide": "https://www.dofuspourlesnoobs.com/temple-du-grand-ougah.html",
  "guideUpdated": "25/09/2022",
  "status": "draft",
- "strategy": "",
+ "strategy": "Des champignons donnent à un autre monstre Dommages ou PM par coup subi, ou un renvoi de dommages, désenvoûtables. Retraits (Résistances, Tacle, Portée) et poisons se cumulent, sauf la Volve paralysante (Tromperelle).",
  "monsters": {
   "1159": {
    "tags": [
     {
-     "id": "area_damage",
-     "param": "croix, et poison Air"
+     "id": "poison_ap",
+     "param": "Neutre"
     },
     {
      "id": "heals",
-     "param": "soi-même, entièrement"
+     "param": "soi-même, soin complet"
     },
     {
-     "id": "poison_ap",
-     "param": "Neutre",
-     "source": "spells"
+     "id": "no_ap_mp_removal",
+     "param": "peut le soigner entièrement"
     },
     {
      "id": "summons",
-     "param": "monstres de la zone, 1 par tour"
+     "param": "un champignon au hasard"
     },
     {
      "id": "buffs_allies",
-     "param": "Puissance par dégât subi"
+     "param": "Puissance si frappés"
+    },
+    {
+     "id": "removes",
+     "param": "Résistance Air, se cumule"
     }
    ],
-   "detail": "Le désenvoûter quand il se booste : Spore Hanchambre le soigne entièrement s'il est frappé, ou si on lui retire PA ou PM (un des trois, visible en prévisualisation). Sirop Spore : poison par PA utilisé."
-  },
-  "1158": {
-   "tags": [
+   "detail": "Après Spore Hanchambre, pendant 1 tour, un déclencheur tiré au hasard le soigne entièrement : subir des dommages, une tentative de retrait de PA, ou de PM. Le désenvoûter retire ce soin.",
+   "mechanics": [
+    "gen-22-1159"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PO"
+     "text": "Attendre la fin de ce tour pour le frapper ou lui retirer PA et PM, ou le désenvoûter d'abord : sinon il peut se soigner entièrement.",
+     "status": "validé"
     },
     {
-     "id": "summons",
-     "param": "Champa Explosif"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM quand ils sont frappés"
-    }
-   ]
-  },
-  "1157": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Résistances"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PO"
-    }
-   ]
-  },
-  "1156": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "ses alliés au CaC"
-    },
-    {
-     "id": "reflect",
-     "param": "buff donné à ses alliés"
-    },
-    {
-     "id": "removes",
-     "param": "Tacle",
-     "source": "spells"
-    }
-   ]
-  },
-  "1155": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PA"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Dommages quand ils sont frappés"
-    }
-   ]
-  },
-  "1154": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Soins reçus autour de soi"
+     "text": "Ne pas frapper les monstres proches du personnage visé par Bizarrerie : chaque coup qu'ils subissent leur donne 300 Puissance.",
+     "status": "validé"
     }
    ]
   },
   "1153": {
    "tags": [
     {
+     "id": "poison_ap",
+     "param": "Air"
+    },
+    {
      "id": "removes",
-     "param": "Dommages"
+     "param": "Dommages à chaque coup subi"
     },
     {
      "id": "reflect",
-     "source": "spells"
+     "param": "après Soufflette sporadique"
+    }
+   ],
+   "detail": "Thalle neutralisant : pendant 4 tours, sa cible perd 5 Dommages à chaque coup qu'elle subit, cumulable sans limite. Soufflette sporadique lui donne un renvoi de dommages pendant 4 tours, désenvoûtable."
+  },
+  "1154": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "soins reçus réduits à 20 %"
+    }
+   ],
+   "detail": "Mycose toujours : pendant 2 tours, un personnage ou une invocation à 5 cases de lui qui reçoit des soins n'en reçoit plus que 20 % pendant 1 tour. Graphiose : pendant 4 tours, chaque coup que subit sa cible lui ajoute des dommages Neutre."
+  },
+  "1155": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "5 PA au CaC"
     },
     {
-     "id": "poison_ap",
-     "param": "Air",
-     "source": "spells"
+     "id": "buffs_allies",
+     "param": "Dommages si frappé"
     }
-   ]
+   ],
+   "detail": "Cèpe Harti : pendant 1 tour, un autre monstre gagne 50 Dommages à chaque coup qu'il subit, cumulable sans limite et désenvoûtable. Amanite roglicérine, au CaC, inflige en plus des dommages Neutre égaux à 10 % des PV actuels du Champodonte."
+  },
+  "1156": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "un autre monstre au CaC"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "renvoi de dommages"
+    },
+    {
+     "id": "removes",
+     "param": "Tacle, se cumule"
+    }
+   ],
+   "detail": "Soin fongique soigne un autre monstre au CaC, puis au début de chacun de ses tours pendant 5 tours. Protection fongique donne un renvoi de dommages à un autre monstre pendant 3 tours. Les deux sont désenvoûtables."
+  },
+  "1157": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Résistances, se cumule"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "+5 Portée"
+    }
+   ],
+   "detail": "Spore de Combat : sa cible perd 25 % de Résistance dans tous les éléments pendant 3 tours, cumulable sans limite. Mikota, au CaC : il gagne 50 Dommages pendant 4 tours, cumulable sans limite et désenvoûtable."
+  },
+  "1158": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Champa Explosif"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM si frappé"
+    },
+    {
+     "id": "removes",
+     "param": "Portée, se cumule"
+    }
+   ],
+   "detail": "Accélération fongique : pendant 3 tours, un autre monstre gagne 1 PM à chaque coup qu'il subit, cumulable sans limite et désenvoûtable. Fesse de loup : sa cible perd 3 Portée pendant 3 tours, cumulable sans limite."
+  },
+  "7961": {
+   "tags": [],
+   "detail": "Champ Némar : il gagne 200 Dommages pendant 4 tours, cumulable sans limite et désenvoûtable. Explosion Fongique frappe en Feu chaque personnage ou invocation en cercle de 3 cases autour de lui."
   },
   "1178": {
    "tags": [],
-   "detail": "N'a qu'un PM ; frappe autour de lui dans un cercle de 3 et gagne des dommages chaque tour."
+   "detail": "Champ Némar : il gagne 200 Dommages pendant 4 tours, cumulable sans limite et désenvoûtable. Explosion Fongique frappe en Feu chaque personnage ou invocation en cercle de 3 cases autour de lui."
   },
   "59": {
    "tags": []
   }
+ },
+ "bossSummons": {
+  "1158": [
+   7961
+  ]
  }
 }
