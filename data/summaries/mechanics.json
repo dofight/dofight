@@ -2218,5 +2218,120 @@
    "Soigner un joueur seul au contact du Mansot Royal : sinon les autres personnages autour du joueur soigné subissent aussi les dommages Eau."
   ],
   "status": "draft"
+ },
+ "gen-110-5319": {
+  "title": "Nimpatience de Dazak",
+  "gist": "Les résistances de Dazak Martegel dépassent 100 % ; à Nimbos 3, il a 2 tours où le déplacer les baisse.",
+  "points": [
+   "Ses résistances vont de 105 à 140 % selon l'élément.",
+   "S'il finit son tour sans avoir touché un personnage, il gagne un cumul Nimbos (1 à 3), ainsi que 50 % de dommages finaux et 1 PM pour tout le combat.",
+   "Empalement royal (au CaC) ne compte comme toucher que sur un personnage, pas sur une invocation.",
+   "Au début de son tour à Nimbos 3, il perd ses états Nimbos et ses bonus cumulés, puis gagne 3 PM et 150 % de dommages finaux pour 2 tours.",
+   "Pendant ces 2 tours, chaque fois qu'il est déplacé, il perd 5 % de résistances dans tous les éléments, pour tout le combat (se cumule).",
+   "Pendant ces 2 tours, chaque fois qu'il subit des dommages de poussée en étant poussé, il gagne 10 % de résistances dans tous les éléments (se cumule).",
+   "Pendant ces 2 tours, l'état Capture OK l'empêche de gagner un cumul Nimbos.",
+   "Le déplacer sans dommages de poussée pendant ces 2 tours baisse ses résistances : sous 100 %, il subit des dommages.",
+   "Empalement royal retire 10 % de résistances à sa cible pour tout le combat, cumulable, et lui met 40 % d'érosion.",
+   "Nintrépidité, à partir de son tour 3, donne 2 PM et 1500 de bouclier pour 1 tour aux autres monstres, sur toute la carte (désenvoûtable)."
+  ],
+  "status": "draft"
+ },
+ "gen-110-room": {
+  "title": "Nimpatience",
+  "gist": "Un monstre qui finit son tour sans toucher un personnage monte de Nimbos 1 à Nimbos 3 ; à Nimbos 3, ses sorts changent.",
+  "points": [
+   "Quand un monstre finit son tour sans avoir touché un personnage, il gagne un cumul : l'état Nimbos 1, puis 2, puis 3. Toucher une invocation ne compte pas.",
+   "En même temps, avant Nimbos 3, un bonus cumulable pour tout le combat : Boufbos 50 % de dommages finaux, Barbélier et Kasrok 1 PM, Vatenbière 3 de portée.",
+   "En même temps, Dazak Martegel gagne 50 % de dommages finaux et 1 PM, et Tanklume subit 25 % de dommages en moins quand il est frappé.",
+   "À Nimbos 3, Boufbos, Barbélier et Kasrok perdent leurs états Nimbos et leurs bonus cumulés quand leur sort renforcé touche un personnage.",
+   "Boufbos à Nimbos 3 : Lance-pierre fait le double de dommages et met l'état Pacifiste 1 tour.",
+   "Barbélier à Nimbos 3 : Coup de cornes fait le double de dommages et retire 25 % de Vitalité pour tout le combat, cumulable.",
+   "Kasrok à Nimbos 3 : Marteau pillon touche jusqu'à 5 cases autour de lui, fait le double de dommages et retire 7 PA.",
+   "Vatenbière à Nimbos 3 : Nimplantation retire tous leurs PM, non esquivables, à tous tes personnages et invocations, sur toute la carte.",
+   "Tanklume à Nimbos 3 : Ninfluence téléporte 4 personnages, où qu'ils soient, à côté de lui ; il devient Indéplaçable 1 tour.",
+   "À Nimbos 3, Triple attaque (Tanklume) et Hachis (Vatenbière) ne comptent plus : seuls Ninfluence et Nimplantation les remettent à zéro."
+  ],
+  "status": "draft"
+ },
+ "gen-98-4453": {
+  "title": "Horreur Cosmique",
+  "gist": "Frapper un monstre échange l'attaquant avec l'entité la plus proche ; un second échange avec elle ajoute un cumul de l'état Folie à l'attaquant.",
+  "points": [
+   "Quand un personnage frappe la Larve ou un autre monstre (pas une invocation), il échange sa place avec l'entité la plus proche, qui prend l'état Halluciné.",
+   "Cet échange a lieu jusqu'à 10 fois par monstre frappé et par tour.",
+   "Si l'entité échangée a déjà l'état Halluciné, l'attaquant gagne un cumul de l'état Folie et cette entité, si c'est un monstre, est Invulnérable (1 tour).",
+   "L'état Halluciné est retiré à la fin du tour de l'attaquant.",
+   "Les copies de monstres invoquées par les Li-Fo ont aussi cette mécanique.",
+   "Au début de son tour, la Larve téléporte autour d'elle tes personnages qui sont dans sa ligne de vue.",
+   "Un personnage qui finit son tour dans la ligne de vue de la Larve gagne un cumul de l'état Folie.",
+   "Dès son tour 2, elle peut échanger sa place avec un autre monstre jusqu'à 6 cases (Permutation Inquiétante)."
+  ],
+  "status": "draft"
+ },
+ "gen-98-room": {
+  "title": "FOLIE !",
+  "gist": "Un état qui gagne un cumul à chaque sort d'un monstre qui le pose, et qui tue le personnage au 10e cumul.",
+  "points": [
+   "Chaque sort d'un monstre qui pose la FOLIE ! ajoute un cumul de l'état Folie au personnage touché (Folie 1/10 à 9/10).",
+   "Folie 2 : quand ce personnage frappe un monstre, ses dommages touchent aussi tes autres personnages dans un cercle de 2 cases autour de lui.",
+   "Folie 4 : soins reçus par le personnage x50 %.",
+   "Folie 6 : dommages subis par le personnage x125 %.",
+   "Un cumul de plus à Folie 9 : le personnage est tué.",
+   "Le personnage perd un cumul quand un autre de tes personnages le frappe.",
+   "Il perd aussi un cumul à chaque tour où il n'en gagne pas de nouveau.",
+   "Se tenir à plus de 2 cases de tes autres personnages avant de frapper un monstre : sinon ils subissent les mêmes dommages."
+  ],
+  "status": "draft"
+ },
+ "gen-99-4444": {
+  "title": "Pacte Maléfique",
+  "gist": "Chaque personnage est lié à un Grokillage ; tous les 5 tours, Dantinéa tue ceux qui sont encore en état Lié.",
+  "points": [
+   "Au début du combat, elle invoque un Grokillage par personnage, sur une case fixe de la carte ; tes invocations n'en ont pas.",
+   "Chaque Grokillage met le personnage qui lui est lié en état Lié (5 tours) : -50 % de dommages finaux tant que le Grokillage vit.",
+   "Au début de chaque tour d'un Grokillage, le personnage qui lui est lié perd 1 PM non esquivable pour tout le combat ; ces pertes se cumulent.",
+   "Au début de chaque tour de Dantinéa, elle inflige des dommages Eau aux personnages alignés avec un Grokillage, en croix sans limite autour de lui.",
+   "Quand un Grokillage meurt, l'état Lié du personnage qui lui est lié est retiré.",
+   "Tous les 5 tours, Dantinéa tue tout personnage encore en état Lié, puis réinvoque les Grokillages, qui lient de nouveau les personnages.",
+   "Dès son 2e tour, Dantinéa peut échanger sa place avec un Grokillage (Cooquillation).",
+   "Tuer chaque Grokillage dans les 5 tours qui suivent son invocation : sinon le personnage qui lui est lié meurt."
+  ],
+  "status": "draft"
+ },
+ "gen-135-6654": {
+  "title": "Rituel de Kabahal",
+  "gist": "Kabahal est invulnérable : seuls les Bras démoniaques le blessent, et tes personnages peuvent les contrôler.",
+  "points": [
+   "Au début du combat, il pose une rune Menace grandissante sur une case au hasard parmi 5 cases fixes et la déclenche.",
+   "Tous les 2 tours, il pose 2, 3, 4 ou 5 runes Menace grandissante de plus selon ses PV (89 % et plus, 69 à 90 %, 29 à 70 %, sous 30 %).",
+   "À la fin de son tour, ses runes se déclenchent : une invocation de tes personnages au centre d'une rune est tuée ; une rune libre invoque un Bras démoniaque.",
+   "Un personnage sur une rune qui se déclenche subit 15 % de ses PV actuels en Feu et prend l'état Liaison dangereuse.",
+   "Un autre monstre (pas Kabahal) sur une rune qui se déclenche est tué ; un Bras démoniaque y est soigné de 50 % de ses PV max et gagne 300 Puissance.",
+   "À la fin du tour de Kabahal, un personnage en état Liaison dangereuse joue les Bras démoniaques à son tour, et gagne 2 PM et l'état Intaclable 2 tours.",
+   "Un Bras qui frappe Kabahal lui retire l'état Invulnérable 1 tour et le blesse ; le Bras perd 30 % de ses PV actuels (15 % sur un autre monstre).",
+   "Dans l'aura d'un Bras démoniaque (cercle de 3 cases), l'état Invulnérable de Kabahal est retiré tant qu'il y reste, et il subit une attaque du Bras.",
+   "Après ses 3 premiers tours, tous les 2 tours, une rune Renforts invoque deux monstres parmi Krâradia, Belilith, Bwariok, Porkzebuth et Eninferno.",
+   "Les sorts de Kabahal mettent l'état Cible Bras Démoniaque : le Bras le plus proche de ce personnage le frappe ; Ratafia Putride l'attire jusqu'au Bras.",
+   "Si 5 Bras démoniaques sont en jeu au début du tour de Kabahal, l'Incarnation du Ch'Tyx est invoquée : elle tue toute l'équipe à son tour.",
+   "Tuer des Bras avant qu'ils soient 5 : sinon l'Incarnation du Ch'Tyx tue toute l'équipe. Se placer sur une rune : c'est ce qui donne le contrôle des Bras."
+  ],
+  "status": "draft"
+ },
+ "gen-135-room": {
+  "title": "Bras démoniaques et runes",
+  "gist": "Les monstres posent des runes qui invoquent des Bras démoniaques ; un Bras frappe les personnages marqués par les monstres et ceux qui entrent dans son aura.",
+  "points": [
+   "Sans l'état Boss Possédé, chaque monstre pose une rune Menace grandissante, qui se déclenche à son tour suivant.",
+   "La rune déclenchée tue une invocation de tes personnages sur sa case centrale, et invoque un Bras démoniaque si sa case est libre.",
+   "Un personnage sur la rune déclenchée subit 10 % de ses PV actuels en Feu et prend l'état Liaison dangereuse.",
+   "Un Bras démoniaque ne se déplace pas (0 PM) et meurt avec le monstre qui l'a invoqué.",
+   "À la fin du tour du monstre, un personnage en état Liaison dangereuse joue les Bras démoniaques à son tour.",
+   "Chaque Bras démoniaque pose une aura (cercle de 2 cases) : un personnage ou un monstre qui y entre subit une de ses attaques au hasard, une fois par tour.",
+   "Les attaques d'un Bras : dommages Neutre et téléportation symétrique ; dommages Neutre en cercle de 2 cases ; ou dommages Neutre et poussée de 2 cases.",
+   "Plusieurs sorts des monstres mettent l'état Cible Bras Démoniaque : le Bras le plus proche de ce personnage, à 2 ou 3 cases, lui lance une de ces attaques.",
+   "Quand 5 Bras démoniaques sont en jeu, les Bras gagnent 500 Puissance et +2 Portée maximale à leurs sorts, jusqu'à la mort de l'un d'eux.",
+   "Instabilité Chaotique : un monstre touché par un élément perd 5 % de résistance à cet élément et gagne une autre résistance au hasard, pour tout le combat."
+  ],
+  "status": "draft"
  }
 }

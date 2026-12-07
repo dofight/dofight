@@ -3,106 +3,224 @@
  "dungeon": "Temple de Koutoulou",
  "guide": "https://www.dofuspourlesnoobs.com/temple-de-koutoulou.html",
  "guideUpdated": "05/10/2026",
- "status": "draft",
- "strategy": "Surveiller la Folie (mort à Folie 10) : le Klûtiste, le Grofond et le Li-Fo en ajoutent en frappant. Taper un allié lui retire une Folie.",
  "roomTags": [
   {
    "id": "one_shot",
    "param": "en Folie 10"
   }
  ],
+ "status": "draft",
+ "strategy": "Des sorts des monstres ajoutent un cumul de Folie : au 10e, le personnage est tué. Dès Folie 2, se tenir à plus de 2 cases de tes autres personnages avant de frapper un monstre : sinon ils subissent les mêmes dommages.",
  "monsters": {
   "4453": {
    "tags": [
     {
+     "id": "inflicts",
+     "param": "Folie (Frappe Koutonienne)"
+    },
+    {
      "id": "swaps_on_hit",
-     "param": "toi et l'entité la plus proche"
+     "param": "lui et les autres monstres"
     },
     {
      "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
-    }
-   ],
-   "detail": "Chaque coup direct t'échange avec l'entité la plus proche ; deux fois la même dans un tour : une Folie. Préférer poisons et sorts à une ligne. En Pesanteur, il n'échange pas avec ses alliés et tu n'es pas téléporté à son CaC."
-  },
-  "4452": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM, Vitalité, Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "4451": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Vitalité",
-     "source": "spells"
+     "param": "téléporte autour de soi"
     },
     {
      "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "double d'un monstre à 3 PO"
-    }
-   ]
-  },
-  "4450": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "doubles de tes personnages"
+     "param": "Folie si fin de tour dans sa vue"
     }
    ],
-   "detail": "Ton double te renvoie les dégâts qu'il subit et ajoute de la Folie quand il joue : le tuer en le poussant contre un monstre."
-  },
-  "4449": {
-   "tags": [
+   "detail": "La Larve de Koutoulou n'a pas l'état Cauchemar dans ce combat : elle n'est pas invulnérable. Finir son tour hors de sa ligne de vue : sinon le personnage gagne un cumul de l'état Folie.",
+   "mechanics": [
+    "gen-98-4453"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "text": "Finir son tour hors de sa ligne de vue : sinon le personnage gagne un cumul de l'état Folie.",
+     "status": "validé"
     },
     {
-     "id": "moves",
-     "param": "attire en ligne (4 PO)"
-    },
-    {
-     "id": "summons",
-     "param": "Miasme Polarisateur",
-     "source": "spells"
+     "text": "Se tenir à plus de 2 cases de tes autres personnages avant de frapper un monstre : sinon ils subissent les mêmes dommages.",
+     "status": "validé"
     }
    ]
   },
   "4448": {
    "tags": [
     {
+     "id": "moves",
+     "param": "attire de 5 cases"
+    },
+    {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "Pesanteur, en cercle de 2 cases"
+    },
+    {
+     "id": "inflicts",
+     "param": "Folie, en cercle de 2 cases"
+    }
+   ]
+  },
+  "4476": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 5 cases"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur, en cercle de 2 cases"
+    },
+    {
+     "id": "inflicts",
+     "param": "Folie, en cercle de 2 cases"
+    }
+   ]
+  },
+  "4449": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "piège : attire et Folie"
     },
     {
      "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "param": "attire de 3 cases (piège)"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    },
+    {
+     "id": "summons",
+     "param": "Miasme Polarisateur"
+    },
+    {
+     "id": "state",
+     "param": "Indéplaçable en fin de tour"
     }
-   ]
+   ],
+   "detail": "À la fin de son tour, il prend l'état Indéplaçable et pose un piège en croix de 4 cases autour de lui. Le piège attire de 3 cases tes personnages de la croix, leur ajoute un cumul de l'état Folie et l'état Indéplaçable du N'yalg est retiré."
+  },
+  "4454": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "aura : -25 % dommages finaux"
+    }
+   ],
+   "detail": "Statique et Indéplaçable. Son aura en cercle de 2 cases réduit de 25 % les dommages finaux de tes personnages qui y restent, et leur inflige des dommages Eau au début de leur tour."
+  },
+  "4450": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "cône : double du personnage"
+    },
+    {
+     "id": "inflicts",
+     "param": "Folie (par son double)"
+    }
+   ],
+   "detail": "Œil Horrifiant et le glyphe de Triangle Dément font invoquer au personnage touché un double de lui-même. Ce personnage subit aussi les dommages que subit son double, et gagne un cumul de l'état Folie au début de chaque tour du double."
+  },
+  "4452": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM (de 5 à 12 PO)"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 3 cases (cône)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Folie (cône au CaC)"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM, Vitalité, Puissance"
+    }
+   ],
+   "detail": "Intensité Démoniaque donne 2 PM, 25 % de Vitalité et 200 Puissance pour 1 tour aux autres monstres à 3 cases ou moins de lui. Ce boost est désenvoûtable."
+  },
+  "4451": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "1000 Vitalité (2 tours)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable (1 tour)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Folie (Ponction Morbide)"
+    },
+    {
+     "id": "summons",
+     "param": "copie d'un monstre proche"
+    }
+   ],
+   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
+  },
+  "4499": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "1000 Vitalité (2 tours)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable (1 tour)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Folie (Ponction Morbide)"
+    },
+    {
+     "id": "summons",
+     "param": "copie d'un monstre proche"
+    }
+   ],
+   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
+  },
+  "4487": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "1000 Vitalité (2 tours)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable (1 tour)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Folie (Ponction Morbide)"
+    },
+    {
+     "id": "summons",
+     "param": "copie d'un monstre proche"
+    }
+   ],
+   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
   }
+ },
+ "mechanics": [
+  "gen-98-room"
+ ],
+ "bossSummons": {
+  "4449": [
+   4454
+  ],
+  "4451": [
+   4476,
+   4487,
+   4499
+  ]
  }
 }

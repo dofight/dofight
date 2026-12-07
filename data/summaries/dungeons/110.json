@@ -3,123 +3,151 @@
  "dungeon": "Brasserie du roi Dazak",
  "guide": "https://www.dofuspourlesnoobs.com/brasserie-du-roi-dazak.html",
  "guideUpdated": "08/06/2020",
- "status": "draft",
- "strategy": "Un monstre qui ne touche aucun personnage monte en Nimpatience, jusqu'à 3 : le laisser toucher un personnage l'empêche de monter. Éviter les lignes du Boufbos.",
  "roomTags": [
   {
    "id": "state",
    "param": "Nimpatience s'il ne tape pas"
   }
  ],
+ "status": "draft",
+ "strategy": "Nimpatience : un monstre qui finit son tour sans toucher un personnage (pas une invocation) gagne un cumul Nimbos et un bonus. À Nimbos 3, son sort renforcé le remet à zéro en touchant un personnage, ou dès son lancer.",
  "monsters": {
-  "5319": {
+  "5314": {
    "tags": [
-    {
-     "id": "invulnerable",
-     "param": "le déplacer après Nimpatience 3"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PM, Résistance",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "bond de 5 cases, tours pairs"
-    }
-   ],
-   "detail": "Plus de 100 % de rés. : le garder loin, attendre sa Nimpatience 3. Les 2 tours suivants, chaque poussée ou attirance lui ôte 5 % de rés. (gardés) ; un dommage de poussée en rend 10 %. Une invocation à 2 cases réduit son bond à 1 case."
-  },
-  "5318": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PO, tous les PM (Nimpatience 3)"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    }
-   ],
-   "detail": "Sa Nimpatience lui donne de la PO."
-  },
-  "5317": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA autour de soi, et Critique"
-    },
     {
      "id": "moves",
-     "param": "pousse"
+     "param": "à côté de lui, à Nimbos 3"
+    },
+    {
+     "id": "redirects",
+     "param": "après échange, désenvoûtable"
     },
     {
      "id": "moves_self",
-     "param": "s'attire"
+     "param": "échange avec un autre monstre"
     }
-   ]
-  },
-  "5316": {
-   "tags": [
-    {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "Vitalité (Nimpatience 3)"
-    },
-    {
-     "id": "moves_self",
-     "param": "s'attire sur sa cible en ligne"
-    }
-   ]
+   ],
+   "detail": "Ninrmure : il échange sa place avec un autre monstre et subit à sa place les dommages que ce monstre reçoit pendant 1 tour (désenvoûtable). À Nimbos 3, Ninfluence téléporte 4 personnages, où qu'ils soient, à côté de lui."
   },
   "5315": {
    "tags": [
     {
      "id": "inflicts",
-     "param": "Pacifiste",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "param": "Pacifiste à Nimbos 3"
     },
     {
      "id": "moves",
-     "param": "pousse"
+     "param": "repousse de 2 cases"
     },
     {
-     "id": "moves_self",
-     "param": "recule"
+     "id": "removes",
+     "param": "4 PM"
+    },
+    {
+     "id": "flees"
     }
    ],
-   "detail": "Taclé et dos à un mur, il ne peut plus reculer ni taper (il tape de 3 PO minimum). Le tacler : contre un mur."
+   "detail": "Forte tête : il recule de 2 cases, repousse sa cible de 2 cases et lui retire 4 PM pour 1 tour. À Nimbos 3, Lance-pierre fait le double de dommages et met l'état Pacifiste 1 tour."
   },
-  "5314": {
+  "5316": {
    "tags": [
     {
      "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "param": "25 % de Vitalité à Nimbos 3"
     },
     {
-     "id": "redirects",
-     "param": "en échangeant avec un allié"
+     "id": "erodes",
+     "param": "20 %"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 5 cases"
+    }
+   ],
+   "detail": "Coup de cornes (au CaC) met 20 % d'érosion. À Nimbos 3, Coup de cornes fait le double de dommages et retire 25 % de Vitalité pour tout le combat, cumulable. Bélier : il avance de 5 cases et gagne un bouclier (désenvoûtable)."
+  },
+  "5317": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA autour de soi"
     },
     {
      "id": "moves",
-     "param": "4 persos au CaC (Nimpatience 3)"
+     "param": "repousse de 4 cases"
     }
    ],
-   "detail": "Chaque Nimpatience réduit ses dégâts subis."
+   "detail": "Marteau pillon retire 4 PA à tes personnages jusqu'à 3 cases autour de lui ; à Nimbos 3, 7 PA jusqu'à 5 cases. Nimpulsion : il repousse sa cible de 4 cases, avance de 2 cases vers elle et lui retire 50 % de Critique."
+  },
+  "5318": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "tous les PM à Nimbos 3"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "removes",
+     "param": "6 de portée en zone"
+    }
+   ],
+   "detail": "À Nimbos 3, Nimplantation retire tous leurs PM (non esquivables) pour 1 tour à tes personnages et invocations, sur toute la carte. Hachis retire 6 de portée en croix de 3 cases. Gigantosité met l'état Pesanteur 1 tour."
+  },
+  "5319": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tant que résistances > 100 %"
+    },
+    {
+     "id": "kill_condition",
+     "param": "le déplacer à Nimbos 3"
+    },
+    {
+     "id": "phase",
+     "param": "à Nimbos 3, pour 2 tours"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "2 PM et bouclier, désenvoûtable"
+    },
+    {
+     "id": "removes",
+     "param": "résistances, tout le combat"
+    },
+    {
+     "id": "erodes",
+     "param": "40 %"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "À Nimbos 3, il gagne 3 PM et 150 % de dommages finaux pour 2 tours. Pendant ces 2 tours, chaque fois qu'il est déplacé, il perd 5 % de résistances pour tout le combat ; chaque fois qu'il subit des dommages de poussée, il en gagne 10 %.",
+   "mechanics": [
+    "gen-110-5319"
+   ],
+   "deductions": [
+    {
+     "text": "tant que résistances > 100 %",
+     "status": "validé"
+    },
+    {
+     "text": "le déplacer à Nimbos 3",
+     "status": "validé"
+    },
+    {
+     "text": "Le déplacer sans dommages de poussée pendant ces 2 tours baisse ses résistances : sous 100 %, il subit des dommages.",
+     "status": "validé"
+    }
+   ]
   }
- }
+ },
+ "mechanics": [
+  "gen-110-room"
+ ]
 }

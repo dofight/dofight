@@ -4,57 +4,121 @@
  "guide": "https://www.dofuspourlesnoobs.com/palais-de-dantineacutea.html",
  "guideUpdated": "05/10/2026",
  "status": "draft",
- "strategy": "Ne pas finir en vue de la Poulpée. Taper le Tryde chaque tour pour le révéler.",
- "bossSummons": {
-  "4444": [
-   4447
-  ]
- },
+ "strategy": "Un personnage Pacifiste (Enlacement du Tourthon) marqué par la Poussette Mortelle du Diondin meurt s'il subit des dommages de poussée sans être poussé. Le Tourthon renvoie des dommages aux Insoignables qui le frappent.",
  "monsters": {
   "4444": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "Grokillage vivant tours 6, 11…"
-    },
-    {
-     "id": "moves",
-     "param": "échange avec un Grokillage"
+     "param": "tous les 5 tours, si Lié"
     },
     {
      "id": "summons",
-     "param": "Grokillages, un par personnage"
+     "param": "Grokillages"
+    },
+    {
+     "id": "inflicts",
+     "param": "Lié à un Grokillage"
+    },
+    {
+     "id": "moves_self",
+     "param": "échange avec un Grokillage"
     }
    ],
-   "detail": "Réinvoque ses Grokillages tous les 5 tours. La tuer tue tous les Grokillages, définitivement."
+   "detail": "Au début du combat, elle invoque un Grokillage par personnage (pas pour tes invocations), lié à ce personnage. Tous les 5 tours, elle tue chaque personnage encore en état Lié, puis réinvoque les Grokillages.",
+   "mechanics": [
+    "gen-99-4444"
+   ],
+   "deductions": [
+    {
+     "text": "Tuer chaque Grokillage dans les 5 tours qui suivent son invocation : sinon le personnage qui lui est lié meurt.",
+     "status": "validé"
+    }
+   ]
   },
   "4447": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "son personnage, aux tours 6, 11…"
+     "id": "inflicts",
+     "param": "Lié à un personnage"
     },
     {
      "id": "removes",
-     "param": "1 PM par tour à son personnage"
-    },
-    {
-     "id": "state",
-     "param": "lié à un personnage"
+     "param": "PM au personnage lié"
     }
    ],
-   "detail": "Lié à un personnage (une rune montre où il apparaît) : tant qu'il vit, ce personnage ne fait que la moitié de ses dégâts et perd 1 PM par tour. 0 PA, 0 PM : il ne bouge pas."
+   "detail": "Statique. Tant qu'il vit, le personnage qui lui est lié est en état Lié : -50 % de dommages finaux, et il perd 1 PM non esquivable au début de chaque tour du Grokillage. Quand le Grokillage meurt, l'état Lié est retiré."
   },
-  "4443": {
+  "4439": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "si Pacifiste et poussé"
+     "id": "reflect",
+     "param": "si l'attaquant est Insoignable"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste au CaC"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "attire de 4 cases"
+    },
+    {
+     "id": "removes",
+     "param": "PA, se cumule"
+    }
+   ],
+   "detail": "Il renvoie 50 % des dommages qu'il subit à qui le frappe en état Insoignable (donné par la Poulpée). Enlacement met en état Pacifiste, ce qu'exige la Poussette Mortelle du Diondin pour tuer."
+  },
+  "4440": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Insoignable en ligne de vue"
+    },
+    {
+     "id": "removes",
+     "param": "tous les PM si déjà Insoignable"
+    },
+    {
+     "id": "removes",
+     "param": "PO"
+    },
+    {
+     "id": "heals",
+     "param": "un autre monstre"
+    },
+    {
+     "id": "moves_self",
+     "param": "échange avec un autre monstre"
+    }
+   ],
+   "detail": "En fin de tour, un personnage qui a une Poulpée en ligne de vue prend l'état Insoignable (2 tours), ou perd tous ses PM (2 tours) s'il l'était déjà. Tourbillonement : en Pesanteur, sa cible subit 2 tours des dommages Eau par PM utilisé."
+  },
+  "4441": {
+   "tags": [
+    {
+     "id": "invisible",
+     "param": "au début de son tour"
+    },
+    {
+     "id": "glyphs",
+     "param": "piège qui attire de 1 case"
+    },
+    {
+     "id": "removes",
+     "param": "4 PA si Intacleur"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Il devient invisible au début de son tour et redevient visible quand il est frappé. S'il est encore invisible au début de son tour, il gagne 100 Puissance pour tout le combat, cumulable : le frapper entre ses tours l'en empêche.",
+   "deductions": [
+    {
+     "text": "le frapper entre ses tours l'en empêche",
+     "status": "validé"
     }
    ]
   },
@@ -62,80 +126,44 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "si Affaibli, en ligne à 2 PO"
-    },
-    {
-     "id": "moves_self",
-     "param": "s'attire sur sa cible"
+     "param": "sur un personnage Affaibli"
     },
     {
      "id": "glyphs",
-     "param": "Pesanteur et dégâts Feu"
-    }
-   ]
-  },
-  "4441": {
-   "tags": [
+     "param": "Pesanteur et dommages Feu"
+    },
     {
      "id": "moves_self",
-     "param": "se téléporte derrière sa cible"
-    },
-    {
-     "id": "glyphs",
-     "param": "piège qui retient au centre"
-    },
-    {
-     "id": "invisible",
-     "param": "chaque tour, +Puissance"
+     "param": "avance de 4 cases"
     }
    ],
-   "detail": "Le frapper le rend visible et remet sa Puissance à zéro : le chercher chaque tour."
+   "detail": "Harpon-éclair tue un personnage en état Affaibli. Chaque Harpon-éclair ou Charge Frontale laisse sur la case du Rilur, pour tout le combat, un glyphe qui met en Pesanteur et un glyphe-aura qui inflige des dommages Feu."
   },
-  "4440": {
+  "4443": {
    "tags": [
     {
-     "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "poison_mp",
-     "param": "Eau",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "Pacifiste heurté par une poussée"
     },
     {
      "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
-    }
-   ]
-  },
-  "4439": {
-   "tags": [
-    {
-     "id": "reflect",
-     "param": "si tu es Insoignable"
-    },
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "param": "repousse de 4 cases"
     },
     {
      "id": "inflicts",
-     "param": "Pacifiste",
-     "source": "spells"
+     "param": "Intacleur en zone"
     },
     {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "recule de 2 cases"
     }
-   ]
+   ],
+   "detail": "Poussette Mortelle marque les personnages en état Pacifiste alignés avec sa cible, jusqu'à la fin de leur tour : un personnage marqué qui subit des dommages de poussée sans être poussé meurt. Sa cible est repoussée de 4 cases."
   }
+ },
+ "bossSummons": {
+  "4444": [
+   4447
+  ]
  }
 }

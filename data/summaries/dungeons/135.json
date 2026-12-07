@@ -3,8 +3,6 @@
  "dungeon": "Rituel de Kabahal",
  "guide": "https://www.dofuspourlesnoobs.com/rituel-de-kabahal.html",
  "guideUpdated": "26/03/2024",
- "status": "draft",
- "strategy": "Ne pas rester dans le glyphe d'un Bras démoniaque à son tour.",
  "roomTags": [
   {
    "id": "state",
@@ -16,137 +14,313 @@
   }
  ],
  "mechanics": [
-  "demonic-arms"
+  "demonic-arms",
+  "gen-135-room"
  ],
+ "status": "draft",
+ "strategy": "Plusieurs sorts des monstres mettent l'état Cible Bras Démoniaque : le Bras le plus proche de ce personnage le frappe. Leurs poussées et attirances peuvent t'envoyer dans l'aura d'un Bras, qui frappe qui y entre.",
  "monsters": {
   "6654": {
    "tags": [
     {
-     "id": "invulnerable",
-     "param": "seuls les Bras le blessent"
+     "id": "one_shot",
+     "param": "à 5 Bras démoniaques en jeu"
     },
     {
-     "id": "one_shot",
-     "param": "toute l'équipe si 5 Bras"
+     "id": "invulnerable",
+     "param": "sauf aux coups des Bras"
+    },
+    {
+     "id": "moves_you",
+     "param": "attire vers un Bras démoniaque"
+    },
+    {
+     "id": "summons",
+     "param": "Bras démoniaques et monstres"
+    },
+    {
+     "id": "no_summon",
+     "param": "tuées au centre d'une rune"
     },
     {
      "id": "heals",
      "param": "ceux qui frappent sa cible"
     },
     {
-     "id": "summons",
-     "param": "Bras, 2 monstres dès le tour 5"
+     "id": "inflicts",
+     "param": "Insoignable"
     },
-    {
-     "id": "moves",
-     "param": "attire au CaC d'un Bras en ligne"
-    }
-   ],
-   "detail": "Les Bras tapent Neutre : chaque coup Neutre lui retire 5 % de résistance Neutre. Le placer à portée d'un Bras. Tuer un Bras évite le 5e."
-  },
-  "6656": {
-   "tags": [
     {
      "id": "removes",
-     "param": "PA"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "poison_mp",
-     "param": "Eau",
-     "source": "spells"
+     "param": "Portée et Esquive PM"
     },
     {
      "id": "buffs_allies",
-     "param": "PA et Dommages à tous"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place, pousse",
-     "source": "spells"
+     "param": "Portée, Puissance des Bras"
     }
    ],
-   "detail": "Le plus dangereux des monstres. La Pesanteur l'empêche d'échanger de place."
-  },
-  "6653": {
-   "tags": [
+   "detail": "Tes personnages ne le blessent pas. Un coup de Bras démoniaque lui retire l'état Invulnérable 1 tour et le blesse. Si 5 Bras sont en jeu au début de son tour, l'Incarnation du Ch'Tyx est invoquée et tue toute l'équipe à son tour.",
+   "mechanics": [
+    "gen-135-6654"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "Tacle",
-     "source": "spells"
+     "text": "attire vers un Bras démoniaque",
+     "status": "validé"
     },
     {
-     "id": "buffs_allies",
-     "param": "bouclier et Dommages Poussée"
+     "text": "Tuer des Bras avant qu'ils soient 5 : sinon l'Incarnation du Ch'Tyx tue toute l'équipe.",
+     "status": "validé"
     },
     {
-     "id": "moves",
-     "param": "pousse"
+     "text": "Se placer sur une rune : c'est ce qui donne le contrôle des Bras.",
+     "status": "validé"
     },
     {
-     "id": "moves_self",
-     "param": "s'attire et recule"
+     "text": "Leurs poussées et attirances peuvent t'envoyer dans l'aura d'un Bras, qui frappe qui y entre",
+     "status": "validé"
     }
    ]
   },
-  "6652": {
+  "6689": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "Pesanteur autour de soi"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Tacle et Dommages mêlée"
+     "id": "glyphs",
+     "param": "aura : une attaque à qui entre"
     },
     {
      "id": "moves",
-     "param": "attire en ligne (5 PO)"
+     "param": "téléporte ou pousse de 2 cases"
+    }
+   ],
+   "detail": "Il ne se déplace pas (0 PM). Un personnage en état Liaison dangereuse le joue à son tour. Quand il frappe Kabahal, l'état Invulnérable de Kabahal est retiré 1 tour ; le Bras perd alors 30 % de ses PV actuels (15 % sur un autre monstre)."
+  },
+  "6655": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "aura : une attaque à qui entre"
+    },
+    {
+     "id": "moves",
+     "param": "téléporte ou pousse de 2 cases"
+    }
+   ],
+   "detail": "Il ne bouge pas et meurt avec le monstre qui l'a invoqué. Il frappe aussi les monstres. Un personnage en état Liaison dangereuse le joue à son tour. À 5 Bras en jeu, ils gagnent 500 Puissance et +2 Portée, jusqu'à la mort de l'un d'eux."
+  },
+  "6650": {
+   "tags": [
+    {
+     "id": "moves_you",
+     "param": "pousse dans l'aura des Bras"
+    },
+    {
+     "id": "summons",
+     "param": "Bras démoniaque"
+    },
+    {
+     "id": "no_summon",
+     "param": "tuées au centre d'une rune"
+    },
+    {
+     "id": "removes",
+     "param": "PM, Dommages, Puissance"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Dard Corrompu met l'état Cible Bras Démoniaque : le Bras démoniaque le plus proche de ce personnage le frappe alors. Tir Dévastateur repousse de 4 cases : de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre.",
+   "deductions": [
+    {
+     "text": "pousse dans l'aura des Bras",
+     "status": "validé"
+    },
+    {
+     "text": "de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre",
+     "status": "validé"
     }
    ]
   },
   "6651": {
    "tags": [
     {
-     "id": "erodes",
-     "source": "spells"
+     "id": "moves_you",
+     "param": "pousse dans l'aura des Bras"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 2 cases"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "param": "se téléporte"
     },
     {
-     "id": "moves",
-     "param": "attire, pousse",
-     "source": "spells"
+     "id": "erodes",
+     "param": "15 %"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier en croix autour de soi"
+    },
+    {
+     "id": "summons",
+     "param": "Bras démoniaque"
+    },
+    {
+     "id": "no_summon",
+     "param": "tuées au centre d'une rune"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance"
+    }
+   ],
+   "detail": "Exaltation Terrifiante repousse de 2 cases et donne un bouclier aux monstres collés à lui. Plongeon Tourmenté attire de 2 cases. Avec ces deux sorts, de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre.",
+   "deductions": [
+    {
+     "text": "pousse dans l'aura des Bras",
+     "status": "validé"
+    },
+    {
+     "text": "de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre",
+     "status": "validé"
     }
    ]
   },
-  "6650": {
+  "6656": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM et Dommages"
+     "id": "moves_you",
+     "param": "pousse dans l'aura des Bras"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "échange de place"
     },
     {
-     "id": "flees"
+     "id": "poison_mp",
+     "param": "Eau"
+    },
+    {
+     "id": "removes",
+     "param": "PA en ligne"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA et dommages, toute la carte"
+    },
+    {
+     "id": "summons",
+     "param": "Bras démoniaque"
+    },
+    {
+     "id": "no_summon",
+     "param": "tuées au centre d'une rune"
+    }
+   ],
+   "detail": "Sermon Effroyable repousse de 2 cases : de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre. Murmure des Lamentations met l'état Cible Bras Démoniaque sur une ligne de 5 cases.",
+   "deductions": [
+    {
+     "text": "pousse dans l'aura des Bras",
+     "status": "validé"
+    },
+    {
+     "text": "de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre",
+     "status": "validé"
+    }
+   ]
+  },
+  "6652": {
+   "tags": [
+    {
+     "id": "moves_you",
+     "param": "attire dans l'aura des Bras"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Tacle, dommages mêlée"
+    },
+    {
+     "id": "summons",
+     "param": "Bras démoniaque"
+    },
+    {
+     "id": "no_summon",
+     "param": "tuées au centre d'une rune"
+    }
+   ],
+   "detail": "Grappin Abyssal attire de 4 cases : de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre. Dès son 2e tour, Rugissement Infernal met l'état Cible Bras Démoniaque en cercle de 4 cases autour de lui.",
+   "deductions": [
+    {
+     "text": "attire dans l'aura des Bras",
+     "status": "validé"
+    },
+    {
+     "text": "de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre",
+     "status": "validé"
+    }
+   ]
+  },
+  "6653": {
+   "tags": [
+    {
+     "id": "moves_you",
+     "param": "pousse dans l'aura des Bras"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance puis recule"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier, Fuite, Poussée"
+    },
+    {
+     "id": "removes",
+     "param": "Tacle et Puissance"
+    },
+    {
+     "id": "summons",
+     "param": "Bras démoniaque"
+    },
+    {
+     "id": "no_summon",
+     "param": "tuées au centre d'une rune"
+    }
+   ],
+   "detail": "Ruée Malfaisante repousse de 4 cases, Embrochement Meurtrier de 2 : de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre. Connivence Démoniaque le protège, lui et un autre monstre, pendant 2 tours.",
+   "deductions": [
+    {
+     "text": "pousse dans l'aura des Bras",
+     "status": "validé"
+    },
+    {
+     "text": "de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre",
+     "status": "validé"
     }
    ]
   }
+ },
+ "bossSummons": {
+  "6650": [
+   6655
+  ],
+  "6654": [
+   6689
+  ]
  }
 }
