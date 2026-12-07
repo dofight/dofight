@@ -2368,5 +2368,50 @@
    "Une réaction de saison rejouée par l'Autel retire une fois l'état Invulnérable à la Déchireuse, selon la saison (voir la fiche de la Déchireuse)."
   ],
   "status": "draft"
+ },
+ "gen-123-6256": {
+  "title": "L'îlot de Nagate",
+  "gist": "Nagate reste sur un îlot, invulnérable à distance : tes personnages, en état Pesanteur, l'atteignent en frappant au corps à corps une Bombombre à Eau.",
+  "points": [
+   "Au début du combat, elle se téléporte sur son îlot. Elle a 0 PM et l'état Invulnérable à Distance tout le combat : seuls les coups au corps à corps la blessent.",
+   "Tes personnages et tes invocations, même invoquées plus tard, sont en état Pesanteur tout le combat.",
+   "Elle invoque ses Bombombres de 13 à 17 cases d'elle. Sur certaines cases fixes, un Bombombre est remplacé, à 95 % ou 70 % de chance, par une Bombombre à Eau.",
+   "Frappée au corps à corps sans être tuée, une Bombombre à Eau téléporte l'attaquant derrière elle, malgré l'état Pesanteur : c'est ainsi qu'on atteint l'îlot.",
+   "Hors de ma vue frappe en Air un personnage de l'îlot qui n'est pas à son contact, puis le téléporte hors de l'îlot, malgré l'état Pesanteur.",
+   "Colère bouillonnante frappe en Feu au corps à corps, jusqu'à 3 fois par tour, une fois par personnage.",
+   "Eau fraîche, une fois par tour, soigne ses alliés (pas les invocations) de 25 % de leurs PV max. Uniquement en Songes : 38, 50 ou 63 %.",
+   "À partir de son tour 2, puis tous les 2 tours, Hatsunamiku frappe en Eau tous tes personnages, sur toute la carte.",
+   "À sa mort, tous, personnages et monstres, à 6 cases ou moins d'elle sont téléportés dans une zone fixe de la carte."
+  ],
+  "status": "draft"
+ },
+ "gen-123-6247": {
+  "title": "Kwamouraï selon son niveau",
+  "gist": "Aux niveaux 124 et 126, Kwamouraï porte un passif qui change tout le combat.",
+  "points": [
+   "Aux niveaux 124 et 126 : tes personnages et tes invocations, même invoquées plus tard, sont en état Pesanteur tout le combat.",
+   "Au niveau 124 : au début du combat, il invoque une Bombombre à Eau sur une case fixe de la carte.",
+   "Au niveau 124, tant qu'il vit : lui et les autres monstres (pas les invocations) sont en état Invulnérable à Distance et ont -40 % de résistances.",
+   "Au niveau 126 : lui et les autres monstres (pas les invocations) gagnent 100 % de Vitalité, cumulable.",
+   "Au niveau 126 : il pose pour tout le combat le glyphe Jetée des eaux, sur 12 cases fixes de la carte.",
+   "Qui finit son tour sur Jetée des eaux est téléporté dans une zone fixe de la carte.",
+   "Un personnage qui finit son tour sur Jetée des eaux fait perdre aussi 50 % de résistances à tous les monstres (pas les invocations), cumulable, tout le combat."
+  ],
+  "status": "draft"
+ },
+ "gen-123-room": {
+  "title": "Bombombres",
+  "gist": "Les monstres du donjon invoquent des Bombombres statiques qui explosent quand un personnage entre dans la croix de 1 case autour d'eux.",
+  "points": [
+   "Un Bombombre ne peut pas être invoqué à moins de 3 cases d'un autre Bombombre.",
+   "Un Bombombre invoqué remet à 2 tours la relance d'Invocation de Bombombre des monstres ; à la fin de son tour, un monstre la baisse d'1 tour à ses alliés.",
+   "Un personnage qui entre dans la croix de 1 case d'un Bombombre le fait exploser : dégâts à tous, personnages et monstres, à 1 ou 2 cases de ce personnage.",
+   "Le glyphe reste tout le combat. Élément selon l'invocateur : Air (Sarkapwane), Feu (Kokom), Terre (Akakwa, Nagate), Eau (Betto, Kwamouraï).",
+   "Un personnage poussé ou attiré dans la croix d'un Bombombre le fait aussi exploser.",
+   "Avec Kwamouraï niveau 126 ou Nagate au combat, un Bombombre invoqué sur certaines cases fixes devient, à 95 % ou 70 % de chance, une Bombombre à Eau.",
+   "Frappée au corps à corps sans être tuée, une Bombombre à Eau recule d'1 case et téléporte l'attaquant en ligne, de l'autre côté d'elle, malgré l'état Pesanteur.",
+   "Frappée à distance, une Bombombre à Eau attire l'attaquant d'1 case. Si elle subit des dommages de poussée, elle se téléporte en ligne."
+  ],
+  "status": "draft"
  }
 }

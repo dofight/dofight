@@ -4,116 +4,152 @@
  "guide": "https://www.dofuspourlesnoobs.com/vallee-de-la-dame-des-eaux.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "Tous les monstres invoquent des Bombombres, dont le glyphe frappe.",
+ "strategy": "Entrer dans la croix de 1 case d'un Bombombre le fait exploser, sur tous à 1 ou 2 cases de qui y entre. Frappée au CaC sans être tuée, une Bombombre à Eau téléporte l'attaquant derrière elle, malgré l'état Pesanteur.",
  "monsters": {
   "6256": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "à distance : le rejoindre"
+     "param": "à distance, tout le combat"
     },
     {
-     "id": "heals",
-     "param": "tous les monstres"
+     "id": "team_damage",
+     "param": "Hatsunamiku, tous les 2 tours"
     },
     {
      "id": "moves",
-     "param": "renvoie hors de son îlot"
+     "param": "Hors de ma vue : hors de l'îlot"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur à toute ton équipe"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés, 25 % des PV max"
     },
     {
      "id": "summons",
-     "param": "Bombombre",
-     "source": "spells"
+     "param": "Bombombres"
     }
    ],
-   "detail": "Attendre une Bombombre à Eau, la placer au bord devant l'îlot et la taper au CaC sans la tuer : le personnage est téléporté sur l'îlot. Pas au contact de Nagate à son tour, il est renvoyé."
+   "detail": "Elle a 0 PM et reste sur son îlot. Hors de ma vue téléporte hors de l'îlot un personnage de l'îlot qui n'est pas à son contact, malgré l'état Pesanteur. On atteint l'îlot en frappant au corps à corps, sans la tuer, une Bombombre à Eau.",
+   "mechanics": [
+    "gen-123-6256"
+   ]
   },
   "6247": {
    "tags": [
     {
-     "id": "summons",
-     "param": "Bombombre (glyphe qui frappe)"
+     "id": "invulnerable",
+     "param": "niv. 124 : à distance, s'il vit"
     },
     {
-     "id": "moves_self",
-     "param": "avance vers sa cible"
+     "id": "buffs_allies",
+     "param": "niv. 124 et 126 : les monstres"
+    },
+    {
+     "id": "inflicts",
+     "param": "niv. 124 et 126 : Pesanteur"
+    },
+    {
+     "id": "glyphs",
+     "param": "niv. 126 : Jetée des eaux"
+    },
+    {
+     "id": "summons",
+     "param": "Bombombres, Bombombre à Eau"
     },
     {
      "id": "moves",
-     "param": "pousse"
+     "param": "avance puis pousse"
     }
    ],
-   "detail": "Salle 3 : les monstres sont invulnérables à distance tant qu'il vit. Salle 4 : il double les PV de tous les monstres."
-  },
-  "6231": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Bombombre (glyphe qui frappe)"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
-   ]
-  },
-  "6230": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Bombombre (glyphe qui frappe)"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte derrière sa cible"
-    }
-   ]
-  },
-  "6229": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Bombombre (glyphe qui frappe)"
-    },
-    {
-     "id": "moves",
-     "param": "attire de loin, pousse"
-    }
+   "detail": "Au niveau 124, tant qu'il vit, lui et les autres monstres sont en état Invulnérable à Distance mais ont -40 % de résistances. Au niveau 126, il pose le glyphe Jetée des eaux. Ses Bombombres frappent en Eau.",
+   "mechanics": [
+    "gen-123-6247"
    ]
   },
   "6203": {
    "tags": [
     {
-     "id": "summons",
-     "param": "Bombombre (glyphe qui frappe)"
+     "id": "moves",
+     "param": "échange de place puis pousse"
     },
     {
-     "id": "moves",
-     "param": "échange de place, pousse"
+     "id": "summons",
+     "param": "Bombombres (Air)"
     }
-   ]
+   ],
+   "detail": "Avec Kwap, il échange sa place avec sa cible, qui ne peut pas être un Bombombre, puis la pousse de 2 cases. Ses Bombombres frappent en Air."
+  },
+  "6229": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire tous tes personnages"
+    },
+    {
+     "id": "summons",
+     "param": "Bombombres (Feu)"
+    }
+   ],
+   "detail": "Attirance du concombre attire tous tes personnages vers lui, de 1 à 8 cases selon leur distance. Kom koko pousse sa cible d'1 case. Ses Bombombres frappent en Feu."
+  },
+  "6230": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "se téléporte derrière sa cible"
+    },
+    {
+     "id": "summons",
+     "param": "Bombombres (Terre)"
+    }
+   ],
+   "detail": "Avec Akabond, il se téléporte derrière sa cible, puis frappe en Eau de 1 à 2 cases autour de lui. Kwapoeira frappe en Feu autour de lui. Ses Bombombres frappent en Terre."
+  },
+  "6231": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire d'1 case"
+    },
+    {
+     "id": "summons",
+     "param": "Bombombres (Eau)"
+    }
+   ],
+   "detail": "Komatomi attire sa cible d'1 case, en ligne jusqu'à 12 cases et sans ligne de vue. Ses Bombombres frappent en Eau."
   },
   "6233": {
    "tags": [
     {
      "id": "glyphs",
-     "param": "qui frappent"
+     "param": "explose si un personnage y entre"
     }
-   ]
+   ],
+   "detail": "Statique. Un personnage qui entre dans la croix de 1 case autour de lui le fait exploser : dégâts à tous, personnages et monstres, de 1 à 2 cases autour de ce personnage. Le glyphe reste tout le combat."
   },
   "6234": {
    "tags": [
     {
      "id": "moves",
-     "param": "téléporte sur l'îlot de Nagate"
+     "param": "téléporte qui le frappe au CaC"
+    },
+    {
+     "id": "moves",
+     "param": "attire qui le frappe à distance"
     }
    ],
-   "detail": "Placée au bord devant l'îlot et tapée au CaC sans la tuer, elle téléporte le personnage sur l'îlot de Nagate."
+   "detail": "Statique. Frappée au corps à corps sans être tuée, elle recule d'1 case et téléporte l'attaquant en ligne, de l'autre côté d'elle, malgré l'état Pesanteur : c'est par elle qu'on atteint l'îlot de Nagate."
   }
  },
+ "mechanics": [
+  "gen-123-room"
+ ],
  "bossSummons": {
-  "6256": [
+  "6203": [
    6233,
    6234
   ]
