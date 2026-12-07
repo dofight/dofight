@@ -3,119 +3,127 @@
  "dungeon": "Belvédère d'Ilyzaelle",
  "guide": "https://www.dofuspourlesnoobs.com/belvedere-d-ilyzaelle.html",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "Garder les monstres à distance. Déplacer un monstre donne Brûlure : le Crâme renvoie alors à la case de départ et augmente les dommages subis.",
  "roomTags": [
   {
    "id": "state",
    "param": "Brûlure si on déplace un monstre"
   }
  ],
+ "status": "draft",
+ "strategy": "Un personnage qui déplace un monstre (pousse, attire, échange, porte) ou tente de lui retirer des PM prend l'état Brûlure. Chaque Brûlâme a un sort qui n'agit que sur un personnage qui a l'état Brûlure, et le lui retire.",
  "monsters": {
   "4967": {
    "tags": [
     {
-     "id": "erodes",
-     "param": "autour de sa téléportation"
+     "id": "invulnerable",
+     "param": "3 tours à 75 % et à 50 % PV"
     },
     {
-     "id": "inflicts",
-     "param": "Pacifiste",
-     "source": "spells"
+     "id": "kill_condition",
+     "param": "le faire passer sous 50 % PV"
     },
     {
      "id": "phase",
-     "param": "à 75 % et 50 % PV"
+     "param": "à 75 % et à 50 % PV"
     },
     {
      "id": "summons",
-     "param": "2 ou 3 monstres tous les 3 tours"
+     "param": "Brûlâmes tous les 3 tours"
     },
     {
      "id": "moves",
-     "param": "attire l'équipe tous les 3 tours"
-    }
-   ],
-   "detail": "Sous 75 % et 50 % PV, passe dans ton camp 2 tours (invulnérable, son glyphe booste tes dégâts et tue les monstres) ; la 2e fois, survivre gagne le combat. Aux tours 3, 6, 9, rester derrière un obstacle. Ne pas l'éroder ni la soigner."
-  },
-  "4972": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "renvoie à la case de départ"
+     "param": "attire toute l'équipe"
     },
     {
-     "id": "state",
-     "param": "+PM et dégâts s'il n'a pas tapé"
-    }
-   ],
-   "detail": "Sur un personnage en Brûlure : le renvoie à sa case de début de tour et augmente ses dommages subis 2 tours."
-  },
-  "4971": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
+     "id": "glyphs",
+     "param": "aura qui aide tes personnages"
     },
     {
-     "id": "removes",
-     "param": "Critique",
-     "source": "spells"
+     "id": "buffs_allies",
+     "param": "Vitalité, PM aux seuils"
+    },
+    {
+     "id": "erodes",
+     "param": "se cumule"
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte, s'attire en ligne"
+     "param": "Pacifiste 1 tour"
     }
-   ]
-  },
-  "4970": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "Puissance"
-    },
-    {
-     "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
-    }
-   ]
-  },
-  "4969": {
-   "tags": [
-    {
-     "id": "area_damage",
-     "param": "croix autour d'un perso Brûlé"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    }
+   ],
+   "detail": "À 75 % puis à 50 % de ses PV, elle prend l'état Défense des Rois : invulnérable, sans PM ni sorts, jusqu'à la fin de son 2e tour, puis invulnérable 1 tour. Quand l'état pris à 50 % prend fin, elle tue tous les monstres et elle-même.",
+   "mechanics": [
+    "gen-107-4967"
    ]
   },
   "4968": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA et Critique"
-    },
-    {
-     "id": "redirects",
-     "param": "partage avec un allié (Flâmi)"
-    },
-    {
      "id": "buffs_allies",
-     "param": "Puissance si l'autre meurt"
+     "param": "+400 Puissance, désenvoûtable"
+    },
+    {
+     "id": "removes",
+     "param": "PA, se cumule"
+    },
+    {
+     "id": "removes",
+     "param": "Critique si état Brûlure"
     }
    ],
-   "detail": "Ne pas la laisser approcher d'Ilyzaelle : elle partagerait ses dommages."
+   "detail": "Flâmi met l'état Flâmi sur lui et un autre monstre : 2 tours, ils partagent les dommages subis ; l'autre gagne +400 Puissance (2 tours), désenvoûtable. Sur un personnage qui a l'état Brûlure, Doublâme lui retire 50 % de Critique et l'état."
+  },
+  "4969": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "PM en zone, se cumule"
+    }
+   ],
+   "detail": "Combustions en chaîne frappe en Feu chaque personnage d'une croix de 2 cases et ceux en croix de 2 autour de chacun. Combustion spontanée frappe ceux en croix de 2 autour d'un personnage qui a l'état Brûlure, pas lui, et lui retire l'état."
+  },
+  "4970": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Insoignable 1 tour"
+    },
+    {
+     "id": "steals",
+     "param": "Puissance, se cumule"
+    }
+   ],
+   "detail": "Les dommages de Bouillie dépendent des PM qu'il reste à l'Esprigné. Sur un personnage qui a l'état Brûlure, Sens spectral lui retire l'état, le met à tes personnages autour de lui (cercle de 2 cases) et révèle les invisibles."
+  },
+  "4971": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "4 PM si état Brûlure"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur 1 tour"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte, avance au contact"
+    },
+    {
+     "id": "removes",
+     "param": "Critique, se cumule"
+    }
+   ],
+   "detail": "Avec Revenant, sur un personnage en ligne avec lui qui a l'état Brûlure, le Feutôme avance à son contact, lui vole 4 PM et lui retire l'état Brûlure."
+  },
+  "4972": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "ramène où son tour a commencé"
+    }
+   ],
+   "detail": "Fin de tour sans Boule d'eau : +3 PM (2 tours) et +100 % de dommages finaux (4 tours). Lance lumière ramène un personnage qui a l'état Brûlure à sa case de début de tour, lui retire l'état ; celui-ci subit x150 % de dommages 2 tours."
   }
  }
 }

@@ -4,123 +4,114 @@
  "guide": "https://www.dofuspourlesnoobs.com/excavation-du-mansot-royal.html",
  "guideUpdated": "21/06/2026",
  "status": "draft",
- "strategy": "",
+ "strategy": "Les Mansots échangent souvent leur place avec un personnage ou un autre monstre. Sous Mansoja ou Mansovegarde (désenvoûtables), chaque dommage subi par un monstre a 50 % de chances de le soigner, sinon il est doublé.",
  "monsters": {
   "2848": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "soigner un perso collé à lui"
+     "param": "sauf joueur soigné à son CaC"
+    },
+    {
+     "id": "hit_to_heal",
+     "param": "1 tour si poussé ou attiré"
     },
     {
      "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "plus fort à chaque allié mort"
+     "param": "échange de place"
     }
    ],
-   "detail": "Soigner un personnage collé à lui le rend vulnérable 6 tours ; il redevient invulnérable si le soigné meurt. Le pousser ou l'attirer permet de se soigner des dégâts qu'on lui inflige pendant 1 tour."
-  },
-  "2858": {
-   "tags": [
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Dommages (alliés collés)"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    }
-   ]
-  },
-  "2857": {
-   "tags": [
-    {
-     "id": "revives",
-     "param": "avec 10 % de leurs PV"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM, Critique, Dommages, Soins",
-     "source": "spells"
-    }
+   "detail": "L'état Invulnérable lui est retiré pendant 6 tours quand un joueur en croix de 1 case autour de lui est soigné. Quand un monstre meurt (pas une invocation), il gagne 1000 Vitalité, 10 % de Dommages finaux et 1 PM pour tout le combat.",
+   "mechanics": [
+    "gen-55-2848"
    ],
-   "detail": "Le monstre ressuscité meurt avec elle."
-  },
-  "2856": {
-   "tags": [
+   "deductions": [
     {
-     "id": "moves",
-     "param": "attire, échange de place",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Bouclier",
-     "source": "spells"
-    }
-   ]
-  },
-  "2855": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "une caractéristique au hasard"
-    },
-    {
-     "id": "steals",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Affaibli",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "text": "Soigner un joueur seul au contact du Mansot Royal : sinon les autres personnages autour du joueur soigné subissent aussi les dommages Eau.",
+     "status": "validé"
     }
    ]
   },
   "2849": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "id": "moves",
+     "param": "pousse ; échange avec un monstre"
     },
     {
      "id": "removes",
-     "param": "Dommages",
-     "source": "spells"
-    },
+     "param": "Dommages, en ligne"
+    }
+   ],
+   "detail": "Mansotise touche tes personnages sur une ligne de 11 cases et leur retire des Dommages pour 1 tour ; plusieurs lancers se cumulent. Mansovetage soigne un autre monstre et échange sa place avec lui."
+  },
+  "2855": {
+   "tags": [
     {
      "id": "moves",
-     "param": "pousse, échange de place",
-     "source": "spells"
+     "param": "échange de place"
+    },
+    {
+     "id": "inflicts",
+     "param": "Affaibli"
+    },
+    {
+     "id": "removes",
+     "param": "au hasard, autour de soi"
+    },
+    {
+     "id": "steals",
+     "param": "2 Portée"
     }
-   ]
+   ],
+   "detail": "Mansorcier retire pour 1 tour, au hasard, PA ou PM non esquivables, Puissance, Critique, Soins, Dommages ou Portée à tes personnages en cercle de 2 cases autour de lui ; plusieurs lancers se cumulent."
+  },
+  "2856": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire ; échange avec un monstre"
+    }
+   ],
+   "detail": "Mansoldat lui donne un bouclier pour 2 tours, ainsi qu'à un autre monstre avec qui il échange sa place ; plusieurs lancers se cumulent."
+  },
+  "2857": {
+   "tags": [
+    {
+     "id": "revives",
+     "param": "dernier monstre mort, à 10 % PV"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "au hasard, autour de soi"
+    },
+    {
+     "id": "steals",
+     "param": "2 PM au CaC"
+    }
+   ],
+   "detail": "Le monstre ressuscité revient en état Zombi : si le Mamansot meurt, ce monstre meurt aussi. Mansovegarde, désenvoûtable : chaque dommage subi par le monstre ciblé a 50 % de chances de le soigner, sinon il est doublé (x4 en critique)."
+  },
+  "2858": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, autour de soi"
+    }
+   ],
+   "detail": "Mansoja, désenvoûtable : lui et les autres monstres en croix de 1 case autour de lui gagnent des Dommages 2 tours ; pendant 1 tour, chaque dommage subi par l'un d'eux a 50 % de chances de le soigner, sinon il est doublé (x4 en critique)."
   }
  }
 }

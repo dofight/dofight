@@ -4,203 +4,268 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-du-comte-harebourg.html",
  "guideUpdated": "02/03/2026",
  "status": "draft",
- "strategy": "",
+ "strategy": "Des monstres punissent un type de coup : au CaC, le Nocturlabe répercute sur tes personnages à 1 à 6 cases de lui, le Cycloïde renvoie à la case de début de tour ; à distance, le Sinistrofu, le Granduk et le Strigide.",
  "monsters": {
-  "3416": {
+  "3384": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "début de tour dans son glyphe"
-    },
-    {
      "id": "invulnerable",
-     "param": "sauf échange de place, tour pair"
+     "param": "sauf poussée subie sans reculer"
     },
     {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "id": "inflicts",
+     "param": "Pacifiste sans Peau lisse"
+    },
+    {
+     "id": "glyphs",
+     "param": "Peau lisse ou +300 Dommages"
     },
     {
      "id": "moves",
-     "param": "renvoie à la case de départ"
-    },
-    {
-     "id": "state",
-     "param": "Confusion : tes sorts redirigés"
-    }
-   ],
-   "detail": "Le frapper : tour impair, tu passes de l'autre côté de lui ; tour pair, c'est lui. Case d'arrivée impossible : l'équipe meurt. Sorts en ligne ou en diagonale pour gérer la confusion. Vulnérable : Pesanteur contre ses téléportations."
-  },
-  "3409": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
+     "param": "attire"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages, Tacle",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "Dommages et Tacle"
     }
    ],
-   "detail": "Rester sous 90 % PV avant de tuer un monstre réinvoqué. Placer le zombie à 5 à 10 cases de lui et s'éloigner de son explosion avant de le finir."
-  },
-  "3397": {
-   "tags": [
+   "detail": "Invulnérable : dès son tour 3, quand il subit des dommages de poussée sans être poussé, cet état est retiré 1 tour. Un personnage qui finit son tour sur un glyphe Peau de pêche prend l'état Peau lisse, qui protège de l'état Pacifiste.",
+   "mechanics": [
+    "gen-71-3384"
+   ],
+   "deductions": [
     {
-     "id": "heals",
-     "param": "soi-même",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse, échange de place",
-     "source": "spells"
+     "text": "sauf poussée subie sans reculer",
+     "status": "validé"
     }
    ]
   },
   "3391": {
    "tags": [
     {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
-    }
-   ],
-   "detail": "Marcher sur une congère repousse les entités en ligne ou en diagonale autour de toi ; un ennemi repoussé est vulnérable 1 tour. Attention aux dommages de poussée sur l'équipe."
-  },
-  "3384": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Tacle, Dommages",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "sauf poussée près de soi"
     },
     {
      "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
-   ],
-   "detail": "Finir ses tours sur les glyphes blancs dès le tour 2. Pousser un personnage contre lui le rend vulnérable. Tuer les autres monstres avant le tour 3 donne un tour de plus avant Pacifiste."
-  },
-  "3415": {
-   "tags": [
-    {
-     "id": "reflect",
-     "param": "frappé au CaC, en zone"
+     "param": "attire si frappé"
     },
     {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "id": "erodes",
+     "param": "20 %"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "+3 PM si retrait tenté"
     },
     {
      "id": "inflicts",
-     "param": "Insoignable, Affaibli",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "s'attire sur sa cible"
-    }
-   ]
-  },
-  "3414": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "invisible",
-     "param": "tous autour de soi, si frappé"
-    },
-    {
-     "id": "flees"
-    }
-   ]
-  },
-  "3412": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire, échange de place",
-     "source": "spells"
+     "param": "Surgelé si frappé"
     }
    ],
-   "detail": "Cyclaustrophobe : toute entité de la zone frappée au CaC revient à sa case de début de tour et gagne des dommages."
+   "detail": "Elle et les autres monstres de son combat, sauf Nileza, Sylargh, Klime et le Comte Harebourg, sont en état Invulnérabilité glaciale (immunisés). Près d'une entité poussée, cet état est retiré 1 tour aux monstres (voir la fiche).",
+   "mechanics": [
+    "gen-71-3391"
+   ]
   },
-  "3411": {
+  "3397": {
    "tags": [
     {
-     "id": "team_damage",
-     "param": "si tapé à distance (Strident)"
+     "id": "one_shot",
+     "param": "collé à un autre en fin de tour"
     },
     {
-     "id": "removes",
-     "param": "Fuite autour de soi",
-     "source": "spells"
+     "id": "swaps_on_hit",
+     "param": "si frappé à distance"
+    },
+    {
+     "id": "team_damage",
+     "param": "à 2 cases, si frappé à distance"
+    },
+    {
+     "id": "inflicts",
+     "param": "Acide, Amer ou Aigre"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste si loin de lui"
+    },
+    {
+     "id": "erodes",
+     "param": "40 % autour de soi"
     },
     {
      "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "param": "repousse, échange de place"
     },
     {
      "id": "flees"
     }
+   ],
+   "detail": "À la fin du tour d'un de tes personnages, tes autres personnages à son contact sont tués. Frappé à distance, il échange sa place avec l'attaquant, puis tout ce qui est à 1 ou 2 cases de lui subit 200 % des dommages reçus, en Air.",
+   "mechanics": [
+    "gen-71-3397"
+   ],
+   "deductions": [
+    {
+     "text": "collé à un autre en fin de tour",
+     "status": "validé"
+    }
+   ]
+  },
+  "3409": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "sauf Zombi tué à 5–10 cases"
+    },
+    {
+     "id": "revives",
+     "param": "monstres, avec 10 % de leurs PV"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste à 90 % PV ou plus"
+    },
+    {
+     "id": "dispels_you",
+     "param": "au CaC"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages et Tacle"
+    }
+   ],
+   "detail": "Invulnérable et Lourd. Un monstre tué revient en état Zombi ; quand ce Zombi meurt à 5 à 10 cases de Sylargh, l'état Invulnérable de Sylargh est retiré pour 1 tour (voir la fiche).",
+   "mechanics": [
+    "gen-71-3409"
    ]
   },
   "3410": {
    "tags": [
     {
-     "id": "steals",
-     "param": "Intelligence",
-     "source": "spells"
+     "id": "swaps_on_hit",
+     "param": "à distance, ses voisins aussi"
     },
     {
-     "id": "swaps_on_hit",
-     "param": "à distance, tape autour"
+     "id": "steals",
+     "param": "Intelligence (se cumule)"
     },
     {
      "id": "flees"
+    }
+   ],
+   "detail": "Avec Hiboumerang, pendant 2 tours, lui et les monstres à son contact échangent leur place avec qui les frappe à distance ; tout ce qui est au contact du monstre frappé subit aussi 100 % des dommages initiaux."
+  },
+  "3411": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PV max à 5 cases ou plus"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Avec Stridicule, pendant 2 tours, s'il est frappé à distance : tes personnages à 5 cases ou plus de lui perdent 50 % de leurs PV max (2 tours) ; les monstres à cette distance, 25 % (désenvoûtable)."
+  },
+  "3412": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM"
+    },
+    {
+     "id": "moves",
+     "param": "attire, échange de place"
+    }
+   ],
+   "detail": "Avec Cyclaustrophobe, pendant 1 tour, toute entité à 1 à 6 cases de lui qui subit des dommages au CaC retourne à sa position de début de tour et gagne +100 aux dommages infligés (1 tour) ; lui aussi gagne ce bonus."
+  },
+  "3414": {
+   "tags": [
+    {
+     "id": "team_damage",
+     "param": "à 3 cases, si frappé à distance"
+    },
+    {
+     "id": "steals",
+     "param": "PM"
+    },
+    {
+     "id": "removes",
+     "param": "PO"
+    },
+    {
+     "id": "invisible",
+     "param": "tous à 3 cases, si frappé"
+    },
+    {
+     "id": "flees"
+    }
+   ],
+   "detail": "Avec Brumidité, pendant 1 tour, s'il est frappé à distance : toutes les entités à 3 cases de lui subissent 100 % des dommages initiaux et deviennent invisibles (1 tour), tes personnages compris."
+  },
+  "3415": {
+   "tags": [
+    {
+     "id": "team_damage",
+     "param": "à 6 cases, si frappé au CaC"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable, Affaibli"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance vers sa cible"
+    }
+   ],
+   "detail": "Frappé au CaC, il répercute 100 % des dommages initiaux sur tes personnages à 1 à 6 cases de lui, et 50 % sur les monstres à cette distance."
+  },
+  "3416": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "tous, si téléport dans le décor"
+    },
+    {
+     "id": "one_shot",
+     "param": "début de tour sur son glyphe"
+    },
+    {
+     "id": "one_shot",
+     "param": "à 3 cases d'un téléfrag invoc."
+    },
+    {
+     "id": "invulnerable",
+     "param": "sauf téléfrag en Mi-temps"
+    },
+    {
+     "id": "moves_you",
+     "param": "symétrie si frappé (Alternance)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Confusion selon tes PV"
+    },
+    {
+     "id": "removes",
+     "param": "PA"
+    }
+   ],
+   "detail": "Invulnérable tout le combat : seul un téléfrag en Mi-temps retire cet état, pour 1 tour. Ses tours alternent Alternance et Mi-temps ; une téléportation dans le décor tue toute ton équipe (voir la fiche).",
+   "mechanics": [
+    "gen-71-3416"
+   ],
+   "deductions": [
+    {
+     "text": "symétrie si frappé (Alternance)",
+     "status": "validé"
     }
    ]
   }

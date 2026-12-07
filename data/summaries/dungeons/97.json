@@ -3,8 +3,6 @@
  "dungeon": "Vaisseau du Capitaine Meno",
  "guide": "https://www.dofuspourlesnoobs.com/vaisseau-du-capitaine-meno.html",
  "guideUpdated": "05/10/2026",
- "status": "draft",
- "strategy": "Les monstres sont invulnérables : ils perdent 25 % PV par tour (morts en 4 tours) et sont plus dangereux à bas PV. Les ralentir (retrait PM, poussées). Soigner les cibles de l'Éclair Obscur (Mantaze) retire Conducteur.",
  "roomTags": [
   {
    "id": "invulnerable",
@@ -15,102 +13,160 @@
    "param": "plus forts à bas PV (Mutation)"
   }
  ],
+ "status": "draft",
+ "strategy": "Sans l'état Invulnérable, les monstres du donjon prennent un état Mutation selon leurs PV : I sous 75 %, II sous 50 % (avec 1 PM de plus), III sous 25 %. Chaque état débloque une version plus forte d'un de leurs sorts.",
  "monsters": {
   "4460": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi-même, des dégâts infligés"
-    },
-    {
-     "id": "glyphs",
-     "param": "bouclier si tu es dessus"
+     "param": "soi des dommages que tu subis"
     },
     {
      "id": "summons",
-     "param": "2 monstres par tour"
+     "param": "les 5 monstres du donjon"
     },
     {
-     "id": "state",
-     "param": "-50 % dégâts reçus sauf poisons"
+     "id": "glyphs",
+     "param": "Crystalisation : Feu en croix"
+    },
+    {
+     "id": "moves",
+     "param": "près d'un Crystal de Stasili"
     }
    ],
-   "detail": "Se placer sur ses glyphes de Crystalisation (bouclier), en diagonale : au début de son tour, il frappe les personnages alignés à 5 PO ou moins d'une entité sur glyphe. Tous les personnages gagnent des dommages finaux chaque tour."
-  },
-  "4459": {
-   "tags": [
+   "detail": "Il ne subit que 50 % des dommages qu'on lui inflige. Les dommages subis par tes personnages (pas les invocations) le soignent d'autant. Ses monstres, ceux du début et ceux invoqués dès son tour 2, sont invulnérables et tués après 4 tours.",
+   "mechanics": [
+    "gen-97-4460"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    },
-    {
-     "id": "glyphs",
-     "param": "piège : le téléporte au contact"
-    }
-   ]
-  },
-  "4458": {
-   "tags": [
-    {
-     "id": "state",
-     "param": "Conducteur, retiré par un soin"
-    }
-   ]
-  },
-  "4457": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "avance",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse, te téléporte",
-     "source": "spells"
-    }
-   ]
-  },
-  "4456": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "échange de place, attire",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Étoile Swagante (renvoi)"
+     "text": "Ne pas rester en croix de 5 cases d'un personnage en état Crystalisation : les dommages Feu y tombent au début du tour du Capitaine Meno et le soignent.",
+     "status": "validé"
     }
    ]
   },
   "4455": {
    "tags": [
     {
+     "id": "invulnerable",
+     "param": "avec le Capitaine Meno"
+    },
+    {
+     "id": "glyphs",
+     "param": "PM à 0 et -50 % de Vitalité"
+    },
+    {
      "id": "removes",
-     "param": "PA, PM, Vitalité",
-     "source": "spells"
+     "param": "PA à distance"
     },
     {
      "id": "erodes",
-     "source": "spells"
+     "param": "10, 15, 20 % selon sa Mutation"
     }
-   ]
+   ],
+   "detail": "Traînée Collante pose un glyphe d'un tour en ligne de 3 cases depuis lui : un personnage qui s'y tient perd tous ses PM et 50 % de sa Vitalité. Dans les états Mutation I, II, III, Roulemboule érode de 10, 15, 20 %."
+  },
+  "4456": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "avec le Capitaine Meno"
+    },
+    {
+     "id": "summons",
+     "param": "Étoile Swagante"
+    },
+    {
+     "id": "moves",
+     "param": "attire en zone (Mutation)"
+    }
+   ],
+   "detail": "Dès son tour 2, il invoque une Étoile Swagante, qui remplace la précédente. Dans les états Mutation I, II, III, Yolosouague échange sa place avec l'Étoile Swagante visée et attire de 2, 3, 4 cases vers la case visée tes personnages autour."
+  },
+  "4461": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "200 % en Eau"
+    }
+   ],
+   "detail": "Statique. Qui la frappe subit en Eau 200 % des dommages qu'il lui inflige. Le Crabe Yoloniste peut échanger sa place avec elle."
+  },
+  "4457": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "avec le Capitaine Meno"
+    },
+    {
+     "id": "moves",
+     "param": "pousse de 4 cases"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "removes",
+     "param": "-2, -4, -6 PA selon sa Mutation"
+    },
+    {
+     "id": "dispels_you",
+     "param": "1, 2, 3 tours selon sa Mutation"
+    }
+   ],
+   "detail": "Pas Chassé Frontal : il avance de 4 cases vers sa cible et la repousse de 4 cases ; si elle subit des dommages de poussée, elle revient de 4 cases vers lui. Poing-météore : il se téléporte et frappe en cercle de 2 cases."
+  },
+  "4458": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "avec le Capitaine Meno"
+    },
+    {
+     "id": "team_damage",
+     "param": "en état Conducteur (Mutation)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Conducteur, retiré par un soin"
+    }
+   ],
+   "detail": "Éclair Obscur met sa cible en état Conducteur 3 tours ; elle subit 15 % de dommages en plus pendant 1 tour. En état Mutation, Foudre Marine touche tous tes personnages en état Conducteur. Électrochoc inflige les PV érodés de sa cible."
+  },
+  "4459": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "avec le Capitaine Meno"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    },
+    {
+     "id": "moves_self",
+     "param": "téléporté par son piège"
+    },
+    {
+     "id": "removes",
+     "param": "-3, -5, -7 PO selon sa Mutation"
+    }
+   ],
+   "detail": "Piège Parasite : quand un personnage marche sur son piège, la Tilamproie se téléporte sur la case du piège. Dans les états Mutation I, II, III, Morsure Filtrante frappe encore en Terre au début du tour de sa cible, pendant 1, 2, 3 tours."
+  },
+  "4462": {
+   "tags": [],
+   "detail": "Statique. Le sort Matière Volatile du Capitaine Meno téléporte le personnage touché près du Crystal de Stasili le plus proche."
   }
+ },
+ "bossSummons": {
+  "4456": [
+   4461
+  ],
+  "4460": [
+   4462
+  ]
  }
 }

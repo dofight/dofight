@@ -2010,5 +2010,213 @@
    "Si Tal Kasha est achevée, les monstres en état Zombi meurent aussi."
   ],
   "status": "draft"
+ },
+ "gen-71-3384": {
+  "title": "Peau lisse",
+  "gist": "Klime est invulnérable ; au début du tour de chaque monstre, tes personnages sans l'état Peau lisse prennent l'état Pacifiste.",
+  "points": [
+   "Au début du combat, il est en état Invulnérable et tes personnages prennent l'état Peau lisse (2 tours).",
+   "Dès son tour 3, quand il subit des dommages de poussée sans être poussé lui-même, l'état Invulnérable est retiré 1 tour ; ce coup-là ne passe pas.",
+   "Chaque monstre, au début de son tour, pose sous lui un glyphe Peau de pêche (2 tours) ; tes personnages sans Peau lisse prennent l'état Pacifiste (1 tour).",
+   "Un personnage qui finit son tour sur un glyphe Peau de pêche prend l'état Peau lisse (1 tour) ; un monstre y gagne +300 Dommages (2 tours, désenvoûtable).",
+   "Sans l'état Invulnérable, il peut lancer Cuir à feu doux : lui et les autres monstres retournent à leur position de début de tour.",
+   "Les monstres gagnent alors +100 Tacle et +300 Dommages (1 tour, désenvoûtable) ; un personnage téléfragué par ce retour perd 6 PM (1 tour), 8 en coup critique."
+  ],
+  "status": "draft"
+ },
+ "gen-71-3391": {
+  "title": "Congère",
+  "gist": "Missiz Frizz et ses monstres sont immunisés aux dommages tant qu'une poussée près d'eux ne leur retire pas l'Invulnérabilité glaciale.",
+  "points": [
+   "Au début du combat, elle et les autres monstres sont en état Lourd, et en état Invulnérabilité glaciale sauf Nileza, Sylargh, Klime et le Comte Harebourg.",
+   "Quand une entité est poussée, cette entité repousse de 1 case tout ce qui est à 6 cases en ligne ou 3 en diagonale d'elle, et se soigne de 15 % de ses PV max.",
+   "Au même moment, dans ces zones, l'état Invulnérabilité glaciale des monstres est retiré pour 1 tour.",
+   "Quand Missiz Frizz subit des dommages, elle attire de 6 cases tes personnages en étoile de 7 cases autour d'elle et les met en état Surgelé (1 tour).",
+   "Sur un personnage en état Surgelé, son sort Sang froid fait en plus des dommages Eau en vol de vie.",
+   "Au début du tour de chacun de tes personnages, il est dévoilé et un Piège glacial (tout le combat) posé sur sa case repousse de 1 case ce qui l'entoure.",
+   "Quand un de tes personnages subit des dommages de poussée, il subit aussi 100 dommages Neutre et 20 % d'Érosion (1 tour).",
+   "Avec Cristallisation, pendant 1 tour, chaque tentative de retrait de PM sur un monstre lui donne 3 PM (1 tour)."
+  ],
+  "status": "draft"
+ },
+ "gen-71-3397": {
+  "title": "Cohobation",
+  "gist": "Nileza met tes personnages dans un état selon ses PV, punit les coups à distance et rend Pacifistes ceux qui restent loin de lui.",
+  "points": [
+   "Au début de son tour, tes personnages prennent un état selon ses PV : Acide à 75 % et plus, Amer entre 40 et 75 %, Aigre sous 40 %.",
+   "Acide : chaque sort de dommages qu'un personnage lance lui donne +1 % Dommages finaux (1 tour) et -2 % Résistances (2 tours).",
+   "Amer : +10 % Soins finaux ; chaque soin qu'un personnage lance lui fait perdre 5 % de ses PV actuels en dommages Neutre.",
+   "Aigre : +30 % Critique ; chaque coup critique d'un personnage lui retire 1 PM non esquivable (2 tours).",
+   "Frappé à distance, il échange sa place avec l'attaquant et pose sur sa case de départ un glyphe Ovagodra (tout le combat).",
+   "Le glyphe Ovagodra fait des dommages Neutre selon les PV érodés (10 %) et retire 100 Fuite et 100 Tacle à tes personnages.",
+   "Après l'échange, tout ce qui est à 1 ou 2 cases de lui subit 40 % d'Érosion (1 tour) et 200 % des dommages qu'il a reçus, en Air.",
+   "À la fin du tour d'un de tes personnages, tes autres personnages à son contact (croix de 1 case) sont tués.",
+   "Son tour 3 : Pacifiste à 12 cases ou plus de lui, -200 Fuite à tous. Son tour 5 : Pacifiste à 10 cases ou plus, -200 Tacle à tous.",
+   "Son tour 7 : Pacifiste à 8 cases ou plus, Pesanteur à tous. Son tour 9 puis tous les 2 tours : Pacifiste à 6 cases ou plus, Insoignable à tous.",
+   "Chacun de ces effets (Pacifiste, -200 Fuite, -200 Tacle, Pesanteur, Insoignable) dure 2 tours.",
+   "Avec Liqueur de Fée Ling, pendant 2 tours, chaque coup au CaC sur lui le soigne de 5 % de ses PV max et lui donne +300 Dommages (1 tour)."
+  ],
+  "status": "draft"
+ },
+ "gen-71-3409": {
+  "title": "Zombis",
+  "gist": "Sylargh ramène les monstres tués en Zombis ; un Zombi tué près de lui retire son état Invulnérable.",
+  "points": [
+   "Il est en états Invulnérable et Lourd tout le combat.",
+   "Au début du tour d'un monstre, le dernier monstre mort revient à 6 à 10 cases de celui-ci, avec 10 % de ses PV, en état Zombi.",
+   "Le Zombi gagne +300 Dommages (2 tours, désenvoûtable) et l'état Indéplaçable (1 tour), et son prochain tour est annulé.",
+   "Quand un Zombi meurt à 5 à 10 cases de Sylargh, l'état Invulnérable de Sylargh est retiré pour 1 tour.",
+   "Cette mort fait 131 à 150 dommages Feu et donne +100 aux dommages infligés (2 tours, 3 cumuls max) à tous à 1 à 5 cases ; les Zombis de cette zone meurent.",
+   "Cette mort rend aussi Pacifistes (1 tour) tes personnages à 90 % de leurs PV ou plus.",
+   "Il peut lancer Dégage de qualité sur un monstre à son contact : +500 Dommages et +200 Tacle (1 tour, désenvoûtable), puis il le repousse de 3 cases."
+  ],
+  "status": "draft"
+ },
+ "gen-71-3416": {
+  "title": "Alternance et Mi-temps",
+  "gist": "Frapper le Comte téléporte l'attaquant ou le Comte symétriquement ; seul un téléfrag en Mi-temps retire son état Invulnérable.",
+  "points": [
+   "Il commence en état Alternance, passe en Mi-temps à son tour 2, et alterne : Alternance à ses tours impairs, Mi-temps aux pairs.",
+   "Alternance : quand il subit des dommages, celui qui l'a frappé est téléporté symétriquement par rapport à lui.",
+   "Si cette case est dans le décor, toute ton équipe est tuée. Si l'attaquant tombe sur une entité (téléfrag), les deux subissent 81 à 100 dommages Feu.",
+   "Mi-temps : quand il subit des dommages, c'est lui qui se téléporte symétriquement par rapport à son attaquant ; dans le décor, toute ton équipe est tuée.",
+   "Sur un téléfrag en Mi-temps, l'état Invulnérable du Comte est retiré 1 tour (pas pour ce coup) ; lui et l'entité gagnent +100 Dommages (1 tour), 2 cumuls max.",
+   "Si c'est une de tes invocations : 701 à 800 dommages Terre aux monstres à 3 cases d'elle (pas le Comte) ; tes personnages à 3 cases d'elle ou du Comte meurent.",
+   "Au début de son tour, il pose autour de lui un glyphe Temps mort (croix de 3 cases, 1 tour) : un personnage qui y commence son tour est tué.",
+   "Au début du tour de chacun de tes personnages, il reçoit une Confusion selon ses PV : 90 % et plus 90° horaire, 75 à 90 % 90° contre-horaire, 45 à 75 % 180°.",
+   "Puis 30 à 45 % 90° contre-horaire, sous 30 % 90° horaire.",
+   "Un personnage qui frappe un monstre au CaC prend en plus une Confusion 90° horaire ; les Confusions s'additionnent.",
+   "Invulnérable, il peut lancer Jaquemart (-3 PA, se cumule). Sans l'état Invulnérable, il peut lancer Multicomte : illusions, puis fin de son tour.",
+   "Sans l'état Invulnérable, son Contretemps renvoie aussi sa cible à sa position de début de tour."
+  ],
+  "status": "draft"
+ },
+ "gen-95-4263": {
+  "title": "Jeu du Chalœil",
+  "gist": "Les cases portent un numéro de 1 à 6 et une couleur, noire ou blanche : le numéro de la case de chacun décide des dommages, des Dés, des glyphes et des bonus.",
+  "points": [
+   "Chaque personnage ou monstre qui finit son tour prend l'état Dé du numéro de sa case (Dé 1 à Dé 6).",
+   "Dès son tour 2, au début du tour de chaque monstre, tes personnages sur le numéro de ce monstre subissent 20 % d'Érosion et des dommages d'un élément au hasard.",
+   "À la fin de son tour, selon le numéro et la couleur de sa case, le Chalœil invoque des Dés statiques et pose des glyphes sur des cases du même numéro.",
+   "Un personnage qui finit son tour sur un de ces glyphes est soigné de tous ses PV et l'état Pacifiste d'En plein cœur lui est retiré.",
+   "Au début du tour suivant du Chalœil, les Dés sont tués et les glyphes disparaissent.",
+   "Gros Yeux (dès son tour 3, relance 3 tours) : chaque monstre gagne un bonus selon le numéro de sa case.",
+   "Case 1 : 200 Esquive PM ; 2 : 5 Portée ; 3 : état Indéplaçable ; 4 : 3 PM ; 5 : soin de 20 % de ses PV ; 6 : 600 Puissance.",
+   "Finir son tour sur une case d'un autre numéro que celles des monstres évite leurs dommages au début de leur tour."
+  ],
+  "status": "draft"
+ },
+ "gen-95-room": {
+  "title": "La Routourne",
+  "gist": "Chaque monstre autre que le Chalœil suit un cycle de bonus sur 3 tours, dont un tour où tous ses coups sont critiques.",
+  "points": [
+   "Le cycle revient tous les 3 tours : son tour 1 revient aux tours 4, 7… ; son tour 2 aux tours 5, 8… ; son tour 3 aux tours 6, 9…",
+   "Soldat de Fortune : coups critiques garantis au tour 1, 100 Fuite au tour 2, 5 Portée au tour 3 (désenvoûtables).",
+   "Cavalier Chanceux : 2 PM au tour 1, coups critiques garantis au tour 2, 1000 Dommages Poussée au tour 3 (désenvoûtables).",
+   "Valet Veinard : 100 Esquive PM au tour 1 (désenvoûtable), dommages subis x80 % au tour 2, coups critiques garantis au tour 3 (désenvoûtable).",
+   "Dame du Hasard : 4 PA au tour 1, coups critiques garantis au tour 2, 200 Dommages au tour 3 (désenvoûtables).",
+   "Roi Joueur : 2000 Bouclier au tour 1, 400 Puissance au tour 2, coups critiques garantis au tour 3 (désenvoûtables).",
+   "Hors de ce tour, un de leurs sorts n'est critique qu'une fois sur cent : leurs effets critiques tombent surtout au tour de critiques garantis."
+  ],
+  "status": "draft"
+ },
+ "gen-97-4460": {
+  "title": "Appel des Fonds Marins",
+  "gist": "Le Capitaine Meno se soigne des dommages subis par tes personnages ; ses monstres, invoqués ou non, sont invulnérables, prennent les états Mutation et meurent.",
+  "points": [
+   "Il ne subit que 50 % des dommages qu'on lui inflige.",
+   "Les dommages subis par un de tes personnages (pas les invocations) le soignent d'autant, quelle qu'en soit la source.",
+   "À partir de son tour 2, il invoque des monstres sur des cases fixes : 2 par tour en butin 4, 3 en butin 5 et plus. Rien n'est invoqué sur une case occupée.",
+   "Chaque case fait venir à tour de rôle Mol Usk, Mantaze, Crabe Yoloniste, Tilamproie et Gambaf ; le cycle recommence tous les 5 tours.",
+   "Avec lui en combat, ses monstres, ceux du début et les invoqués, ont l'état Invulnérable tout le combat et perdent 1 PM, puis encore 1 PM après chaque tour.",
+   "Ils prennent l'état Mutation I à leur 2e tour, II au 3e (avec 1 PM de plus), III au 4e, et sont tués après 4 tours.",
+   "À la fin de chacun de ses tours à partir du 2e, tes personnages gagnent 20 % de dommages finaux, sans limite de cumul.",
+   "Crystalisation pose sur la case visée un glyphe pour tout le combat : un personnage qui s'y tient a l'état Crystalisation.",
+   "Au début de son tour, le Capitaine Meno donne 1000 de bouclier à chaque personnage en état Crystalisation et frappe en Feu ceux en croix de 5 cases autour.",
+   "Ne pas rester en croix de 5 cases d'un personnage en état Crystalisation : les dommages Feu y tombent au début du tour du Capitaine Meno et le soignent.",
+   "Matière Volatile téléporte le personnage touché près du Crystal de Stasili le plus proche."
+  ],
+  "status": "draft"
+ },
+ "gen-107-4967": {
+  "title": "Défense des Rois",
+  "gist": "À deux seuils de PV, elle devient invulnérable et pose une aura qui aide tes personnages ; au second seuil, le combat prend fin.",
+  "points": [
+   "Au début du combat, les autres monstres gagnent +300 % de Vitalité ; chaque Brûlâme invoqué la reçoit aussi.",
+   "À son tour 2, elle pose 3 runes sur des cases fixes (Chause, Ectorche, Esprigné) ; un tour plus tard, chaque rune invoque son Brûlâme si sa case est libre.",
+   "3 tours après, de même avec Esprigné, Feutôme et Crâme ; puis ce cycle recommence tous les 6 tours.",
+   "À 75 % de ses PV, elle s'échange avec qui occupe une case fixe près des placements des joueurs (personnage ou monstre) ou s'y téléporte, puis prend l'état.",
+   "Dans l'état Défense des Rois, elle est invulnérable, indéplaçable, perd tous ses PM et ne lance plus de sorts. Les autres monstres gagnent +2 PM (3 tours).",
+   "Son aura (cercle de 1 à 3 cases autour d'elle) : tes personnages dedans font +400 % de dommages finaux et subissent x70 % de dommages.",
+   "Un monstre dans l'aura subit 15000 dommages Neutre, une fois par tour.",
+   "À la fin de son 2e tour, l'état Défense des Rois et l'aura prennent fin ; elle est alors invulnérable 1 tour.",
+   "À 50 % de ses PV, la même chose recommence ; quand cet état Défense des Rois prend fin, elle tue tous les monstres et elle-même : le combat est fini."
+  ],
+  "status": "draft"
+ },
+ "gen-133-6472": {
+  "title": "Paliers du Roi Imagami",
+  "gist": "À 75, 50 puis 25 % de ses PV, il ne joue plus et se soigne ; un de tes personnages invoque alors la Reine Amirukam, dont la mort abrège la phase.",
+  "points": [
+   "À 75, 50 puis 25 % de ses PV, il prend les états Invulnérable et Enraciné et perd tous ses PA et PM jusqu'à la fin de la phase.",
+   "Pendant 4 tours, au début de chacun de ses tours, il se soigne de 10 % de ses PV max au premier palier, jusqu'à 30 % au troisième.",
+   "Un de tes personnages invoque alors la Reine Amirukam : elle est dans ton camp et ce personnage la joue à son tour.",
+   "Expiration du Wukin (Reine Amirukam) inflige des dommages fixes aux monstres, sauf à Imushin, Imorok, Imiyama, Imetsu et Imafugo.",
+   "La phase s'arrête au bout de 4 tours, ou plus tôt quand la Reine Amirukam meurt (Extinction du Wukin la tue).",
+   "À la fin de la phase, les glyphes autour de lui sont dissipés et les créatures de papier à 3, 2 puis 1 case de lui (selon le palier) meurent.",
+   "La Reine Amirukam meurt à la fin de la phase, et quand le Roi Imagami meurt.",
+   "Tuer la Reine Amirukam avant la fin des 4 tours arrête plus tôt ses soins de chaque tour."
+  ],
+  "status": "draft"
+ },
+ "gen-164-8047": {
+  "title": "Sommeil du Vénérable",
+  "gist": "Il dort, invulnérable, tant que sa Monture vit et que personne ne l'alerte.",
+  "points": [
+   "Au début du combat, il est dans l'état Endormi : invulnérable, il n'inflige aucun dommage, ne tacle pas, ne peut pas être déplacé et perd tous ses PM.",
+   "Endormi, il se soigne de 5 % de ses PV max à la fin de son tour.",
+   "Il invoque une Monture du Vénérable n'importe où sur la carte.",
+   "Il se réveille quand il reçoit l'état Alerté : un monstre du Breuil le donne aux monstres à 3 cases s'il perd des PV, meurt ou finit ses 2 tours Apathique.",
+   "Quand sa Monture meurt, il se réveille pour tout le combat : il ne peut plus se rendormir ni redevenir invulnérable.",
+   "À son réveil, les états Endormi, Invulnérable et Intacleur sont retirés, et tous les monstres de la carte reçoivent l'état Alerté pour 2 tours.",
+   "Dès son tour 2, s'il n'a plus l'état Alerté et que sa Monture vit, il se rendort à la fin de son tour et invoque une nouvelle Monture.",
+   "Sous 50 % de ses PV, il entre dans l'état Gare au Gorille pour tout le combat : +20 % de dommages finaux, +4 PO, +100 dommages de poussée.",
+   "Dans l'état Gare au Gorille, il gagne aussi +60 en Retrait PA et Retrait PM, et peut lancer Cri Vénérable.",
+   "Cri Vénérable frappe en Feu, en vol de vie, et repousse de 4 cases tes personnages qu'il voit, sur toute la carte : derrière un obstacle, on n'est pas touché."
+  ],
+  "status": "draft"
+ },
+ "gen-164-room": {
+  "title": "Troupeau de zarbivores",
+  "gist": "Les monstres du Breuil alternent l'état Apathique et l'état Alerté, s'alertent entre voisins et se partagent les dommages.",
+  "points": [
+   "Au début du combat, chaque monstre reçoit l'état de saison du combat pour tout le combat : Naissance, Chasse ou Repos.",
+   "Chaque monstre, sauf le Vénérable et sa Monture, commence dans l'état Apathique (2 tours) : il n'inflige aucun dommage, ne tacle pas et perd 80 % de ses PM.",
+   "Apathique, il se soigne de 10 % de ses PV max à la fin de son tour (20 % dans l'état Repos) et peut invoquer un bébé de son espèce.",
+   "Au bout de 2 tours, il reçoit l'état Alerté (2 tours) et le donne aux monstres à 3 cases de lui : l'état Apathique leur est retiré.",
+   "Quand l'un d'eux perd des PV ou meurt, lui et les monstres à 3 cases de lui reçoivent l'état Alerté pour 2 tours.",
+   "À la fin de son tour, s'il n'a pas l'état Alerté, il redevient Apathique.",
+   "Après son tour et jusqu'au suivant, les dommages que tes personnages lui font sont partagés avec les monstres à 3 cases de lui.",
+   "Naissance : +100 Tacle. Chasse : l'état Paniqué, +3 PM et +100 Fuite. Repos : l'état Inébranlable à la fin de son tour (désenvoûtable).",
+   "À la fin de son tour, pour 2 tours, le Gyrafor donne +2 PO et le Lapilope +60 Fuite aux monstres à 3 cases d'eux.",
+   "À la fin de son tour, pour 2 tours, le Brutapir gagne +50 dommages de poussée et le Gropotam +30 Tacle.",
+   "L'Amphibouc gagne +50 Résistance Critiques pour 2 tours s'il subit des dommages au début ou à la fin de son tour.",
+   "Un monstre à 3 cases du Vénérable Endormi qui perd des PV, meurt ou finit ses 2 tours Apathique lui donne l'état Alerté, ce qui le réveille."
+  ],
+  "status": "draft"
+ },
+ "gen-55-2848": {
+  "title": "Mansomure",
+  "gist": "Le Mansot Royal est en état Invulnérable tout le combat ; l'état lui est retiré pendant 6 tours quand un joueur en croix de 1 case autour de lui est soigné.",
+  "points": [
+   "Il est en état Invulnérable dès le début du combat, pour tout le combat.",
+   "Joueur soigné : dommages Eau à tes personnages en croix de 1 case autour de lui, pas lui ; si le Mansot Royal y est, l'état Invulnérable lui est retiré 6 tours.",
+   "Invulnérable, il peut lancer Mansoxygène : 2 PM et 30 Fuite pour 2 tours ; plusieurs lancers se cumulent.",
+   "Sans l'état Invulnérable, Mansoxygène lui donne un bouclier pour 2 tours, et il peut lancer Mansolénoïde : dommages Feu au CaC, 10 % des PV qui lui manquent.",
+   "Quand un monstre meurt (pas une invocation), il gagne 1000 Vitalité, 10 % de Dommages finaux et 1 PM pour tout le combat ; ces gains se cumulent.",
+   "Quand il est poussé ou attiré, pendant 1 tour, qui le frappe est soigné de 100 % des dommages infligés ; ses PV baissent quand même.",
+   "Soigner un joueur seul au contact du Mansot Royal : sinon les autres personnages autour du joueur soigné subissent aussi les dommages Eau."
+  ],
+  "status": "draft"
  }
 }

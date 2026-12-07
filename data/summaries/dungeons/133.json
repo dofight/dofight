@@ -3,8 +3,6 @@
  "dungeon": "Mémoire d'Orukam",
  "guide": "https://www.dofuspourlesnoobs.com/memoire-d-orukam.html",
  "guideUpdated": "25/06/2026",
- "status": "draft",
- "strategy": "À 10 % PV, un monstre passe en Lotus (invulnérable, se soigne) et invoque son double : le tuer avant le 4e tour du Lotus, sinon il revient soigné.",
  "roomTags": [
   {
    "id": "state",
@@ -14,127 +12,293 @@
  "mechanics": [
   "dimension-waves"
  ],
+ "status": "draft",
+ "strategy": "Sous 10 % de ses PV, un monstre autre que le Roi Imagami invoque sa créature de papier, devient Invulnérable, ne joue plus et se soigne de 25 % puis 50 % de ses PV max. Au bout de 3 tours, sa créature meurt et il rejoue.",
  "monsters": {
   "6472": {
    "tags": [
     {
-     "id": "team_damage",
-     "param": "sauf au centre du glyphe blanc"
+     "id": "invulnerable",
+     "param": "à 75, 50 et 25 % PV, 4 tours max"
     },
     {
-     "id": "erodes",
-     "source": "spells"
+     "id": "summons",
+     "param": "Reine Amirukam, dans ton camp"
     },
     {
-     "id": "dispels_you",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PM et Fuite"
-    },
-    {
-     "id": "phase",
-     "param": "à 75, 50 et 25 % PV"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    }
-   ],
-   "detail": "À chaque seuil : invulnérable 5 tours et revient à 100 % PV ; la Reine Amirukam t'aide pendant ces 5 tours. Son glyphe tue les monstres d'encre restés dedans à son réveil. La Pesanteur bloque son bond."
-  },
-  "6471": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "Dommages, selon ses PV"
-    },
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
-   ]
-  },
-  "6470": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "id": "heals",
+     "param": "soi-même pendant ses paliers"
     },
     {
      "id": "glyphs",
-     "param": "piège : Pesanteur"
+     "param": "runes : dommages Neutre"
+    },
+    {
+     "id": "removes",
+     "param": "PM, Fuite"
+    },
+    {
+     "id": "dispels_you",
+     "param": "au hasard, Roque Papier Ciseaux"
+    },
+    {
+     "id": "moves",
+     "param": "téléporte (Kami no Jishin)"
+    }
+   ],
+   "detail": "Dès son 2e tour, Papetuerie pose une rune sous chaque combattant et les déclenche au tour suivant : un personnage hors du centre d'une rune subit des dommages Neutre. Chaque personnage touché par une rune lui donne +100 Puissance (2 tours).",
+   "mechanics": [
+    "gen-133-6472"
+   ],
+   "deductions": [
+    {
+     "text": "Tuer la Reine Amirukam avant la fin des 4 tours arrête plus tôt ses soins de chaque tour.",
+     "status": "validé"
     }
    ]
   },
+  "6496": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "tes personnages : PA, bouclier"
+    }
+   ],
+   "detail": "Un de tes personnages l'invoque dans ton camp à chaque palier du Roi Imagami et la joue. Expiration du Wukin inflige des dommages fixes aux monstres, sauf à Imushin, Imorok, Imiyama, Imetsu et Imafugo, et repousse de 2 cases."
+  },
+  "6467": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Shinlam, sous 10 % de ses PV"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 6 cases (Aérogami)"
+    }
+   ],
+   "detail": "Ses dommages finaux baissent à chaque tour : +60 % au début du combat, puis +40, +20, +10 %, et +5 % pour le reste du combat. Oriken divise par deux, pendant 1 tour, les soins reçus par les personnages qu'il touche."
+  },
+  "6491": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "jusqu'à la fin de son 1er tour"
+    },
+    {
+     "id": "erodes",
+     "param": "Shurigami, 4 cumuls"
+    }
+   ],
+   "detail": "Ses dommages finaux montent à chaque tour : +5, +10, +20, +40 %, puis +60 % pour le reste du combat. Encrépulsion frappe sa cible à la fin de chacun de ses tours à elle, pendant 3 tours, et il recule de 3 cases."
+  },
+  "6468": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Rokoram, sous 10 % de ses PV"
+    },
+    {
+     "id": "redirects",
+     "param": "monstres à 3 cases, 2 tours"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 2 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance"
+    }
+   ],
+   "detail": "Tessellation : pendant 2 tours, les dommages que subissent les monstres à 3 cases de lui sont redirigés vers lui, et il gagne 20 Tacle par monstre. L'effet s'arrête quand il prend l'état Lotus."
+  },
+  "6495": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "jusqu'à la fin de son 1er tour"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    },
+    {
+     "id": "glyphs",
+     "param": "dommages Terre, 2 tours"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier, Fuite (désenvoûtable)"
+    },
+    {
+     "id": "removes",
+     "param": "Dommages"
+    }
+   ],
+   "detail": "Il se donne un bouclier à chaque tour : 5, 8, 10, 15 % de ses PV max, puis 20 % tous les 4 tours. Gakuya donne un bouclier et de la Fuite à un autre monstre, désenvoûtables."
+  },
   "6469": {
    "tags": [
+    {
+     "id": "summons",
+     "param": "Mabram, sous 10 % de ses PV"
+    },
     {
      "id": "heals",
      "param": "ses alliés"
     },
     {
+     "id": "summons",
+     "param": "Imikaminokin à chaque tour"
+    },
+    {
      "id": "removes",
      "param": "3 PM à qui soigne sa cible"
+    }
+   ],
+   "detail": "Pendant son tour, les soins reçus par les monstres sont multipliés : x300 % s'il a au moins 80 % de ses PV, x250, x180, x140 %, puis x120 % sous 20 %. Soigner un personnage touché par Ronces de Papier fait perdre 3 PM au soigneur."
+  },
+  "6479": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "monstres à 2 cases, 20 % PV max"
+    }
+   ],
+   "detail": "Statique. À son invocation, il frappe en Terre les personnages à 2 cases, soigne les monstres à 2 cases de 20 % de leurs PV max, puis meurt."
+  },
+  "6494": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "jusqu'à la fin de son 1er tour"
+    },
+    {
+     "id": "heals",
+     "param": "ceux qui frappent sa cible"
     },
     {
      "id": "summons",
-     "param": "Imikaminokin"
-    }
-   ]
-  },
-  "6468": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "redirects",
-     "param": "sacrifie ses alliés proches"
-    },
-    {
-     "id": "moves_self",
-     "param": "bondit"
+     "param": "Kinkutsubram, sur un personnage"
     },
     {
      "id": "moves",
-     "param": "attire"
+     "param": "repousse de 4 cases"
     }
    ],
-   "detail": "Son sacrifice sur le Roi au tour 2 gêne beaucoup : l'en éloigner."
+   "detail": "Pendant son tour, les soins reçus par les monstres sont multipliés : x120 % s'il a au moins 80 % de ses PV, x140, x180, x250 %, puis x300 % sous 20 %. Chant du Grand Cerf : les dommages subis par sa cible soignent les monstres à 2 cases."
   },
-  "6467": {
+  "6480": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Soins reçus de moitié"
+     "id": "heals",
+     "param": "monstres à 2 cases, 20 % PV max"
+    }
+   ],
+   "detail": "Statique. À son invocation, il frappe en Terre les personnages à 2 cases, soigne les monstres à 2 cases de 20 % de leurs PV max, puis meurt."
+  },
+  "6470": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Tsunam, sous 10 % de ses PV"
     },
     {
-     "id": "moves_self",
-     "param": "fonce sur sa cible en ligne"
+     "id": "moves",
+     "param": "attire de 2 cases"
+    },
+    {
+     "id": "removes",
+     "param": "PA"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur (Piège de Miura)"
     }
-   ]
+   ],
+   "detail": "Sa portée baisse à chaque tour : +8 PO au début du combat, puis +6, +4, +2, et +1 PO pour le reste du combat. Shidekami retire 2 PA et se cumule sans limite. Avec Sonobe, il se téléporte de l'autre côté de sa cible."
+  },
+  "6492": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "jusqu'à la fin de son 1er tour"
+    },
+    {
+     "id": "moves",
+     "param": "repousse, échange de place"
+    },
+    {
+     "id": "glyphs",
+     "param": "Intacleur, dommages Eau"
+    },
+    {
+     "id": "removes",
+     "param": "Portée"
+    }
+   ],
+   "detail": "Ses PM montent à chaque tour : +1, +2, +3, +4, puis +5 PM pour le reste du combat. Perle d'encre et Kagura visent un personnage ou un monstre."
+  },
+  "6471": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "Fugokam, sous 10 % de ses PV"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    },
+    {
+     "id": "removes",
+     "param": "PA non esquivables"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, PA, dommages mêlée"
+    }
+   ],
+   "detail": "Au début de chacun de ses tours, il donne aux monstres +100 Dommages s'il a au moins 80 % de ses PV, puis +80, +60, +40, et +20 sous 20 %."
+  },
+  "6493": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 3 cases"
+    },
+    {
+     "id": "removes",
+     "param": "PM non esquivables"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM, Portée, dommages distance"
+    }
+   ],
+   "detail": "Il n'est pas invulnérable à son arrivée. Au début de chacun de ses tours, il gagne +50 Dommages s'il a au moins 80 % de ses PV, puis +100, +150, +200, et +250 sous 20 %."
   }
+ },
+ "bossSummons": {
+  "6472": [
+   6479,
+   6496
+  ],
+  "6469": [
+   6480,
+   6494
+  ],
+  "6467": [
+   6491
+  ],
+  "6470": [
+   6492
+  ],
+  "6471": [
+   6493
+  ],
+  "6468": [
+   6495
+  ]
  }
 }

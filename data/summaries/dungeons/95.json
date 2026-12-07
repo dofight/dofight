@@ -3,8 +3,6 @@
  "dungeon": "Défi du Chalœil",
  "guide": "https://www.dofuspourlesnoobs.com/defi-du-chaloeil.html",
  "guideUpdated": "29/06/2023",
- "status": "draft",
- "strategy": "Une vague tous les 5 tours. Les Soldats de Fortune tapent à distance.",
  "roomTags": [
   {
    "id": "erodes",
@@ -18,50 +16,99 @@
  "mechanics": [
   "catseye-dice",
   "dimension-waves",
-  "ecaflipus-modifiers"
+  "ecaflipus-modifiers",
+  "gen-95-room"
  ],
+ "status": "draft",
+ "strategy": "Chaque case porte un numéro de 1 à 6. Dès le 2e tour du Chalœil, au début du tour de chaque monstre, tes personnages sur une case du même numéro que ce monstre subissent 20 % d'Érosion et des dommages.",
  "monsters": {
   "4263": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "jusqu'au tour 21"
+     "param": "pendant ses 20 premiers tours"
     },
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "selon leur case de Dé"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place, pousse",
-     "source": "spells"
+     "id": "erodes",
+     "param": "sur le même numéro qu'un monstre"
     },
     {
      "id": "summons",
-     "param": "Dés et glyphes qui soignent"
+     "param": "Dés"
+    },
+    {
+     "id": "glyphs",
+     "param": "soignent tes personnages"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "selon le numéro de leur case"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place, repousse"
+    },
+    {
+     "id": "removes",
+     "param": "PM, Tacle autour de soi"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
     }
    ],
-   "detail": "Le garder sur une case 6 dans un coin, loin des vagues, en lui retirant des PM. Pour qu'il n'échange pas de place avec les monstres, les tenir loin de lui, leur retirer des PM ou les mettre en Pesanteur."
+   "detail": "Il est invulnérable pendant ses 20 premiers tours. À son tour 21, il gagne 200 Esquive PM pour le reste du combat. Dès son tour 2, au début de son tour, il retire 50 Tacle (5 tours) à tes personnages en cercle de 2 cases autour de lui.",
+   "mechanics": [
+    "gen-95-4263"
+   ],
+   "deductions": [
+    {
+     "text": "Finir son tour sur une case d'un autre numéro que celles des monstres évite leurs dommages au début de leur tour.",
+     "status": "validé"
+    }
+   ]
   },
-  "4287": {
+  "4282": {
    "tags": [],
-   "detail": "Ses coups laissent un poison indébuffable qui frappe un ou deux tours plus tard."
+   "detail": "Statique, sans sort, 2000 PV. Le Chalœil l'invoque à la fin de son tour sur des cases du même numéro que la sienne et le tue au début de son tour suivant. Il ne prend aucun état Dé."
   },
-  "4286": {
+  "4283": {
    "tags": [
     {
-     "id": "heals",
-     "param": "ses alliés si on tape sa cible"
+     "id": "removes",
+     "param": "PA"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste"
+    },
+    {
+     "id": "dispels_you",
+     "param": "en critique"
+    }
+   ],
+   "detail": "Coups critiques garantis à ses tours 1, 4, 7… (désenvoûtable). En critique, Jet de Pique réduit de 2 tours la durée de tous les effets de sa cible. L'état Pacifiste d'En plein cœur est retiré quand sa cible est soignée."
+  },
+  "4284": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse puis attire de 6 cases"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance vers sa cible"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    }
+   ],
+   "detail": "Carreausillon repousse sa cible de 6 cases puis l'attire de 6 cases ; en critique, il lui retire 400 Résistances Poussée. À ses tours 3, 6, 9…, ne pas rester dos à un obstacle : ses poussées ont 1000 Dommages Poussée (désenvoûtable).",
+   "deductions": [
+    {
+     "text": "À ses tours 3, 6, 9…, ne pas rester dos à un obstacle : ses poussées ont 1000 Dommages Poussée (désenvoûtable).",
+     "status": "validé"
     }
    ]
   },
@@ -69,57 +116,44 @@
    "tags": [
     {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Intacleur",
-     "source": "spells"
+     "param": "PM autour de soi"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "param": "se téléporte"
     },
     {
      "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
-   ]
-  },
-  "4284": {
-   "tags": [
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse, attire",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "avance",
-     "source": "spells"
-    }
-   ]
-  },
-  "4283": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "param": "attire de 2 cases"
     },
     {
      "id": "inflicts",
-     "param": "Pacifiste (retiré par un soin)"
+     "param": "Intacleur"
     }
-   ]
+   ],
+   "detail": "Piquepocket le téléporte sur la case visée, puis frappe et vole 3 PM en cercle de 2 cases autour de lui. En critique, Piquepocket y retire aussi 50 % de Dommages finaux, et la cible d'Épique subit x150 % de dommages pendant 1 tour."
+  },
+  "4286": {
+   "tags": [
+    {
+     "id": "team_damage",
+     "param": "si groupé autour de sa cible"
+    },
+    {
+     "id": "heals",
+     "param": "ceux qui frappent sa cible"
+    }
+   ],
+   "detail": "Pendant 1 tour après Tourne-Griffe, personnages et monstres à 2 cases de sa cible subissent aussi les dommages qu'elle subit (3 cases en critique). Après Crève-cœur, qui frappe sa cible est soigné des dommages faits (le double en critique)."
+  },
+  "4287": {
+   "tags": [],
+   "detail": "Ses sorts frappent sa cible une seconde fois plus tard : Lueur royale au tour suivant, Adoubement brutal 2 tours après. En critique, les deux coups volent de la vie."
   }
+ },
+ "bossSummons": {
+  "4263": [
+   4282
+  ]
  }
 }
