@@ -1,0 +1,71 @@
+{
+ "dungeonId": 220,
+ "status": "draft",
+ "strategy": "Les monstres posent des Échos. Tirer depuis un Écho puis en sortir avant le tour du monstre qui l'a posé : dedans, tes dommages à distance sont normaux, mais l'Écho frappe tes personnages quand il se déclenche.",
+ "monsters": {
+  "8374": {
+   "tags": [],
+   "detail": "Intolérage retire 2 PM à sa cible et pose un Écho en cercle de 2 cases autour d'elle. En mode Aventure : frapper Murhaine ne pose plus d'Écho et Intolérage pose le sien sur la seule case visée."
+  },
+  "8375": {
+   "tags": [],
+   "detail": "Scorplouf pose un Écho en croix de 3 cases, Aquaillassage sur la seule case visée. En mode Aventure : frapper Scorpioche ne pose plus d'Écho, Scorplouf le pose sur la case visée et Aquaillassage en croix de 3 cases."
+  },
+  "8376": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 3 cases"
+    }
+   ],
+   "detail": "Vents marins repousse sa cible de 3 cases et pose un Écho en carré. Geyser pose un Écho en carré de 1 case. En mode Aventure : frapper Reptikal ne pose plus d'Écho, Geyser le pose sur la case visée, Vents marins en croix de 3 cases."
+  },
+  "8377": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "monstres autour de sa cible"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Puissance, désenvoûtable"
+    }
+   ],
+   "detail": "Humidification soigne les monstres en croix de 1 case (25 % de leurs PV max) et leur donne de la Puissance. Hydrocanon pose un Écho sur sa cible et 5 cases derrière. En mode Aventure : frapper Dralamet ne pose plus d'Écho."
+  },
+  "8378": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire, repousse, échange"
+    },
+    {
+     "id": "team_damage",
+     "param": "Ressac, en ligne de vue"
+    },
+    {
+     "id": "state",
+     "param": "Flux, Jusant, Reflet, Remous"
+    },
+    {
+     "id": "glyphs",
+     "param": "Échos et runes Miroir brisé"
+    }
+   ],
+   "detail": "Son état change à chacun de ses tours (Flux, puis Jusant, Reflet, Remous) et dit comment il déplace tous tes personnages. En mode Aventure : frapper Tiama au CaC ne répercute plus de dommages sur les monstres autour de l'attaquant.",
+   "mechanics": [
+    "gen-220-8378"
+   ],
+   "deductions": [
+    {
+     "text": "Tirer depuis un Écho puis en sortir avant le tour du monstre qui l'a posé : dedans, tes dommages à distance sont normaux, mais l'Écho frappe tes personnages quand il se déclenche.",
+     "status": "validé"
+    }
+   ]
+  }
+ },
+ "dungeon": "Échos Hiératiques",
+ "mechanics": [
+  "gen-220-room"
+ ]
+}

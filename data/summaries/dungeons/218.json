@@ -1,0 +1,149 @@
+{
+ "dungeonId": 218,
+ "status": "draft",
+ "strategy": "Hors de leur tour, les monstres sont en état Statue, sauf un Prismantique frappé. Les quatre états Lumière réunis donnent l'état Lumière Prismatique.\n\nEn mode Aventure : monstres au niveau du personnage le plus fort.",
+ "monsters": {
+  "8416": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "Rés. 100 %, baissées par auras"
+    },
+    {
+     "id": "reflect",
+     "param": "50 %, 1 tour sur 3 dès le tour 2"
+    },
+    {
+     "id": "summons",
+     "param": "un de chaque Prismantique"
+    },
+    {
+     "id": "removes",
+     "param": "10 PO en cône"
+    },
+    {
+     "id": "moves_self",
+     "param": "suit qui le frappe"
+    },
+    {
+     "id": "state",
+     "param": "Statue hors de son tour"
+    }
+   ],
+   "detail": "100 % de résistance dans tous les éléments. Dès le tour 4, sans l'état Lumière Prismatique, il invoque les quatre Prismantiques ; ils disparaissent 2 tours plus tard. Glaive Impartial tape selon ses PV actuels.",
+   "mechanics": [
+    "gen-218-8416"
+   ],
+   "deductions": [
+    {
+     "text": "Rés. 100 %, baissées par auras",
+     "status": "validé"
+    }
+   ]
+  },
+  "8409": {
+   "tags": [
+    {
+     "id": "team_damage",
+     "param": "poison Feu en devenant invisible"
+    },
+    {
+     "id": "invisible",
+     "param": "avec Lumière Prismatique (aura)"
+    },
+    {
+     "id": "removes",
+     "param": "Rés. Feu dans son aura"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Puissance"
+    },
+    {
+     "id": "moves_self",
+     "param": "suit qui le frappe"
+    },
+    {
+     "id": "state",
+     "param": "Statue, sauf si frappé"
+    }
+   ],
+   "detail": "Avec l'état Lumière Prismatique (aura), il peut lancer Kramouflage : il se rend invisible et pose sur tes personnages un poison Feu, à la fin de leur tour pendant 2 tours. Le frapper invisible retire le poison."
+  },
+  "8411": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4, aura Prismatique"
+    },
+    {
+     "id": "removes",
+     "param": "Rés. Air dans son aura"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Bouclier"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte, suit qui le frappe"
+    },
+    {
+     "id": "state",
+     "param": "Statue, sauf si frappé"
+    }
+   ],
+   "detail": "Avec l'état Lumière Prismatique (aura), il peut lancer Couloir de Vent : il repousse de 4 cases tous ceux de la ligne, tes personnages comme les monstres."
+  },
+  "8413": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Rés. Eau dans son aura"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Critique"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance, suit qui le frappe"
+    },
+    {
+     "id": "state",
+     "param": "Statue, sauf si frappé"
+    }
+   ],
+   "detail": "Avec l'état Lumière Prismatique (aura), il peut lancer Tortues de la Sagesse : il crée des illusions de lui, se téléporte sur la case visée et termine son tour."
+  },
+  "8415": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 5 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Rés. Terre dans son aura"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Fuite"
+    },
+    {
+     "id": "moves_self",
+     "param": "suit qui le frappe"
+    },
+    {
+     "id": "state",
+     "param": "Statue, sauf si frappé"
+    }
+   ],
+   "detail": "Avec l'état Lumière Prismatique (aura), il peut lancer Marbrerie : il tape une case sur deux autour de lui et retire de la Fuite à tes personnages touchés."
+  }
+ },
+ "dungeon": "Ordalie des Justes",
+ "mechanics": [
+  "gen-218-room"
+ ]
+}

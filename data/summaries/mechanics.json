@@ -2669,19 +2669,6 @@
   ],
   "status": "draft"
  },
- "gen-w-01-3525": {
-  "title": "Les Guman",
-  "gist": "Ambi Guman et Exi Guman se renforcent l'un l'autre : frapper Ambi Guman booste Exi Guman, la mort d'Exi Guman soigne Ambi Guman.",
-  "points": [
-   "Au début du combat, Ambi Guman invoque Exi Guman.",
-   "Chaque fois qu'Ambi Guman subit des dommages, Exi Guman gagne 50 Puissance et 1 PO pour 4 tours, cumulables sans limite.",
-   "Quand Exi Guman meurt, Ambi Guman récupère 100 % de ses PV max et gagne 100 Puissance pour tout le combat.",
-   "Exi Guman meurt avec Ambi Guman : tuer Ambi Guman emporte les deux, sans le soin que donne la mort d'Exi Guman.",
-   "Enfant de la terre : au tour suivant, le personnage touché invoque une Citwouillette dans ton camp, à 4 cases ou moins de lui.",
-   "À la fin de son tour, la Citwouillette vole 2 PA et 50 Agilité, Chance, Force, Intelligence (2 tours) à tes personnages à 2 cases ou moins, pour les monstres."
-  ],
-  "status": "draft"
- },
  "gen-w-02-3524": {
   "title": "Rage Électrique",
   "gist": "Ali Grothor se rend invulnérable et électrise tes personnages ; l'état Foudroyé renforce ses autres sorts.",
@@ -2732,67 +2719,6 @@
    "Pour 1 tour : Fou frappé, Mi gagne 3 PO et 50 Fuite, Chi 3 PM ; Chi frappé, Mi 3 PO et 50 Fuite, Fou 50 % critique ; Mi frappé, Chi 3 PM, Fou 50 % critique.",
    "Quand l'un des trois meurt, les deux autres meurent aussi.",
    "Frapper un seul des trois avec le bon état suffit : ses dommages se reportent sur les deux autres et sa mort les tue."
-  ],
-  "status": "draft"
- },
- "gen-wh-02-2909": {
-  "title": "Remise à zéro",
-  "gist": "Six tours après le début du combat, tout revient à l'état de départ, ses PV compris.",
-  "points": [
-   "Il esquive les coups d'arme au corps à corps en reculant d'une case.",
-   "Poussé, il gagne 2 PM pour 1 tour ; une tentative de retrait de PM lui donne 2 PM pour 2 tours.",
-   "Une tentative de retrait de PA, esquivée ou non, lui donne 300 Dommages pendant 2 tours.",
-   "Courant d'air retire 3 PO et 20 Fuite à tes personnages autour de lui pendant 2 tours.",
-   "Vibration moléculaire échange sa place avec une invocation statique de tes personnages et la frappe en vol de vie.",
-   "S'il est en état Pacifiste, il peut lancer Amende : il perd l'état, désenvoûte tes personnages, les frappe tous en vol de vie et soigne ses alliés.",
-   "Au bout de 6 tours : invocations tuées, retour aux cases de départ, désenvoûtement, soin complet de tous, -4 PA non esquivables 2 tours à tes personnages."
-  ],
-  "status": "draft"
- },
- "gen-wh-02-8063": {
-  "title": "Saisons et Ganorage",
-  "gist": "Ses sorts suivent sa saison, qui change à 70 % et 40 % de ses PV, et ses dommages montent à chaque tour.",
-  "points": [
-   "Il commence dans la saison du combat ; à 70 % puis 40 % de ses PV, Naissance passe à Chasse, Chasse à Repos, Repos à Naissance.",
-   "Quand il passe un seuil de PV, il ne peut plus être frappé jusqu'au début de son tour suivant.",
-   "Au début de son tour, il repousse de 20 cases un de tes personnages en ligne et en ligne de vue avec lui.",
-   "Au début de son tour, l'état Ganorage gagne un cumul (1 à 9), puis devient Ganorage Ultime.",
-   "Dommages finaux du tour selon le cumul : Ganorage 1 à 4 : +5, +10, +20, +30 % ; Ganorage 7 : +70 % ; Ultime : +150 %.",
-   "Naissance : Matatak frappe selon ses PV manquants et attire ; Sanglinglin lui donne un bouclier et 100 Puissance ; Sabotage vole 1 PM tout le combat.",
-   "Chasse : Sanglissade vole de la Vitalité tout le combat à 3 cases ou moins de lui ; Lardage lui donne 1 PO et des dommages de poussée tout le combat.",
-   "Chasse : Taure Ture frappe à nouveau sa cible chaque fois qu'elle est déplacée.",
-   "Repos : Rugibier le soigne et lui donne 10 % Critique ; Groincision retire 50 Dommages Critiques à ceux touchés et les lui donne."
-  ],
-  "status": "draft"
- },
- "gen-wh-02-3761": {
-  "title": "Feux des âmes perdues",
-  "gist": "Gein n'est vulnérable que par ses Feux des âmes perdues, avant que l'équipe meure au tour 11.",
-  "points": [
-   "À la fin du tour de chaque personnage, les invocations de tes personnages sont tuées et changées en Feu des âmes perdues.",
-   "Gein est invulnérable et reprend l'état Invulnérable au début de son tour.",
-   "Frapper un Feu quand Gein est à 2 cases ou moins de ce Feu le rend visible et vulnérable pendant le tour de ce personnage.",
-   "Quand l'état Invulnérable lui est retiré, il gagne 100 Puissance pour 1 tour.",
-   "Le frapper vulnérable érode de 10 % celui qui frappe, pendant 1 tour.",
-   "Frapper un Feu donne 5 PA pour 1 tour à celui qui frappe.",
-   "Substitution Funèbre attire de 3 cases tes personnages en croix de 4 cases vers la case visée ; si un Feu y est, Gein échange sa place avec lui.",
-   "Dès le tour 3, il peut lancer Éveil des âmes perdues : chaque Feu frappe tes personnages à 2 cases ou moins de lui.",
-   "Paralysie frappe à la fin du tour de sa cible pour chaque PA et PM qu'elle a utilisé.",
-   "Au tour 11, toute l'équipe meurt."
-  ],
-  "status": "draft"
- },
- "gen-wh-02-5086": {
-  "title": "Baks et Voyage de Rohichi",
-  "gist": "Ses Baks frappent l'équipe et le soignent, et il se renforce à chaque tour de tes personnages.",
-  "points": [
-   "Il peut invoquer un Bak par tour ; le Bak est statique, invulnérable à distance, avec un bouclier.",
-   "Au début de son tour, chaque Bak attire d'une case tes personnages en ligne avec lui.",
-   "Puis chaque Bak frappe tous tes personnages, le soigne, lui donne 4 PA et 40 % Critique 1 tour, et meurt.",
-   "Au début de son tour, Voyage de Rohichi le rend invisible et Enraciné 1 tour, réduit ses dommages subis et retire 6 PO à tes personnages à 2 cases ou moins.",
-   "À la fin du tour de chacun de tes personnages, il gagne 10 % de Vitalité, de l'Esquive PA et PM, des dommages et de la portée, tout le combat.",
-   "Quand il lance Rage Avide, il gagne 2 tours 400 Puissance, 3 PM, un bouclier, les états Intaclable, Lourd, Inébranlable, Pesanteur, et perd Voyage de Rohichi.",
-   "Il peut alors lancer Rage Foudroyante (vol de vie, -4 PM) au lieu d'Air Électrifiant."
   ],
   "status": "draft"
  },
@@ -3825,6 +3751,260 @@
    "Au début du tour d'Amy, chaque Ronce collée à elle lui donne un bouclier pour 1 tour.",
    "Ronce animée change une Ronce en Ronce animée, qui soigne Amy ; Forêt épineuse tue toutes les Ronces animées, et chacune soigne Amy en mourant.",
    "Quand un de tes personnages meurt, elle invoque un Abrakleur Sombre."
+  ],
+  "status": "draft"
+ },
+ "gen-210-8394": {
+  "title": "Amalgâme de l'Amertume",
+  "gist": "En visant une Ombrâme, l'Amertume prend l'état Amalgâme, qui renforce ses sorts, puis le consomme pour invoquer une nouvelle Ombrâme.",
+  "points": [
+   "Dès son tour 2, sans l'état Amalgâme, elle peut viser une Ombrâme à 6 cases au plus : elle prend l'état Amalgâme et 30 % d'une caractéristique, 3 tours.",
+   "Selon l'Ombrâme visée : Force (Sépulkrâne), Chance (Kâméléombre), Agilité (Ékocâtrix), Intelligence (Drâkéron). Les deux sont désenvoûtables.",
+   "Avec l'état Amalgâme, Destin macabre et Résonance des Âmes volent en plus de la vie Neutre, et Eresie soigne en plus 7 % des PV max.",
+   "Avec l'état Amalgâme, elle peut lancer Ershetu : elle invoque une Ombrâme au hasard, qui a moins de PV, et son état Amalgâme est retiré.",
+   "Possessombre : l'Ombrâme la plus proche gagne 2 PM (désenvoûtable), suit le personnage le plus proche et lance Résonance des Âmes sur lui.",
+   "À la mort de l'Amertume, chaque Ombrâme sans l'état Amalgâme le prend, avec 20 % de Vitalité en plus."
+  ],
+  "status": "draft"
+ },
+ "gen-210-room": {
+  "title": "Résonance des Âmes",
+  "gist": "Une Ombrâme qui lance Résonance des Âmes sur un personnage fait frapper ce personnage par les autres Ombrâmes à la même distance de la case visée.",
+  "points": [
+   "Chaque autre Ombrâme à la même distance de la case visée frappe aussi la cible, si elle a cette case en ligne de vue (l'Ékocâtrix même sans ligne de vue).",
+   "Distance où elle se joint : Ékocâtrix de 1 à 3 cases, Drâkéron de 1 à 4, Sépulkrâne de 1 à 5, Kâméléombre de 1 à 10, Amertume de la Psychopompe de 3 à 8.",
+   "Sépulkrâne : dommages Eau et -10 % de dommages finaux (2 tours), en croix de 1 case autour de la cible.",
+   "Kâméléombre : dommages Feu et -2 PA (1 tour) à la cible.",
+   "Ékocâtrix : dommages Terre à la cible, puis il se téléporte de l'autre côté de la cible.",
+   "Drâkéron : dommages Air et -3 PM (1 tour), en carré de 1 case autour de la cible.",
+   "Amertume de la Psychopompe : vol de vie dans son meilleur élément, en croix diagonale de 1 case autour de la cible.",
+   "Possessombre de l'Amertume : l'Ombrâme la plus proche gagne 2 PM (désenvoûtable), suit le personnage le plus proche et lance Résonance des Âmes sur lui.",
+   "Une Ombrâme tuée laisse un glyphe sur sa case : le premier qui y entre prend l'état Amalgâme et le glyphe disparaît.",
+   "Une Ombrâme qui y entre prend aussi l'état Amalgâme : +20 % de Vitalité, vol de vie Neutre en plus sur ses attaques, et son sort de soutien soigne.",
+   "L'état Amalgâme sur un personnage : +2 PA tout le combat, et il subit moins de dommages. Une seule fois par personnage.",
+   "En mode Aventure : les attaques synchronisées font moins de dommages et ne volent pas de vie Neutre, et celle du Drâkéron retire moins de PM."
+  ],
+  "status": "draft"
+ },
+ "gen-212-room": {
+  "title": "Charbosaures : éteint ou enflammé",
+  "gist": "Ignécaille, Flammècheur, Lézardent et Volcroqueur passent d'une forme à l'autre, et chaque forme change leurs sorts, leurs résistances et ce qui peut les tuer.",
+  "points": [
+   "Au début du combat, ils sont éteints et subissent 70 % de dommages en moins. Cette première réduction est désenvoûtable.",
+   "Un Charbosaure éteint qui entre sur une braise s'enflamme pendant 2 tours.",
+   "Enflammé : +4 PM, des caractéristiques en plus, -70 % de résistance Neutre, Eau et Terre, -30 % Feu et Air ; ses PV ne descendent pas sous 1 %.",
+   "Tour de la Colère de la Protectrice : dommages Feu à tous à 2 cases de chaque Charbosaure enflammé ; dès le tour 2, ceux hors d'une braise changent de forme.",
+   "Dès le tour 2, un Charbosaure enflammé qui n'inflige aucun dommage à son tour gagne 50 % de dommages et 3 PM, cumulables ; il les perd dès qu'il en inflige.",
+   "On ne tue un Charbosaure qu'éteint. Quand il meurt, il explose : dommages Feu, et les autres Charbosaures éteints à 2 cases ou moins s'enflamment.",
+   "Les frapper enflammés, quand leurs résistances baissent, puis les achever éteints : enflammés, leurs PV ne descendent pas sous 1 %."
+  ],
+  "status": "draft"
+ },
+ "gen-218-8416": {
+  "title": "Déni de la Juge",
+  "gist": "Un boss à 100 % de résistance qui renvoie les dommages un tour sur trois et passe en état Lumière Prismatique avec les quatre états Lumière.",
+  "points": [
+   "Hors de son tour, il est en état Statue : ni déplacé, ni porté, ni téléporté, ni échangé.",
+   "Frappé par un personnage, il suit son attaquant, avec 100 % de PM en plus pendant 1 tour.",
+   "Dès le tour 2, tous les 3 tours, Miroir de Psyché : pendant 1 tour, il renvoie 50 % des dommages subis à celui qui le frappe.",
+   "Dès le tour 4, tous les 4 tours, sans l'état Lumière Prismatique : il invoque les quatre Prismantiques, qui disparaissent 2 tours plus tard.",
+   "Avec les états Lumière Rouge, Verte, Bleue et Jaune, il passe en état Lumière Prismatique (2 tours) : son aura retire des Résistances dans tous les éléments.",
+   "Avec l'état Lumière Prismatique (aura), Face cachée de la Lune tape en Terre, Feu, Eau et Air au lieu de Neutre, puis cet état est retiré à tous.",
+   "Glaive Impartial tape selon ses PV actuels ; avec l'état Lumière Prismatique (aura), il tape aussi selon ses PV manquants."
+  ],
+  "status": "draft"
+ },
+ "gen-218-room": {
+  "title": "Lumières prismatiques",
+  "gist": "Un Prismantique frappé pose une aura ; un monstre aux quatre états Lumière passe en état Lumière Prismatique : son aura donne un sort de plus aux Prismantiques.",
+  "points": [
+   "Hors de leur tour, tous les monstres sont en état Statue : ni déplacés, ni portés, ni téléportés, ni échangés. Un Prismantique frappé désactive son état Statue.",
+   "Frappé par un personnage, un monstre suit son attaquant, avec 100 % de PM en plus pendant 1 tour.",
+   "Frappé, ou en gagnant l'état Lumière d'une autre couleur, un Prismantique pose une aura de 2 tours, en étoile de 2 cases autour de lui, désenvoûtable.",
+   "Auras : état Lumière Rouge et Rés. Feu (Nacréléon), Verte et Air (Albâtrix), Bleue et Eau (Tortivoire), Jaune et Terre (Marbragon).",
+   "Un monstre qui a les états Lumière Rouge, Verte, Bleue et Jaune passe 2 tours en état Lumière Prismatique : ses auras sont retirées, il perd l'état Statue.",
+   "Il pose alors une aura qui donne l'état Lumière Prismatique (aura) ; un monstre qui le reçoit passe aussi en état Lumière Prismatique.",
+   "Avec l'état Lumière Prismatique (aura), un Prismantique gagne un sort : Kramouflage, Couloir de Vent, Tortues de la Sagesse ou Marbrerie.",
+   "Quand le Déni de la Juge lance Face cachée de la Lune avec l'état Lumière Prismatique (aura), cet état est retiré à tous."
+  ],
+  "status": "draft"
+ },
+ "gen-220-8378": {
+  "title": "Flux et reflux de Tiama",
+  "gist": "Au début de chacun de ses tours, Tiama déclenche ses runes et déplace tous tes personnages selon son état, qui change à chaque tour.",
+  "points": [
+   "Il commence le combat dans l'état Flux.",
+   "Flux : il attire tous tes personnages de 2 cases, puis passe dans l'état Jusant.",
+   "Jusant : il repousse tous tes personnages de 2 cases, puis passe dans l'état Reflet.",
+   "Reflet : il téléporte tous tes personnages à leur position de début de tour, puis passe dans l'état Remous.",
+   "Remous : ton personnage le plus proche et ton personnage le plus éloigné échangent leurs places, puis il revient dans l'état Flux.",
+   "Tiama pose des Échos (2 tours) et des runes Miroir brisé - Écho.",
+   "Au début du tour de Tiama, les runes se déclenchent : le personnage au centre d'une rune subit des dommages Eau à 10 % de ses PV actuels.",
+   "Clairvoyance : à la fin du prochain tour de sa cible, un Écho et une rune Miroir brisé - Écho sont posés sur sa case.",
+   "Ressac : une fois par tour, il frappe et attire de 3 cases tous tes personnages en ligne de vue, où qu'ils soient."
+  ],
+  "status": "draft"
+ },
+ "gen-220-room": {
+  "title": "Échos",
+  "gist": "Les sorts des monstres posent des Échos qui se déclenchent au tour suivant ; dans un Écho, tes dommages à distance redeviennent normaux.",
+  "points": [
+   "La plupart des sorts des monstres posent un Écho sur les cases qu'ils visent, dans leur zone (croix, cercle, ligne, carré).",
+   "Au début du tour suivant du monstre qui l'a posé, l'Écho frappe tes personnages en croix de 1 case autour de chaque case : dommages Eau, 20 % des PV actuels.",
+   "Les personnages touchés subissent aussi 25 % de dommages en plus pendant 2 tours ; ce malus se cumule sans limite.",
+   "Tes dommages à distance sont fortement réduits ; dans un Écho, tu gagnes +50 % de dommages à distance, ce qui les remet à la normale.",
+   "Quand un personnage frappe un monstre, un Écho est posé aussi ; il se déclenche au début du tour de ce monstre.",
+   "Quand un personnage frappe un monstre au CaC depuis un Écho, 30 % des dommages sont répercutés sur les autres monstres en croix de 1 case autour de l'attaquant.",
+   "En mode Aventure : frapper ne pose plus d'Écho, le bonus à distance et la répercussion au CaC disparaissent, et la zone de l'Écho de chaque sort change.",
+   "En mode Aventure, les monstres ont le niveau du personnage de plus haut niveau."
+  ],
+  "status": "draft"
+ },
+ "gen-w-01-2908": {
+  "title": "Germes de Dremoan",
+  "gist": "Dremoan est invulnérable jusqu'à ce qu'il lance Graine de Dremoan, qui change une créature en état Zombi en Germe de Dremoan.",
+  "points": [
+   "Au début du tour de chacun de tes personnages, Dremoan le frappe en Terre et en vol de vie, où qu'il soit.",
+   "Dès son tour 3, tous les 5 tours : tes personnages perdent tous leurs PM et sont en Pesanteur, et tes invocations prennent l'état Zombi 3 tours.",
+   "Zombification putride ramène le dernier monstre mort avec 50 % de ses PV, en état Zombi.",
+   "Quand il lance Graine de Dremoan, son état Invulnérable est retiré pour tout le combat, et la créature visée, si elle est en état Zombi, devient un Germe.",
+   "Les monstres en état Zombi meurent quand Dremoan est achevé.",
+   "Le Germe de Dremoan est invulnérable. Dès son tour 5, il peut donner 200 % de ses PV en soin à Dremoan.",
+   "Dès son tour 5, le Germe désenvoûte et frappe tes personnages à 6 cases ou moins, puis meurt : sa mort tue ceux à 2 cases ou moins.",
+   "Ronces de l'assassin : Dremoan frappe en vol de vie un autre monstre (pas une invocation), puis se soigne au début de ses 3 tours suivants.",
+   "À sa mort, Dremoan tue tes personnages à 3 cases ou moins de lui : ne pas l'achever depuis ce cercle."
+  ],
+  "status": "draft"
+ },
+ "gen-w-01-3525": {
+  "title": "Les Guman",
+  "gist": "Ambi Guman et Exi Guman se renforcent l'un l'autre : frapper Ambi Guman booste Exi Guman, la mort d'Exi Guman soigne Ambi Guman.",
+  "points": [
+   "Au début du combat, Ambi Guman invoque Exi Guman.",
+   "Chaque fois qu'Ambi Guman subit des dommages, Exi Guman gagne 50 Puissance et 1 PO pour 4 tours, cumulables sans limite.",
+   "Quand Exi Guman meurt, Ambi Guman récupère 100 % de ses PV max et gagne 100 Puissance pour tout le combat.",
+   "Exi Guman meurt avec Ambi Guman : tuer Ambi Guman emporte les deux, sans le soin que donne la mort d'Exi Guman.",
+   "Enfant de la terre : au tour suivant, le personnage touché invoque une Citwouillette dans ton camp, à 4 cases ou moins de lui.",
+   "À la fin de son tour, la Citwouillette vole 2 PA et 50 Agilité, Chance, Force, Intelligence (2 tours) à tes personnages à 2 cases ou moins, pour les monstres."
+  ],
+  "status": "draft"
+ },
+ "gen-w-01-3527": {
+  "title": "Bain de Boo",
+  "gist": "Dès son tour 2, tous les 3 tours, Gadoo change en Boo les invocations de tes personnages devant lui, ou fait exploser les statiques.",
+  "points": [
+   "Les dommages d'arme qu'il subit sont réduits d'environ 20 000 par coup ; ceux des sorts ne le sont pas.",
+   "Dès son tour 2, puis tous les 3 tours, Bain de Boo touche un cône de 3 cases devant lui et y dévoile tes personnages invisibles.",
+   "Une invocation de tes personnages (sauf statique) dans ce cône est tuée et remplacée par un Boo, un monstre.",
+   "Une invocation statique de tes personnages dans ce cône meurt et frappe tes personnages à 2 cases ou moins d'elle, de 100 % de ses PV actuels.",
+   "Quand il subit des dommages Terre, il gagne 20 Puissance et 5 % de résistance Feu et Air, et perd 5 % de résistance Terre et Eau, pour 1 tour."
+  ],
+  "status": "draft"
+ },
+ "gen-w-01-4270": {
+  "title": "Bomb'Ignolles",
+  "gist": "Roub' Ignolles invoque des bombes autour de lui, retire des résistances à tes personnages près d'elles, puis les fait exploser.",
+  "points": [
+   "Au début du combat puis à la fin de chacun de ses tours, il invoque des Bomb'Ignolles à 2 cases en diagonale de lui.",
+   "Une Bomb'Ignolles a environ 201 PV, est statique, et réduit de 150 les dommages qu'elle subit à distance.",
+   "Elle meurt d'elle-même au début de son tour 5.",
+   "À sa mort, elle explose sur tes personnages autour d'elle, une seule zone selon son âge : croix de 1 case, puis carré de 1, cercle de 2, cercle de 3.",
+   "Vulnérabilité bombesque, 2 tours, une zone selon l'âge de la bombe : -20 % de résistances en croix de 1 case, -30 % en carré de 1, -40 % en cercle de 2 ou 3.",
+   "Pousse bombe repousse de 4 cases les bombes en diagonale autour de la case visée.",
+   "Téléportabombe : il échange sa place avec la bombe visée, lui donne 100 Puissance, et la tue à la fin de son tour.",
+   "Les bombes meurent avec Roub' Ignolles et explosent alors toutes."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-2909": {
+  "title": "Remise à zéro",
+  "gist": "Six tours après le début du combat, tout revient à l'état de départ, ses PV compris.",
+  "points": [
+   "Il esquive les coups d'arme au corps à corps en reculant d'une case.",
+   "Poussé, il gagne 2 PM pour 1 tour ; une tentative de retrait de PM lui donne 2 PM pour 2 tours.",
+   "Une tentative de retrait de PA, esquivée ou non, lui donne 300 Dommages pendant 2 tours.",
+   "Courant d'air retire 3 PO et 20 Fuite à tes personnages autour de lui pendant 2 tours.",
+   "Vibration moléculaire échange sa place avec une invocation statique de tes personnages et la frappe en vol de vie.",
+   "S'il est en état Pacifiste, il peut lancer Amende : il perd l'état, désenvoûte tes personnages, les frappe tous en vol de vie et soigne ses alliés.",
+   "Au bout de 6 tours : invocations tuées, retour aux cases de départ, désenvoûtement, soin complet de tous, -4 PA non esquivables 2 tours à tes personnages."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-3413": {
+  "title": "Tourment et Retour à l'envoyeur",
+  "gist": "Il est invulnérable, punit les soins et renvoie les sorts.",
+  "points": [
+   "Il est invulnérable tout le combat.",
+   "Une tentative de retrait de PM, esquivée ou non, retire l'état Invulnérable pendant 1 tour et lui donne 63 PO pendant 2 tours.",
+   "Au début du tour de chacun de tes personnages, ceux en croix de 1 case autour de lui subissent des dommages d'un élément au hasard.",
+   "Sentence : un personnage touché qui reçoit un soin dans les 2 tours meurt.",
+   "Retour à l'envoyeur (dès le tour 2) : pendant 1 tour, lui et les monstres en croix de 1 case autour de la case visée renvoient tous les sorts, dès le premier.",
+   "Ce renvoi est désenvoûtable ; un coup d'arme n'est pas un sort.",
+   "Bondage met sa cible en état Affaibli et maximise ses effets aléatoires 2 tours."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-3533": {
+  "title": "Rivets",
+  "gist": "Un personnage en état Petite Sœur sur un glyphe Rivet le rend vulnérable 1 tour.",
+  "points": [
+   "Il est invulnérable tout le combat.",
+   "Riveteuse retire les effets de Rivet et Plasmide à tes personnages, puis pose un glyphe Rivet de 1 tour, de forme au hasard.",
+   "Le premier personnage qui finit son tour sur un Rivet met l'état Grand Frère à tous les autres ; le second met l'état Petite Sœur à ceux qui ont Grand Frère.",
+   "Si un de tes personnages meurt, toute l'équipe prend l'état Grand Frère pour tout le combat, puis l'état Petite Sœur à la mort suivante.",
+   "Le personnage sur le Rivet est aussi mis en état Indéplaçable 1 tour, soigné, dévoilé, et perd 200 Puissance pendant 2 tours.",
+   "Si, au début de son tour, un personnage en état Petite Sœur est sur un Rivet, l'état Invulnérable lui est retiré 1 tour.",
+   "La Pesanteur lui rend l'état Invulnérable : ne pas le mettre en Pesanteur.",
+   "Rupture repousse de 4 cases tes personnages à son contact, ou leur retire 2 PM non esquivables s'ils sont Indéplaçables.",
+   "Percussion attire sa cible de 3 cases et la repousse de 5 cases ; des dommages de poussée l'érodent alors de 50 % pendant 1 tour.",
+   "Forage le téléporte et réduit de 1 tour la durée de tous les effets de tes personnages en croix de 1 case autour de la case visée."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-3761": {
+  "title": "Feux des âmes perdues",
+  "gist": "Gein n'est vulnérable que par ses Feux des âmes perdues, avant que l'équipe meure au tour 11.",
+  "points": [
+   "À la fin du tour de chaque personnage, les invocations de tes personnages sont tuées et changées en Feu des âmes perdues.",
+   "Gein est invulnérable et reprend l'état Invulnérable au début de son tour.",
+   "Frapper un Feu quand Gein est à 2 cases ou moins de ce Feu le rend visible et vulnérable pendant le tour de ce personnage.",
+   "Quand l'état Invulnérable lui est retiré, il gagne 100 Puissance pour 1 tour.",
+   "Le frapper vulnérable érode de 10 % celui qui frappe, pendant 1 tour.",
+   "Frapper un Feu donne 5 PA pour 1 tour à celui qui frappe.",
+   "Substitution Funèbre attire de 3 cases tes personnages en croix de 4 cases vers la case visée ; si un Feu y est, Gein échange sa place avec lui.",
+   "Dès le tour 3, il peut lancer Éveil des âmes perdues : chaque Feu frappe tes personnages à 2 cases ou moins de lui.",
+   "Paralysie frappe à la fin du tour de sa cible pour chaque PA et PM qu'elle a utilisé.",
+   "Au tour 11, toute l'équipe meurt."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-5086": {
+  "title": "Baks et Voyage de Rohichi",
+  "gist": "Ses Baks frappent l'équipe et le soignent, et il se renforce à chaque tour de tes personnages.",
+  "points": [
+   "Il peut invoquer un Bak par tour ; le Bak est statique, invulnérable à distance, avec un bouclier.",
+   "Au début de son tour, chaque Bak attire d'une case tes personnages en ligne avec lui.",
+   "Puis chaque Bak frappe tous tes personnages, le soigne, lui donne 4 PA et 40 % Critique 1 tour, et meurt.",
+   "Au début de son tour, Voyage de Rohichi le rend invisible et Enraciné 1 tour, réduit ses dommages subis et retire 6 PO à tes personnages à 2 cases ou moins.",
+   "À la fin du tour de chacun de tes personnages, il gagne 10 % de Vitalité, de l'Esquive PA et PM, des dommages et de la portée, tout le combat.",
+   "Quand il lance Rage Avide, il gagne 2 tours 400 Puissance, 3 PM, un bouclier, les états Intaclable, Lourd, Inébranlable, Pesanteur, et perd Voyage de Rohichi.",
+   "Il peut alors lancer Rage Foudroyante (vol de vie, -4 PM) au lieu d'Air Électrifiant."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-8063": {
+  "title": "Saisons et Ganorage",
+  "gist": "Ses sorts suivent sa saison, qui change à 70 % et 40 % de ses PV, et ses dommages montent à chaque tour.",
+  "points": [
+   "Il commence dans la saison du combat ; à 70 % puis 40 % de ses PV, Naissance passe à Chasse, Chasse à Repos, Repos à Naissance.",
+   "Quand il passe un seuil de PV, il ne peut plus être frappé jusqu'au début de son tour suivant.",
+   "Au début de son tour, il repousse de 20 cases un de tes personnages en ligne et en ligne de vue avec lui.",
+   "Au début de son tour, l'état Ganorage gagne un cumul (1 à 9), puis devient Ganorage Ultime.",
+   "Dommages finaux du tour selon le cumul : Ganorage 1 à 4 : +5, +10, +20, +30 % ; Ganorage 7 : +70 % ; Ultime : +150 %.",
+   "Naissance : Matatak frappe selon ses PV manquants et attire ; Sanglinglin lui donne un bouclier et 100 Puissance ; Sabotage vole 1 PM tout le combat.",
+   "Chasse : Sanglissade vole de la Vitalité tout le combat à 3 cases ou moins de lui ; Lardage lui donne 1 PO et des dommages de poussée tout le combat.",
+   "Chasse : Taure Ture frappe à nouveau sa cible chaque fois qu'elle est déplacée.",
+   "Repos : Rugibier le soigne et lui donne 10 % Critique ; Groincision retire 50 Dommages Critiques à ceux touchés et les lui donne."
   ],
   "status": "draft"
  }

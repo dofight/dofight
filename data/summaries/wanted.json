@@ -132,14 +132,14 @@
     },
     {
      "id": "moves",
-     "param": "pousse au CaC"
+     "param": "repousse de 3 cases"
     },
     {
      "id": "removes",
      "param": "PA"
     }
    ],
-   "detail": "Chaque poussée qu'il subit et chaque tentative de lui retirer des PM lui donnent un bouclier pour tout le combat, cumulable. Rage cybernétique lui donne de la Puissance au lancer, puis à chaque dommage de piège ou de glyphe qu'il subit.",
+   "detail": "Quand il est poussé, ou quand on tente de lui retirer des PM, il gagne un bouclier de 10 % de ses PV max pour tout le combat, cumulable. Rage cybernétique : 20 Puissance au lancer et par dommage de piège ou glyphe, 3 tours, désenvoûtable.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-qil-bil.html"
   },
   "550": {
@@ -290,22 +290,22 @@
    "tags": [
     {
      "id": "reflect",
-     "param": "Littérature, désenvoûtable"
+     "param": "3 tours, désenvoûtable"
+    },
+    {
+     "id": "removes",
+     "param": "100 Puissance à qui est déplacé"
     },
     {
      "id": "moves",
      "param": "repousse de 4 cases"
     },
     {
-     "id": "removes",
-     "param": "Puissance si déplacé"
-    },
-    {
      "id": "summons",
      "param": "Mefisto"
     }
    ],
-   "detail": "Qui rit le téléporte sur la case visée et repousse de 4 cases tes personnages en croix de 1 case autour. Un personnage déplacé perd 100 Puissance pendant 2 tours. Littérature : 400 dommages renvoyés 3 tours, désenvoûtable.",
+   "detail": "Chaque personnage déplacé (poussé, attiré, téléporté, échangé) perd 100 Puissance pendant 2 tours, cumulable. Qui rit le téléporte et repousse de 4 cases tes personnages en croix de 1 case autour de sa case d'arrivée.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-fantomayte.html"
   },
   "2905": {
@@ -401,25 +401,39 @@
   "2909": {
    "tags": [
     {
-     "id": "phase",
-     "param": "après 6 tours : soin complet"
-    },
-    {
-     "id": "dodges_melee",
-     "param": "coups d'arme, recule de 1 case"
-    },
-    {
-     "id": "no_ap_mp_removal",
-     "param": "lui donne PM ou Dommages"
+     "id": "heals",
+     "param": "tous, complet au bout de 6 tours"
     },
     {
      "id": "no_summon",
      "param": "tuées au bout de 6 tours"
+    },
+    {
+     "id": "dodges_melee",
+     "param": "coups d'arme"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "lui donne PM ou dommages"
+    },
+    {
+     "id": "dispels_you",
+     "param": "au bout de 6 tours"
+    },
+    {
+     "id": "removes",
+     "param": "4 PA au bout de 6 tours"
     }
    ],
-   "detail": "Au bout de 6 tours, toutes les invocations meurent ; chacun revient à sa case de départ, est désenvoûté et soigné entièrement, Flasho compris ; tes personnages perdent 4 PA pendant 2 tours.",
+   "detail": "Au bout de 6 tours, tout repart à zéro : invocations tuées, retour aux cases de départ, désenvoûtement, soin complet de tous, lui compris, -4 PA 2 tours pour tes personnages. Le tuer avant : sinon il récupère tous ses PV.",
    "mechanics": [
-    "gen-w-03-2909"
+    "gen-wh-02-2909"
+   ],
+   "deductions": [
+    {
+     "text": "Le tuer avant : sinon il récupère tous ses PV",
+     "status": "validé"
+    }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-flasho.html"
   },
@@ -469,41 +483,33 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "à 2 cases de lui à sa mort"
+     "param": "à sa mort, à 2 cases de lui"
     },
     {
      "id": "invulnerable",
-     "param": "meurt quand Dremoan meurt"
+     "param": "tout le combat"
     },
     {
      "id": "moves_you",
-     "param": "attire dans sa zone de mort"
+     "param": "attire vers soi, tue à sa mort"
+    },
+    {
+     "id": "team_damage",
+     "param": "autour du personnage touché"
+    },
+    {
+     "id": "heals",
+     "param": "Dremoan, dès son tour 5"
     },
     {
      "id": "poison_ap",
      "param": "Feu"
-    },
-    {
-     "id": "inflicts",
-     "param": "Infecté"
-    },
-    {
-     "id": "removes",
-     "param": "PM, Portée, Dommages, Soins"
-    },
-    {
-     "id": "heals",
-     "param": "Dremoan et ses alliés"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA, et PM à Dremoan"
     }
    ],
-   "detail": "À partir du tour 5, Pourriture Explosive désenvoûte et frappe tes personnages à 6 cases, puis le Germe meurt : sa mort tue tes personnages à 2 cases. Pourriture de l'intérieur : dans 3 tours, sa cible frappe ceux à 4 cases, 4 tours.",
+   "detail": "Il est en état Invulnérable, Lourd et Enraciné. Dès son tour 5, Pourriture Explosive désenvoûte et frappe tes personnages à 6 cases ou moins, puis le tue : sa mort tue tes personnages à 2 cases ou moins de lui.",
    "deductions": [
     {
-     "text": "attire dans sa zone de mort",
+     "text": "attire vers soi, tue à sa mort",
      "status": "validé"
     }
    ],
@@ -627,40 +633,36 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "soigné sous Sentence (2 tours)"
+     "param": "Sentence, puis soin sous 2 tours"
     },
     {
      "id": "invulnerable",
-     "param": "sauf 1 tour après un retrait PM"
+     "param": "sauf 1 tour si retrait PM tenté"
     },
     {
      "id": "reflect",
-     "param": "les sorts, 1 tour"
-    },
-    {
-     "id": "no_ap_mp_removal",
-     "param": "PM : vulnérable 1 tour, +63 PO"
+     "param": "sorts, 1 tour, désenvoûtable"
     },
     {
      "id": "steals",
-     "param": "PO"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PA et PO"
+     "param": "4 PO"
     },
     {
      "id": "inflicts",
      "param": "Affaibli"
     }
    ],
-   "detail": "Au début du tour de chacun de tes personnages, ceux en croix de 1 case autour de ce personnage subissent des dommages d'un élément au hasard. Bondage, au CaC, frappe de 10 % des PV actuels du Psikopompe.",
+   "detail": "Sentence tue ceux qu'elle touche s'ils reçoivent un soin dans les 2 tours. Ne pas coller tes personnages : au début du tour de l'un d'eux, ceux en croix de 1 case autour de lui sont frappés. Renvoi : un coup d'arme n'est pas un sort.",
    "mechanics": [
-    "gen-wh-03-3413"
+    "gen-wh-02-3413"
    ],
    "deductions": [
     {
-     "text": "Au début du tour de chacun de tes personnages, ceux en croix de 1 case autour de ce personnage subissent des dommages d'un élément au hasard",
+     "text": "Ne pas coller tes personnages : au début du tour de l'un d'eux, ceux en croix de 1 case autour de lui sont frappés",
+     "status": "validé"
+    },
+    {
+     "text": "un coup d'arme n'est pas un sort",
      "status": "validé"
     }
    ],
@@ -717,7 +719,7 @@
    "deductions": [
     {
      "text": "tuer Ambi Guman emporte les deux, sans le soin que donne la mort d'Exi Guman",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-les-guman.html"
@@ -744,22 +746,25 @@
     },
     {
      "id": "no_summon",
-     "param": "changées en Boo ou explosent"
+     "param": "changées en Boo, dès son tour 2"
     },
     {
      "id": "inflicts",
-     "param": "Tour annulé 3 tours après"
-    },
-    {
-     "id": "removes",
-     "param": "PO, puis PA, puis PM"
+     "param": "tour annulé, 3 tours après"
     },
     {
      "id": "moves",
-     "param": "attire"
+     "param": "attire de 5 cases"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même, si frappé en Eau"
     }
    ],
-   "detail": "Croûte, en croix de 1 case : -4 PO tout de suite, -4 PA et l'état Affaibli au tour suivant, -4 PM le tour d'après, puis le tour annulé. Chaque coup Eau qu'il subit le soigne.",
+   "detail": "Croûte, en croix de 1 case autour de la case visée : -4 PO, puis -4 PA et l'état Affaibli au tour suivant, -4 PM le tour d'après, et le tour annulé 3 tours après. Les dommages Eau qu'il subit le soignent.",
+   "mechanics": [
+    "gen-w-01-3527"
+   ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-gadoo.html"
   },
   "3528": {
@@ -824,29 +829,29 @@
      "param": "sauf Petite Sœur sur un Rivet"
     },
     {
+     "id": "moves",
+     "param": "attire, repousse"
+    },
+    {
+     "id": "erodes",
+     "param": "50 % si dommages de poussée"
+    },
+    {
      "id": "glyphs",
      "param": "Rivet : Grand Frère, Petite Sœur"
     },
     {
-     "id": "moves",
-     "param": "pousse et attire"
-    },
-    {
-     "id": "erodes",
-     "param": "si dommages de poussée"
+     "id": "removes",
+     "param": "PM non esquivables"
     },
     {
      "id": "dispels_you",
-     "param": "réduit tes effets de 1 tour"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte"
+     "param": "réduit la durée des effets"
     }
    ],
-   "detail": "Rupture repousse de 4 cases ceux en croix de 1 case autour de lui, ou leur retire 2 PM s'ils sont en état Indéplaçable. Forage réduit de 1 tour tous les effets de ceux qu'il touche.",
+   "detail": "Invulnérable. Il devient vulnérable 1 tour quand, au début de son tour, un personnage en état Petite Sœur est sur un glyphe Rivet. La Pesanteur lui rend l'état Invulnérable : ne pas le mettre en Pesanteur.",
    "mechanics": [
-    "gen-wh-03-3533"
+    "gen-wh-02-3533"
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-l-hyperscampe.html"
   },
@@ -1095,40 +1100,40 @@
    "tags": [
     {
      "id": "swaps_on_hit",
-     "param": "avec qui le frappe"
+     "param": "avec celui qui le frappe"
     },
     {
      "id": "moves",
-     "param": "pousse en chaîne, attire"
+     "param": "repousse de 6 cases"
     },
     {
      "id": "removes",
-     "param": "4 PM au CaC"
+     "param": "4 PM non esquivables"
     }
    ],
-   "detail": "Un personnage qui subit des dommages de poussée est repoussé de 6 cases, et ceux à son contact aussi : les poussées s'enchaînent. Frappée, elle échange sa place avec qui la frappe.",
+   "detail": "Un de tes personnages qui subit des dommages de poussée est repoussé de 6 cases, et ceux en croix de 1 case autour de lui aussi. Frappe dévastatrice le téléporte sur la case visée et attire de 2 cases ceux à 3 cases ou moins.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-tyranne-la-terrible.html"
   },
   "4015": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "si téléfrag par Dissimulation"
-    },
-    {
      "id": "summons",
      "param": "un Fojumo par personnage"
     },
     {
+     "id": "glyphs",
+     "param": "invisibles et Intaclables"
+    },
+    {
      "id": "invisible",
-     "param": "avec son Fojumo, aura 7 cases"
+     "param": "dans son glyphe"
     },
     {
      "id": "moves_self",
      "param": "échange avec l'autre Fojumo"
     }
    ],
-   "detail": "Au début du combat, il invoque un Fojumo près de chacun de tes personnages. Assassinat silencieux inflige des dommages en plus à une cible en état Marque Ninja. Dissimulation nocive rend invisible son Fojumo invoqué dans son aura.",
+   "detail": "Il invoque au début du combat un Fojumo à 4 cases ou moins de chacun de tes personnages. Assassinat silencieux frappe deux fois qui est en état Marque Ninja. Le glyphe Dissimulation nocive rend invisibles et Intaclables les monstres dedans.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-fojumo.html"
   },
   "4016": {
@@ -1212,26 +1217,19 @@
   "4028": {
    "tags": [
     {
-     "id": "moves",
-     "param": "repousse de 10 ou 20 cases"
-    },
-    {
      "id": "summons",
      "param": "Cocolune"
     },
     {
-     "id": "phase",
-     "param": "Super Singe, Cocolune en vie"
+     "id": "moves",
+     "param": "repousse de 10 ou 20 cases"
     },
     {
-     "id": "moves_self",
-     "param": "se téléporte"
+     "id": "state",
+     "param": "Super Singe si Cocolune en vie"
     }
    ],
-   "detail": "Il invoque la Cocolune ; tant qu'elle vit, il est en état Super Singe : Uppercut magistral repousse de 20 cases au lieu de 10, et Saruharuha gagne des dommages à chaque lancer.",
-   "mechanics": [
-    "gen-wh-03-4028"
-   ],
+   "detail": "Tant que la Cocolune vit, il est en état Super Singe : Uppercut magistral repousse de 20 cases, et Rayonnement lunaire lui fait cumuler 500 Puissance et 5000 Vitalité. Tuée, elle lui retire ces bonus ; il peut la réinvoquer au tour suivant.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-le-grand-kongoku.html"
   },
   "4041": {
@@ -1284,18 +1282,18 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "retiré si un Bolesh meurt à côté"
+     "param": "sauf si Bolesh meurt collé à lui"
     },
     {
      "id": "summons",
      "param": "Bolesh"
     }
    ],
-   "detail": "Quand un Bolesh meurt à côté de Sam Sagaz (croix de 1 case), l'état Invulnérable est retiré à Sam Sagaz pendant 2 tours, puis revient. Tuer un Bolesh collé à lui ouvre ces 2 tours.",
+   "detail": "Il est en état Invulnérable. Quand un Bolesh qu'il a invoqué meurt, l'état Invulnérable de Sam Sagaz est retiré 2 tours s'il est en croix de 1 case autour de Bolesh. Tuer Bolesh collé à Sam Sagaz : sinon l'état Invulnérable reste.",
    "deductions": [
     {
-     "text": "Tuer un Bolesh collé à lui ouvre ces 2 tours.",
-     "status": "à vérifier"
+     "text": "Tuer Bolesh collé à Sam Sagaz : sinon l'état Invulnérable reste.",
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-sam-sagaz.html"
@@ -1304,11 +1302,7 @@
    "tags": [
     {
      "id": "removes",
-     "param": "2 PM, tout le combat"
-    },
-    {
-     "id": "no_ap_mp_removal",
-     "param": "PM : +2 PM, Puissance, Poussée"
+     "param": "PM à toute l'équipe"
     },
     {
      "id": "moves",
@@ -1317,31 +1311,34 @@
     {
      "id": "summons",
      "param": "Tournesol"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "retrait de PM : le renforce"
     }
    ],
-   "detail": "Il retire 2 PM à tes personnages pour tout le combat. Chaque fois que l'un de tes personnages tente de lui retirer des PM, il gagne 2 PM, 100 Puissance et 20 Dommages Poussée (1 tour, cumulable) : ne pas lui retirer de PM.",
+   "detail": "Il retire 2 PM non esquivables à toute l'équipe pour tout le combat, une seule fois. Chaque fois que tes personnages tentent de lui retirer des PM, il gagne 2 PM, 100 Puissance et 20 Dommages Poussée pour 1 tour, cumulables.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-maitre-boulet.html"
   },
   "4270": {
    "tags": [
     {
      "id": "summons",
-     "param": "Bomb'Ignolles à chaque tour"
+     "param": "Bomb'Ignolles, à chaque tour"
     },
     {
      "id": "removes",
-     "param": "résistances près des bombes"
-    },
-    {
-     "id": "moves_self",
-     "param": "échange de place avec une bombe"
+     "param": "résistances, autour des bombes"
     },
     {
      "id": "moves",
-     "param": "pousse ses Bomb'Ignolles"
+     "param": "repousse ses bombes"
     }
    ],
-   "detail": "À la fin de ses tours, il invoque des Bomb'Ignolles en diagonale, à 2 cases. Vulnérabilité bombesque retire des résistances autour d'une bombe, selon son âge. Téléportabombe : il échange sa place avec une bombe, qui explose en fin de tour.",
+   "detail": "Au début du combat et à la fin de chacun de ses tours, il invoque des Bomb'Ignolles. Téléportabombe : il échange sa place avec une bombe et lui donne 100 Puissance, puis la tue à la fin de son tour : elle explose.",
+   "mechanics": [
+    "gen-w-01-4270"
+   ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-roub-ignolles.html"
   },
   "4272": {
@@ -1395,25 +1392,25 @@
      "param": "repousse de 1 case"
     }
    ],
-   "detail": "Lui et les autres monstres sont en état Invulnérable ; à sa mort, cet état leur est retiré. Après un coup critique ou des dommages d'arme, son état Invulnérable est retiré 2 tours s'il est collé à l'un de tes personnages.",
+   "detail": "Lui et les autres monstres sont en état Invulnérable, retiré à tous à sa mort. Un critique ou une arme le lui retire 2 tours s'il est collé à l'un de tes personnages ; après Tankafair, il gagne alors un bouclier de 20 % de ses PV max.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-armada-l-invincible.html"
   },
   "4275": {
    "tags": [
     {
-     "id": "inflicts",
-     "param": "Insoignable, selon son humeur"
+     "id": "erodes",
+     "param": "30 % en ligne, selon son humeur"
     },
     {
-     "id": "erodes",
-     "param": "selon son humeur"
+     "id": "inflicts",
+     "param": "Insoignable, Pesanteur, Affaibli"
     },
     {
      "id": "moves",
-     "param": "pousse, en humeur 2"
+     "param": "repousse de 3 cases"
     }
    ],
-   "detail": "Selon son humeur, chaque sort n'a qu'un effet par tour : l'état Insoignable, ou 30 % d'érosion, ou 20 % de dommages subis en plus. Dingoboule ne repousse qu'en humeur 2. Il a 15 PM. Dingoprévention soigne et protège un autre monstre.",
+   "detail": "Dingosouffle frappe une ligne de 4 cases avec un seul effet de 2 tours selon son humeur : 30 % d'Érosion, l'état Insoignable ou 120 % des dommages subis. Dingoboule, au corps à corps, ne repousse de 3 cases que dans une de ses humeurs.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-dragodingo.html"
   },
   "4276": {
@@ -1814,23 +1811,29 @@
   "5076": {
    "tags": [
     {
-     "id": "glyphs",
-     "param": "-6 PO, un tour sur deux"
+     "id": "removes",
+     "param": "4 PA loin des monstres"
     },
     {
-     "id": "removes",
-     "param": "PA à 4 cases ou plus de lui"
+     "id": "glyphs",
+     "param": "Fumée Noire : -6 PO"
     },
     {
      "id": "invisible",
-     "param": "soi et ses alliés, désenvoûtable"
+     "param": "soi et ses alliés, 1 tour"
     },
     {
      "id": "buffs_allies",
      "param": "Puissance et PM, désenvoûtable"
     }
    ],
-   "detail": "Il alterne : un tour, un glyphe à 3 cases autour de chaque monstre (-6 PO, dommages Air) ; le suivant, -4 PA et dommages à tes personnages à 4 cases ou plus de lui. Zhostile : lui et ses alliés subissent x80 % de dommages, 1 tour.",
+   "detail": "Les tours pairs, il frappe tes personnages à plus de 3 cases de tout monstre et leur retire 4 PA. Rester près d'un monstre ces tours-là : sinon tu perds 4 PA. Zhostile : lui et ses alliés subissent x80 % de dommages 1 tour, désenvoûtable.",
+   "deductions": [
+    {
+     "text": "Rester près d'un monstre ces tours-là : sinon tu perds 4 PA",
+     "status": "validé"
+    }
+   ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-darma.html"
   },
   "5077": {
@@ -1850,48 +1853,49 @@
   "5081": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM à 3 cases ou moins de lui"
+     "id": "steals",
+     "param": "2 PA au contact"
     },
     {
      "id": "moves",
-     "param": "repousse de 1 case au CaC"
+     "param": "repousse de 1 case"
+    },
+    {
+     "id": "removes",
+     "param": "2 PM à 3 cases"
     },
     {
      "id": "erodes",
      "param": "20 %"
-    },
-    {
-     "id": "steals",
-     "param": "PA autour de soi"
     }
    ],
-   "detail": "Au début de chacun de ses tours, il retire 2 PM à tes personnages à 3 cases ou moins de lui et donne 2 PM à lui et ses alliés. Gnirdmalg fait subir 20 % de dommages en plus à sa cible pendant 1 tour.",
+   "detail": "Grisaille vole 2 PA à tes personnages à son contact et les repousse d'une case. Au début de son tour, il retire 2 PM à tes personnages à 3 cases ou moins. Gnirdmalg érode sa cible de 20 % ; pendant 1 tour, elle subit x120 % de dommages.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-glandaf-l-aigri.html"
   },
   "5083": {
    "tags": [
     {
-     "id": "weapon_immune"
+     "id": "weapon_immune",
+     "param": "coups d'arme"
     },
     {
      "id": "moves",
-     "param": "échange de place en fin de tour"
-    },
-    {
-     "id": "poison_ap",
-     "param": "Terre"
-    },
-    {
-     "id": "poison_mp",
-     "param": "Terre"
+     "param": "échange, à 4 cases ou plus"
     },
     {
      "id": "inflicts",
-     "param": "Pacifiste, Hanté"
+     "param": "Hanté"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste"
+    },
+    {
+     "id": "erodes",
+     "param": "10 %"
     }
    ],
-   "detail": "Il ne subit presque aucun dommage des coups d'arme. À la fin de son tour, il échange sa place avec un de tes personnages à 4 cases ou plus de lui. Lieu Hanté met l'état Hanté : Crasse retire alors 6 PO à sa cible.",
+   "detail": "Les coups d'arme ne lui font presque rien. À la fin de son tour, il échange sa place avec tes personnages à 4 cases ou plus de lui. Lieu Hanté : pendant 2 tours, ceux touchés perdent des PV à la fin de leur tour par PA et PM utilisé.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-crasper.html"
   },
   "5084": {

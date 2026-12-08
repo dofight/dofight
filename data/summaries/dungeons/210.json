@@ -1,0 +1,109 @@
+{
+ "dungeonId": 210,
+ "status": "draft",
+ "strategy": "Quand une Ombrâme lance Résonance des Âmes, les autres à même distance de la case visée frappent aussi. Une Ombrâme tuée laisse un glyphe donnant l'état Amalgâme.\n\nEn mode Aventure : ces attaques font moins de dommages.",
+ "monsters": {
+  "8394": {
+   "tags": [
+    {
+     "id": "summons",
+     "param": "une Ombrâme au hasard"
+    },
+    {
+     "id": "state",
+     "param": "Amalgâme, désenvoûtable"
+    },
+    {
+     "id": "erodes",
+     "param": "en croix de 2 cases"
+    },
+    {
+     "id": "heals",
+     "param": "un monstre, à toute distance"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "2 PM à l'Ombrâme la plus proche"
+    }
+   ],
+   "detail": "Elle n'invoque une Ombrâme qu'avec l'état Amalgâme et le consomme. Désenvoûter l'état Amalgâme : sans cet état, elle ne peut pas invoquer. En mode Aventure : ses attaques synchronisées font moins de dommages et ne volent pas de vie Neutre.",
+   "mechanics": [
+    "gen-210-8394"
+   ],
+   "deductions": [
+    {
+     "text": "Désenvoûter l'état Amalgâme : sans cet état, elle ne peut pas invoquer.",
+     "status": "validé"
+    }
+   ]
+  },
+  "8389": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 3 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier en cercle de 3 cases"
+    }
+   ],
+   "detail": "Destin funeste attire de 3 cases la case visée et les 2 derrière, tes personnages comme les monstres. Son bouclier est désenvoûtable. En mode Aventure : ses attaques synchronisées font moins de dommages et ne volent pas de vie Neutre."
+  },
+  "8390": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 3 cases"
+    },
+    {
+     "id": "invisible",
+     "param": "les monstres en croix de 1 case"
+    },
+    {
+     "id": "removes",
+     "param": "2 PA avec Résonance des Âmes"
+    }
+   ],
+   "detail": "Kâmouflombre rend invisibles les monstres en croix de 1 case autour de lui ou d'une case voisine (1 tour, désenvoûtable). En mode Aventure : ses attaques synchronisées font moins de dommages et ne volent pas de vie Neutre."
+  },
+  "8391": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "moves_self",
+     "param": "de l'autre côté de sa cible"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM et Fuite"
+    }
+   ],
+   "detail": "Destin tragique échange sa place avec sa cible, même sans ligne de vue. Sa Résonance des Âmes, lancée ou jointe, le fait passer de l'autre côté de sa cible. En mode Aventure : moins de dommages, pas de vol de vie Neutre."
+  },
+  "8392": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "3 PM autour de sa cible"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, toute la carte"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 5 cases vers sa cible"
+    }
+   ],
+   "detail": "Drâkolère : +100 Dommages à tous les monstres (1 tour, désenvoûtable). Sa Résonance des Âmes, lancée ou jointe, retire 3 PM autour de la cible. En mode Aventure : moins de dommages, moins de PM retirés, pas de vol de vie Neutre."
+  }
+ },
+ "dungeon": "Puits des Ombrâmes",
+ "mechanics": [
+  "gen-210-room"
+ ]
+}
