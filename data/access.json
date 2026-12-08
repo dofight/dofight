@@ -448,6 +448,29 @@
    ],
    "en": "Ecaflipus",
    "dimension": true
+  },
+  "La Source": {
+   "reqs": [
+    {
+     "quest": {
+      "id": 2551,
+      "fr": "Open Source",
+      "en": "Open Source",
+      "level": 10,
+      "start": {
+       "x": -2,
+       "y": -2
+      }
+     }
+    },
+    {
+     "other": {
+      "fr": "Le portail vers la Source est en [-2,-2], au-dessus du zaap du Village d'Amakna ; une fois sur place, le zaap du Lac Originel [20,67] y ramène.",
+      "en": "The portal to The Source is at [-2,-2], above the Amakna Village zaap; once there, the Original Lake zaap [20,67] brings you back."
+     }
+    }
+   ],
+   "en": "The Source"
   }
  },
  "dungeons": {
@@ -2385,6 +2408,97 @@
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/temple-de-gargandyas.html"
+  },
+  "208": {
+   "area": "La Source",
+   "level": 200,
+   "reqs": [
+    {
+     "other": {
+      "fr": "Mode Avancé : avoir fini la trame de la Source (succès « Le héraut des siècles »). Le mode Aventure se fait pendant les quêtes, sans clef.",
+      "en": "Advanced mode: finish the story of The Source (achievement « Herald of the Ages »). Adventure mode is played during the quests, with no key."
+     }
+    }
+   ],
+   "guide": "https://www.dofuspourlesnoobs.com/zuhul-gardien-de-la-source.html"
+  },
+  "210": {
+   "area": "La Source",
+   "level": 200,
+   "reqs": [
+    {
+     "other": {
+      "fr": "Mode Avancé : avoir fini la trame de la Source (succès « Le héraut des siècles »). Le mode Aventure se fait pendant les quêtes, sans clef.",
+      "en": "Advanced mode: finish the story of The Source (achievement « Herald of the Ages »). Adventure mode is played during the quests, with no key."
+     }
+    }
+   ],
+   "guide": "https://www.dofuspourlesnoobs.com/puits-des-ombrames.html"
+  },
+  "212": {
+   "area": "La Source",
+   "level": 200,
+   "reqs": [
+    {
+     "other": {
+      "fr": "Mode Avancé : avoir fini la trame de la Source (succès « Le héraut des siècles »). Le mode Aventure se fait pendant les quêtes, sans clef.",
+      "en": "Advanced mode: finish the story of The Source (achievement « Herald of the Ages »). Adventure mode is played during the quests, with no key."
+     }
+    }
+   ],
+   "guide": "https://www.dofuspourlesnoobs.com/arene-vitrifiee.html"
+  },
+  "214": {
+   "area": "La Source",
+   "level": 200,
+   "reqs": [
+    {
+     "other": {
+      "fr": "Mode Avancé : avoir fini la trame de la Source (succès « Le héraut des siècles »). Le mode Aventure se fait pendant les quêtes, sans clef.",
+      "en": "Advanced mode: finish the story of The Source (achievement « Herald of the Ages »). Adventure mode is played during the quests, with no key."
+     }
+    }
+   ],
+   "guide": "https://www.dofuspourlesnoobs.com/cachette-du-vent-voyageur.html"
+  },
+  "216": {
+   "area": "La Source",
+   "level": 200,
+   "reqs": [
+    {
+     "other": {
+      "fr": "Mode Avancé : avoir fini la trame de la Source (succès « Le héraut des siècles »). Le mode Aventure se fait pendant les quêtes, sans clef.",
+      "en": "Advanced mode: finish the story of The Source (achievement « Herald of the Ages »). Adventure mode is played during the quests, with no key."
+     }
+    }
+   ],
+   "guide": "https://www.dofuspourlesnoobs.com/archives-d-ecorce.html"
+  },
+  "218": {
+   "area": "La Source",
+   "level": 200,
+   "reqs": [
+    {
+     "other": {
+      "fr": "Mode Avancé : avoir fini la trame de la Source (succès « Le héraut des siècles »). Le mode Aventure se fait pendant les quêtes, sans clef.",
+      "en": "Advanced mode: finish the story of The Source (achievement « Herald of the Ages »). Adventure mode is played during the quests, with no key."
+     }
+    }
+   ],
+   "guide": "https://www.dofuspourlesnoobs.com/ordalie-des-justes.html"
+  },
+  "220": {
+   "area": "La Source",
+   "level": 200,
+   "reqs": [
+    {
+     "other": {
+      "fr": "Mode Avancé : avoir fini la trame de la Source (succès « Le héraut des siècles »). Le mode Aventure se fait pendant les quêtes, sans clef.",
+      "en": "Advanced mode: finish the story of The Source (achievement « Herald of the Ages »). Adventure mode is played during the quests, with no key."
+     }
+    }
+   ],
+   "guide": "https://www.dofuspourlesnoobs.com/echos-hieratiques.html"
   }
  },
  "zones": {

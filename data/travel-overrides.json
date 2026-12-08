@@ -1061,6 +1061,19 @@
     "Go into the sanctuary, take the door on the right, go into the temple, then take the door at the bottom left",
     "/travel 2 0"
    ]
+  },
+  "220": {
+   "name": "Échos Hiératiques",
+   "route": [
+    "/zaap 20 67 ; /travel 21 60",
+    "Entrer dans le **Temple des eaux primordiales**",
+    "Aller en [2,5] et parler à La Doyenne ([La mémoire de l'eau](https://www.dofuspourlesnoobs.com/la-memoire-de-l-eau.html))"
+   ],
+   "routeEn": [
+    "/zaap 20 67 ; /travel 21 60",
+    "Enter the **Temple of the Primordial Waters**",
+    "Go to [2,5] and talk to The Elder ([La mémoire de l'eau](https://www.dofuspourlesnoobs.com/la-memoire-de-l-eau.html))"
+   ]
   }
  },
  "zones": {
