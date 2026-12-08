@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { restoreRoom, roomFor, saveRoom } from "../src/room";
+import { restoreRoom, roomFor, saveRoom, shownAfterZoneRead } from "../src/room";
 import { makeSnapshot } from "./fixtures";
 
 const s = makeSnapshot();
@@ -56,4 +56,14 @@ it("a saved zone comes back with the same monsters, and an unknown one does not"
   expect(restoreRoom(s, null)).toBeNull();
   expect(restoreRoom(s, "not json")).toBeNull();
   expect(restoreRoom(s, JSON.stringify({ title: "X", dungeonId: null, monsterIds: [] }))).toBeNull();
+});
+
+// owner, 2026-11-30 (F6): a search keeps its result; the zone read on screen does not replace it by itself, the
+// « back to the zone » button does
+it("a zone read on screen does not replace a search result", () => {
+  const searched = roomFor(s, { kind: "dungeon", label: "Autel de la Déchireuse", info: "", dungeonId: 165 });
+  const read = { ...searched, title: "Plaine des Scarafeuilles" };
+  expect(shownAfterZoneRead(searched, read, true)).toBe(searched);
+  expect(shownAfterZoneRead(searched, read, false)).toBe(read);
+  expect(shownAfterZoneRead(null, read, true)).toBe(read);
 });

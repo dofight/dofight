@@ -41,7 +41,7 @@ import { renderSpellSheet } from "./render/spellSheet";
 import { scrollbarsWhileScrolling } from "./scrollbars";
 import { renderMechanicSheet } from "./render/mechanic";
 import { achievementsOf, renderAchievementsSheet } from "./render/achievements";
-import { iconResolver, restoreRoom, roomFor, saveRoom, type Room } from "./room";
+import { iconResolver, restoreRoom, roomFor, saveRoom, shownAfterZoneRead, type Room } from "./room";
 import { SEARCH_EVERY_MS, searchState, type SearchState } from "./screen/fightSearch";
 import { scanOutcome } from "./screen/scan";
 import { search, type Result } from "./search";
@@ -401,6 +401,9 @@ $("songe-off-go").addEventListener("click", () => {
 
 // the zone the player is in (read on screen); after a search, a button brings its monsters back
 let zoneRoom: Room | null = null;
+/** The player picked a search result: the zone read on screen no longer replaces it (F6), until « back to the zone »,
+ * a scan or a zone asked for. */
+let searching = false;
 /** Kept across a reload of the page (Ctrl+R), so a reload mid-fight does not empty the list. */
 const ZONE_KEY = "dofight.zone";
 function keepZone(r: Room): void {
@@ -2039,6 +2042,7 @@ document.addEventListener("click", async (e) => {
     $<HTMLInputElement>("find-q").value = "";
     room = roomFor(snap, picked.subarea && english ? { ...picked, subarea: english.zoneFr.get(picked.subarea) ?? picked.subarea } : picked);
     zoneAsked = false; // the player chose what to see
+    searching = true; // and it stays until he goes back to his zone (F6)
     flipped.clear();
     openPinned();
     $<HTMLInputElement>("q").value = "";
@@ -2121,6 +2125,7 @@ $("songe-reset").addEventListener("click", () => {
 });
 $("backzone").addEventListener("click", () => {
   zoneAsked = false;
+  searching = false;
   room = zoneRoom;
   flipped.clear();
   showRoom();
@@ -2173,7 +2178,14 @@ async function apply(actions: Action[]): Promise<void> {
         showRoom();
         continue;
       }
-      room = a.room;
+      // a search result stays; the zone just read is behind « back to the zone » (F6, owner 2026-11-30)
+      const next = shownAfterZoneRead(room, a.room, searching);
+      if (next !== a.room) {
+        diag("zone", `zone read kept behind the search result: ${a.room.title}`);
+        showRoom();
+        continue;
+      }
+      room = next;
       flipped.clear();
       showRoom();
     } else if (a.type === "show") {
@@ -2256,6 +2268,7 @@ void listen<{ lines: OcrLine[]; bar: BarState | null; error: string | null; left
     zoneRoom = out.room;
     keepZone(out.room);
     director = { ...director, lastRoomTitle: out.room.title };
+    searching = false; // a scan asked for by the player shows what it read
     room = out.room;
     flipped.clear();
     endScan(null);
@@ -2329,6 +2342,7 @@ void listen<{ front: boolean; lines: OcrLine[]; error: string | null; bar: BarSt
       zoneRoom = found;
       keepZone(found);
       director = { ...director, lastRoomTitle: found.title };
+      searching = false; // a zone asked for by the player
       if (room === null || room.title !== found.title) room = found;
       flipped.clear();
       showRoom();

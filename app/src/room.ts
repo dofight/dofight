@@ -72,3 +72,9 @@ export function restoreRoom(s: Snapshot, saved: string | null): Room | null {
 export function iconResolver(s: Snapshot): (path: string) => string | null {
   return (path) => (s.icons.has(path) ? `/icons/${path}` : null);
 }
+
+/** The room the panel shows once a zone has been read on screen: that zone, unless the player is looking at a search
+ * result (owner, 2026-11-30, F6: « a search keeps its result »; the « back to the zone » button brings the zone). */
+export function shownAfterZoneRead(shown: Room | null, read: Room, searching: boolean): Room {
+  return searching && shown ? shown : read;
+}
