@@ -29,7 +29,7 @@
      "param": "Dommages si frappé à distance"
     }
    ],
-   "detail": "Après Bidiotisme, pendant 2 tours, quand il subit des dommages à distance, il les répercute sur tes personnages et les monstres en croix de 1 case autour de lui, et ces monstres gagnent 500 Dommages."
+   "detail": "Après Bidiotisme, pendant 2 tours, quand il subit des dommages à distance, il les répercute sur tes personnages et les monstres en croix de 1 case autour de lui, et ces monstres gagnent 500 Dommages, désenvoûtables."
   },
   "3386": {
    "tags": [
@@ -104,7 +104,7 @@
      "param": "Dommages et PM si déplacé"
     }
    ],
-   "detail": "Lame soeur ajoute des dommages Air égaux à 30 % des PV qui lui manquent. Après Glacerbe, pendant 2 tours, quand il est déplacé, lui et les monstres en cercle de 3 cases gagnent 500 Dommages et 4 PM."
+   "detail": "Lame soeur ajoute des dommages Air égaux à 30 % des PV qui lui manquent. Après Glacerbe, pendant 2 tours, quand il est déplacé, lui et les monstres en cercle de 3 cases gagnent 500 Dommages et 4 PM, désenvoûtables."
   },
   "3391": {
    "tags": [

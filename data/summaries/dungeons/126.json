@@ -50,7 +50,7 @@
      "param": "se téléporte en phase III"
     }
    ],
-   "detail": "Burnes Électorales : +50 Puissance (2 tours) par autre monstre. Casse-noisettes (phase I) : -200 Puissance à sa cible. Boulodrome (phase II) : +150 Dommages Poussée pour lui. Tibagin (phase III) : -1 tour aux effets sur tes personnages.",
+   "detail": "Burnes Électorales : +50 Puissance désenvoûtable par autre monstre, 2 tours. Casse-noisettes (phase I) : -200 Puissance à sa cible. Boulodrome (phase II) : +150 Dommages Poussée. Tibagin (phase III) : -1 tour aux effets sur tes personnages.",
    "mechanics": [
     "gen-126-6218"
    ],

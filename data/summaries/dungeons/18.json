@@ -21,7 +21,7 @@
      "param": "Craqueleurs, Craqueboule"
     }
    ],
-   "detail": "Il commence à 8 PA. Coeur de Craqueleur lui donne 1 PA de plus à chacun de ses tours, pendant 5 tours. À 12 PA, il peut lancer Pierre Étourdissante : dommages Feu et perte de tous les PA (1 tour), non esquivable, pour toute l'équipe.",
+   "detail": "Il commence à 8 PA. Coeur de Craqueleur : +1 PA à chacun de ses tours pendant 5 tours, désenvoûtable. À 12 PA, il peut lancer Pierre Étourdissante : dommages Feu et perte de tous les PA (1 tour), non esquivable, pour toute l'équipe.",
    "mechanics": [
     "gen-18-669"
    ],

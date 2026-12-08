@@ -137,7 +137,7 @@
      "param": "Chargé"
     }
    ],
-   "detail": "Planque le rend invisible et lui fait renvoyer les dommages 2 tours. Poussé pendant ce temps, il rend invisibles tous ceux à 2 cases et repousse qui l'a poussé. Mesquinerie met sa cible en état Chargé et tape autour d'elle au tour suivant."
+   "detail": "Planque : invisible et renvoie les dommages 2 tours (désenvoûtable). Poussé alors, il rend invisibles tous ceux à 2 cases et repousse qui l'a poussé. Mesquinerie met sa cible en état Chargé et tape autour d'elle au tour suivant."
   },
   "3568": {
    "tags": [

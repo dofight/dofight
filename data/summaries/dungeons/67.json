@@ -78,7 +78,7 @@
      "param": "attire de 2 cases"
     }
    ],
-   "detail": "Clef en glaise ajoute des dommages Eau égaux à 40 % de ses PV manquants. Clef nergumène : 50 Tacle et l'état Indéplaçable (1 tour) ; frappé au CaC pendant ce tour, il donne 500 Dommages aux monstres en croix de 2 à 6 cases autour de lui.",
+   "detail": "Clef en glaise ajoute des dommages Eau égaux à 40 % de ses PV manquants. Clef nergumène : 50 Tacle et Indéplaçable (1 tour) ; frappé au CaC pendant ce tour, il donne 500 Dommages désenvoûtables aux monstres en croix de 2 à 6 cases.",
    "deductions": [
     {
      "text": "500 Dommages si frappé au CaC",

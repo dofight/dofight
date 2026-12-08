@@ -217,7 +217,7 @@
      "param": "Fuite"
     }
    ],
-   "detail": "Feu d'artifice : pendant 2 tours, il se met en Pesanteur et perd 3 PM. Son Obus aveuglant gagne alors 6 PO, ne demande plus de ligne de vue et se lance deux fois par tour."
+   "detail": "Feu d'artifice : pendant 2 tours, il se met en Pesanteur, perd 3 PM et gagne 20 % de dommages finaux. Son Obus aveuglant gagne 6 PO, sans ligne de vue, deux fois par tour. Tout est désenvoûtable, Pesanteur comprise."
   },
   "6254": {
    "tags": [

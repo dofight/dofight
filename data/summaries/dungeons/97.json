@@ -116,7 +116,7 @@
      "param": "1, 2, 3 tours selon sa Mutation"
     }
    ],
-   "detail": "Pas Chassé Frontal : il avance de 4 cases vers sa cible et la repousse de 4 cases ; si elle subit des dommages de poussée, elle revient de 4 cases vers lui. Poing-météore : il se téléporte et frappe en cercle de 2 cases."
+   "detail": "Pas Chassé Frontal : il avance de 4 cases et repousse sa cible de 4 ; si elle subit des dommages de poussée, elle revient de 4 cases vers lui et il gagne 400 Puissance (1 tour, désenvoûtable). Poing-météore : se téléporte et frappe autour."
   },
   "4458": {
    "tags": [
