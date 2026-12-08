@@ -1,3 +1,4 @@
+import { hideDeductions, withEdits, type TextEdit } from "./deductions";
 import { emit, listen } from "@tauri-apps/api/event";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { getVersion } from "@tauri-apps/api/app";
@@ -101,6 +102,8 @@ let english: English | null = null;
 let readEnglish: Snapshot | null = null;
 
 let englishLoading: Promise<English | null> | null = null;
+/** The French texts the hidden deductions shortened, for their English (deductions.ts). */
+let deductionEdits: TextEdit[] = [];
 
 async function ensureEnglish(): Promise<void> {
   if (english || !snap) return;
@@ -112,6 +115,7 @@ async function ensureEnglish(): Promise<void> {
   english = await englishLoading;
   englishLoading = null;
   if (english) {
+    english.translations = withEdits(english.translations, deductionEdits);
     readEnglish = englishReading(snap, english);
     songeIndex = null; // built again with the English names too
     songeZoneFor = undefined;
@@ -2466,7 +2470,11 @@ void invoke<string>("update_kind")
     });
   });
 loadSnapshot(fetchFromApp)
-  .then(async (s) => {
+  .then(async (loaded) => {
+    // deductions left out of every card for now (deductions.ts; owner, 2026-12-07)
+    const hidden = hideDeductions(loaded);
+    const s = hidden.snap;
+    deductionEdits = hidden.edits;
     snap = s;
     // reloaded (Ctrl+R): the zone shown before comes back at once, even mid-fight; not with the zone unfollowed
     // (« Lecture de l'écran » or its zone option off: the list says why it is empty)
