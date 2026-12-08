@@ -16,10 +16,6 @@
      "param": "Étripage les change en Mulou"
     },
     {
-     "id": "buffs_allies",
-     "param": "Puissance au monstre frappé"
-    },
-    {
      "id": "heals",
      "param": "soi-même sous 80 % de ses PV"
     }

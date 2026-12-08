@@ -9208,7 +9208,9 @@
   "Chaque Ronce renvoie 50 dommages par coup : casser un bloc de Ronces d'un coup de zone renvoie beaucoup de dommages.": "Each Bramble reflects 50 damage per hit: breaking a block of Brambles with an area hit reflects a lot of damage.",
   "Stranguronces tue les Ronces en croix de 1 case autour de sa cible.": "Brambulation kills the Brambles in a 1-cell cross around its target.",
   "Touché par Poison végétal, un personnage tue les Ronces de ses diagonales à la fin de son tour.": "Hit by Vegetal Poison, a character kills the Brambles on its diagonals at the end of its turn.",
-  "Ronce animée change une Ronce en Ronce animée, qui soigne Amy ; Forêt épineuse tue toutes les Ronces animées, et chacune soigne Amy en mourant.": "Lively Bramble turns a Bramble into a Lively Bramble, which heals Poison Amy; Prickly Forest kills all the Lively Brambles, and each heals Amy as it dies."
+  "Ronce animée change une Ronce en Ronce animée, qui soigne Amy ; Forêt épineuse tue toutes les Ronces animées, et chacune soigne Amy en mourant.": "Lively Bramble turns a Bramble into a Lively Bramble, which heals Poison Amy; Prickly Forest kills all the Lively Brambles, and each heals Amy as it dies.",
+  "Le Meulou amortit le premier coup de chaque tour, se renforce à chaque coup reçu par un monstre et change les morts en Mulous.": "The Moowolf softens the first hit of each turn, grows stronger each time a monster is hit and turns the dead into Boowolves.",
+  "Quand lui ou un autre monstre subit des dommages, le Meulou gagne 30 Puissance (3 tours) par ligne de dommages, cumulable et désenvoûtable.": "When it or another monster takes damage, the Moowolf gains 30 Power (3 turns) per line of damage, stackable and dispellable."
  },
  "token": {
   "il les change en ennemis": "turns them into enemies",

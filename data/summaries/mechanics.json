@@ -1140,12 +1140,12 @@
  },
  "gen-15-232": {
   "title": "Fureur du Meulou",
-  "gist": "Le Meulou amortit le premier coup de chaque tour, renforce les monstres frappés et change les morts en Mulous.",
+  "gist": "Le Meulou amortit le premier coup de chaque tour, se renforce à chaque coup reçu par un monstre et change les morts en Mulous.",
   "points": [
    "Au début du tour de chaque personnage ou invocation, il prend l'état Meulou : la première attaque qu'il subit dans ce tour lui fait x50 % de dommages.",
    "Une fois frappé, l'état Meulou est retiré : les attaques suivantes du même tour font leurs dommages entiers.",
    "Seule la première attaque de chaque tour sur lui est réduite de moitié : l'ouvrir par une attaque secondaire, garder la principale pour après.",
-   "Chaque fois que lui ou un autre monstre subit des dommages, le monstre frappé gagne 30 Puissance pour 3 tours, désenvoûtable.",
+   "Quand lui ou un autre monstre subit des dommages, le Meulou gagne 30 Puissance (3 tours) par ligne de dommages, cumulable et désenvoûtable.",
    "Étripage : un personnage ou une invocation tué pendant son tour devient un Mulou, sauf en état Porteur.",
    "Il invoque un Milimeulou au contact (relance 8 tours). Le Milimeulou meurt avec lui ; à sa mort, il donne 200 Puissance et 2 PM aux monstres pour 2 tours.",
    "Dès le tour 2, sous 80 % de ses PV : Rage Reconstituante le soigne et lui donne Tacle et 2 PM. Les lancers se cumulent sans limite.",
