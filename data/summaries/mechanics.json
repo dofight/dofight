@@ -3702,5 +3702,24 @@
    "Rester à plus de 3 cases des Poissons allumés quand Willorque peut les éteindre : en s'éteignant, ils retirent 20 % de PV actuels autour d'eux."
   ],
   "status": "draft"
+ },
+ "gen-wh-04-3528": {
+  "title": "Parasites et Ronces",
+  "gist": "Amy propage les états Parasite de tes personnages à leurs voisins, sur une zone qui grandit, et enferme chacun d'eux dans des Ronces qui renvoient les dommages.",
+  "points": [
+   "Stranguronces met l'état Parasite granuleux, puis Parasite éclos au tour suivant, puis Parasite fleuri.",
+   "Au début du tour d'Amy, chaque personnage en état Parasite touche ceux en croix de 1 case (granuleux), carré de 1 (éclos) ou de 2 cases (fleuri) autour de lui.",
+   "Ceux qu'il touche subissent des dommages Terre, perdent de la Puissance, 5 % de leurs PV actuels en Air pendant 3 tours, et prennent l'état Parasite granuleux.",
+   "Écarter un personnage en état Parasite des autres : l'état Parasite passe à ceux autour de lui.",
+   "Poison végétal met l'état Empathique 1 tour : 100 % des dommages qu'Amy subit sont alors aussi subis par ce personnage.",
+   "Tous les 6 tours, Forêt épineuse remplit de Ronces un carré de 2 cases autour de chacun de tes personnages et les met en état Pesanteur 2 tours.",
+   "Chaque Ronce renvoie 50 dommages par coup : casser un bloc de Ronces d'un coup de zone renvoie beaucoup de dommages.",
+   "Stranguronces tue les Ronces en croix de 1 case autour de sa cible.",
+   "Touché par Poison végétal, un personnage tue les Ronces de ses diagonales à la fin de son tour.",
+   "Au début du tour d'Amy, chaque Ronce collée à elle lui donne un bouclier pour 1 tour.",
+   "Ronce animée change une Ronce en Ronce animée, qui soigne Amy ; Forêt épineuse tue toutes les Ronces animées, et chacune soigne Amy en mourant.",
+   "Quand un de tes personnages meurt, elle invoque un Abrakleur Sombre."
+  ],
+  "status": "draft"
  }
 }

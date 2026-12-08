@@ -483,32 +483,44 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "à 2 PO de lui à sa mort"
+     "param": "à 2 cases de lui à sa mort"
     },
     {
      "id": "invulnerable",
-     "param": "meurt avec Dremoan"
+     "param": "meurt quand Dremoan meurt"
+    },
+    {
+     "id": "moves_you",
+     "param": "attire dans sa zone de mort"
+    },
+    {
+     "id": "poison_ap",
+     "param": "Feu"
+    },
+    {
+     "id": "inflicts",
+     "param": "Infecté"
     },
     {
      "id": "removes",
-     "param": "PM, PO, Dommages, Soins",
-     "source": "spells"
+     "param": "PM, Portée, Dommages, Soins"
     },
     {
      "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "moves",
-     "param": "attire en ligne"
+     "param": "Dremoan et ses alliés"
     },
     {
      "id": "buffs_allies",
-     "param": "PA, PM",
-     "source": "spells"
+     "param": "PA, et PM à Dremoan"
     }
    ],
-   "detail": "Explose après 4 tours s'il a une cible à 6 PO : dégâts et désenvoûtement autour, mort à 2 PO. Meurt aussi quand Dremoan meurt, en tuant tout personnage à 2 PO.",
+   "detail": "À partir du tour 5, Pourriture Explosive désenvoûte et frappe tes personnages à 6 cases, puis le Germe meurt : sa mort tue tes personnages à 2 cases. Pourriture de l'intérieur : dans 3 tours, sa cible frappe ceux à 4 cases, 4 tours.",
+   "deductions": [
+    {
+     "text": "attire dans sa zone de mort",
+     "status": "à vérifier"
+    }
+   ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-dremoan.html"
   },
   "3373": {
@@ -768,28 +780,55 @@
    "tags": [
     {
      "id": "reflect",
-     "param": "50 % vers le perso Empathique"
+     "param": "vers qui est en état Empathique"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "bouclier à chaque tentative"
     },
     {
      "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "états Parasite, qui se propagent"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur (Forêt épineuse)"
+    },
+    {
+     "id": "poison_mp",
+     "param": "Feu"
+    },
+    {
+     "id": "poison_ap",
+     "param": "Air, au CaC"
     },
     {
      "id": "removes",
-     "param": "Vitalité, Puissance",
-     "source": "spells"
+     "param": "Vitalité, Puissance"
     },
     {
-     "id": "summons",
-     "param": "ronces autour de tes persos"
+     "id": "erodes",
+     "param": "si en état Parasite"
     },
     {
      "id": "heals",
-     "param": "soi-même si on l'empoisonne"
+     "param": "soi-même"
+    },
+    {
+     "id": "summons",
+     "param": "Ronces, Abrakleur Sombre"
     }
    ],
-   "detail": "Chaque tour, un perso Empathique prend 50 % des dégâts faits à Amy. Ne pas lui retirer PA ou PM (bouclier). Un perso mort devient un Abrakleur Sombre qui joue contre toi.",
+   "detail": "Toute tentative de lui retirer PA ou PM : bouclier pour tout le combat. Elle se soigne si elle subit des dommages en début ou fin de tour, et renvoie des dommages fixes à qui la frappe. Écarter un personnage en état Parasite des autres.",
+   "mechanics": [
+    "gen-wh-04-3528"
+   ],
+   "deductions": [
+    {
+     "text": "Écarter un personnage en état Parasite des autres",
+     "status": "à vérifier"
+    }
+   ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-amy-l-empoisonneuse.html"
   },
   "3533": {
