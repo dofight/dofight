@@ -1,6 +1,6 @@
 import type { Dungeon, Monster, Snapshot, Spell, Vocabulary } from "../src/types";
 
-const res = { n: 0, e: 0, f: 0, w: 0, a: 0 };
+export const res = { n: 0, e: 0, f: 0, w: 0, a: 0 };
 
 export function monster(p: Partial<Monster> & Pick<Monster, "id" | "name">): Monster {
   return {

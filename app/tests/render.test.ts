@@ -7,7 +7,7 @@ import { renderSpellSheet } from "../src/render/spellSheet";
 import { prose, sentences } from "../src/render/html";
 import { renderMechanicSheet } from "../src/render/mechanic";
 import type { Display, RoomSummary } from "../src/types";
-import { badgeText, makeSnapshot, monster, plain, spell, VOCAB } from "./fixtures";
+import { badgeText, makeSnapshot, monster, plain, res, spell, VOCAB } from "./fixtures";
 
 const ALL: Display = {
   roomSummary: true, thumbnails: true, tagsDanger: true, tagsMechanic: true,
@@ -317,6 +317,26 @@ describe("renderRoom", () => {
     expect(room.querySelector(".roomhead")).toBeNull();
     expect(room.querySelectorAll(".mob")).toHaveLength(1);
     expect(dom(renderRoom(null, [m], undefined, s, ALL, noIcon, m.name)).querySelector(".roomhead")).not.toBeNull();
+  });
+
+  // La Source (3.8): the open sub-areas are always in Aventure (monsters at the player's level, their own copies of
+  // the spells); a dungeon shows the Avancé monster (DPLN, Arène Vitrifiée, mode aventure)
+  it("a La Source monster shows its Aventure spells in a sub-area, its Avancé ones in a dungeon", () => {
+    const strong = spell({ id: 32782, name: "Écaillassage", effects: [{ text: "25 dommages Terre", icon: 4, dispellable: false }] });
+    const weak = spell({ id: 33756, name: "Écaillassage", effects: [{ text: "8 à 10 dommages Terre", icon: 4, dispellable: false }] });
+    const ss = makeSnapshot();
+    ss.spells.set(strong.id, strong);
+    ss.spells.set(weak.id, weak);
+    const m = monster({
+      id: 8379, name: "Ignécaille", levelMin: 200, levelMax: 212, ap: 12, mp: 5, spellIds: [32782], dungeonIds: [211, 212],
+      subareas: ["Écailles Pourpres"],
+      adventure: { levelMin: 25, levelMax: 25, hpMin: 67, hpMax: 67, ap: 8, mp: 1, res, spellIds: [33756] },
+    });
+    const zone = dom(renderRoom(null, [m], undefined, ss, ALL, noIcon, "Écailles Pourpres"));
+    expect(zone.querySelector("[data-spell]")?.getAttribute("data-spell")).toBe("33756");
+    const arena = { id: 212, name: "Arène Vitrifiée", level: 200, monsterIds: [8379], maps: [] };
+    const dungeon = dom(renderRoom(arena, [m], undefined, ss, ALL, noIcon));
+    expect(dungeon.querySelector("[data-spell]")?.getAttribute("data-spell")).toBe("32782");
   });
 
   it("puts the boss first and says nothing when there is no summary", () => {

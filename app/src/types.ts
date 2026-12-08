@@ -36,6 +36,10 @@ export interface Monster {
   /** The states it keeps the whole fight, from that spell (Indéplaçable, Lourd…): drawn before the badges.
    * private/tools/client_snapshot.py lasting_states says which are kept. */
   states?: GameState[];
+  /** La Source (3.8): the monster in Aventure mode, met in the open sub-areas always and in the story's dungeons
+   * (its level follows the strongest character; the game keeps it as a grade of its own, with its own copies of the
+   * spells). The fields above are the Avancé monster, the dungeon at level 200. */
+  adventure?: Pick<Monster, "levelMin" | "levelMax" | "hpMin" | "hpMax" | "ap" | "mp" | "res" | "spellIds">;
   dungeonIds: number[];
   subareas: string[];
   /** Why a creature has several entries: normal (lives somewhere), expedition, wanted (avis de recherche), summon

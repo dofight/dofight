@@ -84,7 +84,8 @@ export function renderRoom(
   // searched for always shows)
   const hidden = (m: Monster) =>
     (show.showSpecial === false && m.kind === "special") || (show.showArch === false && m.kind === "archmonster") || (show.showWanted === false && m.kind === "wanted") || (show.showEvent === false && m.kind === "event");
-  const shown = monsters.filter((m) => !hidden(m) || m.id === pinned);
+  // La Source's open sub-areas are always in Aventure: there a monster is its Aventure self (types.ts `adventure`)
+  const shown = monsters.filter((m) => !hidden(m) || m.id === pinned).map((m) => (!d && m.adventure ? { ...m, ...m.adventure } : m));
   const ordered = [...shown].sort((a, b) => Number(b.boss) - Number(a.boss) || KIND_RANK[a.kind ?? "normal"] - KIND_RANK[b.kind ?? "normal"]);
   const card = (m: Monster, summon?: { of: string }, summons?: number[]) =>
     renderMonster(m, s.spells, summary?.monsters[String(m.id)] ?? s.monsterSummaries?.get(m.id), show, icon, isOpen(m.id), s.vocabulary, counts?.get(m.id), summon, summons, s.mechanics, s.bossAchievements?.get(m.id));

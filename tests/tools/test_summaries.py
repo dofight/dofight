@@ -270,3 +270,19 @@ def test_a_deduction_may_be_written_in_the_monsters_mechanic_sheet():
     entry = {"tags": [], "mechanics": ["m"], "deductions": [{"text": "Ses poussées font plus mal", "status": "à vérifier"}]}
     sheet = {"m": {"title": "T", "gist": "G", "points": ["Chaque mort : ses poussées font plus mal."], "status": "draft"}}
     assert validate(summary(monsters={"147": entry, "101": {"tags": []}}), VOCAB, SNAPSHOT, sheet) == []
+
+
+def test_build_monsters_derives_a_la_source_monster_from_its_adventure_spells(tmp_path):
+    # La Source (3.8): a monster without a written entry is met in the open sub-areas, always in Aventure (its own
+    # copies of the spells, snapshot `adventure`): its badges come from those
+    from tools.summaries import build_monsters
+    folder = tmp_path / "dungeons"
+    folder.mkdir()
+    snap = {"monsters": [{"id": 8379, "spellIds": [6], "adventure": {"spellIds": [5]}}],
+            "spells": [
+                {"id": 5, "name": "Gel", "rangeMin": 1, "rangeMax": 5, "categories": ["hinder"], "effects": [{"text": "-2 PM (1 tour)", "target": "enemies"}]},
+                {"id": 6, "name": "Crachat", "rangeMin": 1, "rangeMax": 6, "categories": ["dmg_w"], "effects": [{"text": "10 dommages Eau", "target": "enemies"}]},
+            ]}
+    build_monsters(folder, snap, tmp_path / "monsters.json")
+    data = json.loads((tmp_path / "monsters.json").read_text(encoding="utf-8"))
+    assert data["8379"]["tags"][0]["id"] == "removes"

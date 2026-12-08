@@ -256,7 +256,9 @@ def build_monsters(folder: Path, snapshot: dict, out: Path) -> int:
         if key in from_dungeons:
             result[key] = from_dungeons[key]
         else:
-            derived = derive([spells[i] for i in m["spellIds"] if i in spells])
+            # La Source: met in the open sub-areas in Aventure only (snapshot `adventure`), its spells there
+            own = (m.get("adventure") or m)["spellIds"]
+            derived = derive([spells[i] for i in own if i in spells])
             result[key] = {"tags": derived["tags"], **({"harmless": True} if derived["harmless"] else {})}
         # the damage it sends back (a stat of the monster, not a spell: Gros Med 50), when it hurts
         reflect = m.get("reflect", 0)
