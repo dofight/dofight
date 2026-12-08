@@ -222,3 +222,22 @@ def test_removing_dodge_is_not_a_danger():
     assert all(t["id"] != "removes" for t in only_dodge["tags"])
     out = derive([spell("Gel", 3, ["hinder"], ["-1 PM (1 tour)", "-10 Esquive PM (1 tour)"])])
     assert {"id": "removes", "param": "PM", "source": "spells"} in out["tags"]
+
+
+def test_an_invulnerability_on_itself_is_the_red_badge():
+    # Gliglidoudur, Amlub: « État Invulnérable » on itself was shown as nothing (Fable's review of G2, 2026-12-07; owner:
+    # derived red badges, like the bosses')
+    s = spell("Carapace", 0, ["boost"])
+    s["effects"] = [eff("État Invulnérable (2 tours)", "self")]
+    assert {"id": "invulnerable", "param": "2 tours", "source": "spells"} in derive([s])["tags"]
+    s["effects"] = [eff("État Invulnérable en Mêlée (tout le combat)", "self")]
+    assert {"id": "invulnerable", "param": "en mêlée", "source": "spells"} in derive([s])["tags"]
+
+
+def test_a_kill_on_its_enemies_is_a_one_shot_not_on_itself_nor_a_summon_swap():
+    # Robotueur: « Tue la cible (sur ses ennemis, toute la carte) » was derived as heals and pushes
+    s = spell("Robotage", 5, ["dmg_n"])
+    s["effects"] = [eff("Tue la cible", "enemies")]
+    assert any(t["id"] == "one_shot" for t in derive([s])["tags"])
+    s["effects"] = [eff("Tue la cible", "self"), eff("Tue la cible et remplace par l'invocation : X", "enemies")]
+    assert not any(t["id"] == "one_shot" for t in derive([s])["tags"])

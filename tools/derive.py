@@ -95,6 +95,18 @@ def derive(spells: list) -> dict:
         pct = re.search(r"(\d+) ?% de (?:ses PV|sa vie)", revive)
         add("revives", f"à {pct.group(1)} % de ses PV" if pct else None)
 
+    # red badges the data shows plainly, like the bosses' (owner, 2026-12-07, on Fable's review of G2: Gliglidoudur's
+    # « Invulnérable » and Robotueur's kill were derived as nothing, or as heals and pushes)
+    for _, e in pairs:
+        m = re.match(r"^État Invulnérable( à Distance| en Mêlée)?(?: \(([^)]*)\))?", e["text"])
+        if m and e.get("target") == "self":
+            add("invulnerable", {" à Distance": "à distance", " en Mêlée": "en mêlée"}.get(m.group(1) or "")
+                or (m.group(2) if m.group(2) and m.group(2) != "tout le combat" else None))
+            break
+    if any(e["text"].startswith("Tue la cible") and "remplace" not in e["text"] and e.get("target") == "enemies"
+           for _, e in pairs):
+        add("one_shot")
+
     states = []
     for s, e in pairs:
         if e["text"].startswith("État ") and e.get("target") in (None, "enemies", "all"):

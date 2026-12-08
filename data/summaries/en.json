@@ -9210,6 +9210,9 @@
   "-Résistances": "-resistances",
   "Agilité autour de soi": "Agility around it",
   "Chance autour de soi": "Chance around it",
-  "Dommages Critiques autour de soi": "Critical Damage around it"
+  "Dommages Critiques autour de soi": "Critical Damage around it",
+  "à distance": "at range",
+  "2 tours": "2 turns",
+  "en mêlée": "in melee"
  }
 }
