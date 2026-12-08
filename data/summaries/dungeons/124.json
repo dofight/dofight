@@ -16,10 +16,6 @@
      "param": "l'équipe si aucun Feu éteint"
     },
     {
-     "id": "one_shot",
-     "param": "resté au CaC entre ses tours"
-    },
-    {
      "id": "invulnerable",
      "param": "jusqu'à tous les Feux éteints"
     },
@@ -48,10 +44,6 @@
     {
      "text": "Garder un personnage en Extinction des feux loin des monstres jusqu'au Feu de Bengale : il subit x120 % de dommages.",
      "status": "validé"
-    },
-    {
-     "text": "resté au CaC entre ses tours",
-     "status": "à vérifier"
     }
    ]
   },
