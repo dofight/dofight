@@ -3282,7 +3282,7 @@
    "Cycle : Coniféroce › Scorbois › Dracinaire › Troncaille › Coniféroce.",
    "Il passe à la forme suivante quand il subit une tentative de retrait de PA ou PM (même esquivée) ou un retrait de PO, et sous 75 % de ses PV.",
    "En mode Avancé, chaque Mandragon a l'état Invulnérable dès le début du combat.",
-   "À partir du tour 2, au début de son tour, il lance une Syncrise si un autre monstre a la même forme que lui.",
+   "Au début de son tour, il lance une Syncrise si un autre monstre a la même forme que lui.",
    "Syncrise Troncaille : échange de place avec le personnage le plus proche. Dracinaire : attire de 3 cases tous les personnages en ligne de vue.",
    "Syncrise Coniféroce : dommages Terre en croix de 10 cases. Scorbois : dommages Air en croix diagonale de 10 cases.",
    "Quand sa Syncrise touche une cible, il passe à la forme suivante et l'état Invulnérable lui est retiré ; il le reprend au début d'un de ses tours suivants.",
@@ -3754,19 +3754,6 @@
   ],
   "status": "draft"
  },
- "gen-210-8394": {
-  "title": "Amalgâme de l'Amertume",
-  "gist": "En visant une Ombrâme, l'Amertume prend l'état Amalgâme, qui renforce ses sorts, puis le consomme pour invoquer une nouvelle Ombrâme.",
-  "points": [
-   "Dès son tour 2, sans l'état Amalgâme, elle peut viser une Ombrâme à 6 cases au plus : elle prend l'état Amalgâme et 30 % d'une caractéristique, 3 tours.",
-   "Selon l'Ombrâme visée : Force (Sépulkrâne), Chance (Kâméléombre), Agilité (Ékocâtrix), Intelligence (Drâkéron). Les deux sont désenvoûtables.",
-   "Avec l'état Amalgâme, Destin macabre et Résonance des Âmes volent en plus de la vie Neutre, et Eresie soigne en plus 7 % des PV max.",
-   "Avec l'état Amalgâme, elle peut lancer Ershetu : elle invoque une Ombrâme au hasard, qui a moins de PV, et son état Amalgâme est retiré.",
-   "Possessombre : l'Ombrâme la plus proche gagne 2 PM (désenvoûtable), suit le personnage le plus proche et lance Résonance des Âmes sur lui.",
-   "À la mort de l'Amertume, chaque Ombrâme sans l'état Amalgâme le prend, avec 20 % de Vitalité en plus."
-  ],
-  "status": "draft"
- },
  "gen-210-room": {
   "title": "Résonance des Âmes",
   "gist": "Une Ombrâme qui lance Résonance des Âmes sur un personnage fait frapper ce personnage par les autres Ombrâmes à la même distance de la case visée.",
@@ -3782,7 +3769,7 @@
    "Une Ombrâme tuée laisse un glyphe sur sa case : le premier qui y entre prend l'état Amalgâme et le glyphe disparaît.",
    "Une Ombrâme qui y entre prend aussi l'état Amalgâme : +20 % de Vitalité, vol de vie Neutre en plus sur ses attaques, et son sort de soutien soigne.",
    "L'état Amalgâme sur un personnage : +2 PA tout le combat, et il subit moins de dommages. Une seule fois par personnage.",
-   "En mode Aventure : les attaques synchronisées font moins de dommages et ne volent pas de vie Neutre, et celle du Drâkéron retire moins de PM."
+   "En mode Aventure : ni glyphe ni état Amalgâme ; attaques synchronisées plus faibles, sans vol de vie Neutre, et moins de PM retirés par le Drâkéron."
   ],
   "status": "draft"
  },
@@ -3796,21 +3783,8 @@
    "Tour de la Colère de la Protectrice : dommages Feu à tous à 2 cases de chaque Charbosaure enflammé ; dès le tour 2, ceux hors d'une braise changent de forme.",
    "Dès le tour 2, un Charbosaure enflammé qui n'inflige aucun dommage à son tour gagne 50 % de dommages et 3 PM, cumulables ; il les perd dès qu'il en inflige.",
    "On ne tue un Charbosaure qu'éteint. Quand il meurt, il explose : dommages Feu, et les autres Charbosaures éteints à 2 cases ou moins s'enflamment.",
-   "Les frapper enflammés, quand leurs résistances baissent, puis les achever éteints : enflammés, leurs PV ne descendent pas sous 1 %."
-  ],
-  "status": "draft"
- },
- "gen-218-8416": {
-  "title": "Déni de la Juge",
-  "gist": "Un boss à 100 % de résistance qui renvoie les dommages un tour sur trois et passe en état Lumière Prismatique avec les quatre états Lumière.",
-  "points": [
-   "Hors de son tour, il est en état Statue : ni déplacé, ni porté, ni téléporté, ni échangé.",
-   "Frappé par un personnage, il suit son attaquant, avec 100 % de PM en plus pendant 1 tour.",
-   "Dès le tour 2, tous les 3 tours, Miroir de Psyché : pendant 1 tour, il renvoie 50 % des dommages subis à celui qui le frappe.",
-   "Dès le tour 4, tous les 4 tours, sans l'état Lumière Prismatique : il invoque les quatre Prismantiques, qui disparaissent 2 tours plus tard.",
-   "Avec les états Lumière Rouge, Verte, Bleue et Jaune, il passe en état Lumière Prismatique (2 tours) : son aura retire des Résistances dans tous les éléments.",
-   "Avec l'état Lumière Prismatique (aura), Face cachée de la Lune tape en Terre, Feu, Eau et Air au lieu de Neutre, puis cet état est retiré à tous.",
-   "Glaive Impartial tape selon ses PV actuels ; avec l'état Lumière Prismatique (aura), il tape aussi selon ses PV manquants."
+   "Les frapper enflammés, quand leurs résistances baissent, puis les achever éteints : enflammés, leurs PV ne descendent pas sous 1 %.",
+   "En mode Aventure : ni réduction, ni PV bloqués, ni explosion, ni bonus ; un joueur sur une braise qui frappe un Charbosaure éteint l'enflamme 2 tours."
   ],
   "status": "draft"
  },
@@ -3823,25 +3797,10 @@
    "Frappé, ou en gagnant l'état Lumière d'une autre couleur, un Prismantique pose une aura de 2 tours, en étoile de 2 cases autour de lui, désenvoûtable.",
    "Auras : état Lumière Rouge et Rés. Feu (Nacréléon), Verte et Air (Albâtrix), Bleue et Eau (Tortivoire), Jaune et Terre (Marbragon).",
    "Un monstre qui a les états Lumière Rouge, Verte, Bleue et Jaune passe 2 tours en état Lumière Prismatique : ses auras sont retirées, il perd l'état Statue.",
-   "Il pose alors une aura qui donne l'état Lumière Prismatique (aura) ; un monstre qui le reçoit passe aussi en état Lumière Prismatique.",
+   "Il pose alors une aura qui retire des Résistances et donne l'état Lumière Prismatique (aura) ; un monstre qui la reçoit passe aussi en état Lumière Prismatique.",
    "Avec l'état Lumière Prismatique (aura), un Prismantique gagne un sort : Kramouflage, Couloir de Vent, Tortues de la Sagesse ou Marbrerie.",
-   "Quand le Déni de la Juge lance Face cachée de la Lune avec l'état Lumière Prismatique (aura), cet état est retiré à tous."
-  ],
-  "status": "draft"
- },
- "gen-220-8378": {
-  "title": "Flux et reflux de Tiama",
-  "gist": "Au début de chacun de ses tours, Tiama déclenche ses runes et déplace tous tes personnages selon son état, qui change à chaque tour.",
-  "points": [
-   "Il commence le combat dans l'état Flux.",
-   "Flux : il attire tous tes personnages de 2 cases, puis passe dans l'état Jusant.",
-   "Jusant : il repousse tous tes personnages de 2 cases, puis passe dans l'état Reflet.",
-   "Reflet : il téléporte tous tes personnages à leur position de début de tour, puis passe dans l'état Remous.",
-   "Remous : ton personnage le plus proche et ton personnage le plus éloigné échangent leurs places, puis il revient dans l'état Flux.",
-   "Tiama pose des Échos (2 tours) et des runes Miroir brisé - Écho.",
-   "Au début du tour de Tiama, les runes se déclenchent : le personnage au centre d'une rune subit des dommages Eau à 10 % de ses PV actuels.",
-   "Clairvoyance : à la fin du prochain tour de sa cible, un Écho et une rune Miroir brisé - Écho sont posés sur sa case.",
-   "Ressac : une fois par tour, il frappe et attire de 3 cases tous tes personnages en ligne de vue, où qu'ils soient."
+   "Quand le Déni de la Juge lance Face cachée de la Lune avec l'état Lumière Prismatique (aura), cet état est retiré à tous.",
+   "En mode Aventure, les Prismantiques gardent état Statue, auras et états Lumière, sans Kramouflage, Couloir de Vent, Tortues de la Sagesse ni Marbrerie."
   ],
   "status": "draft"
  },
@@ -3855,7 +3814,7 @@
    "Tes dommages à distance sont fortement réduits ; dans un Écho, tu gagnes +50 % de dommages à distance, ce qui les remet à la normale.",
    "Quand un personnage frappe un monstre, un Écho est posé aussi ; il se déclenche au début du tour de ce monstre.",
    "Quand un personnage frappe un monstre au CaC depuis un Écho, 30 % des dommages sont répercutés sur les autres monstres en croix de 1 case autour de l'attaquant.",
-   "En mode Aventure : frapper ne pose plus d'Écho, le bonus à distance et la répercussion au CaC disparaissent, et la zone de l'Écho de chaque sort change.",
+   "En mode Aventure : frapper ne pose plus d'Écho, plus de répercussion au CaC, tes dommages à distance ne sont ni réduits ni bonifiés, les zones d'Écho changent.",
    "En mode Aventure, les monstres ont le niveau du personnage de plus haut niveau."
   ],
   "status": "draft"
@@ -4005,6 +3964,64 @@
    "Chasse : Sanglissade vole de la Vitalité tout le combat à 3 cases ou moins de lui ; Lardage lui donne 1 PO et des dommages de poussée tout le combat.",
    "Chasse : Taure Ture frappe à nouveau sa cible chaque fois qu'elle est déplacée.",
    "Repos : Rugibier le soigne et lui donne 10 % Critique ; Groincision retire 50 Dommages Critiques à ceux touchés et les lui donne."
+  ],
+  "status": "draft"
+ },
+ "gen-210-8394": {
+  "title": "Amalgâme de l'Amertume",
+  "gist": "En visant une Ombrâme, l'Amertume prend l'état Amalgâme, qui renforce ses sorts, puis le consomme pour invoquer une nouvelle Ombrâme.",
+  "points": [
+   "Dès son tour 2, sans l'état Amalgâme, elle peut viser une Ombrâme à 6 cases au plus : elle prend l'état Amalgâme et 30 % d'une caractéristique, 3 tours.",
+   "Selon l'Ombrâme visée : Force (Sépulkrâne), Chance (Kâméléombre), Agilité (Ékocâtrix), Intelligence (Drâkéron). Les deux sont désenvoûtables.",
+   "Avec l'état Amalgâme, Destin macabre et Résonance des Âmes volent en plus de la vie Neutre, et Eresie soigne en plus 7 % des PV max.",
+   "Avec l'état Amalgâme, elle peut lancer Ershetu : elle invoque une Ombrâme au hasard, qui a moins de PV, et son état Amalgâme est retiré.",
+   "Possessombre : l'Ombrâme la plus proche gagne 2 PM (désenvoûtable), suit le personnage le plus proche et lance Résonance des Âmes sur lui.",
+   "À la mort de l'Amertume, chaque Ombrâme sans l'état Amalgâme le prend, avec 20 % de Vitalité en plus."
+  ],
+  "status": "draft"
+ },
+ "gen-214-room": {
+  "title": "Vents d'Émeraude",
+  "gist": "Chaque monstre est invulnérable à distance sous l'état Vents d'Émeraude, qu'il perd pour 1 tour quand il est frappé en mêlée ou subit des dommages de poussée.",
+  "points": [
+   "Au début de son tour, chaque monstre prend l'état Vents d'Émeraude : invulnérable à distance, intaclable et intacleur.",
+   "Frappé à distance, il repousse l'attaquant de 2 cases.",
+   "Frappé en mêlée, il téléporte symétriquement ceux en croix de 1 case autour de lui, les repousse de 2 cases et perd l'état pour 1 tour : vulnérable à distance.",
+   "S'il subit des dommages de poussée, il repousse de 2 cases ceux en croix de 1 case autour de lui et perd l'état pour 1 tour.",
+   "L'état revient au début de son tour suivant.",
+   "En mode Aventure : plus d'invulnérabilité à distance, mais un bouclier au début de son tour, doublé au premier tour ; les poussées ne font plus qu'1 case."
+  ],
+  "status": "draft"
+ },
+ "gen-218-8416": {
+  "title": "Déni de la Juge",
+  "gist": "Un boss à 100 % de résistance qui renvoie les dommages un tour sur trois et passe en état Lumière Prismatique avec les quatre états Lumière.",
+  "points": [
+   "Hors de son tour, il est en état Statue : ni déplacé, ni porté, ni téléporté, ni échangé.",
+   "Frappé par un personnage, il suit son attaquant, avec 100 % de PM en plus pendant 1 tour.",
+   "Dès le tour 2, tous les 3 tours, Miroir de Psyché : pendant 1 tour, il renvoie 50 % des dommages subis à celui qui le frappe.",
+   "Dès le tour 4, tous les 4 tours, sans l'état Lumière Prismatique : il invoque les quatre Prismantiques, qui disparaissent 2 tours plus tard.",
+   "Avec les états Lumière Rouge, Verte, Bleue et Jaune, il passe en état Lumière Prismatique (2 tours) : son aura retire des Résistances dans tous les éléments.",
+   "Avec l'état Lumière Prismatique (aura), Face cachée de la Lune tape en Terre, Feu, Eau et Air au lieu de Neutre, puis cet état est retiré à tous.",
+   "Glaive Impartial tape selon ses PV actuels ; avec l'état Lumière Prismatique (aura), il tape aussi selon ses PV manquants.",
+   "En mode Aventure : ses résistances sont plus basses et Face cachée de la Lune retire moins de Portée."
+  ],
+  "status": "draft"
+ },
+ "gen-220-8378": {
+  "title": "Flux et reflux de Tiama",
+  "gist": "Au début de chacun de ses tours, Tiama déclenche ses runes et déplace tous tes personnages selon son état, qui change à chaque tour.",
+  "points": [
+   "Il commence le combat dans l'état Flux.",
+   "Flux : il attire tous tes personnages de 2 cases, puis passe dans l'état Jusant.",
+   "Jusant : il repousse tous tes personnages de 2 cases, puis passe dans l'état Reflet.",
+   "Reflet : il téléporte tous tes personnages à leur position de début de tour, puis passe dans l'état Remous.",
+   "Remous : ton personnage le plus proche et ton personnage le plus éloigné échangent leurs places, puis il revient dans l'état Flux.",
+   "Tiama pose des Échos (2 tours) et des runes Miroir brisé - Écho là où il inflige des dégâts.",
+   "Au début du tour de Tiama, les runes se déclenchent : le personnage au centre d'une rune subit des dommages Eau à 10 % de ses PV actuels.",
+   "Clairvoyance : à la fin du prochain tour de sa cible, un Écho et une rune Miroir brisé - Écho sont posés sur sa case.",
+   "Ressac : une fois par tour, il frappe et attire de 3 cases tous tes personnages en ligne de vue, où qu'ils soient.",
+   "En mode Aventure : ni Flux, ni Jusant, ni Reflet, ni Remous ; Tiama ne déplace plus tes personnages au début de son tour."
   ],
   "status": "draft"
  }

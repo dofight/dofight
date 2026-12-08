@@ -1,7 +1,11 @@
 {
  "dungeonId": 212,
+ "dungeon": "Arène Vitrifiée",
+ "mechanics": [
+  "gen-212-room"
+ ],
  "status": "draft",
- "strategy": "Charbosaures : éteints, 70 % de dommages en moins ; enflammés, PV jamais sous 1 %. On ne les tue qu'éteints.\n\nEn mode Aventure : niveau du personnage le plus fort ; ni réduction, ni PV bloqués, ni explosion, ni bonus.",
+ "strategy": "Charbosaures : éteints, 70 % de dommages en moins ; enflammés, PV jamais sous 1 %. On ne les tue qu'éteints.\n\nEn mode Aventure : niveau du plus fort ; ni réduction ni PV bloqués ; frapper d'une braise les enflamme.",
  "monsters": {
   "8383": {
    "tags": [
@@ -31,7 +35,7 @@
      "param": "Fuite (éteint), Tacle (enflammé)"
     }
    ],
-   "detail": "Éteint, il réduit de 15 % les dommages subis par lui ou un autre monstre. Enflammé, il repousse de 2 cases au corps à corps. En mode Aventure : il peut mourir enflammé, perd éteint sa réduction de 70 % et n'explose pas."
+   "detail": "Éteint, il réduit de 15 % les dommages subis par lui ou un autre monstre. Enflammé, il repousse de 2 cases au corps à corps. En mode Aventure : tuable enflammé, sans réduction de 70 % ni explosion ; le frapper d'une braise l'enflamme."
   },
   "8380": {
    "tags": [
@@ -44,7 +48,7 @@
      "param": "PM non esquivables (éteint)"
     }
    ],
-   "detail": "Éteint, il échange de place avec un personnage et lui retire 1 PM. Enflammé, avec un monstre, et repousse de 3 cases ceux autour de ce monstre. En mode Aventure : il peut mourir enflammé, perd éteint sa réduction de 70 % et n'explose pas."
+   "detail": "Éteint, il échange de place avec un personnage et lui retire 1 PM. Enflammé, avec un monstre, et repousse de 3 cases ceux autour de ce monstre. En mode Aventure : tuable enflammé, ni réduction ni explosion ; frapper d'une braise l'enflamme."
   },
   "8381": {
    "tags": [
@@ -65,7 +69,7 @@
      "param": "Puissance (enflammé)"
     }
    ],
-   "detail": "Éteint, il met en Pesanteur et soigne. Enflammé, il retire 3 PM et donne de la Puissance, désenvoûtable, à lui ou un autre monstre. En mode Aventure : il peut mourir enflammé, perd éteint sa réduction de 70 % et n'explose pas."
+   "detail": "Éteint, il met en Pesanteur et soigne. Enflammé, il retire 3 PM et donne de la Puissance, désenvoûtable, à lui ou un autre monstre. En mode Aventure : tuable enflammé, sans réduction ni explosion ; le frapper d'une braise l'enflamme."
   },
   "8382": {
    "tags": [
@@ -82,17 +86,13 @@
      "param": "vie (enflammé)"
     }
    ],
-   "detail": "Éteint, il attire de 2 cases. Enflammé, il avance de 3 cases vers sa cible avant de frapper et vole de la vie. En mode Aventure : il peut mourir enflammé, perd éteint sa réduction de 70 % et n'explose pas."
+   "detail": "Éteint, il attire de 2 cases. Enflammé, il avance de 3 cases vers sa cible avant de frapper et vole de la vie. En mode Aventure : tuable enflammé, sans réduction de 70 % ni explosion ; le frapper d'une braise l'enflamme."
   },
   "8384": {
    "tags": [],
    "detail": "Au début de son 3e tour, il inflige à tes personnages en cercle de 2 cases autour de lui des dommages Feu égaux à 15 % de leurs PV actuels, puis meurt."
   }
  },
- "dungeon": "Arène Vitrifiée",
- "mechanics": [
-  "gen-212-room"
- ],
  "bossSummons": {
   "8379": [
    8384

@@ -1,0 +1,115 @@
+{
+ "dungeonId": 214,
+ "status": "draft",
+ "strategy": "Les monstres sont invulnérables à distance sous Vents d'Émeraude. Un coup en mêlée ou des dommages de poussée le leur retirent pour 1 tour.\n\nEn mode Aventure : un bouclier à la place ; niveau du personnage le plus fort.",
+ "monsters": {
+  "8426": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse tout en ligne de vue"
+    },
+    {
+     "id": "moves",
+     "param": "téléporte et repousse"
+    },
+    {
+     "id": "moves",
+     "param": "ramène à sa case précédente"
+    },
+    {
+     "id": "glyphs",
+     "param": "dommages Air à son tour suivant"
+    },
+    {
+     "id": "area_damage",
+     "param": "plus fort sous 50 % de ses PV"
+    },
+    {
+     "id": "erodes",
+     "param": "doublée sous 50 % de ses PV"
+    }
+   ],
+   "detail": "Au début de son tour, Montagne Solitaire repousse tous ceux en ligne de vue : 4 cases dès 70 % de ses PV, 6 de 50 à 70 %, 8 de 30 à 50 %, plus rien en dessous. En mode Aventure, ces poussées sont plus courtes et Alcyon a moins de portée.",
+   "deductions": [
+    {
+     "text": "plus rien en dessous",
+     "status": "validé"
+    }
+   ]
+  },
+  "8422": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "1 PM"
+    },
+    {
+     "id": "erodes",
+     "param": "autour de soi"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "+1 PM autour de soi"
+    }
+   ],
+   "detail": "Lézarcèlement le fait avancer vers sa cible, lui vole 1 PM puis la repousse de 2 cases. Lézalerte donne 1 PM, désenvoûtable, à lui et aux autres monstres en cercle de 5 cases. En mode Aventure, ses sorts restent les mêmes."
+  },
+  "8423": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "moves",
+     "param": "repousse autour de lui"
+    },
+    {
+     "id": "removes",
+     "param": "Critique"
+    }
+   ],
+   "detail": "Taekwondodo ajoute des dommages Neutre égaux à 20 % des PV qu'il a perdus. Dodomination le téléporte et repousse de 2 cases ceux en croix de 1 case autour de lui. En mode Aventure, ses sorts restent les mêmes."
+  },
+  "8424": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Résistances Poussée"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "erodes"
+    }
+   ],
+   "detail": "Griffes de Vent retire 100 Résistances Poussée à sa cible pour 1 tour. Souffle Tempétueux repousse de 4 cases en cône : poussée contre un obstacle, sa cible subit alors plus de dommages. En mode Aventure, ce retrait est réduit de moitié.",
+   "deductions": [
+    {
+     "text": "poussée contre un obstacle, sa cible subit alors plus de dommages",
+     "status": "validé"
+    }
+   ]
+  },
+  "8425": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "bouclier autour de soi"
+    },
+    {
+     "id": "moves",
+     "param": "attire et repousse"
+    }
+   ],
+   "detail": "Ballon d'air vole de la vie en cône, attire de 2 cases et donne un bouclier désenvoûtable pour 2 tours aux monstres en cercle de 3 cases. Plumes Tranchantes repousse de 2 cases. En mode Aventure, Plumes Tranchantes a moins de portée."
+  }
+ },
+ "dungeon": "Cachette du Vent Voyageur",
+ "mechanics": [
+  "gen-214-room"
+ ]
+}
