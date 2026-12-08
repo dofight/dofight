@@ -4024,5 +4024,24 @@
    "En mode Aventure : ni Flux, ni Jusant, ni Reflet, ni Remous ; Tiama ne déplace plus tes personnages au début de son tour."
   ],
   "status": "draft"
+ },
+ "gen-208-8427": {
+  "title": "Cycle de Zuhul",
+  "gist": "Zuhul lance cinq sorts scriptés dans l'ordre, chacun sur des cases marquées un tour à l'avance, et reste invulnérable tant que le Dard d'Ivoire vit.",
+  "points": [
+   "Au début du combat et de chaque cycle, Matrice Turquoise met des personnages dans l'état Encoquillé : ils ne jouent plus et subissent 10 % des dommages.",
+   "Un personnage dans l'état Encoquillé est libéré quand tes autres personnages l'ont frappé 5 fois ; sinon il est tué au début du tour suivant de Zuhul.",
+   "À la fin de chacun de ses tours, Zuhul marque des cases ; à son tour suivant, ceux qui y sont subissent le sort : Pourpre, Émeraude, Ocre, puis Ébène.",
+   "Éruption Pourpre : dommages Feu et l'état Brûlure Pourpre, qui augmente les dommages de Calcination.",
+   "Ouragan Émeraude : dommages Air, et repousse de 10 cases ceux qui sont sur les cases marquées.",
+   "Geyser Ocre : dommages Terre sur les cases marquées.",
+   "Rupture Ébène tue ceux qui sont sur les cases marquées, désactive ces cases, tue les Morceaux de dard et invoque deux Vestiges Ébène.",
+   "Puis, à chacun de ses tours, de nouvelles cases marquées deviennent des glyphes qui tuent qui s'y trouve, y commence ou y finit son tour ; pas de Vortex.",
+   "Pendant Rupture Ébène, le Dard d'Ivoire est dans l'état Invulnérable et ne joue plus ; Zuhul aussi, même si le Dard est déjà mort.",
+   "Les deux Vestiges Ébène morts, Rupture Ébène prend fin : ses glyphes et son état Invulnérable sont retirés ; le cycle reprend à Matrice Turquoise.",
+   "Quand le Dard d'Ivoire meurt, l'état Invulnérable de Zuhul est retiré, jusqu'à la Rupture Ébène suivante.",
+   "Sortir des cases marquées avant la fin de ton tour : elles sont frappées au tour suivant de Zuhul."
+  ],
+  "status": "draft"
  }
 }

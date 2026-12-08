@@ -1,0 +1,207 @@
+{
+ "dungeonId": 208,
+ "status": "draft",
+ "strategy": "Dans l'histoire, chacun des 5 combats de Zuhul lui donne un sort scripté. En mode Aventure : niveau du personnage le plus fort ; seul sort scripté : Rupture Ébène (glyphes non mortels) ; Vortex ne repousse ni n'attire.",
+ "monsters": {
+  "8427": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tant que le Dard d'Ivoire vit"
+    },
+    {
+     "id": "one_shot",
+     "param": "cases marquées de Rupture Ébène"
+    },
+    {
+     "id": "one_shot",
+     "param": "Encoquillé non libéré"
+    },
+    {
+     "id": "moves",
+     "param": "repousse, attire"
+    },
+    {
+     "id": "removes",
+     "param": "PA et Puissance"
+    },
+    {
+     "id": "inflicts",
+     "param": "Bourrasque Émeraude"
+    },
+    {
+     "id": "glyphs",
+     "param": "mortels (Rupture Ébène)"
+    },
+    {
+     "id": "summons",
+     "param": "Vestiges Ébène"
+    },
+    {
+     "id": "phase",
+     "param": "cycle de cinq sorts scriptés"
+    },
+    {
+     "id": "state",
+     "param": "Protection Ivoire, désenvoûtable"
+    }
+   ],
+   "detail": "Il ne bouge pas. Son cycle : la fiche « Cycle de Zuhul ». En mode Aventure : 11 PA ; son seul sort scripté est Rupture Ébène, ses glyphes blessent sans tuer, Vortex ne repousse ni n'attire et Calcination ne retire plus de Puissance.",
+   "mechanics": [
+    "gen-208-8427"
+   ],
+   "deductions": [
+    {
+     "text": "Sortir des cases marquées avant la fin de ton tour : elles sont frappées au tour suivant de Zuhul.",
+     "status": "validé"
+    }
+   ]
+  },
+  "8431": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "à sa mort, cases marquées"
+    },
+    {
+     "id": "invulnerable",
+     "param": "jusqu'à la mort des 2 Vestiges"
+    },
+    {
+     "id": "moves",
+     "param": "repousse"
+    }
+   ],
+   "detail": "À sa mort, l'état Invulnérable de Zuhul est retiré. Ses PV s'arrêtent une fois à 10 % et il marque des cases : à sa mort, ceux qui y sont sont tués et des Morceaux de dard apparaissent. Il subit le double des dommages au corps à corps."
+  },
+  "8429": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "à distance"
+    },
+    {
+     "id": "kill_condition",
+     "param": "le frapper au CaC"
+    }
+   ],
+   "detail": "Statique. Une fois frappé, il subit le double des dommages. La mort des deux Vestiges met fin à Rupture Ébène de Zuhul et retire l'état Invulnérable qu'elle donne."
+  },
+  "8430": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "au CaC"
+    },
+    {
+     "id": "kill_condition",
+     "param": "le frapper à distance"
+    }
+   ],
+   "detail": "Statique. Une fois frappé, il subit le double des dommages. La mort des deux Vestiges met fin à Rupture Ébène de Zuhul et retire l'état Invulnérable qu'elle donne."
+  },
+  "8454": {
+   "tags": [],
+   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
+  },
+  "8453": {
+   "tags": [],
+   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
+  },
+  "8455": {
+   "tags": [],
+   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
+  },
+  "8457": {
+   "tags": [],
+   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
+  },
+  "8459": {
+   "tags": [],
+   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
+  },
+  "8461": {
+   "tags": [],
+   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
+  },
+  "8456": {
+   "tags": [],
+   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
+  },
+  "8458": {
+   "tags": [],
+   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
+  },
+  "8460": {
+   "tags": [],
+   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
+  },
+  "8376": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse"
+    },
+    {
+     "id": "glyphs",
+     "param": "Échos"
+    }
+   ],
+   "detail": "Ses sorts et les coups qu'il reçoit posent des Échos : un tour plus tard, un Écho inflige des dommages Eau et +25 % de dommages subis en croix de 1 case. En mode Aventure : les coups qu'il reçoit n'en posent pas."
+  },
+  "8375": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA et PM sur un Écho"
+    },
+    {
+     "id": "glyphs",
+     "param": "Échos"
+    }
+   ],
+   "detail": "Ses sorts et les coups qu'il reçoit posent des Échos : un tour plus tard, un Écho inflige des dommages Eau et +25 % de dommages subis en croix de 1 case. En mode Aventure : les coups qu'il reçoit n'en posent pas."
+  },
+  "8391": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "échange de place"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM et Fuite"
+    }
+   ],
+   "detail": "Les Ombrâmes à la même distance d'une cible l'attaquent ensemble (Résonance des Âmes). À sa mort, un glyphe donne l'état Amalgâme au premier qui y entre : un personnage y gagne +2 PA et de la Vitalité."
+  },
+  "8435": {
+   "tags": []
+  }
+ },
+ "dungeon": "Pinacle du Temple",
+ "bossSummons": {
+  "8427": [
+   8375,
+   8376,
+   8391,
+   8429,
+   8430,
+   8431,
+   8435,
+   8453,
+   8454,
+   8455,
+   8456,
+   8457,
+   8458,
+   8459,
+   8460,
+   8461
+  ]
+ }
+}
