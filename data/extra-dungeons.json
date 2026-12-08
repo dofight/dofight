@@ -1,62 +1,6 @@
 {
- "_note": "Fights Dofight lists as dungeons though the game does not (their ids are Dofight's own, kept so the summaries keep theirs); private/tools/client_snapshot.py adds them to the client's dungeons. Owner, 2026-11-19: the Cratère Minus is the fight against Grozilla and Grasmera, at four levels, during the August event when Vulkania is open; Gargandyas belongs with Osavora.",
+ "_note": "Fights Dofight lists as dungeons though the game does not (their ids are Dofight's own, kept so the summaries keep theirs); private/tools/client_snapshot.py adds them to the client's dungeons. Owner, 2026-11-19: the Cratère Minus is the fight against Grozilla and Grasmera, at four levels, during the August event when Vulkania is open;",
  "dungeons": [
-  {
-   "id": -101,
-   "name": "Caverne de Cire Momore",
-   "level": 200,
-   "monsterIds": [
-    7222
-   ],
-   "maps": [
-    {
-     "id": 227280896,
-     "name": "[error:unknown_text_0]",
-     "x": 36,
-     "y": -71,
-     "boss": true
-    }
-   ],
-   "why": "Cire Momore, in Ereboria",
-   "nameEn": "Cire Momore's Cavern",
-   "mapsEn": [
-    {
-     "id": 227280896,
-     "name": "[error:unknown_text_0]",
-     "x": 36,
-     "y": -71,
-     "boss": true
-    }
-   ]
-  },
-  {
-   "id": -1001,
-   "name": "Temple de Gargandyas",
-   "level": 200,
-   "monsterIds": [
-    8062
-   ],
-   "maps": [
-    {
-     "id": 237241609,
-     "name": "Temple de Gargandyas - Salle du Graogarm",
-     "x": 17,
-     "y": 8,
-     "boss": true
-    }
-   ],
-   "why": "Gargandyas, Osavora",
-   "nameEn": "Gargandyas temple",
-   "mapsEn": [
-    {
-     "id": 237241609,
-     "name": "Gargandyas's Temple - Graogarm Room",
-     "x": 17,
-     "y": 8,
-     "boss": true
-    }
-   ]
-  },
   {
    "id": -102,
    "name": "Cratère Minus (Grozilla et Grasmera Somnambules)",

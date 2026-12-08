@@ -2209,7 +2209,7 @@
    "offKeyring": true,
    "guide": "https://www.dofuspourlesnoobs.com/autel-de-la-dechireuse.html"
   },
-  "-101": {
+  "206": {
    "area": "Archipel de Valonia",
    "level": 200,
    "key": {
@@ -2366,7 +2366,7 @@
    ],
    "guide": "https://www.dofuspourlesnoobs.com/grozilla-et-grasmera.html"
   },
-  "-1001": {
+  "207": {
    "area": "Osavora",
    "level": 200,
    "key": null,
