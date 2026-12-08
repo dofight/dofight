@@ -105,7 +105,7 @@ describe("renderMonster", () => {
     const chips = [...card.querySelectorAll(".states .st")];
     expect(chips.map((c) => c.textContent)).toEqual(["Enraciné", "Lourd"]);
     expect(chips[0].querySelector("img")?.getAttribute("src")).toBe("icons/states/stateRooted.webp");
-    expect(chips[1].getAttribute("title")).toBe("Empêche la cible d'être portée");
+    expect(chips[1].getAttribute("title")).toBe("Empêche la cible d’être portée"); // French typography, as every text (frenchSpaces)
     // none: no line
     expect(dom(renderMonster(m, s.spells, { tags }, ALL, everyIcon, true, VOCAB)).querySelector(".states")).toBeNull();
   });

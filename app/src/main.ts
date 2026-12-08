@@ -1,4 +1,5 @@
 import { hideDeductions, withEdits, type TextEdit } from "./deductions";
+import { installTooltip } from "./tooltip";
 import { emit, listen } from "@tauri-apps/api/event";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { getVersion } from "@tauri-apps/api/app";
@@ -83,6 +84,11 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const win = getCurrentWindow();
 scrollbarsWhileScrolling(); // the panel's scrollbars show only while scrolling (owner, 2026-11-26)
 let settings: Settings = loadSettings(localStorage);
+// the page's own tooltips (tooltip.ts): none on what opens a hover preview while « Aperçu au survol » is on, whose
+// sheet says the same in full beside the panel
+installTooltip(document, {
+  suppress: (el) => settings.hoverPeek && !!el.closest('#room .mech, #room .access, #room .achv, #room .sp, #room .mob[data-open="false"]'),
+});
 setLang(settings.lang);
 applyI18n(document);
 applyIcons(document);

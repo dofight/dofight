@@ -10,6 +10,9 @@ import { KEY, loadSettings } from "./settings";
 import { applyTextSize, applyTheme, applyViewHeight, drawnScale, pagePx, stylePx } from "./theme";
 import { resizedByPlayer } from "./sides";
 import { scrollbarsWhileScrolling } from "./scrollbars";
+import { installTooltip } from "./tooltip";
+
+installTooltip(document); // the page's own tooltips (tooltip.ts)
 
 // The side window beside the panel: a folded monster's whole card (see renderPeek), or a sheet the player
 // pinned. It only shows what the panel sends, then tells the panel its height so the panel can size and place it. A

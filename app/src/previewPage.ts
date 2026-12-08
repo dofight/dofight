@@ -3,6 +3,9 @@ import { applyI18n, setLang } from "./i18n";
 import { KEY, loadSettings } from "./settings";
 import { applyTextSize, applyTheme } from "./theme";
 import { scrollbarsWhileScrolling } from "./scrollbars";
+import { installTooltip } from "./tooltip";
+
+installTooltip(document); // the page's own tooltips (tooltip.ts)
 
 // same theme as the overlay; follows it when the player picks another one (settings live in the shared storage)
 // same look as the overlay: theme and background opacity
