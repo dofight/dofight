@@ -7,7 +7,7 @@ import { buildReport, cooldownLeft, KINDS, KINDS_OFFERED, type Reading, type Rep
 import { applyI18n, hasKey, setLang, t, type Key, type Lang } from "./i18n";
 import { check } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
-import { autoUpdate, portableCheck, type DownloadEvent } from "./update";
+import { autoUpdate, checksForUpdates, portableCheck, type DownloadEvent } from "./update";
 import { diag, diagOnChange, loggableSettings, withRead } from "./diag";
 import { applyTextSize, applyTheme, drawnScale, THEMES, themeById, themeName } from "./theme";
 import { cmdAsCtrl, fromKeyEvent, matchesShortcut, shortcutCaps, shortcutLabel, shortcutsClash } from "./shortcut";
@@ -2474,9 +2474,12 @@ $("update-continue").addEventListener("click", () => {
   for (const id of ["view-main", "view-settings", "view-report", "view-guide"]) $(id).inert = false;
 });
 // the installed Dofight updates through the installer; a copy kept elsewhere (Desktop) replaces its own exe
-void invoke<string>("update_kind")
-  .catch(() => "installer")
-  .then((kind) => {
+void Promise.all([invoke<boolean>("dev_build").catch(() => false), invoke<string>("update_kind").catch(() => "installer")])
+  .then(([dev, kind]) => {
+    if (!checksForUpdates(dev)) {
+      diag("update", "dev build: no update check");
+      return;
+    }
     const channel = (onEvent: (e: DownloadEvent) => void) => {
       const c = new Channel<DownloadEvent>();
       c.onmessage = onEvent;

@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import { autoUpdate, portableCheck, type DownloadEvent } from "../src/update";
+import { autoUpdate, checksForUpdates, portableCheck, type DownloadEvent } from "../src/update";
 import { plain } from "./fixtures";
 
 it("downloads with a progress bar, installs and restarts", async () => {
@@ -61,4 +61,10 @@ it("a portable copy checks and installs through its own commands, progress inclu
 it("a portable copy with no newer release finds nothing", async () => {
   const invoke = async <T,>(): Promise<T> => null as T;
   expect(await portableCheck(invoke, () => ({}))()).toBeNull();
+});
+
+// owner, 2026-12-07 (W5): a dev build never looks for a release (the macOS updater once replaced a dev binary)
+it("a dev build does not check for updates; a release does", () => {
+  expect(checksForUpdates(true)).toBe(false);
+  expect(checksForUpdates(false)).toBe(true);
 });

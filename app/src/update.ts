@@ -13,6 +13,12 @@ export interface UpdateDeps {
   show: (text: string, done?: number | null) => void;
 }
 
+/** Whether this build looks for a release at launch: never a dev build. A stale dev build found a release, and on a
+ * bare dev binary the macOS updater replaced target/debug/ with the bundle's Contents (owner, 2026-12-07, W5). */
+export function checksForUpdates(devBuild: boolean): boolean {
+  return !devBuild;
+}
+
 /** At launch: a newer signed release is downloaded with a progress bar in the panel, installed silently (no Windows
  * installer window, see tauri.conf.json « installMode ») and Dofight restarts. Offline or up to date: nothing. */
 export async function autoUpdate({ check, relaunch, show }: UpdateDeps): Promise<void> {
