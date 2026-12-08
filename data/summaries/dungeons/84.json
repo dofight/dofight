@@ -77,7 +77,7 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "tout le combat"
+     "param": "3 tours, repart avec le délai"
     },
     {
      "id": "kill_condition",
@@ -102,7 +102,7 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "tout le combat"
+     "param": "3 tours, repart avec le délai"
     },
     {
      "id": "kill_condition",
@@ -123,7 +123,7 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "tout le combat"
+     "param": "3 tours, repart avec le délai"
     },
     {
      "id": "kill_condition",
@@ -152,7 +152,7 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "tout le combat"
+     "param": "3 tours, repart avec le délai"
     },
     {
      "id": "kill_condition",
@@ -180,7 +180,7 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "tout le combat"
+     "param": "3 tours, repart avec le délai"
     },
     {
      "id": "kill_condition",

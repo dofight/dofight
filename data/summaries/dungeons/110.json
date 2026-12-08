@@ -9,6 +9,9 @@
    "param": "Nimpatience s'il ne tape pas"
   }
  ],
+ "mechanics": [
+  "gen-110-room"
+ ],
  "status": "draft",
  "strategy": "Nimpatience : un monstre qui finit son tour sans toucher un personnage (pas une invocation) gagne un cumul Nimbos et un bonus. À Nimbos 3, son sort renforcé le remet à zéro en touchant un personnage, ou dès son lancer.",
  "monsters": {
@@ -25,6 +28,10 @@
     {
      "id": "moves_self",
      "param": "échange avec un autre monstre"
+    },
+    {
+     "id": "removes",
+     "param": "50 de Fuite"
     }
    ],
    "detail": "Ninrmure : il échange sa place avec un autre monstre et subit à sa place les dommages que ce monstre reçoit pendant 1 tour (désenvoûtable). À Nimbos 3, Ninfluence téléporte 4 personnages, où qu'ils soient, à côté de lui."
@@ -146,8 +153,5 @@
     }
    ]
   }
- },
- "mechanics": [
-  "gen-110-room"
- ]
+ }
 }

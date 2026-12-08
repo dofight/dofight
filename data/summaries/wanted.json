@@ -290,22 +290,22 @@
    "tags": [
     {
      "id": "reflect",
-     "param": "3 tours, désenvoûtable"
-    },
-    {
-     "id": "removes",
-     "param": "100 Puissance à qui est déplacé"
+     "param": "Littérature, désenvoûtable"
     },
     {
      "id": "moves",
      "param": "repousse de 4 cases"
     },
     {
+     "id": "removes",
+     "param": "Puissance si déplacé"
+    },
+    {
      "id": "summons",
      "param": "Mefisto"
     }
    ],
-   "detail": "Chaque personnage déplacé (poussé, attiré, téléporté, échangé) perd 100 Puissance pendant 2 tours, cumulable. Qui rit le téléporte et repousse de 4 cases tes personnages en croix de 1 case autour de sa case d'arrivée.",
+   "detail": "Qui rit le téléporte sur la case visée et repousse de 4 cases tes personnages en croix de 1 case autour. Un personnage déplacé perd 100 Puissance pendant 2 tours. Littérature : 400 dommages renvoyés 3 tours, désenvoûtable.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-fantomayte.html"
   },
   "2905": {
@@ -327,7 +327,7 @@
    "deductions": [
     {
      "text": "Ne pas lui retirer de Portée : il gagne 50 % de résistance à tous les éléments pendant 2 tours",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-vengeuse-masquee.html"
@@ -401,39 +401,25 @@
   "2909": {
    "tags": [
     {
-     "id": "heals",
-     "param": "tous, complet au bout de 6 tours"
+     "id": "phase",
+     "param": "après 6 tours : soin complet"
+    },
+    {
+     "id": "dodges_melee",
+     "param": "coups d'arme, recule de 1 case"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "lui donne PM ou Dommages"
     },
     {
      "id": "no_summon",
      "param": "tuées au bout de 6 tours"
-    },
-    {
-     "id": "dodges_melee",
-     "param": "coups d'arme"
-    },
-    {
-     "id": "no_ap_mp_removal",
-     "param": "lui donne PM ou dommages"
-    },
-    {
-     "id": "dispels_you",
-     "param": "au bout de 6 tours"
-    },
-    {
-     "id": "removes",
-     "param": "4 PA au bout de 6 tours"
     }
    ],
-   "detail": "Au bout de 6 tours, tout repart à zéro : invocations tuées, retour aux cases de départ, désenvoûtement, soin complet de tous, lui compris, -4 PA 2 tours pour tes personnages. Le tuer avant : sinon il récupère tous ses PV.",
+   "detail": "Au bout de 6 tours, toutes les invocations meurent ; chacun revient à sa case de départ, est désenvoûté et soigné entièrement, Flasho compris ; tes personnages perdent 4 PA pendant 2 tours.",
    "mechanics": [
-    "gen-wh-02-2909"
-   ],
-   "deductions": [
-    {
-     "text": "Le tuer avant : sinon il récupère tous ses PV",
-     "status": "à vérifier"
-    }
+    "gen-w-03-2909"
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-flasho.html"
   },
@@ -518,7 +504,7 @@
    "deductions": [
     {
      "text": "attire dans sa zone de mort",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-dremoan.html"
@@ -675,7 +661,7 @@
    "deductions": [
     {
      "text": "Au début du tour de chacun de tes personnages, ceux en croix de 1 case autour de ce personnage subissent des dommages d'un élément au hasard",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-le-psikopompe.html"
@@ -826,7 +812,7 @@
    "deductions": [
     {
      "text": "Écarter un personnage en état Parasite des autres",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-amy-l-empoisonneuse.html"
@@ -907,7 +893,7 @@
    "deductions": [
     {
      "text": "attire vers son CaC mortel",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-aigripoil.html"
@@ -1074,7 +1060,7 @@
    "deductions": [
     {
      "text": "repousse vers les 10 cases",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-hin.html"
@@ -1126,23 +1112,23 @@
   "4015": {
    "tags": [
     {
+     "id": "one_shot",
+     "param": "si téléfrag par Dissimulation"
+    },
+    {
      "id": "summons",
      "param": "un Fojumo par personnage"
     },
     {
-     "id": "glyphs",
-     "param": "invisibles et Intaclables"
-    },
-    {
      "id": "invisible",
-     "param": "dans son glyphe"
+     "param": "avec son Fojumo, aura 7 cases"
     },
     {
      "id": "moves_self",
      "param": "échange avec l'autre Fojumo"
     }
    ],
-   "detail": "Il invoque au début du combat un Fojumo à 4 cases ou moins de chacun de tes personnages. Assassinat silencieux frappe deux fois qui est en état Marque Ninja. Le glyphe Dissimulation nocive rend invisibles et Intaclables les monstres dedans.",
+   "detail": "Au début du combat, il invoque un Fojumo près de chacun de tes personnages. Assassinat silencieux inflige des dommages en plus à une cible en état Marque Ninja. Dissimulation nocive rend invisible son Fojumo invoqué dans son aura.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-fojumo.html"
   },
   "4016": {
@@ -1702,11 +1688,11 @@
    "deductions": [
     {
      "text": "retiré 2 tours s'il gagne 5 PA",
-     "status": "à vérifier"
+     "status": "validé"
     },
     {
      "text": "soi, 100 % s'il gagne 9 PA",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-le-shushu-debruk-sayl.html"
@@ -1828,29 +1814,23 @@
   "5076": {
    "tags": [
     {
-     "id": "removes",
-     "param": "4 PA loin des monstres"
+     "id": "glyphs",
+     "param": "-6 PO, un tour sur deux"
     },
     {
-     "id": "glyphs",
-     "param": "Fumée Noire : -6 PO"
+     "id": "removes",
+     "param": "PA à 4 cases ou plus de lui"
     },
     {
      "id": "invisible",
-     "param": "soi et ses alliés, 1 tour"
+     "param": "soi et ses alliés, désenvoûtable"
     },
     {
      "id": "buffs_allies",
      "param": "Puissance et PM, désenvoûtable"
     }
    ],
-   "detail": "Les tours pairs, il frappe tes personnages à plus de 3 cases de tout monstre et leur retire 4 PA. Rester près d'un monstre ces tours-là : sinon tu perds 4 PA. Zhostile : lui et ses alliés subissent x80 % de dommages 1 tour, désenvoûtable.",
-   "deductions": [
-    {
-     "text": "Rester près d'un monstre ces tours-là : sinon tu perds 4 PA",
-     "status": "à vérifier"
-    }
-   ],
+   "detail": "Il alterne : un tour, un glyphe à 3 cases autour de chaque monstre (-6 PO, dommages Air) ; le suivant, -4 PA et dommages à tes personnages à 4 cases ou plus de lui. Zhostile : lui et ses alliés subissent x80 % de dommages, 1 tour.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-darma.html"
   },
   "5077": {
@@ -1870,49 +1850,48 @@
   "5081": {
    "tags": [
     {
-     "id": "steals",
-     "param": "2 PA au contact"
+     "id": "removes",
+     "param": "PM à 3 cases ou moins de lui"
     },
     {
      "id": "moves",
-     "param": "repousse de 1 case"
-    },
-    {
-     "id": "removes",
-     "param": "2 PM à 3 cases"
+     "param": "repousse de 1 case au CaC"
     },
     {
      "id": "erodes",
      "param": "20 %"
+    },
+    {
+     "id": "steals",
+     "param": "PA autour de soi"
     }
    ],
-   "detail": "Grisaille vole 2 PA à tes personnages à son contact et les repousse d'une case. Au début de son tour, il retire 2 PM à tes personnages à 3 cases ou moins. Gnirdmalg érode sa cible de 20 % ; pendant 1 tour, elle subit x120 % de dommages.",
+   "detail": "Au début de chacun de ses tours, il retire 2 PM à tes personnages à 3 cases ou moins de lui et donne 2 PM à lui et ses alliés. Gnirdmalg fait subir 20 % de dommages en plus à sa cible pendant 1 tour.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-glandaf-l-aigri.html"
   },
   "5083": {
    "tags": [
     {
-     "id": "weapon_immune",
-     "param": "coups d'arme"
+     "id": "weapon_immune"
     },
     {
      "id": "moves",
-     "param": "échange, à 4 cases ou plus"
+     "param": "échange de place en fin de tour"
+    },
+    {
+     "id": "poison_ap",
+     "param": "Terre"
+    },
+    {
+     "id": "poison_mp",
+     "param": "Terre"
     },
     {
      "id": "inflicts",
-     "param": "Hanté"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pacifiste"
-    },
-    {
-     "id": "erodes",
-     "param": "10 %"
+     "param": "Pacifiste, Hanté"
     }
    ],
-   "detail": "Les coups d'arme ne lui font presque rien. À la fin de son tour, il échange sa place avec tes personnages à 4 cases ou plus de lui. Lieu Hanté : pendant 2 tours, ceux touchés perdent des PV à la fin de leur tour par PA et PM utilisé.",
+   "detail": "Il ne subit presque aucun dommage des coups d'arme. À la fin de son tour, il échange sa place avec un de tes personnages à 4 cases ou plus de lui. Lieu Hanté met l'état Hanté : Crasse retire alors 6 PO à sa cible.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-crasper.html"
   },
   "5084": {
@@ -1920,6 +1899,10 @@
     {
      "id": "invulnerable",
      "param": "à distance"
+    },
+    {
+     "id": "redirects",
+     "param": "à 2 cases de sa cible, 2 tours"
     },
     {
      "id": "glyphs",

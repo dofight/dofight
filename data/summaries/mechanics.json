@@ -671,22 +671,6 @@
   ],
   "status": "draft"
  },
- "gen-35-3100": {
-  "title": "Sang empoisonné",
-  "gist": "Sur toute la carte, Nelween punit les soins et les désenvoûtements reçus par les personnages.",
-  "points": [
-   "Au début du combat, Empoisonnement du sang est posé sur tous les personnages de la carte.",
-   "Un personnage qui reçoit des soins perd 1 PA ou 1 PM (1 tour, non esquivable), l'un des deux au hasard.",
-   "Un personnage désenvoûté a ses effets aléatoires minimisés (1 tour) : ses dommages et ses soins prennent leur valeur la plus basse.",
-   "Le Croc Gland désenvoûte sa cible : dans ce combat, ses effets aléatoires sont alors minimisés.",
-   "Soigner et se désenvoûter le moins possible : chaque soin coûte 1 PA ou 1 PM, chaque désenvoûtement minimise les effets aléatoires.",
-   "Exhalation Toxique retire 30 % de résistances dans tous les éléments (2 tours) aux personnages à 3 cases de la case visée, qui est à son contact.",
-   "Toxine surprise : si un personnage touché subit des dommages sous 2 tours, ceux des monstres à 3 cases lui sont redirigés 2 tours (désenvoûtable).",
-   "Mord Mollet retire 2 PM (3 en coup critique) (1 tour) au CaC pour 1 PA : il peut le lancer sur plusieurs personnages à son contact.",
-   "Soin Diffus vole de la vie. Si sa cible est soignée dans le tour, les monstres au contact de la cible sont soignés de 100 % des dommages subis (?)."
-  ],
-  "status": "draft"
- },
  "gen-37-872": {
   "title": "Fragilisé et Séparé",
   "gist": "Une seule fois, Papa Nowel peut se soigner entièrement et prendre l'état Fragilisé ; dans cet état, il peut invoquer Demi Papa Nowel et prendre l'état Séparé.",
@@ -740,22 +724,6 @@
    "Sans l'état Invulnérable, Ben attire de 3 cases en croix de 4 cases autour de lui et frappe selon les PV qu'il a perdus.",
    "Dès son 5e tour, un Hamrack tue tout personnage en croix de 1 case autour de lui, et meurt.",
    "Après 5 tours, l'état Invulnérable de Ben revient."
-  ],
-  "status": "draft"
- },
- "gen-58-2967": {
-  "title": "Retirer l'état Invulnérable",
-  "gist": "Le Tengu Givrefoux a l'état Invulnérable tant qu'il n'a pas à la fois les états Floutage et Fulguration, donnés par ses invocations.",
-  "points": [
-   "Il a l'état Invulnérable tout le combat. Invulnérable, il peut lancer Malice glacée (10 % d'érosion et vol de vie Eau au CaC).",
-   "À partir de son tour 2 (relance 3 tours), il invoque un Yokaï Givrefoux ou un Yomi Givrefoux, celui des deux qui manque.",
-   "Quand le Yokaï Givrefoux est déplacé dans une diagonale du Tengu Givrefoux, celui-ci prend l'état Floutage (2 tours).",
-   "Quand le Yomi Givrefoux subit des dommages d'arme, tout ce qui est en ligne avec lui prend l'état Fulguration (2 tours), le Tengu Givrefoux compris.",
-   "Avec les états Floutage et Fulguration à la fois, il peut lancer Toison givrée : l'état Invulnérable est retiré pendant 4 tours, puis il revient.",
-   "Sans l'état Invulnérable, il peut lancer Farce au CaC (dommages Air selon ses PV perdus, et Terre).",
-   "Avec l'état Floutage seul, il peut lancer Torgnole givrée : 30 % d'érosion à tes personnages sur toute la carte (1 tour).",
-   "Avec l'état Fulguration seul, il peut lancer Mornifle : il tue le personnage ou l'invocation visé au CaC (relance 3 tours).",
-   "Lui donner les états Floutage et Fulguration au même tour : avec un seul des deux, il peut éroder toute l'équipe ou tuer au CaC."
   ],
   "status": "draft"
  },
@@ -870,25 +838,6 @@
    "Sur un personnage en état Bwork Terre, Larme Bwork (Eau) met les états Insoignable et Pesanteur 1 tour, à la place de l'état Bwork Eau.",
    "Sur un personnage en état Bwork Eau, Épée Céleste Bwork (Air) retire aussi 20 Tacle et 20 Fuite 1 tour, sans mettre l'état Bwork Air.",
    "Après un de ces effets, le personnage n'a plus d'état Bwork : le cycle repart au sort suivant."
-  ],
-  "status": "draft"
- },
- "gen-31-423": {
-  "title": "Chaîne des Tentacules",
-  "gist": "Les quatre Tentacules se passent un état Encre tour à tour ; le dernier rend le Kralamoure Géant frappable 1 tour, mais les monstres ont alors 8000 Dommages.",
-  "points": [
-   "Tourbe écrasante, lancée une fois, pour tout le combat : Pesanteur sur lui et tes personnages, l'état Corrompu sur tes personnages, l'état Enraciné sur lui.",
-   "Chaque dommage qu'il subit change son humeur, un état de 1 tour : Air Envie de tuer, Terre Envie d'empoisonner, Feu Envie de maudire, Eau Envie de paralyser.",
-   "Selon son humeur, il peut invoquer un Tentacule par tour : Primaire (tuer), Secondaire (empoisonner), Tertiaire (maudire), Quaternaire (paralyser).",
-   "Chaque Tentacule a 94 % de résistances, sauf 0 % dans l'élément qui l'a fait venir.",
-   "Le Tentacule Primaire gagne 1 PA par tour ; à 5 PA il peut lancer Kraken Primaire, qui tue sa cible au CaC et donne l'état Encre primaire au Secondaire.",
-   "Avec l'état Encre primaire, le Secondaire donne l'état Encre secondaire au Tertiaire ; avec celui-ci, le Tertiaire donne l'état Encre tertiaire au Quaternaire.",
-   "Avec l'état Encre tertiaire, le Quaternaire fait passer leur tour aux personnages touchés et donne l'état Encre quaternaire (désenvoûtable) au Kralamoure Géant.",
-   "Les états Encre primaire, secondaire et tertiaire (1 tour) restent à la mort du Tentacule qui les donne : le suivant doit être en vie et jouer dans ce tour.",
-   "Avec l'état Encre quaternaire, le Kralamoure Géant peut lancer Vulnérabilité de la Tourbière : -900 % de résistances pour 1 tour, il devient frappable.",
-   "Ce sort donne aussi, pour 1 tour, 8000 Dommages, 63 PO et 1000 Vitalité à lui et aux autres monstres, et 2 PM à ces derniers : un coup d'un monstre peut tuer.",
-   "Tous ces effets sont désenvoûtables, sa perte de résistances comprise : désenvoûter les autres monstres, pas lui, sinon il redevient invulnérable.",
-   "Kracheau immobilisant désenvoûte sa cible ; si elle est soignée dans le tour, elle perd 6 PM (12 en coup critique)."
   ],
   "status": "draft"
  },
@@ -1018,25 +967,6 @@
   ],
   "status": "draft"
  },
- "gen-119-5990": {
-  "title": "Épreuve de la Balance",
-  "gist": "Misère prend pour lui ce que ses monstres ont volé à tes personnages, attire tout le monde vers lui et change de sorts sous 50 % de ses PV.",
-  "points": [
-   "Ferrailleur, Krèvladal, Désosseur, Skentu et Dawaj volent une caractéristique à tes personnages et prennent l'état Collecte en lançant leurs sorts.",
-   "Au début de son tour, Misère prend pour tout le combat à chacun d'eux en ligne de vue et en état Collecte, puis l'état Collecte de ce monstre est retiré :",
-   "Ferrailleur : 50 Dommages et 10 % Vitalité ; Krèvladal : 1 PA et 200 Chance ; Désosseur : 1 PM et 200 Agilité.",
-   "Skentu : 2 PO et 200 Intelligence ; Dawaj : 15 % Critique et 200 Force. Le monstre perd ce que Misère gagne, et cela se cumule à chaque tour de Misère.",
-   "Couper la ligne de vue entre Misère et un de ses monstres empêche Misère de prendre à ce monstre ce qu'il a collecté.",
-   "S'il n'a pas l'état Collecte, il lance Gabelle : ses monstres sans état Collecte gagnent 1 PM et perdent 5 % de résistances (1 tour) ; il gagne 5 % par monstre.",
-   "Au début de son tour et quand il subit des dommages, il attire tout le monde vers lui : 1 case, 2 sous 75 %, 3 sous 50 %, 4 sous 25 % de ses PV.",
-   "Ses monstres perdent 2 PM pour tout le combat et gagnent 4 PM au début de chacun de leurs tours, sauf en état Nécrophage Rassasié.",
-   "Quand un personnage ou un monstre meurt, il invoque une Charogne. Les Charognes sont tuées au début de son tour et du tour de chacun de ses monstres.",
-   "La mort d'une Charogne soigne ses monstres de 25 % de leurs PV max, les met en état Nécrophage Rassasié et donne un bouclier à Misère pour tout le combat.",
-   "Sous 50 % PV : Invulnérable 1 tour, 4 PM, Intaclable, Cavalier. Au lieu de Dakhma : Funérailles Célestes (échange), Grand Urubu (-150 rés. poussée, repousse 6).",
-   "Uniquement en Songes : la mort d'une Charogne inflige des dommages Neutre aux personnages à 4 cases ou moins d'elle."
-  ],
-  "status": "draft"
- },
  "gen-111-room": {
   "title": "Éclat Kao",
   "gist": "Un Éclat Kao statique protège les monstres ; le frapper met en état Chocolathée, le tuer rapproche la Prêtresse de Kao de la fin de son état Invulnérable.",
@@ -1107,21 +1037,6 @@
    "Gravité (Grozilla Somnambule) attire de 4 cases ; sur un personnage en état Météoroïde, elle annule son tour.",
    "Magnétisme (Grasmera Somnambule) : Grasmera Somnambule avance de 4 cases vers sa cible ; sur un personnage en état Tyrannisé, il annule son tour.",
    "Atomes Crochus (Grozilla Somnambule) donne l'état Apocalypse à une autre Grasmera, absente de ce combat : Grasmera Somnambule ne lance pas Apocalypse."
-  ],
-  "status": "draft"
- },
- "gen-27-2960": {
-  "title": "Poupée et état Maudit",
-  "gist": "Après Bouboule, frapper la Poupée Aycetroy renvoie les dommages aux personnages en état Maudit ; chaque monstre frappé soigne ses alliés proches.",
-  "points": [
-   "Au début du combat, Bénédiction Moonesque : quand un monstre subit des dommages, ses alliés à 1 ou 2 cases de lui sont soignés de 50 % de ces dommages.",
-   "Il invoque une Poupée Aycetroy. Il ne peut en invoquer une autre qu'à la mort de la Poupée.",
-   "À la fin de chacun de ses tours, la Poupée gagne encore 50 Puissance pour tout le combat et frappe les personnages à 2 cases ou moins d'elle, elle comprise.",
-   "Bouboule frappe un personnage et le met en état Maudit (1 tour).",
-   "Pendant 1 tour après Bouboule, chaque personnage en état Maudit, où qu'il soit, subit aussi 100 % des dommages que subit la Poupée, même ses propres coups.",
-   "Ebilation attire de 2 cases les personnages en croix autour de lui ; ceux en état Maudit perdent aussi 20 % de Critique (1 tour).",
-   "Ne pas frapper la Poupée tant qu'un personnage est en état Maudit : il encaisserait les mêmes dommages.",
-   "Frapper un monstre isolé : frappé, il soigne de la moitié des dommages ses alliés à 1 ou 2 cases de lui."
   ],
   "status": "draft"
  },
@@ -1373,23 +1288,6 @@
   ],
   "status": "draft"
  },
- "gen-114-5806": {
-  "title": "Lunorbe et Anti-lune",
-  "gist": "La Lunorbe rend tous les monstres immunisés aux dommages ; seul un personnage dans son aura (état Anti-lune) peut les frapper.",
-  "points": [
-   "Au début du combat, il invoque la Lunorbe sur une case fixe. Tant qu'elle vit, elle et les monstres ont l'état Protégé d'Ixchélonia : immunisés aux dommages.",
-   "La Lunorbe pose une aura en ligne : un personnage qui s'y tient a l'état Anti-lune, et les monstres qui s'y tiennent sont soignés de 10 % de leurs PV max.",
-   "Un personnage en état Anti-lune qui frappe un monstre lui retire l'état Protégé d'Ixchélonia jusqu'à la fin de son tour ou jusqu'à la perte de l'état Anti-lune.",
-   "Le coup qui retire l'état ne fait pas de dégâts : le monstre est encore immunisé quand il le reçoit. Seuls les coups suivants le touchent.",
-   "Chaque fois que la Lunorbe est frappée, tous les autres monstres avancent d'une phase de lune (voir Cycle lunaire).",
-   "La Lunorbe avance d'une phase par tour. Chaque fois qu'elle quitte Dernier croissant, tes personnages perdent 1 PA ou 1 PM au hasard, cumulé tout le combat.",
-   "Faisceau lunaire : en diagonale en croissant et en gibbeuse, en croix en quartier, les deux en Nouvelle et Pleine lune. Goutte lunaire : croix, cône, carré.",
-   "Carapace lunaire (2 tours, désenvoûtable) : il subit des dommages x75 %, et qui le frappe en état Cible lunaire revient à sa case précédente.",
-   "Sur un personnage en état Cible lunaire, Ricochet sacré retire 2 PA à chaque rebond et Goutte lunaire l'érode de 10 %.",
-   "À sa mort, Torkélonia tue celui qui l'a tué, sauf si Torkélonia est en Nouvelle lune ou en Pleine lune : le tuer dans l'une de ces deux phases."
-  ],
-  "status": "draft"
- },
  "gen-114-room": {
   "title": "Cycle lunaire",
   "gist": "Chaque monstre passe d'une phase de lune à la suivante ; sa phase lui donne un bonus, qu'il donne à sa mort aux autres monstres pour tout le combat.",
@@ -1400,8 +1298,8 @@
    "Pleine lune, 200 dommages renvoyés ; Gibbeuse descendante, +2 PA ; Dernier quartier, +50 dommages ; Dernier croissant, +20 % dommages finaux.",
    "Nouvelle lune : quand un personnage le frappe, tes personnages à 1 ou 2 cases de ce personnage subissent aussi 20 % des dommages.",
    "À sa mort, un monstre donne aux autres le bonus de sa phase pour tout le combat ; bouclier, PM, PA, dommages et dommages finaux se cumulent de mort en mort.",
-   "Mort en Premier croissant : quand un autre monstre est frappé, il subit des dommages x80 % pour 1 tour.",
-   "Mort en Nouvelle lune ou en Pleine lune : les autres monstres sont soignés de tous leurs PV et prennent l'état Invulnérable 1 tour, plus le bonus de sa phase :",
+   "Mort en Premier croissant : quand un autre monstre est frappé, il subit des dommages x80 %.",
+   "Mort en Nouvelle lune ou en Pleine lune : les autres monstres sont soignés de tous leurs PV, plus le bonus de sa phase :",
    "en Pleine lune, ils renvoient 200 dommages ; en Nouvelle lune, tes personnages à 1 ou 2 cases d'un monstre frappé subissent aussi 20 % de ses dommages.",
    "Contre Torkélonia, chaque fois que la Lunorbe est frappée, tous les autres monstres avancent d'une phase et regagnent le bonus de leur nouvelle phase."
   ],
@@ -1421,23 +1319,6 @@
    "Mort en Sursis : la Reine des Voleurs échange de place avec sa cible, qui meurt 6 tours plus tard si rien ne lui retire ce sort.",
    "Aligner un personnage sous Mort en Sursis avec une Bonbombe désamorcée : son explosion lui retire le sort.",
    "À la mort de la Reine des Voleurs, tes personnages subissent 150 % des dommages jusqu'à la fin du combat."
-  ],
-  "status": "draft"
- },
- "gen-84-3828": {
-  "title": "Déphasage",
-  "gist": "Le Protozorreur reste invulnérable. Il meurt seul après 6 tours dans l'état Infection, qu'il prend dans son propre glyphe.",
-  "points": [
-   "Sans l'état Infection, il gagne de la Puissance au début de chacun de ses tours, et Jet Proto gagne des dommages chaque fois qu'il le lance, sans limite.",
-   "Quand un personnage subit des dommages, un Protoglyphe infectieux (1 tour) est posé sous lui. Il inflige des dommages Air à tes personnages qui s'y trouvent.",
-   "Une fois par tour, à la première frappe reçue, même non alignée : si son auteur est aligné avec lui, il est attiré jusqu'à lui, malgré l'état Indéplaçable.",
-   "S'il est dans un Protoglyphe infectieux, il prend l'état Infection pour 3 tours.",
-   "Pour lui donner l'état Infection, l'amener dans un Protoglyphe infectieux : frappé depuis une case alignée, il est attiré vers son attaquant.",
-   "Quand il prend l'état Infection, il entre en Déphasage : la Puissance gagnée est retirée, il gagne 2 PM et meurt seul au bout de 6 tours.",
-   "Quand il prend l'état Infection, son passif repart du début : une nouvelle frappe alignée l'attire encore.",
-   "S'il n'a plus l'état Infection à la fin de son tour, le Déphasage s'arrête et le délai de 6 tours repart.",
-   "Avec l'état Infection, Électrocution retire des PA, pas des PM. Jet Proto attire sa cible. Le sort Infection fait des dommages Eau à toute l'équipe et attire.",
-   "Sans l'état Infection, le sort Infection érode toute l'équipe et repousse ceux autour de lui. Dans les deux cas, il tue les invocations à son contact."
   ],
   "status": "draft"
  },
@@ -1506,23 +1387,6 @@
   ],
   "status": "draft"
  },
- "gen-164-8047": {
-  "title": "Sommeil du Vénérable",
-  "gist": "Il dort, invulnérable, tant que sa Monture vit et que personne ne l'alerte.",
-  "points": [
-   "Au début du combat, il est dans l'état Endormi : invulnérable, il n'inflige aucun dommage, ne tacle pas, ne peut pas être déplacé et perd tous ses PM.",
-   "Endormi, il se soigne de 5 % de ses PV max à la fin de son tour.",
-   "Il invoque une Monture du Vénérable n'importe où sur la carte.",
-   "Il se réveille quand il reçoit l'état Alerté : un monstre du Breuil le donne aux monstres à 3 cases s'il perd des PV, meurt ou finit ses 2 tours Apathique.",
-   "Quand sa Monture meurt, il se réveille pour tout le combat : il ne peut plus se rendormir ni redevenir invulnérable.",
-   "À son réveil, les états Endormi, Invulnérable et Intacleur sont retirés, et tous les monstres de la carte reçoivent l'état Alerté pour 2 tours.",
-   "Dès son tour 2, s'il n'a plus l'état Alerté et que sa Monture vit, il se rendort à la fin de son tour et invoque une nouvelle Monture.",
-   "Sous 50 % de ses PV, il entre dans l'état Gare au Gorille pour tout le combat : +20 % de dommages finaux, +4 PO, +100 dommages de poussée.",
-   "Dans l'état Gare au Gorille, il gagne aussi +60 en Retrait PA et Retrait PM, et peut lancer Cri Vénérable.",
-   "Cri Vénérable frappe en Feu, en vol de vie, et repousse de 4 cases tes personnages qu'il voit, sur toute la carte : derrière un obstacle, on n'est pas touché."
-  ],
-  "status": "draft"
- },
  "gen-164-room": {
   "title": "Troupeau de zarbivores",
   "gist": "Les monstres du Breuil alternent l'état Apathique et l'état Alerté, s'alertent entre voisins et se partagent les dommages.",
@@ -1553,23 +1417,6 @@
    "Quand un monstre meurt (pas une invocation), il gagne 1000 Vitalité, 10 % de Dommages finaux et 1 PM pour tout le combat ; ces gains se cumulent.",
    "Quand il est poussé ou attiré, pendant 1 tour, qui le frappe est soigné de 100 % des dommages infligés ; ses PV baissent quand même.",
    "Soigner un joueur seul au contact du Mansot Royal : sinon les autres personnages autour du joueur soigné subissent aussi les dommages Eau."
-  ],
-  "status": "draft"
- },
- "gen-110-5319": {
-  "title": "Nimpatience de Dazak",
-  "gist": "Les résistances de Dazak Martegel dépassent 100 % ; à Nimbos 3, il a 2 tours où le déplacer les baisse.",
-  "points": [
-   "Ses résistances vont de 105 à 140 % selon l'élément.",
-   "S'il finit son tour sans avoir touché un personnage, il gagne un cumul Nimbos (1 à 3), ainsi que 50 % de dommages finaux et 1 PM pour tout le combat.",
-   "Empalement royal (au CaC) ne compte comme toucher que sur un personnage, pas sur une invocation.",
-   "Au début de son tour à Nimbos 3, il perd ses états Nimbos et ses bonus cumulés, puis gagne 3 PM et 150 % de dommages finaux pour 2 tours.",
-   "Pendant ces 2 tours, chaque fois qu'il est déplacé, il perd 5 % de résistances dans tous les éléments, pour tout le combat (se cumule).",
-   "Pendant ces 2 tours, chaque fois qu'il subit des dommages de poussée en étant poussé, il gagne 10 % de résistances dans tous les éléments (se cumule).",
-   "Pendant ces 2 tours, l'état Capture OK l'empêche de gagner un cumul Nimbos.",
-   "Le déplacer sans dommages de poussée pendant ces 2 tours baisse ses résistances : sous 100 %, il subit des dommages.",
-   "Empalement royal retire 10 % de résistances à sa cible pour tout le combat, cumulable, et lui met 40 % d'érosion.",
-   "Nintrépidité, à partir de son tour 3, donne 2 PM et 1500 de bouclier pour 1 tour aux autres monstres, sur toute la carte (désenvoûtable)."
   ],
   "status": "draft"
  },
@@ -1620,25 +1467,6 @@
    "Plusieurs sorts des monstres mettent l'état Cible Bras Démoniaque : le Bras le plus proche de ce personnage, à 2 ou 3 cases, lui lance une de ces attaques.",
    "Quand 5 Bras démoniaques sont en jeu, les Bras gagnent 500 Puissance et +2 Portée maximale à leurs sorts, jusqu'à la mort de l'un d'eux.",
    "Instabilité Chaotique : un monstre touché par un élément perd 5 % de résistance à cet élément et gagne une autre résistance au hasard, pour tout le combat."
-  ],
-  "status": "draft"
- },
- "gen-165-8037": {
-  "title": "Invulnérabilité et saut de la Déchireuse",
-  "gist": "L'état Invulnérable lui est retiré par une réaction de saison que l'Autel de la Chasse rejoue, et son saut marque puis tue tes personnages.",
-  "points": [
-   "Elle est Invulnérable. L'état lui est retiré une seule fois, par une réaction de saison que l'Autel de la Chasse rejoue sur l'entité la plus proche.",
-   "Naissance : l'Autel rejoue sur elle la réaction de la Voracle, qui la rend invisible ; les dommages qui la rendent visible lui retirent l'état Invulnérable.",
-   "Chasse : l'Autel rejoue sur un personnage ou la Domptueuse sa réaction (échange à 4 cases ou plus) ; échangée, la Déchireuse perd l'état Invulnérable.",
-   "Repos : l'Autel rejoue sur un personnage la réaction de l'Ébourifauve (Ripochet, renvoi des sorts) ; son saut est renvoyé, elle perd l'état Invulnérable.",
-   "Au début de son tour, elle se téléporte à côté d'un personnage en ligne de vue (jamais une invocation), le frappe en Feu et lui donne l'état Espèce Menacée.",
-   "Le saut rebondit ensuite sur d'autres cibles, une fois sur chacune.",
-   "Un personnage qui a déjà l'état Espèce Menacée est tué ; elle saute alors sur un autre personnage pas encore visé ce tour.",
-   "Rompre la ligne de vue avec elle au début de son tour : chaque saut marque ou tue un personnage.",
-   "Si on la rend Insoignable, tes personnages sont Insoignables 1 tour à sa place.",
-   "Au début de son tour, elle gagne 1 PM pour tout le combat par autre monstre en ligne avec elle ; ces PM s'additionnent de tour en tour.",
-   "À 0 PV, elle ne meurt pas : elle prend l'état Barbarisme, perd les effets de son passif et récupère tous ses PV.",
-   "En état Barbarisme : Recentrage érode (cumulable) et l'Autel attire sa cible ; Proxicaire avance de 4 cases ; Musculot vole 500 Vitalité autour d'elle."
   ],
   "status": "draft"
  },
@@ -2160,22 +1988,6 @@
    "Les sorts de Kabahal mettent l'état Cible Bras Démoniaque : le Bras le plus proche de ce personnage le frappe ; Ratafia Putride l'attire jusqu'au Bras.",
    "Si 5 Bras démoniaques sont en jeu au début du tour de Kabahal, l'Incarnation du Ch'Tyx est invoquée : elle tue toute l'équipe à son tour.",
    "Tuer des Bras avant qu'ils soient 5 : sinon l'Incarnation du Ch'Tyx tue toute l'équipe. Se placer sur une rune : c'est ce qui donne le contrôle des Bras."
-  ],
-  "status": "draft"
- },
- "gen-75-3556": {
-  "title": "Phéromones bestiales",
-  "gist": "Il renforce les monstres près de tes personnages ; chaque mort d'un monstre affaiblit tes personnages, la sienne renforce les autres, jusqu'à la fin du combat.",
-  "points": [
-   "Au début et à la fin du tour de chacun de tes personnages, les monstres à 2 cases ou moins gagnent 10 % Critique et 100 Puissance (1 tour, désenvoûtable).",
-   "Rester à plus de 2 cases des monstres au début et à la fin de ton tour : sinon ils gagnent Critique et Puissance.",
-   "Au début de son tour, il dévoile tes personnages invisibles, sur toute la carte.",
-   "Dès son tour 2, puis tous les 2 tours : 3 PA à tous les monstres, et des sorts du Kanihilan, du Kaniblou et de l'Orfélin renforcés (1 tour, désenvoûtable).",
-   "Dès son tour 3, puis tous les 2 tours : il tue une invocation de tes personnages, jusqu'à 8 PO.",
-   "À chaque mort d'un monstre, tes personnages perdent 50 Puissance et 10 % de résistances, cumulés jusqu'à la fin du combat.",
-   "À sa mort, les autres monstres gagnent 2 PM, 200 Puissance et 10 % de résistances jusqu'à la fin du combat.",
-   "Rugissement matriarcal frappe tes personnages à 3 cases ou moins de lui à 5 % de ses PV actuels, et donne 2 PM et 20 Tacle aux monstres proches (2 tours).",
-   "Chachyène cinglante retire 20 % de résistance Eau à tes personnages en croix de 1 case autour du point visé, jusqu'à 8 PO (2 tours)."
   ],
   "status": "draft"
  },
@@ -2753,30 +2565,6 @@
   ],
   "status": "draft"
  },
- "gen-53-827": {
-  "title": "Motivatos et Kitos",
-  "gist": "Le Minotot gagne des PA tour après tour jusqu'à pouvoir lancer Kitos, qui soigne tous les monstres sur toute la carte.",
-  "points": [
-   "Il commence avec 10 PA ; Kitos en coûte 15.",
-   "Motivatos, une fois par tour : il gagne 1 PA pendant 6 tours ; se cumule et est désenvoûtable.",
-   "Le Recueillement du Scaratos lui donne aussi 1 à 2 PA pendant 6 tours, s'il est à 2 cases du Scaratos.",
-   "À 15 PA, il peut lancer Kitos : pendant 3 tours, chaque monstre de la carte est soigné au début de son tour ; se cumule et est désenvoûtable.",
-   "Le désenvoûter retire ces PA : il ne peut alors plus lancer Kitos."
-  ],
-  "status": "draft"
- },
- "gen-53-3740": {
-  "title": "Labyrinthe",
-  "gist": "Le Minogolem séculaire meurt quand son glyphe Labyrinthe est déclenché ; il change de place et invoque des Murs.",
-  "points": [
-   "Au début du combat, il invoque les Minogolems de sel, d'or et de sang et pose le glyphe Labyrinthe pour tout le combat, chacun sur une case fixe.",
-   "Qui touche le glyphe Labyrinthe lance Sortie, et Sortie tue le Minogolem séculaire.",
-   "Dès le tour suivant, il prend l'état Sang, Sel ou Or pour 1 tour, un par tour pendant 4 tours, dans un ordre au hasard ; puis il recommence tous les 4 tours.",
-   "Remplacement, dès son tour 2 : il échange sa place avec le Minogolem de la couleur de son état.",
-   "Mur, dès son tour 2 : il invoque des Murs statiques sur la case visée et celle derrière, n'importe où sur la carte."
-  ],
-  "status": "draft"
- },
  "gen-61-2864": {
   "title": "Gloursongeur",
   "gist": "Glourséleste prend l'état Invulnérable au tour de chaque joueur ; le CaC le lui retire mais repousse, et un joueur qui subit des dommages de poussée est tué.",
@@ -2906,109 +2694,6 @@
   ],
   "status": "draft"
  },
- "gen-w-03-4017": {
-  "title": "Puissance de la Foudre",
-  "gist": "Un cycle de 4 tours qui finit en Bretteur Céleste, où Coup de Foudre tue.",
-  "points": [
-   "Tour 1 du cycle : il gagne 500 Puissance pendant 3 tours.",
-   "Tour 2 : il gagne 1000 Puissance et 10 % de Critique pendant 2 tours.",
-   "Sans l'état Bretteur Céleste, Coup de Foudre met l'état Foudroyé à sa cible, pour tout le combat.",
-   "Avec ou sans l'état Bretteur Céleste, Lame-tempête met Insoignable 1 tour à tes personnages à 3 cases ou moins de lui.",
-   "Tour 3 : il prend l'état Bretteur Céleste 1 tour. Coup de Foudre tue alors au CaC une cible en état Foudroyé.",
-   "En Bretteur Céleste, Frappe purificatrice le téléporte en ligne et met à 0 PM tes personnages en croix de 2 cases.",
-   "Tour 4 : l'état Foudroyé est retiré à tes personnages, puis le cycle recommence."
-  ],
-  "status": "draft"
- },
- "gen-w-03-2906": {
-  "title": "Goulaf' et l'état Invulnérable",
-  "gist": "Il a l'état Invulnérable tout le combat, sauf 1 tour après chaque Goulaf', qui tue sa cible au CaC.",
-  "points": [
-   "Il commence le combat avec l'état Invulnérable, pour tout le combat.",
-   "Invulnérable, il peut lancer Che tout fraîque (ligne sans limite : repousse de 3 cases, Pesanteur), Ch'est du lèque mes louppes et Avoir maux à ches dints.",
-   "Invulnérable, il peut aussi invoquer des Cromignons (Ptio quinquin).",
-   "Dès son tour 2, 1 fois par tour, Goulaf' tue au CaC un personnage ou une invocation ; YeCh'Ti se soigne de 200, est Enraciné et perd l'état Invulnérable 1 tour.",
-   "Sans l'état Invulnérable, il peut lancer Ti t'as bou (retire PA et PM au CaC) et Ch'est vraimint abominap' (désenvoûte, repousse de 2 cases).",
-   "Sans l'état Invulnérable, I fait cru frappe toute la carte, retire 3 PO et de l'esquive PA et PM, et met un poison Eau 2 tours.",
-   "Une invocation au CaC peut servir de cible à Goulaf' : l'état Invulnérable est alors retiré sans perdre un personnage."
-  ],
-  "status": "draft"
- },
- "gen-w-03-4737": {
-  "title": "Trois yeux",
-  "gist": "Ses PV au début de son tour choisissent son état, et cet état choisit ce que font ses sorts.",
-  "points": [
-   "Triple oeil (70 % de ses PV ou plus) : Liquide gastrique, à 5 cases, inflige 30 % des PV actuels, Affaibli, -10 PM, -10 PO et l'état Déjection salissante.",
-   "Triple oeil : Mâche Ouille (cône au CaC) retire 25 % de résistances, 50 % sur l'état Déjection salissante ; Pas-sage le téléporte et attire de 3 cases.",
-   "Double oeil (40 à 70 %) : Liquide gastrique inflige 20 % des PV actuels et donne PM, Portée, Puissance et Critique à lui et ses alliés, désenvoûtable.",
-   "Double oeil : Mâche Ouille (ligne de 6 cases) le soigne de 6 % de ses PV max par personnage touché ; Pas-sage repousse de 2 cases et retire 3 PA.",
-   "Cyclope (sous 40 %) : Liquide gastrique, à 3 cases, inflige 10 % des PV actuels, le booste, et met l'état Déjection acide 1 tour.",
-   "Cyclope : Pas-sage le téléporte et attire de 3 cases ; Mâche Ouille tue au CaC une cible en état Déjection acide.",
-   "Sous 40 % de ses PV, ne pas finir son tour à 3 cases ou moins de lui : Liquide gastrique y met l'état Déjection acide, que Mâche Ouille rend mortel."
-  ],
-  "status": "draft"
- },
- "gen-w-03-2908": {
-  "title": "Zombis et Germes",
-  "gist": "Il a l'état Invulnérable tant qu'il n'a pas changé une cible en état Zombi en Germe de Dremoan.",
-  "points": [
-   "Tout le combat, chacun de tes personnages subit des dommages Terre en vol de vie au début de son tour.",
-   "Il commence le combat avec l'état Invulnérable.",
-   "Dès son tour 3, puis tous les 5 tours, Pourrissement accéléré met tes personnages à 0 PM, en Pesanteur et en état Corrompu, et tes invocations en état Zombi.",
-   "Zombification putride ramène le dernier monstre mort avec 50 % de ses PV, en état Zombi.",
-   "Graine de Dremoan tue une cible en état Zombi, de tout camp, et la remplace par un Germe ; Dremoan perd alors l'état Invulnérable pour tout le combat.",
-   "Tes invocations en état Zombi sont les cibles que Graine de Dremoan peut changer en Germes.",
-   "Le Germe est invulnérable. Dès son tour 5, il peut soigner Dremoan de 200 % de ses propres PV ; Pourriture Explosive frappe à 6 cases et le tue.",
-   "Un Germe meurt avec Dremoan ; à la mort d'un Germe, tes personnages à 2 cases ou moins de lui meurent.",
-   "À ses tours 6, 11 et 16, il se soigne de 900 et gagne 100 Dommages pour tout le combat.",
-   "À la fin de chacun de ses tours, il se désenvoûte.",
-   "À sa mort, tes personnages à 3 cases ou moins de lui meurent."
-  ],
-  "status": "draft"
- },
- "gen-w-03-4016": {
-  "title": "Lignes mortelles",
-  "gist": "Être en ligne ou en diagonale avec lui tue, et sa cible de Massacre doit finir son tour loin des monstres.",
-  "points": [
-   "Quand lui ou un autre monstre subit des dommages, tes personnages en ligne ou en diagonale avec ce monstre, à toute distance, meurent.",
-   "Massacre à retardement le fait avancer de 8 cases vers sa cible ; à la fin de son tour, la cible meurt si un monstre est à 6 cases ou moins d'elle.",
-   "Carnageddon tue tes personnages sous 50 % de leurs PV en ligne avec lui, à toute distance, ou en croix autour d'un autre monstre.",
-   "Tremblement de guerre attire de 2 cases vers sa cible ceux à 3 cases ou moins d'elle, et leur donne un bouclier de 15 % de leurs PV max.",
-   "Le frapper seulement d'une case qui n'est ni en ligne ni en diagonale avec lui : sinon le personnage meurt."
-  ],
-  "status": "draft"
- },
- "gen-w-03-4816": {
-  "title": "Siphonage élémentaire",
-  "gist": "Il est invulnérable ; seuls les PA qu'il te vole lui permettent de lancer le sort qui retire cet état.",
-  "points": [
-   "Il commence le combat avec l'état Invulnérable.",
-   "Au début de chacun de ses tours, il gagne 2 % de dommages finaux (4 tours) par personnage de ton équipe et vole 3 PA (2 tours) à ceux à 3 cases ou moins.",
-   "Assimilation d'énergies coûte 16 PA, plus que ses 11 PA : il ne la lance qu'après avoir gagné au moins 5 PA.",
-   "Assimilation d'énergies retire son état Invulnérable 2 tours, lui retire 300 Puissance, en retire 150 à tes personnages, lui rend 16 PA et le téléporte.",
-   "Mue démoniaque coûte 20 PA : il ne la lance qu'après avoir gagné au moins 9 PA. Il se soigne entièrement, gagne 20 PA et se téléporte.",
-   "Mettre 2 personnages à 3 cases ou moins de lui au début de son tour : 6 PA volés lui permettent de lancer Assimilation d'énergies, pas Mue démoniaque."
-  ],
-  "status": "draft"
- },
- "gen-w-03-5084": {
-  "title": "Brouillard",
-  "gist": "Invulnérable à distance, il s'entoure d'un Brouillard qui grandit à chaque tour.",
-  "points": [
-   "Il est invulnérable aux dommages à distance tout le combat et ne se déplace pas.",
-   "Au début de chacun de ses tours, il pose autour de lui un glyphe-aura et un glyphe Brouillard, pour 1 tour.",
-   "Leur zone grandit d'une case à chaque tour : croix de 1 case, puis cercle de 2, 3… jusqu'à 12 cases.",
-   "Dans l'aura, tes personnages perdent 300 Puissance, 30 % de résistance à tous les éléments et 6 PO.",
-   "Le glyphe Brouillard inflige des dommages Air à qui commence son tour dessus.",
-   "À la fin de chacun de ses tours, il invoque un Champignon de Carter (1 PV, statique) à 4 cases ou plus de lui.",
-   "À sa mort, un Champignon donne 300 Puissance pendant 2 tours à tes personnages à 1 case de lui en croix.",
-   "Dès son tour 2, Dans les vapes pose un glyphe à 3 cases : qui finit son tour dessus perd son tour suivant et subit des dommages Eau.",
-   "Souffle embrumé (cône de 4 cases) : 2 tours durant, chaque dommage subi a 25 % de chances de soigner du montant, sinon il est doublé.",
-   "Tuer un Champignon de Carter en se tenant à 1 case de lui en croix, avant de frapper Carter : ses 300 Puissance compensent celles que retire l'aura.",
-   "Le tuer vite : le Brouillard couvre un peu plus de terrain à chaque tour."
-  ],
-  "status": "draft"
- },
  "gen-w-04-3373": {
   "title": "Bienjouay Noube",
   "gist": "Glourdorak est invulnérable ; le personnage qu'il vise avec Gloursofulgur peut lui retirer cet état.",
@@ -3125,46 +2810,6 @@
    "Ses sorts Pikak, Piképik et Bamba n'agissent que sous un état Tactique : leur élément et ce qu'ils volent en dépendent.",
    "Les vols de Pikak et de Bamba durent 2 tours et se cumulent sans limite d'un lancer à l'autre.",
    "L'état Tactique reste après la mort d'El Piko jusqu'à la fin de sa durée ; ensuite les monstres lancent leurs sorts de base."
-  ],
-  "status": "draft"
- },
- "gen-wh-03-4028": {
-  "title": "Cocolune",
-  "gist": "La Cocolune met tes personnages en Pesanteur et fait grossir le Grand Kongoku tant qu'elle a une ligne de vue sur lui.",
-  "points": [
-   "Il invoque la Cocolune : tant qu'elle vit, tes personnages sont en Pesanteur et lui en état Super Singe.",
-   "Rayonnement lunaire met l'état Pacifiste aux personnages dans la ligne de vue de la Cocolune.",
-   "Si la Cocolune a une ligne de vue sur lui, le Grand Kongoku gagne 500 Puissance et 5000 Vitalité à son prochain tour, pour tout le combat : la couper.",
-   "Attraction lunaire attire tes personnages de 10 cases.",
-   "La mort de la Cocolune retire au Grand Kongoku ces gains, et à tes personnages la Pesanteur ; il peut la réinvoquer au tour suivant."
-  ],
-  "status": "draft"
- },
- "gen-wh-03-3413": {
-  "title": "Invulnérabilité et renvoi",
-  "gist": "Le Psikopompe est invulnérable sauf 1 tour après un retrait de PM, et renvoie les sorts certains tours.",
-  "points": [
-   "Il est invulnérable ; chaque tentative de lui retirer des PM, esquivée ou non, lui retire l'état Invulnérable pour 1 tour et lui donne 63 PO pendant 2 tours.",
-   "Avec ces 63 PO, ses sorts atteignent toute la carte.",
-   "Dès le tour 2, Retour à l'envoyeur : pendant 1 tour, lui ou les monstres en croix de 1 case renvoient tous les sorts, dès le premier.",
-   "Ce renvoi se désenvoûte : désenvoûter le monstre qui le porte, sinon frapper à l'arme.",
-   "Sentence : un personnage touché en croix de 1 case meurt s'il reçoit un soin dans les 2 tours.",
-   "Au début du tour de chacun de tes personnages, ceux en croix de 1 case autour de lui subissent des dommages : ne pas rester collés entre personnages."
-  ],
-  "status": "draft"
- },
- "gen-wh-03-3533": {
-  "title": "Rivets",
-  "gist": "L'Hyperscampe est invulnérable ; ses glyphes Rivet donnent les états Grand Frère puis Petite Sœur, qui le rendent vulnérable 1 tour.",
-  "points": [
-   "Riveteuse pose un glyphe Rivet (1 tour), de forme au hasard ; il agit sur un personnage qui finit son tour dessus.",
-   "Ce personnage prend l'état Indéplaçable 1 tour, 200 soins et -200 Puissance pendant 2 tours.",
-   "Le premier personnage qui finit son tour sur un Rivet met l'état Grand Frère à tous les autres.",
-   "Le second met l'état Petite Sœur à ceux qui ont Grand Frère.",
-   "Si, au début du tour de l'Hyperscampe, un personnage en état Petite Sœur est sur un Rivet, l'état Invulnérable de l'Hyperscampe est retiré pour 1 tour.",
-   "L'état Pesanteur rend à l'Hyperscampe l'état Invulnérable : ne pas le mettre en Pesanteur.",
-   "Chaque Riveteuse de l'Hyperscampe retire les effets des Rivets précédents sur tes personnages.",
-   "À la mort d'un de tes personnages, les autres prennent les états Grand Frère et Endeuillé pour tout le combat ; à la mort suivante, Petite Sœur."
   ],
   "status": "draft"
  },
@@ -3700,6 +3345,467 @@
    "Sous 70 % de ses PV, une seule fois, tous les Poissons allumés s'éteignent : le Light Count baisse de 10 % par Poisson.",
    "À sa mort, les Poissons Lanternes meurent.",
    "Rester à plus de 3 cases des Poissons allumés quand Willorque peut les éteindre : en s'éteignant, ils retirent 20 % de PV actuels autour d'eux."
+  ],
+  "status": "draft"
+ },
+ "gen-216-room": {
+  "title": "Formes et Syncrise",
+  "gist": "Les Mandragons changent de forme ; deux monstres de même forme déclenchent une Syncrise, et l'état Invulnérable est retiré à celui dont la Syncrise touche.",
+  "points": [
+   "Chaque Mandragon a une forme : Coniféroce, Scorbois, Dracinaire ou Troncaille. Ses sorts, PM et résistances suivent sa forme.",
+   "Cycle : Coniféroce › Scorbois › Dracinaire › Troncaille › Coniféroce.",
+   "Il passe à la forme suivante quand il subit une tentative de retrait de PA ou PM (même esquivée) ou un retrait de PO, et sous 75 % de ses PV.",
+   "En mode Avancé, chaque Mandragon a l'état Invulnérable dès le début du combat.",
+   "À partir du tour 2, au début de son tour, il lance une Syncrise si un autre monstre a la même forme que lui.",
+   "Syncrise Troncaille : échange de place avec le personnage le plus proche. Dracinaire : attire de 3 cases tous les personnages en ligne de vue.",
+   "Syncrise Coniféroce : dommages Terre en croix de 10 cases. Scorbois : dommages Air en croix diagonale de 10 cases.",
+   "Quand sa Syncrise touche une cible, il passe à la forme suivante et l'état Invulnérable lui est retiré ; il le reprend au début d'un de ses tours suivants.",
+   "Un Mandragon qui commence son tour seul et avec l'état Invulnérable invoque un Mandragon de forme au hasard.",
+   "Lui retirer PA, PM ou PO pour lui donner la forme d'un autre monstre : il lance alors une Syncrise, et si elle touche, l'état Invulnérable lui est retiré.",
+   "En mode Aventure, les monstres ont le niveau du plus fort personnage ; toute Syncrise fait des dommages Terre en croix de 10 cases sans changer la forme."
+  ],
+  "status": "draft"
+ },
+ "gen-114-5806": {
+  "title": "Lunorbe et Anti-lune",
+  "gist": "La Lunorbe rend tous les monstres immunisés aux dommages ; seul un personnage dans son aura (état Anti-lune) peut les frapper.",
+  "points": [
+   "Au début du combat, il invoque la Lunorbe sur une case fixe. Tant qu'elle vit, elle et les monstres ont l'état Protégé d'Ixchélonia : immunisés aux dommages.",
+   "La Lunorbe pose une aura en ligne : un personnage qui s'y tient a l'état Anti-lune, et les monstres qui s'y tiennent sont soignés de 10 % de leurs PV max.",
+   "Un personnage en état Anti-lune qui frappe un monstre lui retire l'état Protégé d'Ixchélonia jusqu'à la fin de son tour ou jusqu'à la perte de l'état Anti-lune.",
+   "Le coup qui retire l'état ne fait pas de dégâts : le monstre est encore immunisé quand il le reçoit. Seuls les coups suivants le touchent.",
+   "Chaque fois que la Lunorbe est frappée, tous les autres monstres avancent d'une phase de lune (voir Cycle lunaire).",
+   "La Lunorbe avance d'une phase par tour. Chaque fois qu'elle quitte Dernier croissant, tes personnages perdent 1 PA ou 1 PM au hasard, cumulé tout le combat.",
+   "Faisceau lunaire : en diagonale en croissant et en gibbeuse, en croix en quartier, les deux en Nouvelle et Pleine lune. Goutte lunaire : croix, cône, carré.",
+   "Carapace lunaire (2 tours, désenvoûtable) : il subit des dommages x75 %, et qui le frappe en état Cible lunaire revient à sa case précédente.",
+   "Sur un personnage en état Cible lunaire, Ricochet sacré retire 2 PA à chaque rebond et Goutte lunaire l'érode de 10 %.",
+   "À sa mort, Torkélonia tue celui qui l'a tué, sauf si Torkélonia est en Nouvelle lune ou en Pleine lune : le tuer dans l'une de ces deux phases."
+  ],
+  "status": "draft"
+ },
+ "gen-84-3828": {
+  "title": "Déphasage",
+  "gist": "Le Protozorreur reste invulnérable. Il meurt seul après 6 tours dans l'état Infection, qu'il prend dans son propre glyphe.",
+  "points": [
+   "Sans l'état Infection, il gagne de la Puissance au début de chacun de ses tours, et Jet Proto gagne des dommages chaque fois qu'il le lance, sans limite.",
+   "Quand un personnage subit des dommages, un Protoglyphe infectieux (1 tour) est posé sous lui. Il inflige des dommages Air à tes personnages qui s'y trouvent.",
+   "Une fois par tour, à la première frappe reçue, même non alignée : si son auteur est aligné avec lui, il est attiré jusqu'à lui, malgré l'état Indéplaçable.",
+   "S'il est dans un Protoglyphe infectieux, il prend l'état Infection pour 3 tours.",
+   "Pour lui donner l'état Infection, l'amener dans un Protoglyphe infectieux : frappé depuis une case alignée, il est attiré vers son attaquant.",
+   "Quand il prend l'état Infection, il entre en Déphasage : la Puissance gagnée est retirée, il gagne 2 PM et meurt seul au bout de 6 tours.",
+   "Quand il prend l'état Infection, son passif repart du début : une nouvelle frappe alignée l'attire encore.",
+   "S'il n'a plus l'état Infection à la fin de son tour, le Déphasage s'arrête et le délai de 6 tours repart.",
+   "Avec l'état Infection, Électrocution retire des PA, pas des PM. Jet Proto attire sa cible. Le sort Infection fait des dommages Eau à toute l'équipe et attire.",
+   "Sans l'état Infection, le sort Infection érode toute l'équipe et repousse ceux autour de lui. Dans les deux cas, il tue les invocations à son contact."
+  ],
+  "status": "draft"
+ },
+ "gen-58-2967": {
+  "title": "Retirer l'état Invulnérable",
+  "gist": "Le Tengu Givrefoux a l'état Invulnérable tant qu'il n'a pas à la fois les états Floutage et Fulguration, donnés par ses invocations.",
+  "points": [
+   "Il a l'état Invulnérable tout le combat. Invulnérable, il peut lancer Malice glacée (10 % d'érosion et vol de vie Eau au CaC).",
+   "À partir de son tour 2 (relance 3 tours), il invoque un Yokaï Givrefoux ou un Yomi Givrefoux, celui des deux qui manque.",
+   "Quand le Yokaï Givrefoux est déplacé dans une diagonale du Tengu Givrefoux, celui-ci prend l'état Floutage (2 tours).",
+   "Quand le Yomi Givrefoux subit des dommages d'arme, tout ce qui est en ligne avec lui prend l'état Fulguration (2 tours), le Tengu Givrefoux compris.",
+   "Avec les états Floutage et Fulguration à la fois, il peut lancer Toison givrée : l'état Invulnérable est retiré pendant 4 tours, puis il revient.",
+   "Sans l'état Invulnérable, il peut lancer Farce au CaC (dommages Air selon ses PV perdus, et Terre).",
+   "Avec l'état Floutage seul, il peut lancer Torgnole givrée : 30 % d'érosion à tes personnages sur toute la carte (1 tour).",
+   "Avec l'état Fulguration seul, il peut lancer Mornifle : il tue le personnage ou l'invocation visé au CaC (relance 3 tours).",
+   "Lui donner les états Floutage et Fulguration au même tour : avec un seul des deux, il peut éroder toute l'équipe ou tuer au CaC."
+  ],
+  "status": "draft"
+ },
+ "gen-110-5319": {
+  "title": "Nimpatience de Dazak",
+  "gist": "Les résistances de Dazak Martegel dépassent 100 % ; à Nimbos 3, il a 2 tours où le déplacer les baisse.",
+  "points": [
+   "Ses résistances vont de 105 à 140 % selon l'élément.",
+   "S'il finit son tour sans avoir touché un personnage, il gagne un cumul Nimbos (1 à 3), ainsi que 50 % de dommages finaux et 1 PM pour tout le combat.",
+   "Empalement royal (au CaC) ne compte comme toucher que sur un personnage, pas sur une invocation.",
+   "Au début de son tour à Nimbos 3, il perd ses états Nimbos et ses bonus cumulés, puis gagne 3 PM et 150 % de dommages finaux pour 2 tours.",
+   "Pendant ces 2 tours, chaque fois qu'il est déplacé, il perd 5 % de résistances dans tous les éléments, pour tout le combat (se cumule).",
+   "Pendant ces 2 tours, chaque fois qu'il subit des dommages de poussée en étant poussé, il gagne 10 % de résistances dans tous les éléments (se cumule).",
+   "Pendant ces 2 tours, l'état Capture OK l'empêche de gagner un cumul Nimbos.",
+   "Le déplacer sans dommages de poussée pendant ces 2 tours baisse ses résistances : sous 100 %, il subit des dommages.",
+   "Empalement royal retire 10 % de résistances à sa cible pour tout le combat, cumulable, et lui met 40 % d'érosion.",
+   "Ninflitration : il se téléporte et retire 4 PM pour 1 tour à tes personnages jusqu'à 1 case autour de sa case d'arrivée.",
+   "Nintrépidité, à partir de son tour 3, donne 2 PM et 1500 de bouclier pour 1 tour aux autres monstres, sur toute la carte (désenvoûtable)."
+  ],
+  "status": "draft"
+ },
+ "gen-75-3556": {
+  "title": "Phéromones bestiales",
+  "gist": "Il renforce les monstres près de tes personnages ; chaque mort d'un monstre affaiblit tes personnages, la sienne renforce les autres, jusqu'à la fin du combat.",
+  "points": [
+   "Au début et à la fin du tour de chacun de tes personnages, les monstres à 2 cases ou moins gagnent 10 % Critique et 100 Puissance (1 tour, désenvoûtable).",
+   "Rester à plus de 2 cases des monstres au début et à la fin de ton tour : sinon ils gagnent Critique et Puissance.",
+   "Au début de son tour, il dévoile tes personnages invisibles, sur toute la carte.",
+   "Dès son tour 2, puis tous les 2 tours : 3 PA à tous les monstres, et des sorts du Kanihilan, du Kaniblou et de l'Orfélin renforcés (1 tour, désenvoûtable).",
+   "Dès son tour 3, puis tous les 2 tours : il tue une invocation de tes personnages, jusqu'à 8 PO.",
+   "À chaque mort d'un monstre (pas d'une invocation), tes personnages perdent 50 Puissance et 10 % de résistances, cumulés jusqu'à la fin du combat.",
+   "À sa mort, les autres monstres gagnent 2 PM, 200 Puissance et 10 % de résistances jusqu'à la fin du combat.",
+   "Rugissement matriarcal frappe tes personnages à 3 cases ou moins de lui à 5 % de ses PV actuels, et donne 2 PM et 20 Tacle aux monstres proches (2 tours).",
+   "Chachyène cinglante retire 20 % de résistance Eau à tes personnages en croix de 1 case autour du point visé, jusqu'à 8 PO (2 tours)."
+  ],
+  "status": "draft"
+ },
+ "gen-53-827": {
+  "title": "Motivatos et Kitos",
+  "gist": "Le Minotot gagne des PA tour après tour jusqu'à pouvoir lancer Kitos, qui soigne tous les monstres sur toute la carte.",
+  "points": [
+   "Il commence avec 10 PA ; Kitos en coûte 15.",
+   "Motivatos, une fois par tour : il gagne 1 PA pendant 6 tours ; se cumule et est désenvoûtable.",
+   "Le Recueillement du Scaratos lui donne aussi 1 à 2 PA pendant 6 tours, s'il est à 2 cases du Scaratos.",
+   "À 15 PA, il peut lancer Kitos : pendant 3 tours, chaque monstre de la carte est soigné au début de son tour ; se cumule et est désenvoûtable.",
+   "Le désenvoûter retire ces PA : il ne peut alors plus lancer Kitos."
+  ],
+  "status": "draft"
+ },
+ "gen-53-3740": {
+  "title": "Labyrinthe",
+  "gist": "Le Minogolem séculaire meurt quand son glyphe Labyrinthe est déclenché ; il change de place et invoque des Murs.",
+  "points": [
+   "Au début du combat, il invoque les Minogolems de sel, d'or et de sang et pose le glyphe Labyrinthe pour tout le combat, chacun sur une case fixe.",
+   "Qui touche le glyphe Labyrinthe lance Sortie, et Sortie tue le Minogolem séculaire.",
+   "De son tour 2 à son tour 5, il prend l'état Sang, Sel ou Or pour 1 tour, un par tour, dans un ordre au hasard ; puis il recommence tous les 4 tours.",
+   "Remplacement, dès son tour 2 : il échange sa place avec le Minogolem de la couleur de son état.",
+   "Mur, dès son tour 2 : il invoque des Murs statiques sur la case visée et celle derrière, n'importe où sur la carte."
+  ],
+  "status": "draft"
+ },
+ "gen-35-3100": {
+  "title": "Sang empoisonné",
+  "gist": "Sur toute la carte, Nelween punit les soins et les désenvoûtements reçus par les personnages.",
+  "points": [
+   "Au début du combat, Empoisonnement du sang est posé sur tous les personnages de la carte, pas sur les invocations.",
+   "Un personnage qui reçoit des soins perd 1 PA (1 tour, désenvoûtable).",
+   "Un personnage désenvoûté a ses effets aléatoires minimisés (1 tour) : ses dommages et ses soins prennent leur valeur la plus basse.",
+   "Le Croc Gland désenvoûte sa cible : dans ce combat, ses effets aléatoires sont alors minimisés.",
+   "Soigner et se désenvoûter le moins possible : chaque soin coûte 1 PA, chaque désenvoûtement minimise les effets aléatoires.",
+   "Exhalation Toxique retire 30 % de résistances dans tous les éléments (2 tours) aux personnages à 3 cases de la case visée, qui est à son contact.",
+   "Toxine surprise : si un personnage touché subit des dommages sous 2 tours, ceux des monstres à 3 cases lui sont redirigés 2 tours (désenvoûtable).",
+   "Mord Mollet retire 2 PM (3 en coup critique) (1 tour) au CaC pour 1 PA : il peut le lancer sur plusieurs personnages à son contact.",
+   "Soin Diffus vole de la vie. Si sa cible est soignée dans le tour, les monstres au contact de la cible sont soignés de 100 % des dommages subis (?)."
+  ],
+  "status": "draft"
+ },
+ "gen-31-423": {
+  "title": "Chaîne des Tentacules",
+  "gist": "Les quatre Tentacules se passent un état Encre tour à tour ; le dernier rend le Kralamoure Géant frappable 1 tour, mais les monstres ont alors 8000 Dommages.",
+  "points": [
+   "Tourbe écrasante, lancée une fois, pour tout le combat : Pesanteur sur lui et tes personnages, l'état Corrompu sur tes personnages, l'état Enraciné sur lui.",
+   "Chaque dommage qu'il subit change son humeur, un état de 1 tour : Air Envie de tuer, Terre Envie d'empoisonner, Feu Envie de maudire, Eau Envie de paralyser.",
+   "Selon son humeur, il peut invoquer un Tentacule par tour : Primaire (tuer), Secondaire (empoisonner), Tertiaire (maudire), Quaternaire (paralyser).",
+   "Chaque Tentacule a 94 % de résistances, sauf 0 % dans l'élément qui l'a fait venir.",
+   "Le Tentacule Primaire gagne 1 PA par tour ; à 5 PA il peut lancer Kraken Primaire, qui tue sa cible au CaC et donne l'état Encre primaire au Secondaire.",
+   "Avec l'état Encre primaire, le Secondaire donne l'état Encre secondaire au Tertiaire ; avec celui-ci, le Tertiaire donne l'état Encre tertiaire au Quaternaire.",
+   "Avec l'état Encre tertiaire, le Quaternaire fait passer leur tour aux personnages touchés et donne l'état Encre quaternaire (désenvoûtable) au Kralamoure Géant.",
+   "Les états Encre primaire, secondaire et tertiaire (1 tour) restent à la mort du Tentacule qui les donne : le suivant doit être en vie et jouer dans ce tour.",
+   "Avec l'état Encre quaternaire, le Kralamoure Géant peut lancer Vulnérabilité de la Tourbière : -900 % de résistances pour 1 tour, il devient frappable.",
+   "Ce sort donne aussi, pour 1 tour, 8000 Dommages, 63 PO et 1000 Vitalité à lui et aux autres monstres, et 2 PM à ces derniers : un coup d'un monstre peut tuer.",
+   "Tous ces effets sont désenvoûtables, sa perte de résistances comprise : désenvoûter les autres monstres, pas lui, sinon il redevient invulnérable.",
+   "Kracheau immobilisant désenvoûte sa cible ; si elle est soignée dans le tour, elle perd 6 PM (12 en coup critique)."
+  ],
+  "status": "draft"
+ },
+ "gen-27-2960": {
+  "title": "Poupée et état Maudit",
+  "gist": "Après Bouboule, frapper la Poupée Aycetroy renvoie les dommages aux personnages en état Maudit ; chaque monstre frappé soigne ses alliés proches.",
+  "points": [
+   "Bénédiction Moonesque : quand un monstre autre que la Poupée subit des dommages, ses alliés à 1 ou 2 cases de lui sont soignés de 50 % de ces dommages.",
+   "Il invoque une Poupée Aycetroy. Il ne peut en invoquer une autre qu'à la mort de la Poupée.",
+   "À la fin de chacun de ses tours, la Poupée gagne encore 50 Puissance pour tout le combat et frappe les personnages à 2 cases ou moins d'elle, elle comprise.",
+   "Bouboule frappe un personnage et le met en état Maudit (1 tour).",
+   "Pendant 1 tour après Bouboule, chaque personnage en état Maudit, où qu'il soit, subit aussi 100 % des dommages que subit la Poupée, même ses propres coups.",
+   "Ebilation attire de 2 cases les personnages en croix autour de lui ; ceux en état Maudit perdent aussi 20 % de Critique (1 tour).",
+   "Ne pas frapper la Poupée tant qu'un personnage est en état Maudit : il encaisserait les mêmes dommages.",
+   "Frapper un monstre isolé : frappé, il soigne de la moitié des dommages ses alliés à 1 ou 2 cases de lui."
+  ],
+  "status": "draft"
+ },
+ "gen-165-8037": {
+  "title": "Invulnérabilité et saut de la Déchireuse",
+  "gist": "L'état Invulnérable lui est retiré par une réaction de saison que l'Autel de la Chasse rejoue, et son saut marque puis tue tes personnages.",
+  "points": [
+   "Elle est Invulnérable. L'état lui est retiré une seule fois, par une réaction de saison que l'Autel de la Chasse rejoue sur l'entité la plus proche.",
+   "Naissance : l'Autel rejoue sur elle la réaction de la Voracle, qui la rend invisible ; les dommages qui la rendent visible lui retirent l'état Invulnérable.",
+   "Chasse : l'Autel rejoue sur un personnage ou la Domptueuse sa réaction (échange à 4 cases ou plus) ; échangée, la Déchireuse perd l'état Invulnérable.",
+   "Repos : l'Autel rejoue sur un personnage la réaction de l'Ébourifauve (Ripochet, renvoi des sorts) ; son saut est renvoyé, elle perd l'état Invulnérable.",
+   "Au début de son tour, elle se téléporte à côté d'un personnage en ligne de vue (jamais une invocation), le frappe en Feu et lui donne l'état Espèce Menacée.",
+   "Le saut rebondit ensuite sur d'autres cibles, une fois sur chacune.",
+   "Un personnage qui a déjà l'état Espèce Menacée est tué ; elle saute alors sur un autre personnage pas encore visé ce tour.",
+   "Rompre la ligne de vue avec elle au début de son tour : chaque saut marque ou tue un personnage.",
+   "Si on la rend Insoignable, tes personnages sont Insoignables 1 tour à sa place.",
+   "Dès son deuxième tour, au début de son tour, elle gagne 1 PM pour tout le combat par autre monstre en ligne avec elle ; ces PM s'additionnent.",
+   "À 0 PV, elle ne meurt pas : elle prend l'état Barbarisme, perd les effets de son passif et récupère tous ses PV.",
+   "En état Barbarisme : Recentrage érode (cumulable) et l'Autel attire sa cible ; Proxicaire avance de 4 cases ; Musculot vole 500 Vitalité autour d'elle."
+  ],
+  "status": "draft"
+ },
+ "gen-164-8047": {
+  "title": "Sommeil du Vénérable",
+  "gist": "Il dort, invulnérable, tant que sa Monture vit et que personne ne l'alerte.",
+  "points": [
+   "Au début du combat, il est dans l'état Endormi : invulnérable, il n'inflige aucun dommage, ne tacle pas, ne peut pas être déplacé et perd tous ses PM.",
+   "Endormi, il se soigne de 5 % de ses PV max à la fin de son tour.",
+   "Il invoque une Monture du Vénérable n'importe où sur la carte.",
+   "Il se réveille quand il reçoit l'état Alerté : un monstre du Breuil le donne aux monstres à 3 cases s'il perd des PV, meurt ou finit ses 2 tours Apathique.",
+   "Quand sa Monture meurt, il se réveille pour tout le combat : il ne peut plus se rendormir ni redevenir invulnérable.",
+   "À son réveil, les états Endormi, Invulnérable et Intacleur sont retirés, et tous les monstres de la carte reçoivent l'état Alerté pour 2 tours.",
+   "Dès son tour 2, s'il n'a plus l'état Alerté et que sa Monture vit, il se rendort à la fin de son tour et invoque une nouvelle Monture.",
+   "Sous 50 % de ses PV, il entre dans l'état Gare au Gorille pour tout le combat : +20 % de dommages finaux, +4 PO, +100 dommages de poussée.",
+   "Dans l'état Gare au Gorille, il gagne aussi +60 en Retrait PA et Retrait PM, et peut lancer Cri Vénérable.",
+   "Cri Vénérable frappe en Feu, en vol de vie, et repousse de 4 cases tes personnages qu'il voit, sur toute la carte : derrière un obstacle, on n'est pas touché."
+  ],
+  "status": "draft"
+ },
+ "gen-119-5990": {
+  "title": "Épreuve de la Balance",
+  "gist": "Misère prend pour lui ce que ses monstres ont volé à tes personnages, attire tout le monde vers lui et change de sorts sous 50 % de ses PV.",
+  "points": [
+   "Ferrailleur, Krèvladal, Désosseur, Skentu et Dawaj volent une caractéristique à tes personnages et prennent l'état Collecte en lançant leurs sorts.",
+   "Au début de son tour, Misère prend pour tout le combat à chacun d'eux en ligne de vue et en état Collecte, puis l'état Collecte de ce monstre est retiré :",
+   "Ferrailleur : 50 Dommages et 10 % Vitalité ; Krèvladal : 1 PA et 200 Chance ; Désosseur : 1 PM et 200 Agilité.",
+   "Skentu : 2 PO et 200 Intelligence ; Dawaj : 15 % Critique et 200 Force. Le monstre perd ce que Misère gagne, et cela se cumule à chaque tour de Misère.",
+   "Couper la ligne de vue entre Misère et un de ses monstres empêche Misère de prendre à ce monstre ce qu'il a collecté.",
+   "S'il n'a pas l'état Collecte, il lance Gabelle : ses monstres sans état Collecte gagnent 1 PM et perdent 5 % de résistances (1 tour) ; il gagne 5 % par monstre.",
+   "Au début de son tour et quand il subit des dommages, il attire tout le monde vers lui : 1 case, 2 sous 75 %, 3 sous 50 %, 4 sous 25 % de ses PV.",
+   "Ses monstres perdent 2 PM pour tout le combat et gagnent 4 PM au début de chacun de leurs tours, sauf en état Nécrophage Rassasié.",
+   "Quand un personnage ou un monstre meurt, il invoque une Charogne. Les Charognes sont tuées au début de son tour et du tour de chacun de ses monstres.",
+   "La mort d'une Charogne soigne ses monstres de 25 % de leurs PV max, les met en état Nécrophage Rassasié et donne un bouclier à Misère pour tout le combat.",
+   "Sous 50 % PV : Invulnérable 1 tour, 4 PM, Intaclable, Cavalier. Au lieu de Dakhma : Funérailles Célestes (échange), Grand Urubu (-150 rés. poussée, repousse 6).",
+   "Uniquement en Songes : la mort d'une Charogne inflige des dommages Neutre aux personnages à 4 cases ou moins d'elle."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-2906": {
+  "title": "Goulaf' et l'état Invulnérable",
+  "gist": "Il a l'état Invulnérable tout le combat, sauf 1 tour après chaque Goulaf', qui tue sa cible au CaC.",
+  "points": [
+   "Il commence le combat avec l'état Invulnérable, pour tout le combat.",
+   "Invulnérable, il peut lancer Che tout fraîque (ligne sans limite : repousse de 3 cases, Pesanteur), Ch'est du lèque mes louppes et Avoir maux à ches dints.",
+   "Invulnérable, il peut aussi invoquer des Cromignons (Ptio quinquin).",
+   "Dès son tour 2, 1 fois par tour, Goulaf' tue au CaC un personnage ou une invocation ; YeCh'Ti se soigne de 200, est Enraciné et perd l'état Invulnérable 1 tour.",
+   "Sans l'état Invulnérable, il peut lancer Ti t'as bou (retire PA et PM au CaC) et Ch'est vraimint abominap' (désenvoûte, repousse de 2 cases).",
+   "Sans l'état Invulnérable, I fait cru frappe toute la carte, retire 3 PO et de l'esquive PA et PM, et met un poison Eau 2 tours.",
+   "Une invocation au CaC peut servir de cible à Goulaf' : l'état Invulnérable est alors retiré sans perdre un personnage."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-2908": {
+  "title": "Zombis et Germes",
+  "gist": "Il a l'état Invulnérable tant qu'il n'a pas changé une cible en état Zombi en Germe de Dremoan.",
+  "points": [
+   "Tout le combat, chacun de tes personnages subit des dommages Terre en vol de vie au début de son tour.",
+   "Il commence le combat avec l'état Invulnérable.",
+   "Dès son tour 3, puis tous les 5 tours, Pourrissement accéléré met tes personnages à 0 PM, en Pesanteur et en état Corrompu, et tes invocations en état Zombi.",
+   "Zombification putride ramène le dernier monstre mort avec 50 % de ses PV, en état Zombi.",
+   "Graine de Dremoan tue une cible en état Zombi, de tout camp, et la remplace par un Germe ; Dremoan perd alors l'état Invulnérable pour tout le combat.",
+   "Tes invocations en état Zombi sont les cibles que Graine de Dremoan peut changer en Germes.",
+   "Le Germe est invulnérable. Dès son tour 5, il peut soigner Dremoan de 200 % de ses propres PV ; Pourriture Explosive frappe à 6 cases et le tue.",
+   "Un Germe meurt avec Dremoan ; à la mort d'un Germe, tes personnages à 2 cases ou moins de lui meurent.",
+   "À ses tours 6, 11 et 16, il se soigne de 900 et gagne 100 Dommages pour tout le combat.",
+   "À la fin de chacun de ses tours, il se désenvoûte.",
+   "À sa mort, tes personnages à 3 cases ou moins de lui meurent."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-2909": {
+  "title": "Insaisissable",
+  "gist": "Il esquive les coups d'arme, répond aux retraits et remet le combat à zéro au bout de 6 tours.",
+  "points": [
+   "Il esquive tous les coups d'arme au CaC en reculant de 1 case.",
+   "Une tentative de retrait de PM lui donne 2 PM (2 tours) ; poussé, il gagne 2 PM (1 tour).",
+   "Une tentative de retrait de PA lui donne 300 Dommages pendant 2 tours.",
+   "Au bout de 6 tours, toutes les invocations meurent, sauf si Flasho est mort avant.",
+   "Au même moment, chacun revient à sa case de départ, est désenvoûté et soigné entièrement, Flasho compris, et tes personnages perdent 4 PA pendant 2 tours.",
+   "S'il a l'état Pacifiste, Amende le retire, désenvoûte et frappe tes personnages sur toute la carte en vol de vie, et soigne ses alliés.",
+   "Vibration moléculaire échange sa place avec une invocation statique d'un joueur et la frappe.",
+   "Le tuer en moins de 6 tours : sinon il est soigné entièrement.",
+   "Ne pas lui mettre l'état Pacifiste : Amende frappe alors toute la carte et désenvoûte tes personnages."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-3528": {
+  "title": "Parasites et Ronces",
+  "gist": "Les états Parasite se propagent de personnage en personnage, et les Ronces la protègent et la soignent.",
+  "points": [
+   "Stranguronces met un état Parasite (granuleux, puis éclos, puis fleuri, 1 tour chacun) à tes personnages touchés qui n'en ont pas.",
+   "Au début de chacun de ses tours, le porteur d'un état Parasite et ceux autour subissent dommages Terre, -150 Puissance et un poison Air (5 % des PV actuels).",
+   "La zone autour du porteur grandit : croix de 1 case (granuleux), carré de 1 (éclos), carré de 2 (fleuri). Ceux touchés sans état Parasite l'attrapent.",
+   "Vignes vampiriques met 20 % d'Érosion aux porteurs d'un état Parasite.",
+   "Forêt épineuse invoque deux Ronces statiques autour de chacun de tes personnages, met Pesanteur 2 tours et tue les Ronces animées.",
+   "Ronce animée change une Ronce en Ronce animée, qui la soigne ; à sa mort, une Ronce animée la soigne de 500.",
+   "Au début de chacun de ses tours, chaque Ronce à 1 case d'elle en croix lui donne un bouclier de 1000.",
+   "Stranguronces tue les Ronces dans sa croix de 1 case ; un personnage sous Poison végétal tue, à la fin de son tour, les Ronces en diagonale à 1 case de lui.",
+   "Poison végétal met l'état Empathique 1 tour : les dommages qu'Amy subit sont répercutés à 100 % sur ce personnage.",
+   "Les dommages qu'elle subit en début ou fin de tour la soignent de 1250 ; une tentative de retrait de PA ou de PM lui donne un bouclier de 5 % de ses PV max.",
+   "Quand un de tes personnages meurt, elle invoque un Abrakleur Sombre.",
+   "Garder tes personnages écartés : un état Parasite passe à ceux qui sont autour de son porteur."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-4016": {
+  "title": "Lignes mortelles",
+  "gist": "Être en ligne ou en diagonale avec lui tue, et sa cible de Massacre doit finir son tour loin des monstres.",
+  "points": [
+   "Quand lui ou un autre monstre subit des dommages, tes personnages en ligne ou en diagonale avec ce monstre, à toute distance, meurent.",
+   "Massacre à retardement le fait avancer de 8 cases vers sa cible ; à la fin de son tour, la cible meurt si un monstre est à 6 cases ou moins d'elle.",
+   "Carnageddon tue tes personnages sous 50 % de leurs PV en ligne avec lui, à toute distance, ou en croix autour d'un autre monstre.",
+   "Tremblement de guerre attire de 2 cases vers sa cible ceux à 3 cases ou moins d'elle, et leur donne un bouclier de 15 % de leurs PV max.",
+   "Le frapper seulement d'une case qui n'est ni en ligne ni en diagonale avec lui : sinon le personnage meurt."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-4017": {
+  "title": "Puissance de la Foudre",
+  "gist": "Un cycle de 4 tours qui finit en Bretteur Céleste, où Coup de Foudre tue.",
+  "points": [
+   "Tour 1 du cycle : il gagne 500 Puissance pendant 3 tours.",
+   "Tour 2 : il gagne 1000 Puissance et 10 % de Critique pendant 2 tours.",
+   "Sans l'état Bretteur Céleste, Coup de Foudre met l'état Foudroyé à sa cible, pour tout le combat.",
+   "Avec ou sans l'état Bretteur Céleste, Lame-tempête met Insoignable 1 tour à tes personnages à 3 cases ou moins de lui.",
+   "Tour 3 : il prend l'état Bretteur Céleste 1 tour. Coup de Foudre tue alors au CaC une cible en état Foudroyé.",
+   "En Bretteur Céleste, Frappe purificatrice le téléporte en ligne et met à 0 PM tes personnages en croix de 2 cases.",
+   "Tour 4 : l'état Foudroyé est retiré à tes personnages, puis le cycle recommence."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-4737": {
+  "title": "Trois yeux",
+  "gist": "Ses PV au début de son tour choisissent son état, et cet état choisit ce que font ses sorts.",
+  "points": [
+   "Triple oeil (70 % de ses PV ou plus) : Liquide gastrique, à 5 cases, inflige 30 % des PV actuels, Affaibli, -10 PM, -10 PO et l'état Déjection salissante.",
+   "Triple oeil : Mâche Ouille (cône au CaC) retire 25 % de résistances, 50 % sur l'état Déjection salissante ; Pas-sage le téléporte et attire de 3 cases.",
+   "Double oeil (40 à 70 %) : Liquide gastrique inflige 20 % des PV actuels et donne PM, Portée, Puissance et Critique à lui et ses alliés, désenvoûtable.",
+   "Double oeil : Mâche Ouille (ligne de 6 cases) le soigne de 6 % de ses PV max par personnage touché ; Pas-sage repousse de 2 cases et retire 3 PA.",
+   "Cyclope (sous 40 %) : Liquide gastrique, à 3 cases, inflige 10 % des PV actuels, le booste, et met l'état Déjection acide 1 tour.",
+   "Cyclope : Pas-sage le téléporte et attire de 3 cases ; Mâche Ouille tue au CaC une cible en état Déjection acide.",
+   "Sous 40 % de ses PV, ne pas finir son tour à 3 cases ou moins de lui : Liquide gastrique y met l'état Déjection acide, que Mâche Ouille rend mortel."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-4816": {
+  "title": "Siphonage élémentaire",
+  "gist": "Il est invulnérable ; seuls les PA qu'il te vole lui permettent de lancer le sort qui retire cet état.",
+  "points": [
+   "Il commence le combat avec l'état Invulnérable.",
+   "Au début de chacun de ses tours, il gagne 2 % de dommages finaux (4 tours) par personnage de ton équipe et vole 3 PA (2 tours) à ceux à 3 cases ou moins.",
+   "Assimilation d'énergies coûte 16 PA, plus que ses 11 PA : il ne la lance qu'après avoir gagné au moins 5 PA.",
+   "Assimilation d'énergies retire son état Invulnérable 2 tours, lui retire 300 Puissance, en retire 150 à tes personnages, lui rend 16 PA et le téléporte.",
+   "Mue démoniaque coûte 20 PA : il ne la lance qu'après avoir gagné au moins 9 PA. Il se soigne entièrement, gagne 20 PA et se téléporte.",
+   "Mettre 2 personnages à 3 cases ou moins de lui au début de son tour : 6 PA volés lui permettent de lancer Assimilation d'énergies, pas Mue démoniaque."
+  ],
+  "status": "draft"
+ },
+ "gen-w-03-5084": {
+  "title": "Brouillard",
+  "gist": "Invulnérable à distance, il s'entoure d'un Brouillard qui grandit à chaque tour.",
+  "points": [
+   "Il est invulnérable aux dommages à distance tout le combat et ne se déplace pas.",
+   "Au début de chacun de ses tours, il pose autour de lui un glyphe-aura et un glyphe Brouillard, pour 1 tour.",
+   "Leur zone grandit d'une case à chaque tour : croix de 1 case, puis cercle de 2, 3… jusqu'à 12 cases.",
+   "Dans l'aura, tes personnages perdent 300 Puissance, 30 % de résistance à tous les éléments et 6 PO.",
+   "Le glyphe Brouillard inflige des dommages Air à qui commence son tour dessus.",
+   "À la fin de chacun de ses tours, il invoque un Champignon de Carter (1 PV, statique) à 4 cases ou plus de lui.",
+   "À sa mort, un Champignon donne 300 Puissance pendant 2 tours à tes personnages à 1 case de lui en croix.",
+   "Dès son tour 2, Dans les vapes pose un glyphe à 3 cases : qui finit son tour dessus perd son tour suivant et subit des dommages Eau.",
+   "Ce qui est à toi est à moi : 2 tours durant, les dommages que subissent les monstres à 2 cases ou moins de sa cible lui sont redirigés, désenvoûtable.",
+   "Souffle embrumé (cône de 4 cases) : 2 tours durant, chaque dommage subi a 25 % de chances de soigner du montant, sinon il est doublé.",
+   "Tuer un Champignon de Carter en se tenant à 1 case de lui en croix, avant de frapper Carter : ses 300 Puissance compensent celles que retire l'aura.",
+   "Le tuer vite : le Brouillard couvre un peu plus de terrain à chaque tour."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-03-2908": {
+  "title": "Zombis et Germes",
+  "gist": "Dremoan met en état Zombi les monstres ramenés et tes invocations, puis en fait des Germes invulnérables : leur mort tue tes personnages à 2 cases ou moins.",
+  "points": [
+   "Au début du tour de chacun de tes personnages, celui-ci subit des dommages Terre en vol de vie, qui soignent Dremoan.",
+   "Zombification putride ramène le dernier monstre mort avec 50 % de ses PV, en état Zombi : il meurt quand Dremoan meurt.",
+   "Pourrissement accéléré (dès son tour 3, tous les 5 tours) : PM à 0, Pesanteur et Corrompu sur toute l'équipe, état Zombi sur tes invocations.",
+   "Pourrissement accéléré met aussi 90 dommages Neutre à toute l'équipe au tour suivant.",
+   "Graine de Dremoan remplace une cible en état Zombi, monstre ou invocation, par un Germe ; en la lançant, Dremoan perd l'état Invulnérable pour tout le combat.",
+   "Dès le tour 5, un Germe peut lancer Pourriture Explosive : il se tue, et sa mort tue tes personnages à 2 cases ou moins de lui.",
+   "Il se soigne d'environ 3600 PV et gagne des Dommages au début de ses tours 6, 11 et 16.",
+   "La mort de Dremoan tue tes personnages à 3 cases ou moins ; les Germes meurent avec lui et tuent ceux à 2 cases ou moins de chacun : l'achever loin des Germes."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-03-3413": {
+  "title": "Invulnérabilité et renvoi",
+  "gist": "Le Psikopompe est invulnérable sauf 1 tour après un retrait de PM, et renvoie les sorts certains tours.",
+  "points": [
+   "Il est invulnérable ; chaque tentative de lui retirer des PM, esquivée ou non, lui retire l'état Invulnérable pour 1 tour et lui donne 63 PO pendant 2 tours.",
+   "Avec ces 63 PO, ses sorts atteignent toute la carte.",
+   "Dès le tour 2, Retour à l'envoyeur : pendant 1 tour, lui ou les monstres en croix de 1 case renvoient tous les sorts, dès le premier.",
+   "Ce renvoi se désenvoûte : désenvoûter le monstre qui le porte, sinon frapper à l'arme.",
+   "Sentence : un personnage touché en croix de 1 case meurt s'il reçoit un soin dans les 2 tours.",
+   "Au début du tour de chacun de tes personnages, ceux en croix de 1 case autour de lui subissent des dommages : ne pas rester collés entre personnages.",
+   "Bondage, au CaC : le personnage touché subit les jets maximum des effets aléatoires pendant 2 tours."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-03-3528": {
+  "title": "Parasites et Ronces",
+  "gist": "Amy l'empoisonneuse répand l'état Parasite entre tes personnages et s'entoure de Ronces qui la protègent et la soignent.",
+  "points": [
+   "Stranguronces met aux personnages en croix de 1 case l'état Parasite granuleux, puis Parasite éclos, puis Parasite fleuri.",
+   "Au début du tour d'Amy, chaque personnage en état Parasite touche ceux autour de lui : croix de 1 case (granuleux), carré de 1 (éclos), carré de 2 (fleuri).",
+   "Ceux touchés subissent des dommages Terre, -150 Puissance et des dommages Air de 5 % de leurs PV actuels pendant 3 tours, et prennent l'état Parasite.",
+   "Vignes vampiriques érode de 20 % (2 tours) tes personnages en état Parasite dans un cercle de 3 cases.",
+   "Forêt épineuse (tous les 6 tours) : un carré de Ronces de 2 cases autour de chacun de tes personnages, Pesanteur 2 tours, et les Ronces animées meurent.",
+   "Au début du tour d'Amy, chaque Ronce en croix de 1 case autour d'elle lui donne 1000 de bouclier.",
+   "Ronce animée change une Ronce en Ronce animée, qui soigne Amy ; la mort d'une Ronce animée soigne Amy de 500.",
+   "Les Ronces renvoient 50 dommages à chaque coup : casser un bloc de Ronces d'un coup de zone renvoie beaucoup de dommages.",
+   "Poison végétal : à la fin de son tour, le personnage touché tue les Ronces en diagonale de 1 case autour de lui.",
+   "Poison végétal met aussi l'état Empathique 1 tour : ce personnage subit les dommages qu'Amy subit.",
+   "À la mort d'un de tes personnages, elle invoque un Abrakleur Sombre."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-03-3533": {
+  "title": "Rivets",
+  "gist": "L'Hyperscampe est invulnérable ; ses glyphes Rivet donnent les états Grand Frère puis Petite Sœur, qui le rendent vulnérable 1 tour.",
+  "points": [
+   "Riveteuse pose un glyphe Rivet (1 tour), de forme au hasard ; il agit sur un personnage qui finit son tour dessus.",
+   "Ce personnage prend l'état Indéplaçable 1 tour, 200 soins et -200 Puissance pendant 2 tours.",
+   "Le premier personnage qui finit son tour sur un Rivet met l'état Grand Frère à tous les autres.",
+   "Le second met l'état Petite Sœur à ceux qui ont Grand Frère.",
+   "Si, au début du tour de l'Hyperscampe, un personnage en état Petite Sœur est sur un Rivet, l'état Invulnérable de l'Hyperscampe est retiré pour 1 tour.",
+   "L'état Pesanteur rend à l'Hyperscampe l'état Invulnérable : ne pas le mettre en Pesanteur.",
+   "Chaque Riveteuse de l'Hyperscampe retire les effets des Rivets précédents sur tes personnages.",
+   "À la mort d'un de tes personnages, les autres prennent les états Grand Frère et Endeuillé pour tout le combat ; à la mort suivante, Petite Sœur."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-03-4028": {
+  "title": "Cocolune",
+  "gist": "La Cocolune met tes personnages en Pesanteur et fait grossir le Grand Kongoku tant qu'elle a une ligne de vue sur lui.",
+  "points": [
+   "Il invoque la Cocolune : tant qu'elle vit, tes personnages sont en Pesanteur et lui en état Super Singe.",
+   "Rayonnement lunaire met l'état Pacifiste aux personnages dans la ligne de vue de la Cocolune.",
+   "Si la Cocolune a une ligne de vue sur lui, le Grand Kongoku gagne 500 Puissance et 5000 Vitalité à son prochain tour, pour tout le combat : la couper.",
+   "Attraction lunaire attire tes personnages de 10 cases.",
+   "La mort de la Cocolune retire au Grand Kongoku ces gains, et à tes personnages la Pesanteur ; il peut la réinvoquer au tour suivant."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-04-2908": {
+  "title": "Germes de Dremoan",
+  "gist": "Dremoan est invulnérable avant de lancer Graine de Dremoan (une cible Zombi devient Germe) ; lui et ses Germes tuent tes personnages autour d'eux en mourant.",
+  "points": [
+   "Au début du tour de chacun de tes personnages, tout le combat, ce personnage subit des dommages Terre en vol de vie de Dremoan.",
+   "À la fin de chacun de ses tours, Dremoan se désenvoûte : un malus posé sur lui ne dure que jusqu'à la fin de son tour.",
+   "Dès son tour 3, puis tous les 5 tours : tes personnages perdent tous leurs PM, états Pesanteur et Corrompu ; tes invocations en état Zombi.",
+   "Au tour suivant, Pourrissement accéléré inflige 90 dommages Neutre à tous tes personnages.",
+   "Zombification putride ressuscite le dernier monstre mort avec 50 % de ses PV, en état Zombi.",
+   "Graine de Dremoan tue une cible en état Zombi (monstre ou invocation) et la remplace par un Germe ; l'état Invulnérable de Dremoan est retiré.",
+   "Un seul Germe suffit : ne pas en créer d'autres.",
+   "Le Germe est invulnérable et meurt quand Dremoan meurt ; sa mort tue tes personnages à 2 cases ou moins de lui.",
+   "Au début de ses tours 6, 11 et 16, Dremoan se soigne d'environ 3600 PV et gagne des Dommages pour tout le combat.",
+   "À sa mort, Dremoan tue tes personnages à 3 cases ou moins de lui : l'achever à plus de 3 cases de lui, et loin des Germes."
   ],
   "status": "draft"
  },

@@ -14,7 +14,7 @@
     },
     {
      "id": "removes",
-     "param": "PA ou PM au personnage soigné"
+     "param": "PA au personnage soigné"
     },
     {
      "id": "removes",
@@ -25,14 +25,14 @@
      "param": "PM au CaC"
     }
    ],
-   "detail": "Dans son combat, un personnage soigné perd 1 PA ou 1 PM (1 tour). Un personnage désenvoûté a ses effets aléatoires minimisés (1 tour). Exhalation Toxique : qui est touché encaisse ensuite les dommages des monstres à 3 cases (2 tours).",
+   "detail": "Dans son combat, un personnage soigné perd 1 PA (1 tour). Un personnage désenvoûté a ses effets aléatoires minimisés (1 tour). Exhalation Toxique : qui est touché encaisse ensuite les dommages des monstres à 3 cases (2 tours).",
    "mechanics": [
     "gen-35-3100"
    ],
    "deductions": [
     {
-     "text": "Soigner et se désenvoûter le moins possible : chaque soin coûte 1 PA ou 1 PM, chaque désenvoûtement minimise les effets aléatoires.",
-     "status": "validé"
+     "text": "Soigner et se désenvoûter le moins possible : chaque soin coûte 1 PA, chaque désenvoûtement minimise les effets aléatoires.",
+     "status": "à vérifier"
     },
     {
      "text": "Le Croc Gland désenvoûte sa cible : dans ce combat, ses effets aléatoires sont alors minimisés.",

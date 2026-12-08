@@ -1,0 +1,140 @@
+{
+ "dungeonId": 216,
+ "status": "draft",
+ "strategy": "Les Mandragons changent de forme et ont l'état Invulnérable, retiré quand leur Syncrise touche ; elle peut t'échanger de place ou t'attirer de 3 cases.\n\nEn mode Aventure : ni état Invulnérable ni invocation.",
+ "monsters": {
+  "8417": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "sauf si sa Syncrise touche"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "le fait changer de forme"
+    },
+    {
+     "id": "moves",
+     "param": "pousse, attire, échange"
+    },
+    {
+     "id": "steals",
+     "param": "PA en forme Scorbois, cumulable"
+    },
+    {
+     "id": "summons",
+     "param": "un Mandragon si seul"
+    }
+   ],
+   "detail": "Il commence en Troncaille. Selon la forme : Troncaille pousse et retire des PM, Dracinaire échange de place et attire, Coniféroce pose un glyphe Terre, Scorbois vole des PA et pousse. En mode Aventure : ni état Invulnérable ni invocation."
+  },
+  "8418": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "sauf si sa Syncrise touche"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "le fait changer de forme"
+    },
+    {
+     "id": "moves",
+     "param": "pousse, attire, échange"
+    },
+    {
+     "id": "steals",
+     "param": "PA en forme Scorbois, cumulable"
+    },
+    {
+     "id": "summons",
+     "param": "un Mandragon si seul"
+    }
+   ],
+   "detail": "Il commence en Dracinaire. Selon la forme : Troncaille pousse et retire des PM, Dracinaire échange de place et attire, Coniféroce pose un glyphe Terre, Scorbois vole des PA et pousse. En mode Aventure : ni état Invulnérable ni invocation."
+  },
+  "8419": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "sauf si sa Syncrise touche"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "le fait changer de forme"
+    },
+    {
+     "id": "moves",
+     "param": "pousse, attire, échange"
+    },
+    {
+     "id": "steals",
+     "param": "PA en forme Scorbois, cumulable"
+    },
+    {
+     "id": "summons",
+     "param": "un Mandragon si seul"
+    }
+   ],
+   "detail": "Il commence en Coniféroce. Selon la forme : Troncaille pousse et retire des PM, Dracinaire échange de place et attire, Coniféroce pose un glyphe Terre, Scorbois vole des PA et pousse. En mode Aventure : ni état Invulnérable ni invocation."
+  },
+  "8420": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "sauf si sa Syncrise touche"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "le fait changer de forme"
+    },
+    {
+     "id": "moves",
+     "param": "pousse, attire, échange"
+    },
+    {
+     "id": "steals",
+     "param": "PA en forme Scorbois, cumulable"
+    },
+    {
+     "id": "summons",
+     "param": "un Mandragon si seul"
+    }
+   ],
+   "detail": "Il commence en Scorbois. Selon la forme : Troncaille pousse et retire des PM, Dracinaire échange de place et attire, Coniféroce pose un glyphe Terre, Scorbois vole des PA et pousse. En mode Aventure : ni état Invulnérable ni invocation."
+  },
+  "8421": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "sauf si sa Syncrise touche"
+    },
+    {
+     "id": "inflicts",
+     "param": "Dommages subis +15 %, cumulable"
+    },
+    {
+     "id": "phase",
+     "param": "forme au hasard à son tour"
+    },
+    {
+     "id": "moves",
+     "param": "pousse, attire, échange"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même, par monstre en vue"
+    },
+    {
+     "id": "summons",
+     "param": "un Mandragon si seul"
+    }
+   ],
+   "detail": "Au début de son tour, elle prend la forme d'un Mandragon au hasard. Ses Syncrises commencent au tour 2 et ne changent pas sa forme. Polymorphose prend l'élément de sa forme. En mode Aventure : ni état Invulnérable ni invocation."
+  }
+ },
+ "dungeon": "Archives d'Écorce",
+ "mechanics": [
+  "gen-216-room"
+ ]
+}

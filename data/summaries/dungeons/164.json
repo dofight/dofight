@@ -29,7 +29,7 @@
     },
     {
      "id": "removes",
-     "param": "PO, se cumule"
+     "param": "PO (se cumule) et Critique"
     },
     {
      "id": "buffs_allies",
@@ -40,7 +40,7 @@
      "param": "Bébé Gyrafor"
     }
    ],
-   "detail": "À la fin de son tour, il donne +2 PO pour 2 tours aux monstres à 3 cases de lui et rend visibles tes personnages invisibles à 3 cases. Cou Ragan repousse aussi les monstres autour de lui."
+   "detail": "À la fin de son tour, il donne +2 PO pour 2 tours aux monstres à 3 cases de lui et rend visibles tes personnages invisibles à 3 cases. Cou Ragan repousse aussi les monstres autour de lui. Kilin Tor retire 50 % de Critique pour 1 tour."
   },
   "8057": {
    "tags": [
@@ -50,7 +50,7 @@
     },
     {
      "id": "removes",
-     "param": "PO, se cumule"
+     "param": "PO (se cumule) et Critique"
     }
    ],
    "detail": "Bébé invoqué par le Gyrafor : mêmes sorts d'attaque que lui. Cou Ragan repousse aussi les monstres autour de lui, de 2 cases."
@@ -116,6 +116,10 @@
      "param": "PM"
     },
     {
+     "id": "removes",
+     "param": "Fuite"
+    },
+    {
      "id": "summons",
      "param": "Bébé Brutapir"
     }
@@ -139,6 +143,10 @@
     {
      "id": "buffs_allies",
      "param": "PM"
+    },
+    {
+     "id": "removes",
+     "param": "Fuite"
     }
    ],
    "detail": "Bébé invoqué par le Brutapir : mêmes sorts que lui. Tapirateur attire un autre monstre jusqu'à lui, lui rend 8 % de ses PV max et lui donne 1 PM."
@@ -154,11 +162,15 @@
      "param": "repousse de 4 cases"
     },
     {
+     "id": "removes",
+     "param": "Critique et Dommages Critiques"
+    },
+    {
      "id": "summons",
      "param": "Bébé Gropotam"
     }
    ],
-   "detail": "Hajimeno Hippo : le Gropotam avance, frappe et repousse sa cible de 4 cases. Si elle subit des dommages de poussée, elle passe son prochain tour, sauf si elle subit des dommages directs avant. Il invoque un Bébé Gropotam au début du combat."
+   "detail": "Hajimeno Hippo : le Gropotam avance, frappe et repousse sa cible de 4 cases. Si cette poussée la blesse, elle passe son prochain tour, sauf si elle subit des dommages directs avant. Il invoque un Bébé Gropotam au début du combat."
   },
   "8060": {
    "tags": [
@@ -169,9 +181,13 @@
     {
      "id": "moves",
      "param": "repousse de 4 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Critique et Dommages Critiques"
     }
    ],
-   "detail": "Bébé invoqué par le Gropotam : mêmes sorts que lui. Hajimeno Hippo : il avance, frappe et repousse sa cible de 4 cases. Si elle subit des dommages de poussée, elle passe son prochain tour, sauf si elle subit des dommages directs avant."
+   "detail": "Bébé invoqué par le Gropotam : mêmes sorts que lui. Hajimeno Hippo : il avance, frappe et repousse sa cible de 4 cases. Si cette poussée la blesse, elle passe son prochain tour, sauf si elle subit des dommages directs avant."
   },
   "8046": {
    "tags": [
@@ -182,6 +198,10 @@
     {
      "id": "moves_self",
      "param": "avance, se téléporte"
+    },
+    {
+     "id": "removes",
+     "param": "Fuite"
     },
     {
      "id": "summons",
@@ -199,6 +219,10 @@
     {
      "id": "moves_self",
      "param": "avance, se téléporte"
+    },
+    {
+     "id": "removes",
+     "param": "Fuite"
     }
    ],
    "detail": "Bébé invoqué par l'Amphibouc : mêmes sorts que lui. Cornebouc fait passer tes personnages au contact de l'autre côté de lui. Perlambouc attire sa cible de 4 cases et lui pose un poison Eau en vol de vie, au début de ses 2 prochains tours."

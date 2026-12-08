@@ -129,7 +129,7 @@
      "param": "Pacifiste si dommages de poussée"
     }
    ],
-   "detail": "Fouet Gadderfi repousse sa cible de 2 cases puis l'attire de 4. Si elle subit des dommages de poussée, elle passe en état Pacifiste pour 1 tour."
+   "detail": "Fouet Gadderfi repousse sa cible de 2 cases puis l'attire de 4. Si elle subit des dommages de poussée, elle passe en état Pacifiste pour 1 tour. Sol Aride touche aussi les monstres de sa ligne de 6 cases."
   }
  },
  "bossSummons": {

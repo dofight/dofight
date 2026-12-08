@@ -136,7 +136,7 @@
      "param": "20 % en ligne"
     }
    ],
-   "detail": "Au CaC, Progéniture tue le personnage ou l'invocation visé et met à sa place un Givrefoux au hasard. À chaque mort d'un monstre, le Tengu Givrefoux et elle gagnent 1000 dommages (1 tour). Lait Maternel donne 200 dommages, désenvoûtables."
+   "detail": "Au CaC, Progéniture tue un personnage ou une invocation et met à sa place un Givrefoux au hasard. Quand meurt un monstre non invoqué, le Tengu Givrefoux et elle gagnent 1000 dommages (1 tour). Lait Maternel : +200 dommages, désenvoûtables."
   }
  }
 }
