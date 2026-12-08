@@ -2387,23 +2387,6 @@
   ],
   "status": "draft"
  },
- "gen-101-4609": {
-  "title": "Tactiques d'El Piko",
-  "gist": "À chaque tour, El Piko donne à lui et aux autres monstres un état Tactique au hasard, qui change leurs sorts et l'élément des dommages de son passif.",
-  "points": [
-   "Au début de son tour, les états Tactique sont retirés, puis lui et tous les autres monstres reçoivent l'un d'eux au hasard pour 1 tour.",
-   "Tactique A (11 %) : +10 % de résistances à tous les monstres ; son passif tape en Terre.",
-   "Tactique B (28 %) : +25 Tacle et Fuite à tous les monstres ; son passif tape en Feu.",
-   "Tactique C (33 %) : +25 Esquive PA et PM à tous les monstres ; son passif tape en Air.",
-   "Tactique D (28 %) : +100 Puissance à tous les monstres ; son passif tape en Eau.",
-   "À la fin du tour de chaque personnage (pas des invocations), les personnages en croix de 1 case autour de lui (pas lui-même) subissent les dommages du passif.",
-   "Sous un état Tactique, les sorts des monstres changent d'élément et d'effet, et la plupart de leurs dommages volent de la vie.",
-   "Ses sorts Pikak, Piképik et Bamba n'agissent que sous un état Tactique : leur élément et ce qu'ils volent en dépendent.",
-   "Les vols de Pikak et de Bamba durent 2 tours et se cumulent sans limite d'un lancer à l'autre.",
-   "L'état Tactique reste après la mort d'El Piko jusqu'à la fin de sa durée ; ensuite les monstres lancent leurs sorts de base."
-  ],
-  "status": "draft"
- },
  "gen--105-3142": {
   "title": "Grozilla et Grasmera",
   "gist": "Les deux boss se répondent : chacun punit l'état mis par l'autre, Grasmera doit rester près de Grozilla tous les 5 tours, et la mort de l'un arme l'autre.",
@@ -3125,6 +3108,23 @@
    "À la fin du tour de chacun de tes personnages, il gagne 10 % de Vitalité, de l'Esquive PA et PM, des dommages et de la portée, tout le combat.",
    "Quand il lance Rage Avide, il gagne 2 tours 400 Puissance, 3 PM, un bouclier, les états Intaclable, Lourd, Inébranlable, Pesanteur, et perd Voyage de Rohichi.",
    "Il peut alors lancer Rage Foudroyante (vol de vie, -4 PM) au lieu d'Air Électrifiant."
+  ],
+  "status": "draft"
+ },
+ "gen-101-4609": {
+  "title": "Tactiques d'El Piko",
+  "gist": "À chaque tour, El Piko donne à lui et aux autres monstres un état Tactique au hasard, qui change leurs sorts et l'élément des dommages de son passif.",
+  "points": [
+   "Au début de son tour, les états Tactique sont retirés, puis lui et tous les autres monstres reçoivent l'un d'eux au hasard pour 1 tour.",
+   "Tactique A (11 %) : +10 % de résistances à tous les monstres ; son passif tape en Terre.",
+   "Tactique B (28 %) : +25 Tacle et Fuite à tous les monstres ; son passif tape en Feu.",
+   "Tactique C (33 %) : +25 Esquive PA et PM à tous les monstres ; son passif tape en Air.",
+   "Tactique D (28 %) : +100 Puissance à tous les monstres ; son passif tape en Eau.",
+   "À la fin du tour de chaque personnage (pas des invocations), les personnages en croix de 1 case autour de lui (pas lui-même) subissent les dommages du passif.",
+   "Sous un état Tactique, les sorts des monstres changent d'élément et d'effet, et la plupart de leurs dommages volent de la vie.",
+   "Ses sorts Pikak, Piképik et Bamba n'agissent que sous un état Tactique : leur élément et ce qu'ils volent en dépendent.",
+   "Les vols de Pikak et de Bamba durent 2 tours et se cumulent sans limite d'un lancer à l'autre.",
+   "L'état Tactique reste après la mort d'El Piko jusqu'à la fin de sa durée ; ensuite les monstres lancent leurs sorts de base."
   ],
   "status": "draft"
  }

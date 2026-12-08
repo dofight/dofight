@@ -86,7 +86,7 @@
      "param": "PV max, 1 tour"
     }
    ],
-   "detail": "Milépines retire 1000 PV à sa cible pendant 1 tour. Couche Pampars : pendant 3 tours, il subit moins de dommages, plus contre les sorts qu'au corps à corps, et perd 5 % de ses PV actuels à chaque déplacement subi (désenvoûtable)."
+   "detail": "Milépines retire 1000 PV à sa cible pendant 1 tour. Couche Pampars : pendant 3 tours, il subit moins de dommages, plus contre les sorts que contre l'arme, et perd 5 % de ses PV actuels à chaque déplacement subi (désenvoûtable)."
   },
   "4608": {
    "tags": [
