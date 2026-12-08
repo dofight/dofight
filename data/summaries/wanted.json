@@ -629,19 +629,43 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "si soigné après Sentence"
+     "param": "soigné sous Sentence (2 tours)"
     },
     {
      "id": "invulnerable",
-     "param": "tenter de lui retirer des PM"
+     "param": "sauf 1 tour après un retrait PM"
+    },
+    {
+     "id": "reflect",
+     "param": "les sorts, 1 tour"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "PM : vulnérable 1 tour, +63 PO"
+    },
+    {
+     "id": "steals",
+     "param": "PO"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PA et PO"
     },
     {
      "id": "inflicts",
-     "param": "Affaibli",
-     "source": "spells"
+     "param": "Affaibli"
     }
    ],
-   "detail": "Une tentative de retrait PM le rend vulnérable 1 tour mais lui donne +63 PO : tous ses sorts, dont son gros coup au CaC, portent alors en ligne. Touché par Sentence : aucun soin pendant 2 tours. Désenvoûter : Retour à l'envoyeur.",
+   "detail": "Au début du tour de chacun de tes personnages, ceux en croix de 1 case autour de ce personnage subissent des dommages d'un élément au hasard. Bondage, au CaC, frappe de 10 % des PV actuels du Psikopompe.",
+   "mechanics": [
+    "gen-wh-03-3413"
+   ],
+   "deductions": [
+    {
+     "text": "Au début du tour de chacun de tes personnages, ceux en croix de 1 case autour de ce personnage subissent des dommages d'un élément au hasard",
+     "status": "à vérifier"
+    }
+   ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-le-psikopompe.html"
   },
   "3524": {
@@ -772,37 +796,33 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "3 persos sur ses glyphes bleus"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PM autour de soi",
-     "source": "spells"
+     "param": "sauf Petite Sœur sur un Rivet"
     },
     {
      "id": "glyphs",
-     "param": "Indéplaçable, -Puissance"
+     "param": "Rivet : Grand Frère, Petite Sœur"
     },
     {
      "id": "moves",
-     "param": "attire, pousse",
-     "source": "spells"
+     "param": "pousse et attire"
+    },
+    {
+     "id": "erodes",
+     "param": "si dommages de poussée"
+    },
+    {
+     "id": "dispels_you",
+     "param": "réduit tes effets de 1 tour"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "param": "se téléporte"
     }
    ],
-   "detail": "Vulnérable 1 tour si 3 personnages finissent leur tour sur ses glyphes bleus (2 si un allié est mort, 1 si deux). Ne pas le mettre en Pesanteur : il ne pose plus ses glyphes et redevient Invulnérable.",
+   "detail": "Rupture repousse de 4 cases ceux en croix de 1 case autour de lui, ou leur retire 2 PM s'ils sont en état Indéplaçable. Forage réduit de 1 tour tous les effets de ceux qu'il touche.",
+   "mechanics": [
+    "gen-wh-03-3533"
+   ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-l-hyperscampe.html"
   },
   "3668": {
@@ -1167,26 +1187,26 @@
   "4028": {
    "tags": [
     {
-     "id": "inflicts",
-     "param": "Pacifiste en vue de la Cocolune"
+     "id": "moves",
+     "param": "repousse de 10 ou 20 cases"
     },
     {
      "id": "summons",
-     "param": "Cocolune",
-     "source": "spells"
+     "param": "Cocolune"
+    },
+    {
+     "id": "phase",
+     "param": "Super Singe, Cocolune en vie"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "se téléporte"
     }
    ],
-   "detail": "La Cocolune attire tout le monde de 10 cases, puis met Pacifiste à qui est dans sa vue et booste le Grand Kongoku s'il y est. Pesanteur tant qu'elle vit. La tuer ne sert à rien : réinvoquée 1 tour après.",
+   "detail": "Il invoque la Cocolune ; tant qu'elle vit, il est en état Super Singe : Uppercut magistral repousse de 20 cases au lieu de 10, et Saruharuha gagne des dommages à chaque lancer.",
+   "mechanics": [
+    "gen-wh-03-4028"
+   ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-le-grand-kongoku.html"
   },
   "4041": {
@@ -1259,29 +1279,22 @@
    "tags": [
     {
      "id": "removes",
-     "param": "2 PM à tous, tout le combat"
+     "param": "2 PM, tout le combat"
     },
     {
-     "id": "state",
-     "param": "boosté si on lui retire des PM"
-    },
-    {
-     "id": "summons",
-     "param": "Tournesol",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "avance",
-     "source": "spells"
+     "id": "no_ap_mp_removal",
+     "param": "PM : +2 PM, Puissance, Poussée"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 5 cases"
+    },
+    {
+     "id": "summons",
+     "param": "Tournesol"
     }
    ],
-   "detail": "Toute tentative de retrait PM lui donne PM, Puissance et Dommages Poussée : ne pas lui en retirer. Ne frappe qu'au CaC.",
+   "detail": "Il retire 2 PM à tes personnages pour tout le combat. Chaque fois que l'un de tes personnages tente de lui retirer des PM, il gagne 2 PM, 100 Puissance et 20 Dommages Poussée (1 tour, cumulable) : ne pas lui retirer de PM.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-maitre-boulet.html"
   },
   "4270": {

@@ -3127,5 +3127,45 @@
    "L'état Tactique reste après la mort d'El Piko jusqu'à la fin de sa durée ; ensuite les monstres lancent leurs sorts de base."
   ],
   "status": "draft"
+ },
+ "gen-wh-03-4028": {
+  "title": "Cocolune",
+  "gist": "La Cocolune met tes personnages en Pesanteur et fait grossir le Grand Kongoku tant qu'elle a une ligne de vue sur lui.",
+  "points": [
+   "Il invoque la Cocolune : tant qu'elle vit, tes personnages sont en Pesanteur et lui en état Super Singe.",
+   "Rayonnement lunaire met l'état Pacifiste aux personnages dans la ligne de vue de la Cocolune.",
+   "Si la Cocolune a une ligne de vue sur lui, le Grand Kongoku gagne 500 Puissance et 5000 Vitalité à son prochain tour, pour tout le combat : la couper.",
+   "Attraction lunaire attire tes personnages de 10 cases.",
+   "La mort de la Cocolune retire au Grand Kongoku ces gains, et à tes personnages la Pesanteur ; il peut la réinvoquer au tour suivant."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-03-3413": {
+  "title": "Invulnérabilité et renvoi",
+  "gist": "Le Psikopompe est invulnérable sauf 1 tour après un retrait de PM, et renvoie les sorts certains tours.",
+  "points": [
+   "Il est invulnérable ; chaque tentative de lui retirer des PM, esquivée ou non, lui retire l'état Invulnérable pour 1 tour et lui donne 63 PO pendant 2 tours.",
+   "Avec ces 63 PO, ses sorts atteignent toute la carte.",
+   "Dès le tour 2, Retour à l'envoyeur : pendant 1 tour, lui ou les monstres en croix de 1 case renvoient tous les sorts, dès le premier.",
+   "Ce renvoi se désenvoûte : désenvoûter le monstre qui le porte, sinon frapper à l'arme.",
+   "Sentence : un personnage touché en croix de 1 case meurt s'il reçoit un soin dans les 2 tours.",
+   "Au début du tour de chacun de tes personnages, ceux en croix de 1 case autour de lui subissent des dommages : ne pas rester collés entre personnages."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-03-3533": {
+  "title": "Rivets",
+  "gist": "L'Hyperscampe est invulnérable ; ses glyphes Rivet donnent les états Grand Frère puis Petite Sœur, qui le rendent vulnérable 1 tour.",
+  "points": [
+   "Riveteuse pose un glyphe Rivet (1 tour), de forme au hasard ; il agit sur un personnage qui finit son tour dessus.",
+   "Ce personnage prend l'état Indéplaçable 1 tour, 200 soins et -200 Puissance pendant 2 tours.",
+   "Le premier personnage qui finit son tour sur un Rivet met l'état Grand Frère à tous les autres.",
+   "Le second met l'état Petite Sœur à ceux qui ont Grand Frère.",
+   "Si, au début du tour de l'Hyperscampe, un personnage en état Petite Sœur est sur un Rivet, l'état Invulnérable de l'Hyperscampe est retiré pour 1 tour.",
+   "L'état Pesanteur rend à l'Hyperscampe l'état Invulnérable : ne pas le mettre en Pesanteur.",
+   "Chaque Riveteuse de l'Hyperscampe retire les effets des Rivets précédents sur tes personnages.",
+   "À la mort d'un de tes personnages, les autres prennent les états Grand Frère et Endeuillé pour tout le combat ; à la mort suivante, Petite Sœur."
+  ],
+  "status": "draft"
  }
 }
