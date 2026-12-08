@@ -254,6 +254,7 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .mh:focus-visible{border-radius:6px}
 /* navigation icons (render/icons.ts): one stroke in the text colour, sized here */
 .ic{display:inline-block;width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.ic-close{stroke-width:1.75;shape-rendering:geometricPrecision} /* the cross: two thin, round strokes (icons.ts) */
 
 .tb .ic{width:16px;height:16px}
 /* the menu's three bars drawn with borders, which the browser puts on whole pixels: drawn as an SVG they were 1.33 px
