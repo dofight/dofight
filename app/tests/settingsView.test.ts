@@ -501,7 +501,7 @@ it("« Lecture de l'écran » off: the options go off and grey, Rust stops captu
   for (const input of options) {
     expect(input.checked).toBe(false);
     expect(input.disabled).toBe(true);
-    expect(plain(input.closest(".switch")!.getAttribute("title"))).toBe("Active « Lecture de l'écran » pour changer cette option.");
+    expect(plain(input.closest(".switch")!.getAttribute("title"))).toBe("Active « Lecture de l'écran » pour changer cette option");
   }
   expect((document.getElementById("reference") as HTMLSelectElement).disabled).toBe(false); // « Scanner ma sous-zone » reads that window
   expect(plain(document.getElementById("zone")!.textContent)).toBe("Lecture de l'écran coupée (Paramètres)");
@@ -660,7 +660,7 @@ it("locks the panel's position and size from the padlock, and the settings switc
   expect(lock.getAttribute("aria-pressed")).toBe("false");
   lock.click();
   expect(lock.getAttribute("aria-pressed")).toBe("true");
-  expect(lock.title).toContain("Panneau verrouillé");
+  expect(lock.title).toContain("Déverrouiller");
   expect(win.setResizable).toHaveBeenLastCalledWith(false);
   expect((document.getElementById("opt-locked") as HTMLInputElement).checked).toBe(true);
   // locked: a press and a move on the panel no longer moves the window

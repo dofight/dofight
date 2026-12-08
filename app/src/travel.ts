@@ -93,7 +93,7 @@ export const zaapCommand = (z: Spot, to: Spot): string => `/zaap ${z.x} ${z.y} ;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 const accessButton = (): string =>
-  `<button type="button" class="access" aria-expanded="false" title="${esc(t("access.buttonTitle"))}">${STEPS}<span>${esc(t("access.button"))}</span></button>`;
+  `<button type="button" class="access" aria-expanded="false">${STEPS}<span>${esc(t("access.button"))}</span></button>`;
 
 // « Succès »: the game's gold cup (its « Succès » tab), then the label; opens the dungeon's achievements sheet. On
 // the line under the room's name, left of the way there (owner, 2026-11-26; render/panel.ts)

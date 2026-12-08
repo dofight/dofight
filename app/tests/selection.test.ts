@@ -170,7 +170,7 @@ it("puts every pinned sheet's title in its bar: a mechanic's, « Comment y aller
 it("gives a pinned sheet's bar a fold button (shown once detached) before its ✕", () => {
   const bar = mount(sheetBar(true));
   const fold = bar.querySelector(".peek-fold")!;
-  expect(fold.getAttribute("title")).toBe("Réduire à la barre");
+  expect(fold.getAttribute("title")).toBe("Réduire la fiche à sa barre");
   expect(fold.nextElementSibling?.classList.contains("peek-close")).toBe(true);
   expect(startsSheetDrag(fold)).toBe(false); // a button: a click, never a drag
   const css = readFileSync("src/styles.css", "utf8");
