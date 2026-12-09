@@ -189,6 +189,8 @@ export interface Snapshot {
   icons: Set<string>;
   /** Badges of every monster wherever it is met: its dungeon summary entry, else derived from its spells. */
   monsterSummaries?: Map<number, MonsterSummary>;
+  /** Each monster's dungeon mates, its own summons left out (outsideDungeon.ts): what its own card may name. */
+  dungeonMates?: Map<number, number[]>;
   /** Each dungeon's challenge achievements, by dungeon id (data/snapshot/achievements.json). */
   achievements?: Map<number, Achievement[]>;
   /** The anomaly bosses' own challenge achievements, by monster id (data/snapshot/boss-achievements.json). */

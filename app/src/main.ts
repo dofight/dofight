@@ -1,4 +1,5 @@
 import { hideDeductions, withEdits, type TextEdit } from "./deductions";
+import { cardIn, dungeonMates } from "./outsideDungeon";
 import { installTooltip, opensPreview } from "./tooltip";
 import { emit, listen } from "@tauri-apps/api/event";
 import { Channel, invoke } from "@tauri-apps/api/core";
@@ -239,7 +240,7 @@ function roomHtml(r: Room): string {
   // « Chercher dans la liste »: only the monsters that match (from what their cards say, in the language shown)
   const q = finding.trim();
   const summary = summaryOf(r);
-  const v = !q ? all : { ...all, monsters: all.monsters.filter((m) => matches(monsterText(m, summary?.monsters[String(m.id)] ?? view!.monsterSummaries?.get(m.id), view!.spells, view!.vocabulary), q)) };
+  const v = !q ? all : { ...all, monsters: all.monsters.filter((m) => matches(monsterText(m, cardIn(view!, summary, all.monsters, m.id), view!.spells, view!.vocabulary), q)) };
   // how to get there: for a searched dungeon, zone or monster (not where the player stands, nor a hovered group)
   // and « Comment y aller » when there is something to know first (the sheet beside the panel, main.ts showAccess)
   accessShown = null;
@@ -973,14 +974,14 @@ function hidePeek(force = false): void {
 function showPeek(row: HTMLElement): void {
   if (!snap || !room) return;
   peekAnchor = { base: win, top: row.getBoundingClientRect().top };
-  renderPeekOf(Number(row.dataset.monster), summaryOf(room));
+  renderPeekOf(Number(row.dataset.monster), summaryOf(room), room.monsters);
 }
 
-function renderPeekOf(id: number, roomSummary: RoomSummary | undefined): void {
+function renderPeekOf(id: number, roomSummary: RoomSummary | undefined, here: readonly Monster[] = []): void {
   if (!snap) return;
   const v = view ?? snap;
   const m = v.monsters.get(id);
-  const summary = roomSummary?.monsters[String(id)] ?? v.monsterSummaries?.get(id);
+  const summary = cardIn(v, roomSummary, here, id);
   const html = m ? renderPeek(m, v.spells, summary, settings, iconResolver(v), v.vocabulary) : "";
   if (!html) return hidePeek();
   void toSide({ token: ++peekToken, html });
@@ -2497,7 +2498,8 @@ loadSnapshot(fetchFromApp)
   .then(async (loaded) => {
     // deductions left out of every card for now (deductions.ts; owner, 2026-12-07)
     const hidden = hideDeductions(loaded);
-    const s = hidden.snap;
+    // what a monster's own card may name of its dungeon, left out where that monster is not (outsideDungeon.ts)
+    const s = { ...hidden.snap, dungeonMates: dungeonMates(loaded) };
     deductionEdits = hidden.edits;
     snap = s;
     // reloaded (Ctrl+R): the zone shown before comes back at once, even mid-fight; not with the zone unfollowed
