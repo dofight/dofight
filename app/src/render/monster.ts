@@ -224,7 +224,9 @@ export function renderTags(list: Tag[], vocab: Vocabulary, show: Display, icon: 
     // a phase badge with HP thresholds says just them: « Change de phase · 70 % | 30 % » (owner, 2026-11-19)
     const steps = tag.id === "phase" ? phaseThresholds([tag.param ?? ""]) : [];
     const shown = steps.length ? ` · ${escText(frenchSpaces(steps.map((p) => `${p} %`).join(" | ")))}` : param;
-    return `<span class="tag ${spec.category}">${kind}${ic}${escText(frenchSpaces(tagLabel(spec)))}${shown}</span>`;
+    // the text in one span: the badge is a flexbox, and a raised ordinal (« 4<sup>e</sup> ») split loose text into
+    // three columns (« Se rend invisible · … dès son 4 », « e », « tour »; owner, 2026-12-08)
+    return `<span class="tag ${spec.category}">${kind}${ic}<span class="tl">${escText(frenchSpaces(tagLabel(spec)))}${shown}</span></span>`;
   };
   return `<div class="${cls}">${tags.map(badge).join("")}</div>`;
 }

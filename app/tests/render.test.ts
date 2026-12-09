@@ -747,3 +747,15 @@ describe("a sub-area with no monsters (owner, 2026-11-20)", () => {
     expect(room.querySelectorAll(".mob")).toHaveLength(0);
   });
 });
+
+// owner, 2026-12-08: « Se rend invisible · dans sa Brume, dès son 4e tour » broke into three columns: the badge is a
+// flexbox, and the raised « e » of the ordinal split its text into three flex items. The text is one item.
+describe("a badge with an ordinal", () => {
+  it("keeps its text in one piece", () => {
+    const html = renderTags([{ id: "kill_first", param: "dès son 4e tour" }], VOCAB, ALL, noIcon);
+    const tag = dom(html).querySelector(".tag")!;
+    const pieces = [...tag.childNodes].filter((n) => n.nodeType === 3 ? n.textContent!.trim() : !(n as Element).matches(".sr-only, img, .dot"));
+    expect(pieces).toHaveLength(1);
+    expect(plain(pieces[0].textContent)).toContain("dès son 4e tour");
+  });
+});
