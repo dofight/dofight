@@ -77,11 +77,12 @@ export function renderMonster(
   }
   if (show.resistances) {
     parts.push(
+      // no tooltip: the element's icon says it (owner, 2026-12-08); its name stays for screen readers
       `<div class="resrow">${ELEMENTS.map(([k, file]) => {
         const v = m.res[k] ?? 0;
         const label = t(`element.${k}` as Key);
         const ic = img(icon, `characteristics/resper_${file}.webp`) || `${label} `;
-        return `<span class="r${v < 0 ? " neg" : v === 0 ? " zero" : ""}" title="${esc(t("monster.resistance", { element: label }))}">${ic}${v} %</span>`;
+        return `<span class="r${v < 0 ? " neg" : v === 0 ? " zero" : ""}" aria-label="${esc(t("monster.resistance", { element: label }))} ${v} %">${ic}${v} %</span>`;
       }).join("")}</div>`,
     );
   }

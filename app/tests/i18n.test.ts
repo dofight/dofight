@@ -112,7 +112,7 @@ describe("English interface", () => {
     const card = renderMonster(monster({ id: 7, name: "Bouftou", boss: true, levelMin: 5, levelMax: 7 }), new Map(), { tags: [{ id: "revives" }] }, ALL, noIcon, true, vocab);
     expect(card).toContain("Revives allies");
     expect(card).toContain("Lv. 5–7");
-    expect(card).toContain('title="Fire resistance"');
+    expect(card).toContain('aria-label="Fire resistance 0 %"'); // no tooltip on resistances (owner, 2026-12-08): read out only
     expect(levelRange(monster({ id: 8, name: "Tofu", levelMin: 3, levelMax: 3 }))).toBe("Lv. 3");
     expect(shortcutLabel("Ctrl+Shift+KeyB")).toBe("Ctrl + Shift + B");
     expect(themeName(themeById("default"))).toBe("Default");

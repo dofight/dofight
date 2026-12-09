@@ -119,7 +119,13 @@ export function installTooltip(doc: Document, options: TooltipOptions = {}): () 
     if (el === current) return;
     const wasShowing = showing;
     close();
-    if (!el || options.suppress?.(el) || stylePx(doc, win.innerHeight) < MIN_VIEW_HEIGHT) return;
+    if (!el || stylePx(doc, win.innerHeight) < MIN_VIEW_HEIGHT) return;
+    // suppressed: no tooltip at all, the system's neither (its `title` taken too; owner, 2026-12-08: native
+    // tooltips showed on the badges of a spell row with « Aperçu au survol » on)
+    if (options.suppress?.(el)) {
+      take(el);
+      return;
+    }
     const text = take(el);
     if (!text) return;
     current = el;

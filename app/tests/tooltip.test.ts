@@ -108,13 +108,16 @@ describe("installTooltip", () => {
     }
   });
 
-  it("a suppressed element keeps its title and gets no tooltip", () => {
+  // owner, 2026-12-08: native tooltips still showed: a suppressed element kept its `title`, so the system drew it
+  // (the badges inside a spell row, with « Aperçu au survol » on). Its text moves to `data-tip`, no tooltip at all.
+  it("a suppressed element gets no tooltip, neither ours nor the system's", () => {
     off();
     off = installTooltip(document, { now: () => Date.now(), suppress: (el) => el.id === "a" });
     const a = document.getElementById("a")!;
     over(a);
     vi.advanceTimersByTime(400);
-    expect(a.getAttribute("title")).toBe("Masquer le panneau");
+    expect(a.hasAttribute("title")).toBe(false);
+    expect(a.dataset.tip).toBe("Masquer le panneau");
     expect(tip().classList.contains("on")).toBe(false);
   });
 
