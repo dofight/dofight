@@ -251,6 +251,9 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .mh{cursor:pointer}
 /* text a player can select and copy (selection.ts SELECTABLE, same list) */
 #app :is(.mname, .dj, .strat, .detail, .tag, .empty){user-select:text;cursor:text}
+/* never copied with the text: the icons, and the words only screen readers read (a badge's « Mécanique, »; owner,
+   2026-12-08) */
+#app :is(img, .dot, .sr-only), #peek :is(img, .dot, .sr-only), .sr-only{-webkit-user-select:none;user-select:none}
 .mh:focus-visible{border-radius:6px}
 /* navigation icons (render/icons.ts): one stroke in the text colour, sized here */
 .ic{display:inline-block;width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
