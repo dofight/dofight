@@ -22,6 +22,12 @@ export interface Size {
   h: number;
 }
 
+/** What opens a hover preview while « Aperçu au survol » is on: no tooltip on it, its sheet says the same in full
+ * beside the panel. Only that element: a badge or a mark inside a spell row keeps its own tooltip (owner, 2026-12-08:
+ * the spell rows' badges, « +N » and range marks had lost theirs). */
+const PREVIEW_OPENERS = '#room .mech, #room .access, #room .achv, #room .sp, #room .mob[data-open="false"]';
+export const opensPreview = (el: Element): boolean => el.matches(PREVIEW_OPENERS);
+
 export const FIRST_DELAY = 300;
 export const WARM = 500;
 const GAP = 7;

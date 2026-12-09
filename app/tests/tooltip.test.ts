@@ -148,3 +148,18 @@ describe("installTooltip", () => {
     expect(tip().textContent).toBe("Déverrouiller la position et la taille du panneau");
   });
 });
+
+// owner, 2026-12-08: the spell rows' badges, « +N » and range marks lost their tooltip: the « Aperçu au survol »
+// rule suppressed everything inside a spell row. Only what opens the preview itself is suppressed; what is inside it
+// keeps its own tooltip.
+describe("opensPreview", () => {
+  it("is the element that opens the preview, not one inside it", async () => {
+    const { opensPreview } = await import("../src/tooltip");
+    document.body.innerHTML = `<div id="room"><button class="sp" id="row"><img id="badge" title="Dommages Feu"><span class="mk" id="mk" title="Ligne de vue"></span></button>
+      <div class="mob" data-open="false" id="mob"><span class="mdanger" id="danger"></span></div></div>`;
+    expect(opensPreview(document.getElementById("row")!)).toBe(true);
+    expect(opensPreview(document.getElementById("mob")!)).toBe(true);
+    expect(opensPreview(document.getElementById("badge")!)).toBe(false);
+    expect(opensPreview(document.getElementById("mk")!)).toBe(false);
+  });
+});

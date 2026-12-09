@@ -1,5 +1,5 @@
 import { hideDeductions, withEdits, type TextEdit } from "./deductions";
-import { installTooltip } from "./tooltip";
+import { installTooltip, opensPreview } from "./tooltip";
 import { emit, listen } from "@tauri-apps/api/event";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { getVersion } from "@tauri-apps/api/app";
@@ -87,7 +87,7 @@ let settings: Settings = loadSettings(localStorage);
 // the page's own tooltips (tooltip.ts): none on what opens a hover preview while « Aperçu au survol » is on, whose
 // sheet says the same in full beside the panel
 installTooltip(document, {
-  suppress: (el) => settings.hoverPeek && !!el.closest('#room .mech, #room .access, #room .achv, #room .sp, #room .mob[data-open="false"]'),
+  suppress: (el) => settings.hoverPeek && opensPreview(el),
 });
 setLang(settings.lang);
 applyI18n(document);
