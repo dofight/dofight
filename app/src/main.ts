@@ -14,7 +14,7 @@ import { cmdAsCtrl, fromKeyEvent, matchesShortcut, shortcutCaps, shortcutLabel, 
 import { initialState, step, type Action, type DirectorState } from "./screen/director";
 import { readFight, type BarState } from "./screen/fight";
 import { parseHeader } from "./screen/header";
-import { locate } from "./screen/locate";
+import { locate, roomsOfDungeon } from "./screen/locate";
 import { lineName, nameIndex, readGroups } from "./screen/songe";
 import { inDream } from "./screen/dream";
 import { initialStatus, statusText, statusWarns, steadyStatus, type StatusKind } from "./screen/status";
@@ -2222,7 +2222,8 @@ async function apply(actions: Action[]): Promise<void> {
 /** The zone a map header points to (an English client's names too). */
 function roomOfHeader(s: Snapshot, header: NonNullable<ReturnType<typeof parseHeader>>): Room | null {
   const englishFound = readEnglish && english ? locate(readEnglish, header) : null;
-  return locate(s, header) ?? (englishFound && english ? frenchRoom(s, english, englishFound) : null);
+  // the English client's sub-area, once French, may be a dungeon's rooms too (locate.ts roomsOfDungeon)
+  return locate(s, header) ?? roomsOfDungeon(s, englishFound && english ? frenchRoom(s, english, englishFound) : null);
 }
 
 /* « Scanner ma sous-zone »: with « Lecture de l'écran » off, one reading of the corner on demand (screen.rs). */

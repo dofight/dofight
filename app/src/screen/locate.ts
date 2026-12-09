@@ -149,7 +149,21 @@ function byCoordinates(s: Snapshot, h: Header, names: Set<string>): string | nul
 /** The room or sub-area a map header points to, or null (cut title, unknown place). */
 export function locate(s: Snapshot, h: Header): Room | null {
   if (h.cut || !h.title) return null;
-  return dungeonRoom(s, h) ?? subareaRoom(s, h) ?? emptyRoom(s, h);
+  return dungeonRoom(s, h) ?? roomsOfDungeon(s, subareaRoom(s, h)) ?? emptyRoom(s, h);
+}
+
+/** A sub-area made of a dungeon's rooms is that dungeon (travel.json « dungeonZones »): inside the Maison Fantôme the
+ * header reads « Maison Fantôme », not « Maison Fantôme - Première salle », and the panel showed the sub-area, with
+ * no « Succès » and no strategy (owner, 2026-12-08). */
+export function roomsOfDungeon(s: Snapshot, r: Room | null): Room | null {
+  const id = r && !r.dungeon ? s.travel?.dungeonZones?.[r.title] : undefined;
+  // or a sub-area that bears the dungeon's very name (Échos Hiératiques, Plateau de Ush: 43 of them have their rooms
+  // in a sub-area of their own name, placed on the world map, so not in « dungeonZones »; each holds only that
+  // dungeon's monsters, the Maître Corbac's own creatures aside)
+  const d = id !== undefined ? s.dungeons.get(id) : r && !r.dungeon ? [...s.dungeons.values()].find((x) => x.name === r.title) : undefined;
+  if (!r || !d) return r;
+  const monsters = d.monsterIds.map((i) => s.monsters.get(i)).filter((m): m is Monster => !!m);
+  return { dungeon: d, title: d.name, monsters };
 }
 
 /** A sub-area with no monsters (« Montagne des Koalaks (Village des Éleveurs) », -17, 0), only when sure: the name

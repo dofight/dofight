@@ -158,3 +158,33 @@ describe("a place with no monsters (owner, 2026-11-20)", () => {
     expect(locate(e, head("Brâkmar (Haras de Brâkmar)", -17, 0))?.title).toBe("Haras de Brâkmar");
   });
 });
+
+// owner, 2026-12-08: inside the Maison Fantôme the header reads « Maison Fantôme », the name of the sub-area its rooms
+// are in, not « Maison Fantôme - Première salle »: the panel showed the sub-area (no « Succès », no strategy) instead
+// of the dungeon. travel.json « dungeonZones » knows that sub-area is the dungeon's rooms.
+describe("a sub-area made of a dungeon's rooms", () => {
+  const d = makeSnapshot();
+  d.dungeons.set(34, { id: 34, name: "Maison Fantôme", level: 40, monsterIds: [601, 602],
+    maps: [{ id: 1, name: "Maison Fantôme - Première salle", x: -13, y: -41, boss: false }] });
+  d.monsters.set(601, monster({ id: 601, name: "Boostache", dungeonIds: [34], subareas: ["Maison Fantôme"] }));
+  d.monsters.set(602, monster({ id: 602, name: "Gargrouille", boss: true, dungeonIds: [34], subareas: ["Maison Fantôme"] }));
+  d.travel = { zaaps: [], dungeons: {}, zones: {}, dungeonZones: { "Maison Fantôme": 34 } } as unknown as NonNullable<typeof d.travel>;
+
+  it("is that dungeon", () => {
+    const r = locate(d, head("Maison Fantôme", -13, -41))!;
+    expect(r.dungeon?.id).toBe(34);
+    expect(r.title).toBe("Maison Fantôme");
+  });
+
+  it("so is a sub-area that bears a dungeon's very name (Échos Hiératiques, not in dungeonZones)", () => {
+    d.dungeons.set(220, { id: 220, name: "Échos Hiératiques", level: 200, monsterIds: [604], maps: [] });
+    d.monsters.set(604, monster({ id: 604, name: "Murhaine", dungeonIds: [220], subareas: ["Échos Hiératiques", "Profondeurs Turquoise"] }));
+    expect(locate(d, head("La Source (Échos Hiératiques)", 2, 5))?.dungeon?.id).toBe(220);
+    expect(locate(d, head("La Source (Profondeurs Turquoise)", -1, 4))?.dungeon).toBeNull();
+  });
+
+  it("an ordinary sub-area stays a sub-area", () => {
+    d.monsters.set(603, monster({ id: 603, name: "Tofu", subareas: ["Champs de Cania"] }));
+    expect(locate(d, head("Plaines de Cania (Champs de Cania)", -20, -40))?.dungeon).toBeNull();
+  });
+});
