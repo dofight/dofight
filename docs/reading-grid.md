@@ -333,3 +333,15 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   whose target is unambiguous (a monster named, the monster itself) wins over a description nothing else supports, as
   Klime's glyph showed. A description of a few words, or one that only names a monster, says nothing. These
   disagreements are settled without the owner; only what no source settles goes to the owner.
+- 2026-12-09 (owner, the Kwaks of the Montagne des Craqueleurs): a monster's card is also shown outside its dungeon
+  (an open zone, a Songe), where the app leaves out every badge and sentence that names a monster of the dungeon not
+  in the room (`app/src/outsideDungeon.ts`), and only the clause when it is named in passing (« , X compris »,
+  « , sauf (à) X »). For that to work, a card writes it so:
+  - Another monster is named by its full game name: « la Gelée Royale Bleuet », « la Larve de Koutoulou », « le Tengu
+    Givrefoux », never « une Gelée Royale », « la Larve », « le Tengu ».
+  - What the monster does and what another monster does with it go in two sentences: « Enlacement met en état
+    Pacifiste. La Poussette Mortelle du Diondin ne tue qu'en état Pacifiste. », not one joined by « ce qu'exige »
+    (the whole sentence would go, the monster's own spell with it).
+  - A card written for a zone (`monsters-written.json`) says nothing of a monster that does not live there: the
+    Abraknyde Chétif's poison under Motivation Sylvestre, which only an Abrakne gives, is not written in the Forêt
+    d'Amakna.

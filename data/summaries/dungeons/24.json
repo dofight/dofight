@@ -117,7 +117,7 @@
      "param": "Agilité"
     }
    ],
-   "detail": "Fixation Béton : pendant 2 tours, elle subit environ 25 dommages de moins à chaque coup reçu (désenvoûtable, se cumule sans limite). Invoquée par une Gelée Royale, elle a 20 % de Vitalité en moins."
+   "detail": "Fixation Béton : pendant 2 tours, elle subit environ 25 dommages de moins à chaque coup reçu (désenvoûtable, se cumule sans limite). Invoquée par la Gelée Royale Citron, elle a 20 % de Vitalité en moins."
   },
   "55": {
    "tags": [
@@ -138,7 +138,7 @@
      "param": "Chance"
     }
    ],
-   "detail": "Isométrie donne 3 PA pendant 2 tours à elle-même et aux autres monstres autour d'elle (désenvoûtable). Invoquée par une Gelée Royale, elle a 20 % de Vitalité en moins."
+   "detail": "Isométrie donne 3 PA pendant 2 tours à elle-même et aux autres monstres autour d'elle (désenvoûtable). Invoquée par la Gelée Royale Bleuet, elle a 20 % de Vitalité en moins."
   },
   "56": {
    "tags": [
@@ -159,7 +159,7 @@
      "param": "Force"
     }
    ],
-   "detail": "Pik-assaut donne 2 PM pendant 2 tours à elle-même et aux autres monstres autour d'elle (désenvoûtable). Invoquée par une Gelée Royale, elle a 20 % de Vitalité en moins."
+   "detail": "Pik-assaut donne 2 PM pendant 2 tours à elle-même et aux autres monstres autour d'elle (désenvoûtable). Invoquée par la Gelée Royale Menthe, elle a 20 % de Vitalité en moins."
   },
   "57": {
    "tags": [
@@ -180,7 +180,7 @@
      "param": "Intelligence"
     }
    ],
-   "detail": "Gélifiant soigne un monstre (elle-même ou un autre) de 10 % des PV max de celui-ci ; ensuite, pendant 2 tours, les soins qu'il reçoit sont à 130 %. Invoquée par une Gelée Royale, elle a 20 % de Vitalité en moins."
+   "detail": "Gélifiant soigne un monstre (elle-même ou un autre) de 10 % des PV max de celui-ci ; ensuite, pendant 2 tours, les soins qu'il reçoit sont à 130 %. Invoquée par la Gelée Royale Fraise, elle a 20 % de Vitalité en moins."
   }
  }
 }

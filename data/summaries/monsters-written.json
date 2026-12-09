@@ -372,10 +372,6 @@
   "4000": {
    "tags": [
     {
-     "id": "poison_ap",
-     "param": "sous Motivation Sylvestre"
-    },
-    {
      "id": "summons",
      "param": "Arakne"
     },
@@ -392,7 +388,7 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Avec l'état Motivation Sylvestre, donné par une Abrakne, il peut lancer Sève Paralysante : 4 tours de dommages Neutre à la fin du tour de sa cible, selon les PA utilisés. En coup critique, Abraknassion désenvoûte sa cible."
+   "detail": "En coup critique, Abraknassion désenvoûte sa cible."
   },
   "47": {
    "tags": [

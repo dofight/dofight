@@ -168,7 +168,7 @@
      "param": "copie d'un monstre proche"
     }
    ],
-   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui, sauf la Larve ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
+   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui, sauf la Larve de Koutoulou ; sa copie précédente meurt. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
   },
   "4499": {
    "tags": [
@@ -189,7 +189,7 @@
      "param": "copie d'un monstre proche"
     }
    ],
-   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui, sauf la Larve ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
+   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui, sauf la Larve de Koutoulou ; sa copie précédente meurt. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
   },
   "4487": {
    "tags": [
@@ -210,7 +210,7 @@
      "param": "copie d'un monstre proche"
     }
    ],
-   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui, sauf la Larve ; sa copie précédente meurt alors. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
+   "detail": "Dès son tour 2, il peut invoquer, au plus tous les 3 tours, la copie d'un monstre à 3 cases ou moins de lui, sauf la Larve de Koutoulou ; sa copie précédente meurt. Une copie qui subit des dommages de poussée contre un autre monstre meurt."
   }
  },
  "bossSummons": {

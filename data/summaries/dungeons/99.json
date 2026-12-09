@@ -68,7 +68,7 @@
      "param": "PA, se cumule"
     }
    ],
-   "detail": "Il renvoie 50 % des dommages qu'il subit à qui le frappe en état Insoignable (donné par la Poulpée). Enlacement met en état Pacifiste, ce qu'exige la Poussette Mortelle du Diondin pour tuer."
+   "detail": "Il renvoie 50 % des dommages qu'il subit à qui le frappe en état Insoignable (donné par la Poulpée). Enlacement met en état Pacifiste. La Poussette Mortelle du Diondin ne tue qu'en état Pacifiste."
   },
   "4440": {
    "tags": [
