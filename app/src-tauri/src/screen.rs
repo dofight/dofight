@@ -163,6 +163,14 @@ pub fn is_blank(bgra: &[u8]) -> bool {
     lit * 200 < seen
 }
 
+/// Whether the screen's pixels at the window's place are taken instead of the game's own drawing (`printed`: what
+/// PrintWindow gave, `None` when it failed). Only while Dofus is in front: covered, those pixels are another
+/// window's (a browser, a chat), which Dofight must never capture (owner, 2026-12-19). A black drawing while
+/// covered (a loading screen) is kept as it is.
+pub fn copy_screen_instead(printed: Option<&[u8]>, dofus_in_front: bool) -> bool {
+    dofus_in_front && printed.is_none_or(is_blank)
+}
+
 /// Light text becomes black on white, scaled `SCALE` times: what the Windows OCR reads best on game frames.
 pub fn light_text(bgra: &[u8], width: u32, height: u32) -> (Vec<u8>, u32, u32) {
     binarize(bgra, width, height, LIGHT)
@@ -1721,6 +1729,24 @@ mod tests {
             frame[i * 4 + 2] = 120;
         }
         assert!(!is_blank(&frame));
+    }
+
+    #[test]
+    fn the_screen_is_copied_only_while_dofus_is_in_front() {
+        let black = vec![0u8; 400 * 300 * 4];
+        let mut lit = black.clone();
+        for i in (0..400 * 300).step_by(50) {
+            lit[i * 4 + 2] = 120;
+        }
+        // covered by another window, the screen there shows that window, not Dofus: never copied
+        assert!(!copy_screen_instead(Some(&black), false));
+        assert!(!copy_screen_instead(None, false));
+        // in front, the screen there is Dofus
+        assert!(copy_screen_instead(Some(&black), true));
+        assert!(copy_screen_instead(None, true));
+        // the game's own drawing came back: always that
+        assert!(!copy_screen_instead(Some(&lit), true));
+        assert!(!copy_screen_instead(Some(&lit), false));
     }
 
     #[test]

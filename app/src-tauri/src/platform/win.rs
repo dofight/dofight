@@ -1,9 +1,9 @@
-//! Windows: Win32 window list and capture (PrintWindow, else the screen pixels), Windows OCR (Windows.Media.Ocr,
-//! a French or English reader), the panel shown without being activated. Moved as is from screen.rs, ocr.rs and lib.rs.
+//! Windows: Win32 window list and capture (PrintWindow, else the screen pixels while Dofus is in front), Windows OCR
+//! (Windows.Media.Ocr, a French or English reader), the panel shown without being activated. Moved as is from screen.rs, ocr.rs and lib.rs.
 
 use super::{CaptureError, DofusWindow, Frame, WindowId};
 use crate::ocr::OcrLine;
-use crate::screen::is_blank;
+use crate::screen::copy_screen_instead;
 use windows::Globalization::Language;
 use windows::Graphics::Imaging::{BitmapPixelFormat, SoftwareBitmap};
 use windows::Media::Ocr::OcrEngine as WinOcrEngine;
@@ -106,10 +106,16 @@ pub fn capture(id: WindowId) -> Result<Frame, CaptureError> {
     if unsafe { IsIconic(hwnd) }.as_bool() {
         return Err(CaptureError::Minimized);
     }
-    match capture_window(hwnd, false) {
-        Some(frame) if !is_blank(&frame.0) => Ok(frame),
-        _ => capture_window(hwnd, true).ok_or(CaptureError::Failed),
+    let printed = capture_window(hwnd, false);
+    if copy_screen_instead(printed.as_ref().map(|f| f.0.as_slice()), in_front(hwnd)) {
+        return capture_window(hwnd, true).ok_or(CaptureError::Failed);
     }
+    printed.ok_or(CaptureError::Failed)
+}
+
+/// The window is the one in front: the screen's pixels at its place are its own.
+fn in_front(hwnd: HWND) -> bool {
+    (unsafe { GetForegroundWindow() }) == hwnd
 }
 
 fn capture_window(hwnd: HWND, from_screen: bool) -> Option<Frame> {
@@ -172,8 +178,9 @@ pub fn client_origin(id: WindowId) -> Option<(i32, i32)> {
 
 /// The window's top-left piece only (`width` × `height` client pixels): the game draws into an image that size, so
 /// Dofight never receives the rest of the window (owner, 2026-11-20; measured identical to that piece of a whole
-/// capture). Its own drawing first (works while a window covers it), else the screen pixels of that piece. Only the
-/// top left: Dofus ignores a shifted drawing origin, so a piece elsewhere cannot be captured this way.
+/// capture). Its own drawing first (works while a window covers it), else, while Dofus is in front, the screen pixels
+/// of that piece. Only the top left: Dofus ignores a shifted drawing origin, so a piece elsewhere cannot be captured
+/// this way.
 pub fn capture_top_left(id: WindowId, width: u32, height: u32) -> Result<Frame, CaptureError> {
     let hwnd = hwnd(id);
     if unsafe { IsIconic(hwnd) }.as_bool() {
@@ -184,10 +191,11 @@ pub fn capture_top_left(id: WindowId, width: u32, height: u32) -> Result<Frame, 
     if w <= 0 || h <= 0 {
         return Err(CaptureError::Failed);
     }
-    match capture_piece(hwnd, w, h, false) {
-        Some(frame) if !is_blank(&frame.0) => Ok(frame),
-        _ => capture_piece(hwnd, w, h, true).ok_or(CaptureError::Failed),
+    let printed = capture_piece(hwnd, w, h, false);
+    if copy_screen_instead(printed.as_ref().map(|f| f.0.as_slice()), in_front(hwnd)) {
+        return capture_piece(hwnd, w, h, true).ok_or(CaptureError::Failed);
     }
+    printed.ok_or(CaptureError::Failed)
 }
 
 fn capture_piece(hwnd: HWND, w: i32, h: i32, from_screen: bool) -> Option<Frame> {
