@@ -506,9 +506,10 @@ function ocrMessage(key: Key | null, vars?: Record<string, string>, busy = false
   });
 }
 const ocrButtons = (): HTMLButtonElement[] => [...document.querySelectorAll<HTMLButtonElement>(".ocr-install")];
-/** Both install blocks shown or hidden (never on a Mac: nothing to install); an old outcome goes when they show again. */
+/** Both install blocks shown or hidden (Windows only: Dofight has nothing to install elsewhere); an old outcome goes
+ * when they show again. */
 function showOcrFix(show: boolean): void {
-  const on = show && getPlatform() !== "macos";
+  const on = show && getPlatform() === "windows";
   if (on && $("ocr-fix").hidden && ocrStage === "idle") ocrMessage(null);
   $("ocr-fix").hidden = !on;
   $("guide-ocr-fix").hidden = !on;
@@ -3177,6 +3178,11 @@ if (host.updates) void Promise.all([invoke<boolean>("dev_build").catch(() => fal
   .then(([dev, kind]) => {
     if (!checksForUpdates(dev)) {
       diag("update", "dev build: no update check");
+      return;
+    }
+    // Linux: neither an AppImage, a .deb nor an .rpm, nothing the updater can replace
+    if (kind === "none") {
+      diag("update", "not an AppImage, .deb or .rpm: no update check");
       return;
     }
     const channel = (onEvent: (e: DownloadEvent) => void) => {

@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dofight/dofight/releases/latest"><b>⬇ Télécharger pour Windows ou Mac</b></a>
+  <a href="https://github.com/dofight/dofight/releases/latest"><b>⬇ Télécharger pour Windows, Mac ou Linux</b></a>
   · <a href="https://dofight.github.io">Site</a>
   · <a href="https://dofight.github.io/app/">Version web</a>
   · <a href="https://discord.gg/G8G4cyvpx6">Discord</a>
@@ -17,6 +17,7 @@
   <a href="https://github.com/dofight/dofight/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/dofight/dofight?label=version"></a>
   <img alt="Windows 10 et 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-blue">
   <img alt="macOS 14 ou plus récent" src="https://img.shields.io/badge/macOS-14%2B-lightgrey">
+  <img alt="Linux" src="https://img.shields.io/badge/Linux-.deb%20%7C%20.rpm%20%7C%20AppImage-orange">
   <img alt="Licence MIT" src="https://img.shields.io/github/license/dofight/dofight">
 </p>
 
@@ -36,14 +37,16 @@ survoles une zone sur la carte du monde.
 
 ## Avant de commencer
 
-- Dofus 3 (en français ou en anglais), sur Windows 10 ou 11, ou sur un Mac avec macOS 14 ou plus récent.
+- Dofus 3 (en français ou en anglais), sur Windows 10 ou 11, sur un Mac avec macOS 14 ou plus récent, ou sur Linux.
 - Sur Windows, si la reconnaissance de texte manque, Dofight propose de l'installer. Sur Mac, il n'y a rien à ajouter.
+  Sur Linux, il faut Tesseract et sa langue française : le paquet `.deb` les installe.
 
 ## Installation
 
 1. Ouvre la page de la [dernière version](https://github.com/dofight/dofight/releases/latest) et télécharge, sur
-   Windows, le fichier `Dofight_…_x64-setup.exe`, ou sur Mac, le fichier `Dofight_…_universal.dmg` (Mac Intel et
-   Apple Silicon).
+   Windows, le fichier `Dofight_…_x64-setup.exe`, sur Mac, le fichier `Dofight_…_universal.dmg` (Mac Intel et
+   Apple Silicon), ou sur Linux, le fichier `Dofight_…_amd64.deb`, `Dofight-….x86_64.rpm` ou
+   `Dofight_…_amd64.AppImage`.
 2. **Sur Windows**, lance-le. Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations
    complémentaires », puis sur « Exécuter quand même » : Dofight est un petit projet, qui n'a pas de certificat
    payant.
@@ -52,6 +55,7 @@ survoles une zone sur la carte du monde.
    descends jusqu'à « Sécurité » et clique sur « Ouvrir quand même ». Autorise ensuite Dofight dans Réglages
    Système → Confidentialité et sécurité → Enregistrement de l'écran (« Enregistrement de l'écran et de l'audio
    système » sur macOS 15 et plus récent), puis quitte et rouvre-le.
+   **Sur Linux**, installe le paquet `.deb` ou `.rpm`, ou rends l'AppImage exécutable et lance-la.
 3. Dans Dofus, active **« Afficher les coordonnées de la carte »** dans les options (Interface → Cartes) : Dofight lit le nom de la
    sous-zone juste au-dessus des coordonnées.
 4. Garde visible la barre d'icônes en haut à gauche du jeu, dépliée ou repliée : c'est elle qui indique à Dofight
@@ -60,10 +64,11 @@ survoles une zone sur la carte du monde.
 
 Lance Dofus : Dofight affiche les monstres de ta sous-zone et s'ouvre tout seul en combat. **Ctrl+Maj+D**
 (⌃⇧D sur Mac) l'affiche ou le cache (raccourci modifiable dans les paramètres). Sur Mac, Dofight vit dans la barre des menus, sans icône dans le Dock : clique son icône pour afficher ou masquer le panneau.
+Sur Linux en session Wayland, le raccourci ne répond que quand Dofus ou Dofight est au premier plan.
 Les mises à jour se font toutes seules.
 
 **Désinstaller :** Paramètres Windows → Applications → Applications installées → Dofight → Désinstaller. Sur Mac,
-glisse Dofight d'Applications à la Corbeille.
+glisse Dofight d'Applications à la Corbeille. Sur Linux, désinstalle le paquet ou supprime l'AppImage.
 
 ## Ce que fait Dofight
 
@@ -117,7 +122,8 @@ dernières minutes. Jamais de capture d'écran ni de tchat, ni de nom de personn
 
 **Dofight n'affiche rien, ou pas les bons monstres ?** Revérifie les étapes 3 et 4 de l'installation, et, si un bouton
 « Installer la reconnaissance de texte » apparaît sous la barre de recherche, clique dessus (sur Mac, vérifie que
-Dofight est autorisé dans Enregistrement de l'écran). Sur un PC géré par ton travail ou ton école, seul son
+Dofight est autorisé dans Enregistrement de l'écran ; sur Linux, que Tesseract est installé avec sa langue
+française). Sur un PC géré par ton travail ou ton école, seul son
 administrateur peut l'installer. Si tu joues sur plusieurs comptes, choisis la fenêtre à lire
 dans Paramètres → Lecture de l'écran.
 
@@ -144,20 +150,22 @@ memory, files or network traffic.
 
 ### What you need
 
-- Dofus 3 (French or English client), on Windows 10 or 11, or on a Mac with macOS 14 or later.
+- Dofus 3 (French or English client), on Windows 10 or 11, on a Mac with macOS 14 or later, or on Linux.
 - On Windows, if text recognition is missing, Dofight offers to install it. On a Mac, there is
-  nothing to add.
+  nothing to add. On Linux, Tesseract and its French language are needed: the `.deb` package installs them.
 
 ### Install
 
 1. Open the [latest release](https://github.com/dofight/dofight/releases/latest) and download
-   `Dofight_…_x64-setup.exe` on Windows, or `Dofight_…_universal.dmg` on a Mac (Intel and Apple Silicon).
+   `Dofight_…_x64-setup.exe` on Windows, `Dofight_…_universal.dmg` on a Mac (Intel and Apple Silicon), or on Linux
+   `Dofight_…_amd64.deb`, `Dofight-….x86_64.rpm` or `Dofight_…_amd64.AppImage`.
 2. **On Windows**, run it. If Windows shows “Windows protected your PC”, click “More info”, then “Run anyway”:
    Dofight is a small project without a paid certificate.
    **On a Mac**, open the `.dmg` and drag Dofight to Applications. Open Dofight once: macOS refuses, for the same
    reason. Close the message, then open System Settings → Privacy & Security, scroll down to “Security” and click
    “Open Anyway”. Then allow Dofight in System Settings → Privacy & Security → Screen Recording (“Screen & System
    Audio Recording” on macOS 15 and later), and quit and reopen it.
+   **On Linux**, install the `.deb` or `.rpm` package, or make the AppImage executable and run it.
 3. In Dofus, turn on **“Show map coordinates”** in the options: Dofight reads the subarea name just above them.
 4. Keep the icon bar in the game's top-left corner in sight, expanded or collapsed: it tells Dofight when a fight
    starts. Nothing in the game should cover that corner or the coordinates; other windows, Dofight included, don't
@@ -165,11 +173,12 @@ memory, files or network traffic.
 
 Start Dofus: Dofight shows your subarea's monsters and opens by itself in fights.
 **Ctrl+Shift+D** (⌃⇧D on a Mac) shows or hides it (you can change it in the settings). On a Mac, Dofight lives in the menu bar, with no Dock icon: click its icon to show or hide the panel.
+On Linux in a Wayland session, the shortcut only answers while Dofus or Dofight is in the foreground.
 Updates install themselves.
 The interface is in French by default: switch to English in Paramètres → Langue.
 
 **Uninstall:** Windows Settings → Apps → Installed apps → Dofight → Uninstall. On a Mac, drag Dofight from
-Applications to the Trash.
+Applications to the Trash. On Linux, uninstall the package or delete the AppImage.
 
 ### What it does
 
@@ -223,7 +232,7 @@ the chat, or a character, guild or account name.
 
 **Dofight shows nothing, or the wrong monsters?** Check steps 3 and 4 of the install, and, if an “Install text
 recognition” button shows under the search bar, click it (on a Mac, check that Dofight is allowed in Screen
-Recording). On a PC managed by your work or school, only its administrator can install it. If you play several
+Recording; on Linux, that Tesseract is installed with its French language). On a PC managed by your work or school, only its administrator can install it. If you play several
 accounts, pick the window to read in Settings → Screen reading.
 
 **A mistake, an idea, need help?** The “Send a suggestion” button (at the bottom of the results) sends it anonymously to

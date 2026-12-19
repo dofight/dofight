@@ -100,6 +100,44 @@ jobs:
           name: dofight-macos-dmg
           path: app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
 
+  # Linux (not a required check yet): the Rust tests, the screen's captures read by Tesseract with Ubuntu's French
+  # data, then a test .deb and AppImage (no updater files: no secret here) to download from the run's artifacts
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+      - name: Tauri's libraries, and Tesseract with its French data
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
+            tesseract-ocr tesseract-ocr-fra
+      - name: App (Rust)
+        working-directory: app/src-tauri
+        run: cargo test --lib
+      - name: Test .deb and AppImage
+        working-directory: app
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm tauri build --bundles deb,appimage --config '{"bundle":{"createUpdaterArtifacts":false}}'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dofight-linux
+          path: |
+            app/src-tauri/target/release/bundle/deb/*.deb
+            app/src-tauri/target/release/bundle/appimage/*.AppImage
+
   # The site as the release publishes it (release.yml « web »): the web page built with all its data and the
   # presentation beside it, each held to its size budget (app/vite.web.config.ts), then the presentation's 22 pictures
   # taken in the Playwright image (app/e2e/linux-shots.sh), each twice and compared byte for byte, each holding only

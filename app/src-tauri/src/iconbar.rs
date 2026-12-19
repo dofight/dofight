@@ -6,7 +6,8 @@
 //!
 //! The icons are compared by normalised correlation of grey levels (a lit, a greyed or an orange icon of the same
 //! shape match alike), anywhere in the top-left corner (the bar may sit a little elsewhere). On ~220 saved frames
-//! the real icons score 0.95 or more and everything else under 0.8.
+//! the real icons score 0.95 or more and everything else under 0.8. They are drawn at the window's size unless the
+//! game's interface size is set in its options: `bar_height` then finds the size they are drawn at.
 
 use crate::iconbar_refs::{
     EYE, EYE_B, EYE_H, EYE_W, HEART, HEART_B, HEART_H, HEART_W, ICON_FRAME_H, INFO, INFO_H, INFO_W, PLUS, PLUS_H,
@@ -189,6 +190,55 @@ fn folded_fight(bgra: &[u8], width: u32, height: u32, window_h: u32) -> bool {
     plus >= PLUS_MATCH && !eye_button(&area, x, y)
 }
 
+/// The frame heights `bar_height` tries: from SEARCH_FROM of the window's height to SEARCH_TO, each SEARCH_STEP times
+/// the one before, then around the best one in steps of REFINE_STEP of it, REFINE_STEPS each way.
+const SEARCH_FROM: f32 = 0.3;
+const SEARCH_TO: f32 = 1.3;
+const SEARCH_STEP: f32 = 1.04;
+const REFINE_STEP: f32 = 0.005;
+const REFINE_STEPS: i32 = 8;
+
+/// The frame height the icon bar is drawn for, to pass to `read_bar_in` when it is not the window's own. Dofus draws
+/// its interface at the window's size by default, and at a fixed size, whatever the window, once its interface size is
+/// set in its options.
+///
+/// A height is kept only when two of a calm bar's icons match at it (the eye and the « i », or a folded bar's « + »
+/// and eye): one icon alone, among so many sizes, could be anything round. A fight's bar shows only the heart, so the
+/// size is found out of a fight. About half a second: meant to be called once per window size, not every tick. None
+/// when no height shows two icons (the bar covered, the Havre-Sac, a fight).
+pub fn bar_height(bgra: &[u8], width: u32, height: u32, window_h: u32) -> Option<u32> {
+    // how many of the three icons match, then how well those do (an icon the bar does not show must not count)
+    let seen = |frame_h: u32| -> Option<(usize, f32)> {
+        let area = corner(bgra, width, height, frame_h)?;
+        let scores = [
+            (best(&area, &[&EYE, &EYE_B], EYE_W, EYE_H), MATCH),
+            (best(&area, &[&INFO], INFO_W, INFO_H), MATCH),
+            (best(&area, &[&PLUS], PLUS_W, PLUS_H), PLUS_MATCH),
+        ];
+        let matched = scores.iter().filter(|(s, m)| s >= m);
+        Some((matched.clone().count(), matched.map(|(s, _)| s).sum()))
+    };
+    let better = |a: &(usize, f32), b: &(usize, f32)| a.0.cmp(&b.0).then(a.1.total_cmp(&b.1));
+    let mut top: Option<(u32, (usize, f32))> = None;
+    let keep = |frame_h: u32, top: &mut Option<(u32, (usize, f32))>| {
+        if let Some(s) = seen(frame_h) {
+            if top.is_none_or(|(_, t)| better(&s, &t).is_gt()) {
+                *top = Some((frame_h, s));
+            }
+        }
+    };
+    let mut h = window_h as f32 * SEARCH_FROM;
+    while h <= window_h as f32 * SEARCH_TO {
+        keep(h.round() as u32, &mut top);
+        h *= SEARCH_STEP;
+    }
+    let (coarse, _) = top?;
+    for k in (-REFINE_STEPS..=REFINE_STEPS).filter(|&k| k != 0) {
+        keep((coarse as f32 * (1.0 + k as f32 * REFINE_STEP)).round() as u32, &mut top);
+    }
+    top.filter(|(_, (matched, _))| *matched >= 2).map(|(frame_h, _)| frame_h)
+}
+
 pub fn read_bar(bgra: &[u8], width: u32, height: u32) -> Bar {
     read_bar_in(bgra, width, height, height)
 }
@@ -265,6 +315,62 @@ mod tests {
             }
         }
         (out, nw, nh)
+    }
+
+    /// The top-left 640×140 of a 3738×2118 window, the game's interface size set to 100 % or 130 %.
+    fn interface_sized(name: &str) -> (Vec<u8>, u32, u32) {
+        let path = format!("{}/tests/fixtures/iconbar-interface-size/{name}", env!("CARGO_MANIFEST_DIR"));
+        let img = image::open(path).unwrap().to_rgba8();
+        let (w, h) = img.dimensions();
+        let mut px = img.into_raw();
+        px.chunks_exact_mut(4).for_each(|p| p.swap(0, 2));
+        (px, w, h)
+    }
+
+    #[test]
+    fn a_bar_drawn_at_the_interfaces_own_size_is_found_and_read() {
+        // at the window's own height the icons are too big to match
+        for (name, near) in [("calm_100pct_2118.png", 1100), ("calm_130pct_2118.png", 1600)] {
+            let (px, w, h) = interface_sized(name);
+            assert_eq!(read_bar_in(&px, w, h, 2118), Bar::Unknown, "{name} at the window's height");
+            let found = bar_height(&px, w, h, 2118).unwrap_or_else(|| panic!("{name}: no height"));
+            assert!(found.abs_diff(near) <= near / 10, "{name}: {found}");
+            assert_eq!(read_bar_in(&px, w, h, found), Bar::Calm, "{name} at {found}: {:?}", scores_in(&px, w, h, found));
+        }
+    }
+
+    #[test]
+    fn a_calm_bar_at_the_windows_own_size_is_found_there() {
+        let dir = format!("{}/tests/fixtures/iconbar", env!("CARGO_MANIFEST_DIR"));
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let name = entry.unwrap().file_name().into_string().unwrap();
+            // the Havre-Sac's bar has the « i » and no eye: one icon is not enough
+            if !name.starts_with("calm") || name.contains("havresac") {
+                continue;
+            }
+            let (px, w, h) = frame(&name);
+            let found = bar_height(&px, w, h, h).unwrap_or_else(|| panic!("{name}: no height"));
+            // a folded bar's eye and « + » match over a range of heights: any of them reads it right
+            assert!(found.abs_diff(h) <= h / 10, "{name}: {found}");
+            assert_eq!(read_bar_in(&px, w, h, found), Bar::Calm, "{name} at {found}");
+        }
+    }
+
+    #[test]
+    fn no_size_is_settled_on_a_covered_bar_or_in_a_fight() {
+        // a size found on a menu over the bar, or on a fight's bar, would be kept until the window changes size
+        let dir = format!("{}/tests/fixtures/iconbar", env!("CARGO_MANIFEST_DIR"));
+        let mut checked = 0;
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let name = entry.unwrap().file_name().into_string().unwrap();
+            if name.starts_with("calm") {
+                continue;
+            }
+            let (px, w, h) = frame(&name);
+            assert_eq!(bar_height(&px, w, h, h), None, "{name}");
+            checked += 1;
+        }
+        assert!(checked >= 4);
     }
 
     #[test]

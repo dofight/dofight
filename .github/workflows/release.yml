@@ -141,19 +141,88 @@ jobs:
       tag: ${{ github.event.inputs.tag || github.ref_name }}
     secrets: inherit
 
+  # The Linux files, when the repository variable LINUX_RELEASE is « true »: the .deb, the .rpm and the AppImage, each
+  # with its updater signature. Built on the oldest Ubuntu GitHub offers: an AppImage only runs on systems at least as
+  # recent as the one it was built on.
+  linux:
+    if: ${{ !inputs.only_macos && !inputs.only_web && !inputs.only_site && vars.LINUX_RELEASE == 'true' }}
+    runs-on: ubuntu-22.04
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+      - name: Tauri's libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+      - run: pnpm install --frozen-lockfile
+        working-directory: app
+
+      - name: Version matches the tag
+        run: |
+          v=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
+          test "v$v" = "$TAG" || { echo "tauri.conf.json says $v but the tag is $TAG"; exit 1; }
+
+      - name: Build the packages
+        working-directory: app
+        run: pnpm tauri build --bundles deb,rpm,appimage
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          DOFIGHT_WEBHOOK: ${{ secrets.DOFIGHT_WEBHOOK }}
+
+      # handed to the « publish » job under their release names, each with its updater signature
+      - name: The files to publish
+        working-directory: app
+        shell: bash
+        run: |
+          set -euo pipefail
+          v="${TAG#v}"
+          b=src-tauri/target/release/bundle
+          mkdir ../publish
+          cp "$b/appimage/Dofight_${v}_amd64.AppImage" "$b/deb/Dofight_${v}_amd64.deb" "$b/rpm/Dofight-${v}-1.x86_64.rpm" ../publish/
+          for f in ../publish/*; do pnpm tauri signer sign "$f"; done
+          ls -l ../publish
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: publish/
+          if-no-files-found: error
+          retention-days: 7
+
   # Publishes what was built, all at once: the release, its files and latest.json appear together, so no installed
   # Dofight is told about a version whose files are not there yet. Held back unless every build that should run
   # succeeded (owner, 2026-11-26): Windows, except with « only_macos »; the Mac, on either kind of Mac, unless
   # MAC_RELEASE is unset. A Mac build cancelled because GitHub found no Mac once let Windows out alone (v1.26.0,
   # 2026-12-15): each result is now named, not inferred from the absence of a failure. « !cancelled() », not
-  # « always() »: cancelling the run by hand still holds the release (Fable's review, 2026-12-15).
+  # « always() »: cancelling the run by hand still holds the release (Fable's review, 2026-12-15). The Linux build is
+  # required when LINUX_RELEASE is « true », except with « only_macos ».
   publish:
-    needs: [windows, macos, macos-intel]
+    needs: [windows, macos, macos-intel, linux]
     if: >-
       ${{ !cancelled()
       && (inputs.only_macos || needs.windows.result == 'success')
       && (needs.macos.result == 'success' || needs.macos-intel.result == 'success'
-          || (!inputs.only_macos && vars.MAC_RELEASE != 'true' && needs.macos.result == 'skipped')) }}
+          || (!inputs.only_macos && vars.MAC_RELEASE != 'true' && needs.macos.result == 'skipped'))
+      && (needs.linux.result == 'success'
+          || (needs.linux.result == 'skipped' && (inputs.only_macos || vars.LINUX_RELEASE != 'true'))) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write # publishing to this repo itself, once it is the release repo
@@ -178,6 +247,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           WINDOWS: ${{ needs.windows.result }}
           MACOS: ${{ (needs.macos.result == 'success' || needs.macos-intel.result == 'success') && 'success' || needs.macos.result }}
+          LINUX: ${{ needs.linux.result }}
         run: |
           set -euo pipefail
           v="${TAG#v}"
@@ -218,6 +288,24 @@ jobs:
               require("fs").writeFileSync("mac-platforms.json", JSON.stringify({ "darwin-aarch64": entry, "darwin-x86_64": entry }));
             ' "$(url "$app")" "$(cat "files/$app.sig")"
             node tools/merge_latest.mjs files/latest.json mac-platforms.json
+          fi
+          if [ "$LINUX" = success ]; then
+            appimage="Dofight_${v}_amd64.AppImage"
+            deb="Dofight_${v}_amd64.deb"
+            rpm="Dofight-${v}-1.x86_64.rpm"
+            for f in "$appimage" "$deb" "$rpm"; do test -f "files/$f" && test -f "files/$f.sig"; upload+=("files/$f" "files/$f.sig"); done
+            # the updater looks for « linux-x86_64-<package> » first, then « linux-x86_64 » (the AppImage)
+            node -e '
+              const fs = require("fs");
+              const [appimage, deb, rpm] = process.argv.slice(1).map((pair) => {
+                const [url, sig] = pair.split("|");
+                return { signature: fs.readFileSync(sig, "utf8").trim(), url };
+              });
+              fs.writeFileSync("linux-platforms.json", JSON.stringify({
+                "linux-x86_64": appimage, "linux-x86_64-appimage": appimage, "linux-x86_64-deb": deb, "linux-x86_64-rpm": rpm,
+              }));
+            ' "$(url "$appimage")|files/$appimage.sig" "$(url "$deb")|files/$deb.sig" "$(url "$rpm")|files/$rpm.sig"
+            node tools/merge_latest.mjs files/latest.json linux-platforms.json
           fi
           upload+=(files/latest.json)
           if gh release view "$TAG" -R "$RELEASE_REPO" >/dev/null 2>&1; then

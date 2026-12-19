@@ -1,7 +1,7 @@
 # Contributing to Dofight
 
-Thanks for helping. Dofight is a Windows overlay for Dofus 3; the rules below keep it safe for players and keep the
-summaries trustworthy.
+Thanks for helping. Dofight is an overlay for Dofus 3 on Windows, macOS and Linux; the rules below keep it safe for
+players and keep the summaries trustworthy.
 
 ## Without writing code
 
@@ -25,8 +25,10 @@ summaries trustworthy.
 
 ## Setup
 
-Windows 10 or 11 only: the app uses Windows screen capture and text recognition (add French to your Windows
-languages).
+Windows 10 or 11, or Linux. On Windows the app uses Windows screen capture and text recognition (add French to your
+Windows languages). On Linux it uses the X server and Tesseract: install Tauri's libraries (`libwebkit2gtk-4.1-dev
+libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev` on Debian and Ubuntu, `webkit2gtk-4.1` on Arch) and
+Tesseract with its French data (`tesseract-ocr tesseract-ocr-fra`, or `tesseract tesseract-data-fra` on Arch).
 
 - App: Node 22 + pnpm, Rust stable. In `app/`: `pnpm install`, then `pnpm tauri dev` (live reload).
 - Tools: Python 3.12 with pytest (`python -m venv .venv`, then `.venv/Scripts/python -m pip install pytest`).
@@ -99,6 +101,9 @@ maintainer only (a `vX.Y.Z` tag runs the `release` workflow).
 | `docs/` | Summary rules (`reading-grid.md`), release notes |
 
 ## Maintainers: releases and secrets
+
+The Linux files (`.deb`, `.rpm`, AppImage) are built and published only when the repository variable
+`LINUX_RELEASE` is `true`.
 
 To release: bump the version in `app/package.json`, `app/src-tauri/tauri.conf.json` and `app/src-tauri/Cargo.toml`;
 draft the player notes with `python -m tools.release_notes vX.Y.Z` (from the commits' `Notes-fr` / `Notes-en` lines,

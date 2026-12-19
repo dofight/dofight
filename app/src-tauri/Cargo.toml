@@ -46,6 +46,14 @@ block2 = "0.6"
 objc2-vision = "0.3"
 foreign-types = "0.5"
 
+# Linux: the X server (platform/linux.rs), Tesseract loaded at run time (platform/tesseract.rs), GTK for Dofight's
+# own windows
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = { version = "0.13", features = ["composite"] }
+libloading = "0.8"
+gtk = "0.18"
+gdk = "0.18"
+
 [dev-dependencies]
 image = { version = "0.25", default-features = false, features = ["png"] }
 

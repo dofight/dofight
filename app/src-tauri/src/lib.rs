@@ -263,9 +263,15 @@ struct Exe(std::path::PathBuf);
 struct PendingUpdate(std::sync::Mutex<Option<tauri_plugin_updater::Update>>);
 
 /// « installer » for the installed Dofight (it updates through the signed installer), « portable » for a copy run
-/// from anywhere else, which replaces its own exe (see selfupdate.rs).
+/// from anywhere else, which replaces its own exe (see selfupdate.rs), « none » on Linux for a build the updater
+/// cannot replace.
 #[tauri::command]
 fn update_kind(exe: tauri::State<Exe>) -> &'static str {
+    // Linux: the updater handles the AppImage, the .deb and the .rpm only
+    #[cfg(target_os = "linux")]
+    if tauri::utils::platform::bundle_type().is_none() {
+        return "none";
+    }
     // macOS: the updater replaces the whole .app bundle, like the Windows installer does
     if cfg!(not(windows)) || selfupdate::is_installed(&exe.0) {
         "installer"
@@ -332,6 +338,9 @@ async fn portable_install(
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // Linux: before GTK starts
+    #[cfg(target_os = "linux")]
+    platform::prepare();
     let builder = tauri::Builder::default();
     // macOS: lets platform/mac.rs turn the overlay windows into non-activating NSPanels
     #[cfg(target_os = "macos")]
@@ -377,7 +386,11 @@ pub fn run() {
             }
             diag::log(
                 "start",
-                &format!("Dofight {} on {}", app.package_info().version, if cfg!(windows) { "Windows" } else { "macOS" }),
+                &format!(
+                    "Dofight {} on {}",
+                    app.package_info().version,
+                    if cfg!(windows) { "Windows" } else if cfg!(target_os = "macos") { "macOS" } else { "Linux" }
+                ),
             );
             platform::setup(app)?;
             // dev builds only: a click-through window over the screen that draws the areas read (red boxes), hidden until
@@ -401,6 +414,9 @@ pub fn run() {
                         .inner_size(size.width, size.height)
                         .visible(false)
                         .build()?;
+                    // Linux: click-through needs an X window, which a window never shown does not have yet
+                    #[cfg(target_os = "linux")]
+                    platform::realize(&debug);
                     debug.set_ignore_cursor_events(true)?;
                     // the same as the panel and the sheets: over every Space and over a full-screen game, and not
                     // hidden when Dofight stops being the active app, which it always is. Without it the overlay was

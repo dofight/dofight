@@ -2,7 +2,7 @@
 //! never hide it), light text is kept, and the platform's OCR reads it (platform/: Windows OCR, Vision on macOS). Nothing is ever sent to the game.
 
 use crate::diag;
-use crate::iconbar::{Bar, plus_in, read_bar_in, scores_in};
+use crate::iconbar::{Bar, bar_height, plus_in, read_bar_in, scores_in};
 use crate::ocr::OcrLine;
 use crate::platform::{self, CaptureError, DofusWindow, Frame, OcrEngine, WindowId};
 use serde::Serialize;
@@ -35,6 +35,9 @@ const TEXT_OUTLINE: u32 = 90;
 const CHANGE_READ_EVERY: Duration = Duration::from_millis(1000);
 /// Dev builds: the icon bar's scores are written again this often even when nothing changes.
 const BAR_SAY_EVERY: Duration = Duration::from_secs(10);
+/// While the icon bar is not recognised, how often it is looked for at other sizes (iconbar::bar_height, about half a
+/// second each) for the same window size.
+const BAR_SEARCH_EVERY: Duration = Duration::from_secs(30);
 /// « Songe » mode, out of a fight: the mouse is checked this often. Once it rests, the window is read after these
 /// delays (the tooltip may take a moment to show) until a group tooltip is found; nothing while it moves.
 const HOVER_TICK: Duration = Duration::from_millis(50);
@@ -733,6 +736,18 @@ fn edit_distance(a: &str, b: &str) -> usize {
 }
 
 /// What the reading loop remembers between ticks.
+/// A window's size and the capture's pixels per point, which a frame height found for the icon bar applies to.
+type WindowSize = (u32, u32, u32);
+
+/// The frame height the icon bar is read at in `window` (points) captured at `scale`: the one found for it
+/// (`Reader::bar_found`), or the window's own.
+fn bar_frame_h(found: Option<(WindowSize, u32)>, (ww, wh): (u32, u32), scale: u32) -> u32 {
+    match found {
+        Some((size, frame_h)) if size == (ww, wh, scale) => frame_h,
+        _ => wh * scale,
+    }
+}
+
 struct Reader {
     loop_start: Instant,
     last_slow: Option<Instant>,
@@ -761,6 +776,11 @@ struct Reader {
     empty: Vec<(i32, i32, i32, i32)>,
     /// The last known icon bar (never Unknown): None until the bar was recognised once.
     bar: Option<Bar>,
+    /// The frame height the icon bar was found drawn for (iconbar::bar_height), and the window it applies to. None:
+    /// the window's own height.
+    bar_found: Option<(WindowSize, u32)>,
+    /// When the bar was last looked for at other sizes, and for which window size.
+    bar_searched: Option<(WindowSize, Instant)>,
     /// What was last written to the diagnostic log about the window (errors, size), to log changes only.
     logged_state: String,
     /// The last corner reading gave no line at all (blank_corner_note).
@@ -826,12 +846,21 @@ fn scan_due(app: &AppHandle, asked: &Mutex<Option<(Instant, u8)>>) -> Option<u8>
 }
 
 /// One reading for « Scanner ma sous-zone »: the corner of `frame`, sent as `screen:scan`.
-fn emit_scan(app: &AppHandle, engine: Option<&OcrEngine>, corner: Option<&(Frame, (u32, u32))>, left: u8) {
+fn emit_scan(
+    app: &AppHandle,
+    engine: Option<&OcrEngine>,
+    corner: Option<&(Frame, (u32, u32))>,
+    left: u8,
+    bar_found: Option<(WindowSize, u32)>,
+) {
     let scan = match (engine, corner) {
         (None, _) => Scan { lines: vec![], bar: None, error: Some("no-ocr".into()), left },
         (_, None) => Scan { lines: vec![], bar: None, error: Some("no-capture".into()), left },
         (Some(engine), Some(((px, w, h), window))) => match read_corner_piece(engine, px, *w, *h) {
-            Ok(lines) => Scan { lines, bar: Some(read_bar_in(px, *w, *h, window.1 * platform::capture_scale())), error: None, left },
+            Ok(lines) => {
+                let bar_h = bar_frame_h(bar_found, *window, platform::capture_scale());
+                Scan { lines, bar: Some(read_bar_in(px, *w, *h, bar_h)), error: None, left }
+            }
             Err(e) => Scan { lines: vec![], bar: None, error: Some(e), left },
         },
     };
@@ -1069,6 +1098,8 @@ fn run(app: AppHandle, reference: Reference, songe: Songe, in_fight: InFight, re
             shapes: Vec::new(),
             empty: Vec::new(),
             bar: None,
+            bar_found: None,
+            bar_searched: None,
             logged_state: String::new(),
             corner_blank: false,
             stats: Stats::default(),
@@ -1147,7 +1178,7 @@ fn run(app: AppHandle, reference: Reference, songe: Songe, in_fight: InFight, re
                     if platform::front_window() == Some(target.id) {
                         if let Some(left) = scan_due(&app, &reading.1) {
                             let corner = timed_corner(target.id, &mut r.stats).ok();
-                            emit_scan(&app, engine.as_ref().ok(), corner.as_ref(), left);
+                            emit_scan(&app, engine.as_ref().ok(), corner.as_ref(), left, r.bar_found);
                         }
                     }
                 }
@@ -1201,11 +1232,27 @@ fn run(app: AppHandle, reference: Reference, songe: Songe, in_fight: InFight, re
                 show_areas(&app, id, vec![(0, 0, (*w / scale) as i32, (*h / scale) as i32)]);
                 // « Scanner ma sous-zone » clicked with the zone not followed (its option off): this corner answers it
                 if let Some(left) = scan_due(&app, &reading.1) {
-                    emit_scan(&app, Some(engine), Some(&corner), left);
+                    emit_scan(&app, Some(engine), Some(&corner), left, r.bar_found);
                 }
                 let mask = corner_mask(px, *w, *h, platform::capture_scale());
                 let changed = r.read_mask.as_ref().is_none_or(|m| corner_changed(m, &mask, platform::capture_scale()));
-                let bar = read_bar_in(px, *w, *h, *wh * platform::capture_scale());
+                let mut bar_h = bar_frame_h(r.bar_found, (*ww, *wh), scale);
+                let mut bar = read_bar_in(px, *w, *h, bar_h);
+                // not recognised: the game's interface may be set to a fixed size. Looked for at once for a new window
+                // size, then every BAR_SEARCH_EVERY while the bar stays unknown
+                let size = (*ww, *wh, scale);
+                if bar == Bar::Unknown && r.bar_searched.is_none_or(|(s, at)| s != size || at.elapsed() >= BAR_SEARCH_EVERY) {
+                    r.bar_searched = Some((size, Instant::now()));
+                    if let Some(found) = bar_height(px, *w, *h, *wh * scale).filter(|&found| found != bar_h) {
+                        diag::log(
+                            "fight",
+                            &format!("icon bar found at the size of a {found}-pixel-high window, the window being {}: the game's interface is at a size of its own", *wh * scale),
+                        );
+                        r.bar_found = Some((size, found));
+                        bar_h = found;
+                        bar = read_bar_in(px, *w, *h, bar_h);
+                    }
+                }
                 let bar_changed = bar != Bar::Unknown && r.bar != Some(bar);
                 // said once a run even when it changes nothing: the scores used to be written on a change alone, so a
                 // run that never recognised the bar said nothing at all, and there was no way to tell a game without
@@ -1217,11 +1264,12 @@ fn run(app: AppHandle, reference: Reference, songe: Songe, in_fight: InFight, re
                 if bar_changed || !r.bar_said || said_long_ago {
                     r.bar_said = true;
                     r.bar_at = Some(Instant::now());
-                    let (eye, info, heart) = scores_in(px, *w, *h, *wh * platform::capture_scale());
-                    let plus = plus_in(px, *w, *h, *wh * platform::capture_scale());
+                    let (eye, info, heart) = scores_in(px, *w, *h, bar_h);
+                    let plus = plus_in(px, *w, *h, bar_h);
+                    let read_at = if bar_h == *wh * scale { String::new() } else { format!(", read as {bar_h} high") };
                     diag::log(
                         "fight",
-                        &format!("icon bar: {bar:?} (eye {eye:.2}, i {info:.2}, heart {heart:.2}, + {plus:.2}), window {ww}×{wh}"),
+                        &format!("icon bar: {bar:?} (eye {eye:.2}, i {info:.2}, heart {heart:.2}, + {plus:.2}), window {ww}×{wh}{read_at}"),
                     );
                 }
                 if bar != Bar::Unknown {
@@ -1436,7 +1484,7 @@ mod tests {
 
     /// The OCR engines every fixture is read with. Windows: the French reader (required, it is the one the fixtures
     /// were tuned on) and the English one when this PC has it: since 1.24.2 a player may have only that one, and it
-    /// read every fixture right (2026-12-13). macOS: Vision.
+    /// read every fixture right (2026-12-13). macOS: Vision. Linux: Tesseract with its French data.
     fn engines() -> Vec<(String, OcrEngine)> {
         #[cfg(windows)]
         {
@@ -1444,8 +1492,15 @@ mod tests {
             out.extend(platform::ocr_engine_for("en-US").map(|e| ("en-US".to_string(), e)));
             out
         }
-        #[cfg(not(windows))]
-        vec![("vision".to_string(), platform::ocr_engine().expect("OCR"))]
+        #[cfg(target_os = "macos")]
+        {
+            vec![("vision".to_string(), platform::ocr_engine().expect("OCR"))]
+        }
+        #[cfg(target_os = "linux")]
+        {
+            let engine = platform::ocr_engine().expect("Tesseract with its French data");
+            vec![(platform::ocr_language(&engine), engine)]
+        }
     }
 
     /// Each engine's reading of a fixture, with the engine's name.
@@ -1475,7 +1530,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     fn reads_the_map_header() {
         for (tag, t) in texts("header_brakmar.png") {
             assert!(t.iter().any(|l| l.contains("Haras de Br")), "{tag}: {t:?}");
@@ -1484,7 +1539,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     fn reads_the_header_on_a_bright_map() {
         // full screen, a bright yellow-green map behind the header (owner, 2026-11-20): specks of grass next to
         // dark pixels used to cut the line at « (Champ•des »
@@ -1496,7 +1551,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     fn reads_the_header_and_coordinates_on_snow() {
         // windowed, white snow behind the header (owner, 2026-11-20, Entrée du château de Harebourg)
         let (px, w, h) = load("header_snow_windowed.png");
@@ -1509,7 +1564,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     fn reads_the_coordinates_in_the_alliance_temple() {
         // windowed, the corner piece alone (owner, 2026-11-20): « Baie de Sufokia (Temple des alliances) », « 13, 35 »;
         // the outline reading dropped the comma (« 13 35 10 ») and its title alone ended the search
@@ -1520,6 +1575,19 @@ mod tests {
             assert!(texts.iter().any(|t| t.contains("Temple des alliances)")), "{tag}: {texts:?}");
             assert!(texts.iter().any(|t| has_coordinates(t) && t.contains("13") && t.contains("35")), "{tag}: {texts:?}");
         }
+    }
+
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn reads_a_zero_coordinate_and_not_the_icon_bar() {
+        // « 0, -24 »: the game's zero is a plain circle, read as the letter O when it stands alone; and Tesseract
+        // makes a line of marks of the icon bar, which the page would take for the title when no coordinates are read
+        let (px, w, h) = load("header_zero_coordinate.png");
+        let (tag, engine) = engines().remove(0);
+        let lines = read_corner_piece(&engine, &px, w, h).unwrap();
+        let texts: Vec<&str> = lines.iter().map(|l| l.text.as_str()).collect();
+        assert!(texts.first().is_some_and(|t| t.contains("d'Astrub)")), "{tag}: {texts:?}");
+        assert!(texts.iter().any(|t| has_coordinates(t) && t.starts_with("0,") && t.contains("-24")), "{tag}: {texts:?}");
     }
 
     /// The owner's Songe captures (2026-11-20): image, the group's level, monsters read.
@@ -1702,7 +1770,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     fn reads_the_fight_buttons() {
         for (tag, t) in texts("button_fin_de_tour.png") {
             assert!(t.iter().any(|l| l == "FIN DE TOUR"), "{tag}: {t:?}");

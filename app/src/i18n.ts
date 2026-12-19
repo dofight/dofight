@@ -20,6 +20,7 @@ const fr = {
   "guide.intro": "Dofight te montre le détail des monstres autour de toi. Deux réglages à faire dans Dofus, puis un tour du panneau.",
   "guide.reads.title": "Ce que Dofight lit",
   "guide.reads.text": "Environ trois fois par seconde, Dofight capture la fenêtre Dofus quand elle est au premier plan. Il en lit le coin en haut à gauche : la barre d'icônes, le nom de la sous-zone et les coordonnées de la carte. En mode Songes, hors combat, quand ta souris s'arrête, il cherche les infobulles de groupes de monstres dans toute la fenêtre du jeu. Il n'en retient que leur texte, et rien d'autre de l'écran n'est gardé ni envoyé : ni le tchat, ni les noms de joueurs, de guilde ou d'alliance, ni ton inventaire. En combat, il lit surtout la barre d'icônes, pour savoir quand le combat se termine. Si tu ouvres Dofight en plein combat, il lit aussi le nom de ta sous-zone, le temps de la trouver. Si Dofus est en arrière-plan, il ne capture rien. Les captures de texte ne quittent jamais ton PC, c'est Windows qui y reconnaît le texte.",
+  "guide.reads.text.linux": "Environ trois fois par seconde, Dofight capture la fenêtre Dofus quand elle est au premier plan. Il en lit le coin en haut à gauche : la barre d'icônes, le nom de la sous-zone et les coordonnées de la carte. En mode Songes, hors combat, quand ta souris s'arrête, il cherche les infobulles de groupes de monstres dans toute la fenêtre du jeu. Il n'en retient que leur texte, et rien d'autre de l'écran n'est gardé ni envoyé : ni le tchat, ni les noms de joueurs, de guilde ou d'alliance, ni ton inventaire. En combat, il lit surtout la barre d'icônes, pour savoir quand le combat se termine. Si tu ouvres Dofight en plein combat, il lit aussi le nom de ta sous-zone, le temps de la trouver. Si Dofus est en arrière-plan, il ne capture rien. Les captures de texte ne quittent jamais ton ordinateur, c'est Tesseract qui y reconnaît le texte.",
   "guide.reads.text.mac": "Environ trois fois par seconde, Dofight capture la fenêtre Dofus quand elle est au premier plan. Il en lit le coin en haut à gauche : la barre d'icônes, le nom de la sous-zone et les coordonnées de la carte. En mode Songes, hors combat, quand ta souris s'arrête, il cherche les infobulles de groupes de monstres dans toute la fenêtre du jeu. Il n'en retient que leur texte, et rien d'autre de l'écran n'est gardé ni envoyé : ni le tchat, ni les noms de joueurs, de guilde ou d'alliance, ni ton inventaire. En combat, il lit surtout la barre d'icônes, pour savoir quand le combat se termine. Si tu ouvres Dofight en plein combat, il lit aussi le nom de ta sous-zone, le temps de la trouver. Si Dofus est en arrière-plan, il ne capture rien. Les captures de texte ne quittent jamais ton Mac, c'est macOS qui y reconnaît le texte.",
   "guide.reads.never": "Il ne clique jamais, n'envoie rien au jeu et ne lit ni sa mémoire, ni ses fichiers, ni son trafic réseau.",
   "guide.reads.link": "Régler ou couper la lecture de l'écran",
@@ -32,6 +33,7 @@ const fr = {
   "guide.shortcut.text": "{keys} affiche ou masque Dofight, même depuis le jeu.",
   "guide.shortcut.taken": "{keys} est déjà pris par une autre application : choisis-en un autre.",
   "guide.ocr": "Il manque à Windows la reconnaissance de texte, et Dofight en a besoin pour lire l'écran. Clique sur « Installer la reconnaissance de texte », puis réponds Oui quand Windows demande l'autorisation : le téléchargement peut prendre quelques minutes.",
+  "guide.ocr.linux": "Il manque Tesseract, la reconnaissance de texte dont Dofight a besoin pour lire l'écran. Installe-le avec sa langue française : les paquets tesseract-ocr et tesseract-ocr-fra sur Debian et Ubuntu, tesseract et tesseract-data-fra sur Arch, tesseract et tesseract-langpack-fra sur Fedora. Dofight le trouve tout seul, sans redémarrer.",
   "guide.permission": "Dofight n'a pas encore le droit de lire l'écran. Autorise-le dans Réglages Système → Confidentialité et sécurité → Enregistrement de l'écran (« Enregistrement de l'écran et de l'audio système » sur macOS 15 et plus récent), puis quitte et rouvre Dofight.",
   "guide.ocr.mac": "La lecture du texte de macOS ne répond pas, et Dofight en a besoin pour lire l'écran. Redémarre Dofight, puis ton Mac si ça continue.",
   "guide.noDofus": "Dofus n'est pas ouvert, mais la recherche marche déjà.",
@@ -119,6 +121,7 @@ const fr = {
   // zone line (screen reading)
   "status.noDofus": "Dofus n'est pas ouvert.",
   "status.noOcr": "Il manque à Windows la reconnaissance de texte : Dofight ne peut pas lire l'écran",
+  "status.noOcr.linux": "Il manque Tesseract (la reconnaissance de texte) : Dofight ne peut pas lire l'écran",
   "ocr.install": "Installer la reconnaissance de texte",
   "ocr.waiting": "Windows va demander si « Windows PowerShell » peut apporter des modifications : réponds Oui.",
   "ocr.downloading": "Installation en cours… {time}. Ça peut prendre quelques minutes : laisse Dofight ouvert.",
@@ -474,6 +477,7 @@ const en: Record<Key, string> = {
   "guide.intro": "Dofight shows you the details of the monsters around you. Two settings to change in Dofus, then a tour of the panel.",
   "guide.reads.title": "What Dofight reads",
   "guide.reads.text": "About three times a second, Dofight captures the Dofus window while it's in the foreground. It reads the top-left corner: the icon bar, the subarea name and the map coordinates. In Dreams mode, out of a fight, when your mouse stops, it looks for monster group tooltips anywhere in the game window. It keeps only their text, and nothing else on screen is kept or sent: not the chat, not player, guild or alliance names, not your inventory. In a fight it mostly reads the icon bar, to know when the fight ends. If you open Dofight mid-fight, it also reads your subarea name, until it finds it. While Dofus is in the background, it captures nothing. The text captures never leave your PC, where Windows reads the text.",
+  "guide.reads.text.linux": "About three times a second, Dofight captures the Dofus window while it's in the foreground. It reads the top-left corner: the icon bar, the subarea name and the map coordinates. In Dreams mode, out of a fight, when your mouse stops, it looks for monster group tooltips anywhere in the game window. It keeps only their text, and nothing else on screen is kept or sent: not the chat, not player, guild or alliance names, not your inventory. In a fight it mostly reads the icon bar, to know when the fight ends. If you open Dofight mid-fight, it also reads your subarea name, until it finds it. While Dofus is in the background, it captures nothing. The text captures never leave your computer, where Tesseract reads the text.",
   "guide.reads.text.mac": "About three times a second, Dofight captures the Dofus window while it's in the foreground. It reads the top-left corner: the icon bar, the subarea name and the map coordinates. In Dreams mode, out of a fight, when your mouse stops, it looks for monster group tooltips anywhere in the game window. It keeps only their text, and nothing else on screen is kept or sent: not the chat, not player, guild or alliance names, not your inventory. In a fight it mostly reads the icon bar, to know when the fight ends. If you open Dofight mid-fight, it also reads your subarea name, until it finds it. While Dofus is in the background, it captures nothing. The text captures never leave your Mac, where macOS reads the text.",
   "guide.reads.never": "It never clicks, never sends anything to the game, and doesn't read the game's memory, files or network traffic.",
   "guide.reads.link": "Adjust or turn off screen reading",
@@ -486,6 +490,7 @@ const en: Record<Key, string> = {
   "guide.shortcut.text": "{keys} shows or hides Dofight, even from inside the game.",
   "guide.shortcut.taken": "{keys} is already taken by another app: pick another one.",
   "guide.ocr": "Windows' text recognition is missing, and Dofight needs it to read the screen. Click “Install text recognition”, then click Yes when Windows asks for permission: the download can take a few minutes.",
+  "guide.ocr.linux": "Tesseract, the text recognition Dofight needs to read the screen, is missing. Install it with its French language: the tesseract-ocr and tesseract-ocr-fra packages on Debian and Ubuntu, tesseract and tesseract-data-fra on Arch, tesseract and tesseract-langpack-fra on Fedora. Dofight finds it by itself, no restart needed.",
   "guide.permission": "Dofight isn't allowed to read the screen yet. Allow it in System Settings → Privacy & Security → Screen Recording (“Screen & System Audio Recording” on macOS 15 and later), then quit and reopen Dofight.",
   "guide.ocr.mac": "macOS text recognition isn't answering, and Dofight needs it to read the screen. Restart Dofight, then your Mac if it keeps happening.",
   "guide.noDofus": "Dofus isn't open, but search already works.",
@@ -571,6 +576,7 @@ const en: Record<Key, string> = {
   "main.kindMonster": "Monster",
   "status.noDofus": "Dofus is not open.",
   "status.noOcr": "Windows' text recognition is missing: Dofight can't read the screen",
+  "status.noOcr.linux": "Tesseract (text recognition) is missing: Dofight can't read the screen",
   "ocr.install": "Install text recognition",
   "ocr.waiting": "Windows will ask whether “Windows PowerShell” can make changes to your device: click Yes.",
   "ocr.downloading": "Installing… {time}. It can take a few minutes: keep Dofight open.",
@@ -901,10 +907,15 @@ export const DICTIONARIES: Record<Lang, Record<Key, string>> = { fr, en };
 
 let lang: Lang = "fr";
 
-export type Platform = "windows" | "macos";
-/** The system Dofight runs on: on a Mac, a text's « .mac » variant replaces it (no Windows, PC or taskbar there). Read
- * from the web view (WebKit on macOS says « Mac »), so every page knows it at once. */
-let platform: Platform = typeof navigator !== "undefined" && /Mac/.test(navigator.userAgent) ? "macos" : "windows";
+export type Platform = "windows" | "macos" | "linux";
+/** The system Dofight runs on: on a Mac, a text's « .mac » variant replaces it (no Windows, PC or taskbar there), on
+ * Linux its « .linux » variant. Read from the web view, so every page knows it at once; Android's browsers say
+ * « Linux; Android » and are not Linux desktops. */
+export function platformOf(userAgent: string): Platform {
+  if (/Mac/.test(userAgent)) return "macos";
+  return /Linux/.test(userAgent) && !/Android/.test(userAgent) ? "linux" : "windows";
+}
+let platform: Platform = typeof navigator !== "undefined" ? platformOf(navigator.userAgent) : "windows";
 export const getPlatform = (): Platform => platform;
 export function setPlatform(next: Platform): void {
   platform = next;
@@ -938,8 +949,8 @@ export function frenchSpaces(text: string): string {
 
 /** The text of `key` in the current language, `{name}` replaced by `vars.name` (unknown names are left as they are). */
 export function t(key: Key, vars?: Record<string, string | number>): string {
-  const mac = `${key}.mac`;
-  if (platform === "macos" && mac in fr) key = mac as Key;
+  const variant = platform === "macos" ? `${key}.mac` : platform === "linux" ? `${key}.linux` : null;
+  if (variant && variant in fr) key = variant as Key;
   const text = DICTIONARIES[lang][key] ?? fr[key] ?? key;
   return frenchSpaces(vars ? text.replace(/\{(\w+)\}/g, (all, name: string) => (name in vars ? String(vars[name]) : all)) : text);
 }

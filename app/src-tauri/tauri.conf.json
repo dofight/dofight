@@ -94,6 +94,17 @@
     "macOS": {
       "minimumSystemVersion": "14.0",
       "signingIdentity": "-"
+    },
+    "linux": {
+      "deb": {
+        "depends": ["tesseract-ocr", "tesseract-ocr-fra"]
+      },
+      "rpm": {
+        "recommends": ["tesseract", "tesseract-langpack-fra"]
+      },
+      "appimage": {
+        "bundleMediaFramework": false
+      }
     }
   },
   "plugins": {

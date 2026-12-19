@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { applyI18n, DICTIONARIES, getLang, setLang, setPlatform, t, type Key } from "../src/i18n";
+import { applyI18n, DICTIONARIES, getLang, platformOf, setLang, setPlatform, t, type Key } from "../src/i18n";
 import { renderMonster } from "../src/render/monster";
 import { zoneSummary } from "../src/render/panel";
 import { renderSpellSheet } from "../src/render/spellSheet";
@@ -25,7 +25,7 @@ const vocab: Vocabulary = {
   tags: { revives: { category: "danger", label: "Ressuscite ses alliés", labelEn: "Revives allies", param: "optional", icon: null } },
 };
 
-/** Texts a Mac never shows: the install of Windows' OCR reader (its button is hidden on a Mac, main.ts). */
+/** Texts a Mac or Linux never shows: the install of Windows' OCR reader (its button is hidden there, main.ts). */
 const WINDOWS_ONLY = new Set(["ocr.install", "ocr.waiting", "ocr.downloading", "ocr.installed", "ocr.reading", "ocr.cancelled", "ocr.restart", "ocr.timeout", "ocr.failed", "ocr.notGiven"]);
 
 describe("dictionaries", () => {
@@ -34,10 +34,41 @@ describe("dictionaries", () => {
     for (const lang of ["fr", "en"] as const) {
       setLang(lang);
       for (const key of Object.keys(DICTIONARIES.fr) as Key[]) {
-        if (key.endsWith(".mac") || WINDOWS_ONLY.has(key)) continue;
-        expect(t(key), `${lang} ${key}`).not.toMatch(/Windows|PC/);
+        if (key.endsWith(".mac") || key.endsWith(".linux") || WINDOWS_ONLY.has(key)) continue;
+        expect(t(key), `${lang} ${key}`).not.toMatch(/Windows|\bPC\b/);
       }
     }
+  });
+
+  it("on Linux, no text names Windows (a .linux variant takes over), in both languages", () => {
+    setPlatform("linux");
+    for (const lang of ["fr", "en"] as const) {
+      setLang(lang);
+      for (const key of Object.keys(DICTIONARIES.fr) as Key[]) {
+        if (key.endsWith(".mac") || key.endsWith(".linux") || WINDOWS_ONLY.has(key)) continue;
+        expect(t(key), `${lang} ${key}`).not.toMatch(/Windows/);
+      }
+    }
+  });
+
+  it("on Linux, a missing text recognition names Tesseract and the packages to install", () => {
+    setPlatform("linux");
+    expect(t("status.noOcr")).toContain("Tesseract");
+    expect(t("guide.ocr")).toContain("tesseract-ocr-fra");
+    expect(t("guide.reads.text")).toContain("Tesseract");
+    setLang("en");
+    expect(t("guide.ocr")).toContain("tesseract-data-fra");
+    // Windows keeps its own
+    setPlatform("windows");
+    expect(t("status.noOcr")).not.toContain("Tesseract");
+  });
+
+  it("the platform is read from the web view's user agent", () => {
+    expect(platformOf("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)")).toBe("macos");
+    expect(platformOf("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko)")).toBe("linux");
+    expect(platformOf("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Edg/131.0")).toBe("windows");
+    // a phone's browser on the web version: no Linux desktop
+    expect(platformOf("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile")).toBe("windows");
   });
 
   it("the guide says it in a whole sentence", () => {
