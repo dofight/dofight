@@ -634,13 +634,14 @@
   "gist": "Chaque Bwork Élémental met à tes personnages l'état Bwork de son élément ; sur cet état, le sort de l'élément suivant ajoute un effet à la place.",
   "points": [
    "Chaque Bwork Élémental met l'état Bwork de son élément (Feu, Eau, Air, Terre) pour tout le combat et retire les trois autres.",
-   "Sur un personnage en état Bwork Air, Poussière Temporelle Bwork (Feu) tape plus et ne met pas l'état Bwork Feu.",
-   "Sur un personnage en état Bwork Feu, Épée du Bwork (Terre) met dommages subis x110 % pendant 1 tour, à la place de l'état Bwork Terre.",
-   "Sur un personnage en état Bwork Terre, Larme Bwork (Eau) met les états Insoignable et Pesanteur 1 tour, à la place de l'état Bwork Eau.",
-   "Sur un personnage en état Bwork Eau, Épée Céleste Bwork (Air) retire aussi 20 Tacle et 20 Fuite 1 tour, sans mettre l'état Bwork Air.",
-   "Après un de ces effets, le personnage n'a plus d'état Bwork : le cycle repart au sort suivant."
+   "Après l'un des effets ci-dessous, le personnage n'a plus d'état Bwork : le cycle repart au sort suivant.",
+   "État Bwork Air : Poussière Temporelle Bwork (Feu) frappe plus fort et ne met pas l'état Bwork Feu",
+   "État Bwork Feu : Épée du Bwork (Terre) met dommages subis x110 % pendant 1 tour, à la place de l'état Bwork Terre",
+   "État Bwork Terre : Larme Bwork (Eau) met les états Insoignable et Pesanteur 1 tour, à la place de l'état Bwork Eau",
+   "État Bwork Eau : Épée Céleste Bwork (Air) retire aussi 20 Tacle et 20 Fuite 1 tour, sans mettre l'état Bwork Air"
   ],
-  "status": "draft"
+  "status": "draft",
+  "steps": true
  },
  "gen-59-2968": {
   "title": "Glyphes de Kète",
@@ -1053,12 +1054,16 @@
    "Brutalyte : +20 % de dommages finaux, dommages subis x120 %, ses attaques frappent aussi tes personnages à 3 cases. Tétanyte : dommages fixes si déplacé.",
    "Gangrainyte : dommages Terre en fin de tour, -200 Soins. Parasityte : dommages Feu en début de tour, à lui et à sa créature liée. Flemingyte : -25 % PV max.",
    "Une infection arrive avec 3 cumuls. Chaque soin reçu en retire un à chacune ; l'état Corruption ne perd un cumul qu'au 3e soin, quand l'infection disparaît.",
-   "Chaque infection ajoute un cumul de l'état Corruption. États 1, 2, 3 : soins reçus x85, x70, x55 %, dommages subis x125, x150, x175 %, Érosion 10, 20, 30 %.",
-   "À Corruption 4, l'état GERMINAL remplace tout : soins reçus x40 %, dommages subis x200 %, Érosion 40 %, et un Germinial apparaît dans ton camp.",
+   "Chaque infection ajoute un cumul de l'état Corruption ; au 4e, l'état GERMINAL remplace tout.",
+   "Corruption 1 : soins reçus x85 %, dommages subis x125 %, Érosion 10 %",
+   "Corruption 2 : soins reçus x70 %, dommages subis x150 %, Érosion 20 %",
+   "Corruption 3 : soins reçus x55 %, dommages subis x175 %, Érosion 30 %",
+   "Corruption 4 (GERMINAL) : soins reçus x40 %, dommages subis x200 %, Érosion 40 %, et un Germinial apparaît dans ton camp",
    "Au début de son premier tour, le premier de tes personnages qui joue invoque le Feu primordial (état Feu primordial invocateur), qui renforce toute ton équipe.",
    "Le Feu primordial est Invulnérable et meurt avec son invocateur. Sa mort tue tous tes personnages et invocations : garder son invocateur en vie."
   ],
-  "status": "draft"
+  "status": "draft",
+  "steps": true
  },
  "gen-136-room": {
   "title": "Ahcos",
@@ -1163,15 +1168,17 @@
    "Tant qu'un personnage a l'état Peau Pourrissante ou GERMINAL, il ne prend aucune maladie : ne retirer la Peau Pourrissante qu'aux personnages qui frappent.",
    "Tout monstre a l'état Kissiphrot Sipique : qui le frappe prend un poison Terre. Soigner un personnage collé à un monstre le retire à ce monstre.",
    "Les maladies viennent des sorts des monstres et de ce que subit le personnage : retrait de PA (Péhatyte), de PO (Péhotyte), de PM (Péhaimyte), tacle (Taclyte).",
-   "Une maladie monte au stade 3 et ajoute un cumul de l'état Corruption. Chaque soin la baisse d'un stade ; au 3e elle disparaît, l'état Corruption perd un cumul.",
-   "Dans les états Corruption 1 à 3 : soins reçus x85, x70, x55 % ; dommages subis x125, x150, x175 % ; érosion 10, 20, 30 %.",
    "Péhatyte, Péhotyte, Péhaimyte, Taclyte : dommages fixes au début du tour du porteur ; -40 Esquive PA, -20 % dommages distance, -30 Esquive PM, -20 Fuite.",
    "Brutalyte : dommages subis x120 %, +20 % dommages finaux ; chaque sort de dommages ou coup d'arme du porteur touche tes personnages en cercle de 3 cases.",
    "Tétanyte : dommages fixes si déplacé ou téléporté. Gangrainyte : fixes en fin de tour, -200 Soins. Parasityte : fixes au porteur seul en début de tour.",
-   "Au 4e cumul de l'état Corruption d'un personnage : maladies retirées, état GERMINAL (soins reçus x40 %, dommages subis x200 %, érosion 40 %), Germinial invoqué.",
-   "Chaque soin retire un cumul de l'état GERMINAL (3 au départ) ; au dernier, tous ses effets sont retirés."
+   "Une maladie monte au stade 3 et ajoute un cumul de l'état Corruption. Chaque soin la baisse d'un stade ; au 3e elle disparaît, l'état Corruption perd un cumul.",
+   "Corruption 1 : soins reçus x85 %, dommages subis x125 %, érosion 10 %",
+   "Corruption 2 : soins reçus x70 %, dommages subis x150 %, érosion 20 %",
+   "Corruption 3 : soins reçus x55 %, dommages subis x175 %, érosion 30 %",
+   "Corruption 4 : maladies retirées, Germinial invoqué, état GERMINAL : soins reçus x40 %, dommages subis x200 %, érosion 40 % ; 3 soins le retirent"
   ],
-  "status": "draft"
+  "status": "draft",
+  "steps": true
  },
  "gen-123-6256": {
   "title": "L'îlot de Nagate",
@@ -2175,19 +2182,21 @@
   "title": "Scararmure",
   "gist": "Les Scarafeuilles en vie protègent le Scarabosse Doré ; quand l'un d'eux meurt, il perd cette protection mais se renforce.",
   "points": [
-   "Tant que le Scarafeuille Vert, Rouge, Bleu ou Blanc vit, le Scarabosse Doré a l'état Scarafeuille Terre, Feu, Eau ou Air : 100 % de résistance dans cet élément.",
-   "Sa mort retire l'état au Scarabosse Doré : sa résistance dans cet élément redescend à 50 %.",
-   "Au même moment, le Scarabosse Doré gagne pour tout le combat 1 PM, 100 Dommages Poussée et 400 Force, Intelligence, Chance ou Agilité selon l'élément.",
-   "Une Flammèche de son élément prend alors la place du Scarafeuille mort.",
-   "Tant que le Scarafeuille Noir vit, le Scarabosse Doré a l'état Scarafeuille Noir : 150 résistances fixes de plus.",
-   "Sa mort retire l'état et donne au Scarabosse Doré pour tout le combat 250 Dommages Terre, Feu, Eau et Air.",
+   "Tant qu'un Scarafeuille de couleur vit, le Scarabosse Doré a l'état de son élément : 100 % de résistance dans cet élément.",
+   "Sa mort retire l'état (résistance à 50 %) et donne au Scarabosse Doré 1 PM, 100 Dommages Poussée et la caractéristique ci-dessous, tout le combat.",
+   "Scarafeuille Vert : état Scarafeuille Terre ; à sa mort, +400 Force et une Flammèche Terre à sa place",
+   "Scarafeuille Rouge : état Scarafeuille Feu ; à sa mort, +400 Intelligence et une Flammèche Feu à sa place",
+   "Scarafeuille Bleu : état Scarafeuille Eau ; à sa mort, +400 Chance et une Flammèche Eau à sa place",
+   "Scarafeuille Blanc : état Scarafeuille Air ; à sa mort, +400 Agilité et une Flammèche Air à sa place",
+   "Scarafeuille Noir : état Scarafeuille Noir, 150 résistances fixes de plus ; à sa mort, +250 Dommages Terre, Feu, Eau et Air, tout le combat",
    "Brouillard Empoisonné met à tes personnages un poison par élément dont le Scarafeuille est mort : il frappe au début du tour de chacun, pendant 3 tours.",
    "Il invoque un Scarafeuille Immature tous les 5 tours au plus. Après 2 tours, celui-ci devient le Scarafeuille d'un élément perdu et en rend l'état au boss.",
    "Si le Scarabosse Doré a les quatre états, l'Immature devient un Scarafeuille Noir ; sinon, il a une petite chance de le devenir.",
    "Se tenir loin des obstacles près de lui : Libération repousse de 4 cases, et il gagne des Dommages Poussée quand un Scarafeuille de couleur meurt.",
    "Tant que le Scarabosse Doré vit, ne tuer que les Scarafeuilles des éléments que ton équipe frappe, et pas le Scarafeuille Noir : chaque mort renforce le boss."
   ],
-  "status": "draft"
+  "status": "draft",
+  "steps": true
  },
  "gen-x-garde-manger-du-rat-blanc-7913": {
   "title": "En garde !",
@@ -2962,17 +2971,20 @@
    "Phase 1 : elle reste sur son îlot, invulnérable. Le glyphe noir de son îlot tue le personnage qui entre dessus.",
    "Enchantement fatal donne bouclier, PM et PO à tous les monstres. Charme maléfique soigne un monstre et lui donne des dommages finaux.",
    "Quand un monstre meurt, elle gagne un cumul d'Ensorcellement (I, II, III) : ses boucliers, soins, bonus et explosions grandissent.",
-   "Sans Ensorcellement, puis I, II, III : bouclier 2, 4, 6, 8 % de ses PV max ; +1, 2, 3, 4 PM et PO ; soin 10, 12, 14, 18 % ; dommages finaux +10, 13, 16, 22 %.",
+   "Sans Ensorcellement : bouclier 2 % de ses PV max, +1 PM et +1 PO, soin 10 %, dommages finaux +10 %",
+   "Ensorcellement I : bouclier 4 %, +2 PM et +2 PO, soin 12 %, dommages finaux +13 %",
+   "Ensorcellement II : bouclier 6 %, +3 PM et +3 PO, soin 14 %, dommages finaux +16 %",
+   "Ensorcellement III : bouclier 8 %, +4 PM et +4 PO, soin 18 %, dommages finaux +22 %",
    "Ensorcellement explosif (désenvoûtable) marque le monstre le plus proche d'elle, qui explose au début de son tour 2 tours après (Feu, 1-2 cases). Poussé, +3 PM.",
    "Le premier tour, le premier personnage qui frappe le monstre marqué échange sa place avec lui, au centre de l'explosion. Pesanteur ou Enraciné l'en empêchent.",
-   "Tant qu'elle est sur son îlot, un personnage en ligne de vue quand elle joue reçoit le Glyphe de condamnation : poison Neutre par PA utilisé, glyphe en étoile.",
-   "Ce glyphe en étoile ne couvre pas sa case : il tue un personnage qui y commence son tour. La ligne de vue ne tue pas directement.",
+   "Glyphe de condamnation, à qui est en ligne de vue quand elle joue sur son îlot : poison Neutre par PA utilisé, étoile autour de sa case, où débuter son tour tue",
    "Phase 2, quand tous les monstres sont morts : elle entre au contact du personnage le plus proche ; l'état Invulnérable lui est retiré à la fin de ce tour.",
    "Téléportation enivrante la met au contact du personnage le plus éloigné et ne frappe que lui.",
    "Maléfice immobile pose un glyphe sur sa case et échange sa place avec sa cible, mise à 0 PM : finir son tour sur ce glyphe tue, il faut la déplacer.",
    "À 50 % PV : tes personnages reviennent à leur case de départ, tous les monstres morts reviennent (état Zombi), invulnérables 1 tour, et la phase 1 reprend."
   ],
-  "status": "draft"
+  "status": "draft",
+  "steps": true
  },
  "gen-115-5819": {
   "title": "Assourdi et Mort sûre",
@@ -3070,20 +3082,21 @@
   "title": "Attributs de Crocoburio",
   "gist": "À 75, 50 et 25 % de ses PV, Crocoburio perd une phase, son aura grandit et un Attribut invulnérable le rend invulnérable tant qu'il vit.",
   "points": [
-   "Au début de son tour, une aura de 1 à 5 cases autour de lui : Pesanteur et -2 PM, +25 % de résistance à distance à tous, dommages Eau à qui s'y trouve.",
+   "Au début de son tour, une aura autour de lui (taille ci-dessous) : Pesanteur et -2 PM, +25 % de résistance à distance à tous, dommages Eau à qui s'y trouve.",
    "Au début du tour de chacun de tes personnages, un Bourbier apparaît sous lui : y finir son tour inflige des dommages Eau et l'état Enraciné 2 tours.",
-   "Entre 75 et 50 % de ses PV : il invoque la Force de Crocoburio à 15 cases ou plus, gagne 4 PM et l'état Indéplaçable 1 tour.",
-   "Entre 50 et 25 % : la Puissance de Crocoburio, et +100 % de dommages finaux 1 tour. Sous 25 % : l'Esprit, 1000 Esquive PA et PM, Crocoryza sans ligne de vue.",
    "À chaque seuil, ses glyphes et les Bourbiers disparaissent, et une Âme de Guerrier Crocodaille apparaît à 2 ou 3 cases de lui.",
    "L'Attribut (Force, Puissance ou Esprit de Crocoburio) est invulnérable et le rend invulnérable tant qu'il vit.",
+   "Si l'Attribut finit son tour collé à lui, il est soigné de 25 % de ses PV max, reprend sa phase, +200 Puissance ; l'Attribut meurt.",
    "Pour ce combat, ton personnage a Planter Crocobur (pose l'épée Crocobur) et Récupérer Crocobur ; l'épée vole 16 à 20 PV aux monstres collés à elle.",
    "Au début de son tour, l'épée tue l'Attribut collé à elle : Crocoburio n'est plus invulnérable. Si l'épée meurt, Planter Crocobur ne revient que dans 3 tours.",
-   "Si l'Attribut finit son tour collé à lui, il est soigné de 25 % de ses PV max, reprend sa phase, +200 Puissance ; l'Attribut meurt.",
-   "Phase par phase : aura de 5, 8 puis 11 cases ; Fuite -50, -75, -100 ; soins reçus x75 %, x50 %, puis l'état Insoignable ; Érosion 10, 20, 30 %.",
-   "Sous 25 % de ses PV, sans l'état Esprit de Crocoburio : plus d'aura ni de Bourbier, et ses sorts n'ont plus leurs malus de Fuite, de soins ni d'Érosion.",
-   "Si l'Esprit de Crocoburio meurt après la fin de son premier tour, Crocoburio meurt aussi."
+   "Si l'Esprit de Crocoburio meurt après la fin de son premier tour, Crocoburio meurt aussi.",
+   "75 % de ses PV et plus : aura de 5 cases ; ses sorts mettent -50 Fuite, soins reçus x75 %, Érosion 10 %",
+   "75 à 50 % : il invoque la Force de Crocoburio à 15 cases ou plus, +4 PM et Indéplaçable 1 tour ; aura de 8 cases ; -75 Fuite, soins reçus x50 %, Érosion 20 %",
+   "50 à 25 % : il invoque la Puissance de Crocoburio, +100 % de dommages finaux 1 tour ; aura de 11 cases ; -100 Fuite, l'état Insoignable, Érosion 30 %",
+   "Sous 25 % : l'Esprit, 1000 Esquive PA et PM, Crocoryza sans ligne de vue ; sans l'état Esprit, ni aura, ni Bourbier, ni malus de Fuite, de soins ou d'Érosion"
   ],
-  "status": "draft"
+  "status": "draft",
+  "steps": true
  },
  "gen-z-05-5476": {
   "title": "Glutins",
@@ -3108,17 +3121,18 @@
    "Au début du combat, il est en phase I avec l'état Invulnérable, et dans un état de saison : Naissance, Chasse ou Repos.",
    "Rituel Primordial : le personnage visé prend l'état Bénidyas ; son aura le donne à ceux qui s'y tiennent. Au tour suivant, tout personnage sans Bénidyas meurt.",
    "Rester dans l'aura du personnage visé par Rituel Primordial : sans l'état Bénidyas qu'elle donne, un personnage meurt au tour suivant.",
-   "Tous les 2 tours, en Feu : Impact Sauvagial (phase I, bande 5 × 64), Impact Primobestial (phase II, 2 bandes 127 × 5). Y passer frappe, y finir son tour tue.",
    "Tous les 2 tours dès le tour 2, Rafale Bestiale repousse tes personnages de 7 cases, même Indéplaçables (forcé), sur 5 × 64 : Air, -20 % résistances 3 tours.",
-   "Phase III : tous les 3 tours, Souffle Cataclysmique repousse tes personnages de 6 cases, puis les attire de 6 cases au tour suivant.",
-   "Quand un monstre de son camp meurt, un compteur baisse : 3 morts en phase I, 4 en phase II retirent l'état Invulnérable 2 tours ; il lui est ensuite rendu.",
+   "Quand un monstre de son camp meurt, un compteur baisse ; à zéro, en phases I et II, l'état Invulnérable lui est retiré 2 tours, puis rendu.",
    "Vulnérable (phases I et II), il ne joue pas et subit des dommages doublés. Tout combattant sur 6 cases fixes meurt ; glyphes et état Bénidyas sont retirés.",
-   "Sous 50 % de ses PV en phase I, puis 1 % en phase II, il change de phase. Sinon, il en change après 2 tours ; Éboulement frappe et réduit de 3 tours tes effets.",
+   "Sous le seuil de PV de sa phase pendant ces 2 tours, il change de phase ; sinon il en change à leur fin, et Éboulement frappe et réduit de 3 tours tes effets.",
    "Frapper pendant les 2 tours où il est vulnérable : passer sous le seuil de PV évite l'Éboulement.",
-   "Phase III, 5 morts : tout combattant sur 9 et 8 cases fixes meurt. Il passe dans ton camp, invulnérable, et ne joue plus tant que la Corruption du graogarm vit.",
-   "Phase IV : il se bat dans ton camp ; l'aura de son Rituel Primordial donne +10 % de dommages finaux à tes personnages."
+   "Phase I : tous les 2 tours, Impact Sauvagial (Feu, bande 5 × 64 : y passer frappe, y finir son tour tue) ; vulnérable après 3 morts ; seuil à 50 % de ses PV",
+   "Phase II : tous les 2 tours, Impact Primobestial (Feu, 2 bandes 127 × 5, mêmes effets) ; vulnérable après 4 morts ; seuil à 1 % de ses PV",
+   "Phase III : tous les 3 tours, Souffle Cataclysmique repousse puis attire de 6 cases ; à 5 morts, tout combattant sur 9 et 8 cases fixes meurt, il change de camp",
+   "Phase IV, à la mort de la Corruption du graogarm (invulnérable, inactif jusque-là) : il se bat dans ton camp ; aura du Rituel Primordial : +10 % dommages finaux"
   ],
-  "status": "draft"
+  "status": "draft",
+  "steps": true
  },
  "gen-165-8037": {
   "title": "Invulnérabilité et saut de la Déchireuse",
