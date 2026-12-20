@@ -2400,19 +2400,26 @@
  },
  "gen-86-3849": {
   "title": "L'horloge de l'Auroraire",
-  "gist": "L'heure de l'Auroraire avance au début du tour de chaque personnage et règle les dégâts subis et infligés par les monstres.",
+  "gist": "L'heure de l'Auroraire avance au début du tour de chaque personnage (pas des invocations) et règle les dommages subis et infligés par les monstres.",
   "points": [
-   "Au début du combat, il invoque l'Auroraire : statique, invulnérable et indéplaçable, dans l'état Douzième heure.",
-   "Au début du tour de chaque personnage (pas des invocations), l'heure avance d'une heure : Douzième, Première… Onzième, puis de nouveau Douzième.",
-   "À chaque heure, l'Auroraire se téléporte sur une case fixe de la carte et échange sa place avec qui s'y trouve.",
-   "Dégâts subis par les monstres, de la Douzième heure (puis Première…) à la Onzième : x40, x50, x60, x70, x80, x90, x100, x110, x120, x130, x140, x150 %.",
-   "Dommages finaux des monstres, dans le même ordre : -60, -50, -40, -30, -20, -10, +10, +20, +30, +40, +50, +60 %.",
+   "Statique, invulnérable et indéplaçable, l'Auroraire se téléporte à chaque heure sur une case fixe de la carte et échange sa place avec qui s'y trouve.",
+   "Frapper l'Auroraire téléporte l'attaquant en symétrie ; téléfraguée puis frappée, elle répercute aux monstres 100 % des dommages initiaux et avance d'une heure.",
    "Frapper les monstres à la Dixième et la Onzième heure : ils y subissent x140 et x150 % des dégâts.",
-   "Frapper l'Auroraire téléporte l'attaquant en symétrie par rapport à elle.",
-   "Frappée une fois téléfraguée, l'Auroraire répercute sur les monstres 100 % des dommages initiaux qu'elle subit, et l'heure avance d'une heure de plus.",
-   "Éviter de déplacer XLII : déplacé, il prend l'état Feinte pour 1 tour et peut alors échanger sa place avec un autre monstre, à toute distance."
+   "Douzième heure (après un tour d'horloge, pas au départ) : dommages subis x40 %, dommages finaux -60 %",
+   "Première heure : dommages subis x50 %, dommages finaux -50 %",
+   "Deuxième heure : dommages subis x60 %, dommages finaux -40 %",
+   "Troisième heure : dommages subis x70 %, dommages finaux -30 %",
+   "Quatrième heure : dommages subis x80 %, dommages finaux -20 %",
+   "Cinquième heure : dommages subis x90 %, dommages finaux -10 %",
+   "Sixième heure : dommages subis x100 %, dommages finaux +10 %",
+   "Septième heure : dommages subis x110 %, dommages finaux +20 %",
+   "Huitième heure : dommages subis x120 %, dommages finaux +30 %",
+   "Neuvième heure : dommages subis x130 %, dommages finaux +40 %",
+   "Dixième heure : dommages subis x140 %, dommages finaux +50 %",
+   "Onzième heure : dommages subis x150 %, dommages finaux +60 %"
   ],
-  "status": "draft"
+  "status": "draft",
+  "steps": true
  },
  "gen-163-8052": {
   "title": "Zœuf'd",

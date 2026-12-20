@@ -116,7 +116,7 @@
      "param": "avec un monstre, si déplacé"
     }
    ],
-   "detail": "Il invoque l'Auroraire : son heure règle les dégâts subis et infligés par les monstres (voir la fiche). Coquetterie raccourcit d'un tour les effets de tes personnages à 2 cases de lui. Souffle démoniaque met sa cible dans l'état Pacifiste.",
+   "detail": "Coquetterie réduit d'un tour les effets sur tes personnages à 2 cases de lui. Souffle démoniaque met sa cible dans l'état Pacifiste. Éviter de déplacer XLII : il peut alors échanger sa place avec un monstre à toute distance pendant 1 tour.",
    "mechanics": [
     "gen-86-3849"
    ],
