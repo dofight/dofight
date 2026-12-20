@@ -257,6 +257,17 @@ def test_a_kill_on_its_enemies_is_a_one_shot_not_on_itself_nor_a_summon_swap():
     assert not any(t["id"] == "one_shot" for t in derive([s])["tags"])
 
 
+def test_a_kill_on_a_critical_hit_only_is_a_one_shot_on_a_critical_hit():
+    # the Lame Vorpale's Décapitation kills only « En coup critique » (`critEffects`): derived, it read « Rien de
+    # dangereux » (G3, carried from the 2026-12-16/17 rounds)
+    s = spell("Décapitation", 1, ["dmg_n"])
+    s["effects"] = [eff("40 à 50 dommages Neutre", "enemies")]
+    s["critEffects"] = [eff("Tue la cible", "enemies")]
+    assert {"id": "one_shot", "param": "en coup critique", "source": "spells"} in derive([s])["tags"]
+    s["critEffects"] = [eff("Tue la cible", "self")]
+    assert not any(t["id"] == "one_shot" for t in derive([s])["tags"])
+
+
 def test_a_monster_whose_starting_passive_hurts_is_not_harmless():
     # the Poissons Lanternes have no spell, only a passive that takes 20 % of their life from the characters within 3
     # cells: read without it they were « harmless » (guide check, 2026-12-16)

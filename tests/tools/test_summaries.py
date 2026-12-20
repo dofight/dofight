@@ -74,6 +74,20 @@ def test_param_in_the_indefinite_form(param):
     assert errors == [], param
 
 
+@pytest.mark.parametrize("param", ["repousse autour de lui", "Pesanteur, -2 PM autour de lui", "lui-même et ses alliés"])
+def test_param_with_lui_where_the_monster_acts_on_itself(param):
+    # « soi » when the monster acts on or around itself (docs/reading-grid.md; the Esprit du Feu Altruiste's badge
+    # passed with « lui »); « lui » stays when the player is measured from it: « à 2 PO de lui », « attire vers lui »
+    errors = validate(summary(monsters={"147": {"tags": [{"id": "big_damage", "param": param}]}, "101": {"tags": []}}), VOCAB, SNAPSHOT)
+    assert any("« soi »" in e for e in errors), param
+
+
+@pytest.mark.parametrize("param", ["à 2 PO de lui", "attire vers lui", "rester loin de lui", "repousse autour de soi"])
+def test_param_with_lui_where_the_player_is_the_subject(param):
+    errors = validate(summary(monsters={"147": {"tags": [{"id": "big_damage", "param": param}]}, "101": {"tags": []}}), VOCAB, SNAPSHOT)
+    assert errors == [], param
+
+
 def test_no_limit_on_tags():
     # a card holds as many badges as it needs (owner, 2026-11-24)
     tags = [{"id": t} for t in ("flees", "buffs_allies", "lock", "spread_out", "no_melee_end", "out_of_sight", "moves",
@@ -327,6 +341,19 @@ def test_a_deduction_may_be_written_in_the_monsters_mechanic_sheet():
     entry = {"tags": [], "mechanics": ["m"], "deductions": [{"text": "Ses poussées font plus mal", "status": "à vérifier"}]}
     sheet = {"m": {"title": "T", "gist": "G", "points": ["Chaque mort : ses poussées font plus mal."], "status": "draft"}}
     assert validate(summary(monsters={"147": entry, "101": {"tags": []}}), VOCAB, SNAPSHOT, sheet) == []
+
+
+def test_a_zone_or_wanted_cards_deduction_may_be_written_in_its_mechanic_sheet():
+    # monsters-written.json and wanted.json were checked without the sheets, so advice written as a zone card's
+    # mechanic point could not be listed in its deductions (Tritulipes, Minotoboule, Willorque; 2026-12-15 check)
+    from tools.summaries import validate_wanted, validate_written
+    entry = {"tags": [], "mechanics": ["m"], "deductions": [{"text": "Ses poussées font plus mal", "status": "à vérifier"}]}
+    sheet = {"m": {"title": "T", "gist": "G", "points": ["Chaque mort : ses poussées font plus mal."], "status": "draft"}}
+    assert validate_written({"status": "draft", "monsters": {"147": entry}}, VOCAB, SNAPSHOT, sheet) == []
+    snap = {**SNAPSHOT, "monsters": SNAPSHOT["monsters"] + [{"id": 4272, "name": "Bouss Baybe", "kind": "wanted"}]}
+    assert validate_wanted({"status": "draft", "monsters": {"4272": entry}}, VOCAB, snap, sheet) == []
+    unknown = validate_written({"status": "draft", "monsters": {"147": {**entry, "mechanics": ["nope"]}}}, VOCAB, SNAPSHOT, sheet)
+    assert any("unknown mechanic 'nope'" in e for e in unknown)
 
 
 def test_build_monsters_derives_a_la_source_monster_from_its_adventure_spells(tmp_path):

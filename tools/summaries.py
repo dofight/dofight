@@ -35,6 +35,8 @@ PARAM_FREE = ("none", "optional")
 # with its accent
 DEV_NAME = re.compile(r"\bEtat\b|\bstack\b|\bSO\s+[A-Z][a-z]*\s+[A-Z]|\bmarqueur interne\b")
 AGREES = re.compile(r"\b[Ee]lle\b|\b(?:[Ss]i|pas|ni)\s+(?!(?:poussées?|portées?|mêlées?|durées?|entrées?|fumées?|armées?|journées?)\b)[a-zàâçéèêëîïôûù]+ées?\b|\b(?:qui|on)\s+la\b|\bla\s+[a-zàâçéèêëîïôûù]+(?:er|ir)\b")
+# « soi » when the monster acts on or around itself, « lui » when the player is measured from it (docs/reading-grid.md)
+SELF_LUI = re.compile(r"\bautour de lui\b|\blui-même\b", re.IGNORECASE)
 
 
 def load_json(path: Path):
@@ -100,6 +102,8 @@ def validate(summary: dict, vocab: dict, snapshot: dict, mechanics: dict | None 
                 errors.append(f"{where}: {mid}: tag {tid} param longer than {limits['paramMaxChars']} characters")
             if AGREES.search(param):
                 errors.append(f"{where}: {mid}: tag {tid} param « {param} » agrees with the monster: use the indefinite form")
+            if SELF_LUI.search(param):
+                errors.append(f"{where}: {mid}: tag {tid} param « {param} »: the monster acts on or around itself, say « soi »")
             # waves of monsters are not a phase (owner, 2026-12-18: « Change de phase · nouvelle vague tous les 5 tours »)
             if tid == "phase" and re.search(r"\bvagues?\b", param, re.IGNORECASE):
                 errors.append(f"{where}: {mid}: tag phase « {param} » is about waves: use the waves tag")
@@ -174,8 +178,9 @@ def untranslated_mechanics(mechanics: dict, english: dict) -> list:
     return [t for t in texts if t and t not in english]
 
 
-def validate_wanted(wanted: dict, vocab: dict, snapshot: dict) -> list:
-    """Errors in wanted.json: each key a wanted-poster monster of the snapshot, each entry valid as in a dungeon."""
+def validate_wanted(wanted: dict, vocab: dict, snapshot: dict, mechanics: dict | None = None) -> list:
+    """Errors in wanted.json: each key a wanted-poster monster of the snapshot, each entry valid as in a dungeon (with
+    `mechanics`, its sheets' points count as written text for the deductions, and the sheets it names must exist)."""
     kinds = {str(m["id"]): m.get("kind") for m in snapshot["monsters"]}
     errors = [f"wanted: monster {mid} is not a wanted-poster monster" for mid in wanted.get("monsters") or {}
               if kinds.get(mid) != "wanted"]
@@ -186,11 +191,12 @@ def validate_wanted(wanted: dict, vocab: dict, snapshot: dict) -> list:
     # the same checks as a dungeon holding exactly these monsters
     dungeon = {"id": 0, "name": "wanted", "monsterIds": [int(m) for m in wanted.get("monsters") or {} if m.lstrip("-").isdigit()]}
     as_dungeon = {"dungeonId": 0, "status": wanted.get("status"), "monsters": wanted.get("monsters") or {}}
-    return errors + validate(as_dungeon, vocab, {**snapshot, "dungeons": [dungeon]})
+    return errors + validate(as_dungeon, vocab, {**snapshot, "dungeons": [dungeon]}, mechanics)
 
 
-def validate_written(written: dict, vocab: dict, snapshot: dict) -> list:
-    """Errors in monsters-written.json: each key a monster of the snapshot, each entry valid as in a dungeon."""
+def validate_written(written: dict, vocab: dict, snapshot: dict, mechanics: dict | None = None) -> list:
+    """Errors in monsters-written.json: each key a monster of the snapshot, each entry valid as in a dungeon (with
+    `mechanics`, as in validate_wanted)."""
     known = {str(m["id"]) for m in snapshot["monsters"]}
     errors = [f"monsters-written: monster {mid} is not in the snapshot" for mid in written.get("monsters") or {}
               if mid not in known]
@@ -200,7 +206,7 @@ def validate_written(written: dict, vocab: dict, snapshot: dict) -> list:
             errors.append(f"monsters-written: monster {mid}: guide must be a dofuspourlesnoobs.com link")
     dungeon = {"id": 0, "name": "monsters-written", "monsterIds": [int(m) for m in written.get("monsters") or {} if m in known]}
     as_dungeon = {"dungeonId": 0, "status": written.get("status"), "monsters": {k: v for k, v in (written.get("monsters") or {}).items() if k in known}}
-    return errors + validate(as_dungeon, vocab, {**snapshot, "dungeons": [dungeon]})
+    return errors + validate(as_dungeon, vocab, {**snapshot, "dungeons": [dungeon]}, mechanics)
 
 
 def untranslated(summary: dict, english: dict) -> list:
@@ -380,13 +386,13 @@ def main(argv=None) -> int:
         if (SUMMARIES / "wanted.json").exists():
             files.append(SUMMARIES / "wanted.json")
             wanted = load_json(SUMMARIES / "wanted.json")
-            errors += validate_wanted(wanted, vocab, snapshot)
+            errors += validate_wanted(wanted, vocab, snapshot, mechanics)
             errors += [f"wanted.json: no English in en.json for « {t} »" for t in untranslated(wanted, english)]
             errors += [f"wanted.json: English badge with a gender, use it/its: {t}" for t in gendered_english(wanted, english)]
         if (SUMMARIES / "monsters-written.json").exists():
             files.append(SUMMARIES / "monsters-written.json")
             written = load_json(SUMMARIES / "monsters-written.json")
-            errors += validate_written(written, vocab, snapshot)
+            errors += validate_written(written, vocab, snapshot, mechanics)
             # badges marked "source": "spells" are skipped by untranslated(), but these are written by hand
             texts = [t.get("param") for e in (written.get("monsters") or {}).values() for t in e.get("tags") or []]
             texts += [e.get("detail") for e in (written.get("monsters") or {}).values()]

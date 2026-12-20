@@ -129,6 +129,10 @@ def derive(spells: list, passive: dict | None = None) -> dict:
     if any(e["text"].startswith("Tue la cible") and "remplace" not in e["text"] and e.get("target") == "enemies"
            for _, e in pairs):
         add("one_shot")
+    # a kill only on a critical hit (the Lame Vorpale's Décapitation) is still a one-shot, said as such
+    if any(e["text"].startswith("Tue la cible") and "remplace" not in e["text"] and e.get("target") == "enemies"
+           for s in spells for e in _flat(s.get("critEffects") or [])):
+        add("one_shot", "en coup critique")
 
     states = []
     for s, e in pairs:
