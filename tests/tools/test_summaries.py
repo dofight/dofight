@@ -287,11 +287,12 @@ def test_mechanics_need_title_points_and_https_guide():
     assert len(errors) == 2 and all("bad" in e for e in errors)
 
 
-def test_a_sheet_of_steps_may_have_14_points_and_others_12():
+def test_a_sheet_of_steps_may_have_15_points_and_others_12():
     thirteen = [f"Étape {i} : +{i} PM" for i in range(13)]
     assert any("needs 1 to 12 points" in e for e in validate_mechanics({"x": {**SHEET, "points": thirteen}}))
     assert validate_mechanics({"x": {**SHEET, "points": thirteen, "steps": True}}) == []
-    assert any("needs 1 to 14 points" in e for e in validate_mechanics({"x": {**SHEET, "points": thirteen * 2, "steps": True}}))
+    assert validate_mechanics({"x": {**SHEET, "points": thirteen + ["Fin : +1 PA", "Après : +2 PA"], "steps": True}}) == []
+    assert any("needs 1 to 15 points" in e for e in validate_mechanics({"x": {**SHEET, "points": thirteen * 2, "steps": True}}))
     assert any("steps is true or absent" in e for e in validate_mechanics({"x": {**SHEET, "steps": "yes"}}))
 
 

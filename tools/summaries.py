@@ -142,13 +142,14 @@ def validate(summary: dict, vocab: dict, snapshot: dict, mechanics: dict | None 
 
 
 MECHANIC_POINTS_MAX = 12
-# a sheet of steps (`"steps": true`: a cycle, phases, tiers, one point per step) may have 14 (owner, 2026-12-20, F19)
-MECHANIC_STEP_POINTS_MAX = 14
+# a sheet of steps (`"steps": true`: a cycle, phases, tiers, one point per step) may have 15 (owner, 2026-12-20, F19:
+# 14, then 15 for the Auroraire's twelve hours)
+MECHANIC_STEP_POINTS_MAX = 15
 MECHANIC_TEXT_MAX = 160
 
 
 def validate_mechanics(mechanics: dict) -> list:
-    """Errors in mechanics.json: each sheet has a title, a gist, 1 to 12 points (14 for a sheet of steps, marked
+    """Errors in mechanics.json: each sheet has a title, a gist, 1 to 12 points (15 for a sheet of steps, marked
     `"steps": true`; 160 characters at most, like the gist), an https guide link when it has one, and a status."""
     errors = []
     for mid, sheet in mechanics.items():
