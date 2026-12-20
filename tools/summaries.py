@@ -45,39 +45,117 @@ PROPER_NOUN = re.compile(r"(?:(?<=[a-zàâçéèêëîïôûù,;:»)] )|(?<=\b[l
 WORDS = re.compile(r"[\wÀ-ÿ]+")
 
 
-def lexicon(snapshot: dict, vocab: dict, allowed: dict | None = None) -> set:
-    """The words a card may capitalise: those of the game's names (monsters, spells, dungeons and their rooms,
-    sub-areas, the states named in spell effects), the badge labels, and the allowlist (`data/summaries/words.json`)."""
-    names = [m.get("name") or "" for m in snapshot.get("monsters") or []]
-    names += [a for m in snapshot.get("monsters") or [] for a in m.get("subareas") or []]
-    names += [s.get("name") or "" for s in snapshot.get("spells") or []]
+# the game's own short words and elements, written on every card (not in a snapshot name list)
+GAME_TERMS = ["PV", "PA", "PM", "PO", "CaC", "Neutre", "Terre", "Feu", "Eau", "Air", "Critique", "Critiques",
+              "Dommages", "Résistance", "Résistances", "Soins", "Érosion", "Songes", "Glyphe", "Sorts"]
+
+
+class Lexicon(set):
+    """The words of the game's names (a set, for « in »), and how to tell a capitalised word of a card is one: a name
+    of one word, the allowlist, or a word of a longer name only when that whole name is in the same text (« Action »
+    is a word of the spell « Action décisive », not a name on its own)."""
+
+    def __init__(self, names, allowed, words=()):
+        super().__init__()
+        self.single, self.multi, self.allowed = set(), {}, {w.casefold() for w in allowed}
+        # words known on their own: those of monster, dungeon, room and place names (a family « Krokilles »)
+        for n in words:
+            ws = [w.casefold() for w in WORDS.findall(n or "")]
+            self.update(ws)
+            self.single.update(ws)
+        for n in names:
+            ws = [w.casefold() for w in WORDS.findall(n or "")]
+            self.update(ws)
+            if len(ws) == 1:
+                self.single.add(ws[0])
+            for w in ws if len(ws) > 1 else []:
+                self.multi.setdefault(w, set()).add(" ".join(ws))
+        self.update(self.allowed)
+
+    def knows(self, word: str, text: str) -> bool:
+        f = word.casefold()
+        forms = {f, f[:-1] if f.endswith(("s", "x")) else f, f[:-2] if f.endswith("es") else f}
+        if forms & (self.single | self.allowed):
+            return True
+        flat = " ".join(w.casefold() for w in WORDS.findall(text or ""))
+        return any(n in flat for x in forms for n in self.multi.get(x, ()))
+
+
+# the names a spell effect gives (« État Pesanteur (1 tour) », « Invoque : Bombombre à Eau (…) », « … l'état Zombi »).
+# Only states and summons: a sub-spell's name (« Action ! (exécuté par …) », Vortex's hidden passive) is no name a
+# player sees, which is the very thing the check is for.
+EFFECT_NAMES = [re.compile(p) for p in (
+    r"^[ÉE]tats? ([^(;,:]+)", r"Invoque(?: [^:]*)? : ([^(;,]+)", r"(?:l'état|les états|État) ([A-ZÀ-ÝŒ][^(;,:]*)")]
+
+
+def lexicon(snapshot: dict, vocab: dict, allowed: dict | None = None) -> Lexicon:
+    """The game's names a card may capitalise: monsters, spells, dungeons and their rooms, sub-areas, the states and
+    summons named in spell effects, the badge labels, and the allowlist (`data/summaries/words.json`)."""
+    places = [m.get("name") or "" for m in snapshot.get("monsters") or []]
+    places += [a for m in snapshot.get("monsters") or [] for a in m.get("subareas") or []]
+    for d in snapshot.get("dungeons") or []:
+        places += [d.get("name") or ""] + [m.get("name") or "" for m in d.get("maps") or []]
+    # spells and what their effects name: a word of a longer name only with that whole name
+    names = [s.get("name") or "" for s in snapshot.get("spells") or []]
 
     def effects(items):
         for e in items or []:
             yield e.get("text") or ""
             yield from effects(e.get("then"))
     for s in snapshot.get("spells") or []:
-        names += list(effects(s.get("effects"))) + list(effects(s.get("critEffects")))
-    for d in snapshot.get("dungeons") or []:
-        names += [d.get("name") or ""] + [m.get("name") or "" for m in d.get("maps") or []]
+        for text in list(effects(s.get("effects"))) + list(effects(s.get("critEffects"))):
+            names += [m.group(1).strip() for r in EFFECT_NAMES for m in r.finditer(text)]
     for t in (vocab.get("tags") or vocab).values() if isinstance(vocab, dict) else []:
         if isinstance(t, dict):
-            names += [t.get("label") or "", t.get("labelEn") or ""]
-    words = {w.casefold() for n in names for w in WORDS.findall(n)}
-    return words | {w.casefold() for w in (allowed or {})}
+            places += [t.get("label") or "", t.get("labelEn") or ""]
+    # the characteristics' names and the words every card uses for them
+    chars = snapshot.get("characteristics") or {}
+    rows = [chars.get("hp") or {}] + [r for g in chars.get("groups") or [] for r in g.get("rows") or []]
+    places += [(r.get("name") or {}).get("fr") or "" for r in rows]
+    places += GAME_TERMS
+    return Lexicon(names, allowed or {}, places)
 
 
-def unknown_proper_nouns(text: str, words: set) -> list:
+def _known(word: str, text: str, words) -> bool:
+    if isinstance(words, Lexicon):
+        return words.knows(word, text)
+    f = word.casefold()
+    return bool({f, f[:-1] if f.endswith(("s", "x")) else f, f[:-2] if f.endswith("es") else f} & words)
+
+
+def unknown_proper_nouns(text: str, words) -> list:
     """The capitalised words of a card text that are no game name, no badge label and not on the allowlist (a plural
     « Krokilles » counts as its singular)."""
-    out = []
-    for w in PROPER_NOUN.findall(text or ""):
-        parts = [x for x in WORDS.findall(w) if x[:1].isupper()]
-        for x in parts:
-            f = x.casefold()
-            if not ({f, f[:-1] if f.endswith(("s", "x")) else f, f[:-2] if f.endswith("es") else f} & words):
-                out.append(x)
-    return out
+    return [x for w in PROPER_NOUN.findall(text or "") for x in WORDS.findall(w)
+            if x[:1].isupper() and not _known(x, text, words)]
+
+
+def unknown_in_param(param: str, words) -> list:
+    """`unknown_proper_nouns` for a badge parameter, whose first word is checked too (« Zoeuf de Quadrabz »)."""
+    first = re.match(r"([A-ZÀ-ÝŒ][\w'’-]*)", param or "")
+    out = [x for x in WORDS.findall(first.group(1)) if x[:1].isupper() and not _known(x, param, words)] if first else []
+    return out + unknown_proper_nouns(param, words)
+
+
+def unknown_word_errors(files: list, mechanics: dict, words: set) -> list:
+    """The cards' capitalised words that are no game name, no badge label and not on the allowlist."""
+    errors = []
+    for file in files:
+        summary = load_json(file)
+        params = [t.get("param") for t in summary.get("roomTags") or [] if t.get("source") != "spells"]
+        params += [t.get("param") for e in (summary.get("monsters") or {}).values() for t in e.get("tags") or []
+                   if t.get("source") != "spells"]
+        for p in params:
+            errors += [f"{file.name}: « {w} » in « {p} » is no name players see" for w in unknown_in_param(p, words)]
+        texts = [summary.get("strategy")] + [e.get("detail") for e in (summary.get("monsters") or {}).values()]
+        for t in texts:
+            errors += [f"{file.name}: « {w} » in « {t[:60]}… » is no name players see"
+                       for w in unknown_proper_nouns(t, words)]
+    for key, sheet in mechanics.items():
+        for t in [sheet.get("title"), sheet.get("gist"), *(sheet.get("points") or [])]:
+            errors += [f"mechanic {key}: « {w} » in « {t[:60]}… » is no name players see"
+                       for w in unknown_proper_nouns(t, words)]
+    return errors
 
 
 def written_texts(summary: dict) -> list:
@@ -423,6 +501,7 @@ def load_snapshot() -> dict:
         "dungeons": load_json(snap / "dungeons.json"),
         "monsters": load_json(snap / "monsters.json"),
         "spells": load_json(snap / "spells.json"),
+        "characteristics": load_json(snap / "characteristics.json") if (snap / "characteristics.json").exists() else {},
     }
 
 
@@ -469,6 +548,18 @@ def main(argv=None) -> int:
         n = build_monsters(SUMMARIES / "dungeons", snapshot, SUMMARIES / "monsters.json")
         print(f"{n} monsters (dungeon summaries, wanted.json, monsters-written.json, else derived from spells)")
         return 0
+    if command == "words":
+        # capitalised words no player sees as a game name (Vortex's « l'Action », owner, 2026-12-20). A report until
+        # the owner settles the open words, then an error of `validate`.
+        snapshot, vocab = load_snapshot(), load_json(SUMMARIES / "vocabulary.json")
+        mechanics = load_json(SUMMARIES / "mechanics.json")
+        words = lexicon(snapshot, vocab, load_json(SUMMARIES / "words.json")["words"]
+                        if (SUMMARIES / "words.json").exists() else {})
+        files = sorted((SUMMARIES / "dungeons").glob("*.json")) + sorted((SUMMARIES / "zones").glob("*.json"))
+        files += [SUMMARIES / n for n in ("wanted.json", "monsters-written.json") if (SUMMARIES / n).exists()]
+        errors = unknown_word_errors(files, mechanics, words)
+        print("\n".join(errors) if errors else "no unknown word")
+        return 1 if errors else 0
     if command == "prune-english":
         # after `index`: monsters.json holds the badges derived from spells, whose parameters en.json may translate whole
         path = SUMMARIES / "en.json"

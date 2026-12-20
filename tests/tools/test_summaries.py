@@ -475,3 +475,11 @@ def test_a_word_of_the_games_description_made_a_proper_noun_is_found():
     assert unknown_proper_nouns("Jusqu'à l'Action, Vortex a les états Invulnérable", words) == ["Action", "Invulnérable"]
     assert unknown_proper_nouns("les Krokilles en état Zombi, puis Pesanteur, en Repos", words) == []
     assert unknown_proper_nouns("Heurage le téléporte. Vortex frappe.", words) == []
+
+
+def test_a_badge_starting_with_a_misspelt_name_is_found():
+    # « Zoeuf de Quadrabz » for the game's « Zœuf » (2026-12-20): a badge's first word is checked too
+    from tools.summaries import lexicon, unknown_in_param
+    words = lexicon({"monsters": [{"name": "Zœuf", "subareas": []}, {"name": "Quadrabz", "subareas": []}], "spells": [], "dungeons": []}, {})
+    assert unknown_in_param("Zoeuf de Quadrabz", words) == ["Zoeuf"]
+    assert unknown_in_param("Zœuf de Quadrabz", words) == []

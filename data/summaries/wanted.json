@@ -1552,11 +1552,11 @@
     },
     {
      "id": "invulnerable",
-     "param": "sauf en état Scarabouse"
+     "param": "sauf 3 tours après un coup"
     },
     {
      "id": "phase",
-     "param": "Scarabouse, 3 tours"
+     "param": "vulnérable 3 tours si frappé"
     },
     {
      "id": "summons",
@@ -1571,7 +1571,7 @@
      "param": "Roulé-bousé, ligne sans limite"
     }
    ],
-   "detail": "Frappé, il prend l'état Bousier ; au début de son tour suivant, l'état Invulnérable lui est retiré 3 tours, il prend l'état Scarabouse et invoque une Boule Puante. En Scarabouse, tes personnages à 6 cases ou plus perdent 3 PA et 6 PO.",
+   "detail": "Frappé, il perd l'état Invulnérable pour 3 tours au début de son tour suivant et invoque une Boule Puante. Pendant ces 3 tours, tes personnages à 6 cases ou plus perdent 3 PA et 6 PO.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-le-khepricorne.html"
   },
   "4737": {
@@ -1661,7 +1661,7 @@
     },
     {
      "id": "steals",
-     "param": "Force, Agilité, Chance, Intel."
+     "param": "caractéristiques élémentaires"
     }
    ],
    "detail": "Au début de chacun de ses tours, il gagne 2 % de dommages finaux pendant 4 tours par personnage de ton équipe, et vole 3 PA pendant 2 tours à tes personnages à 3 cases ou moins de lui.",

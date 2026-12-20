@@ -139,7 +139,7 @@
      "param": "partage des dommages"
     }
    ],
-   "detail": "Partage épineux le lie à un autre monstre (état Lien Liant, 2 tours) : les dommages subis par l'un sont partagés avec l'autre. Quand il subit des dommages, il gagne 5 % de Vitalité (10 cumuls au plus). Les deux sont désenvoûtables."
+   "detail": "Partage épineux le lie à un autre monstre (2 tours) : les dommages subis par l'un sont partagés avec l'autre. Quand il subit des dommages, il gagne 5 % de Vitalité (10 cumuls au plus). Les deux sont désenvoûtables."
   },
   "7208": {
    "tags": [

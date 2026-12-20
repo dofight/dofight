@@ -5,7 +5,7 @@
  "guideUpdated": "?",
  "dungeon": "Poste de contrôle du Supervizœuf",
  "status": "draft",
- "strategy": "Monstres et Zoeufs explosent en mourant : rester hors des zones. Les morts du Toubibz et de son Zoeuf soignent autour d'eux.",
+ "strategy": "Monstres et Zœufs explosent en mourant : rester hors des zones. Les morts du Toubibz et de son Zœuf soignent autour d'eux.",
  "roomTags": [
   {
    "id": "area_damage",
@@ -24,7 +24,7 @@
     },
     {
      "id": "summons",
-     "param": "Zoeuf de Quadrabz"
+     "param": "Zœuf de Quadrabz"
     }
    ]
   },
@@ -32,7 +32,7 @@
    "tags": [
     {
      "id": "summons",
-     "param": "Zoeuf de Kamikabz"
+     "param": "Zœuf de Kamikabz"
     },
     {
      "id": "moves_self",
@@ -56,14 +56,14 @@
     },
     {
      "id": "summons",
-     "param": "Zoeuf de Toubibz"
+     "param": "Zœuf de Toubibz"
     },
     {
      "id": "moves_self",
      "param": "se téléporte"
     }
    ],
-   "detail": "Sa mort et celle de son Zoeuf soignent autour d'eux : les achever loin des monstres."
+   "detail": "Sa mort et celle de son Zœuf soignent autour d'eux : les achever loin des monstres."
   },
   "8048": {
    "tags": [
@@ -78,14 +78,14 @@
     },
     {
      "id": "summons",
-     "param": "Zoeuf de Balebz"
+     "param": "Zœuf de Balebz"
     },
     {
      "id": "moves",
      "param": "échange de place à sa mort"
     }
    ],
-   "detail": "En mourant, lui et son Zoeuf échangent de place avec l'entité la plus proche et la frappent."
+   "detail": "En mourant, lui et son Zœuf échangent de place avec l'entité la plus proche et la frappent."
   }
  }
 }

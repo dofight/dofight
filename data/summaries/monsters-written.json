@@ -3255,7 +3255,7 @@
      "param": "selon sa phase"
     }
    ],
-   "detail": "À 75, 50 et 25 % de ses PV, il invoque loin de lui un Attribut invulnérable (Force, Puissance puis Esprit de Crocoburio) ; tant qu'il vit, il est invulnérable. Collé à lui en fin de tour, l'Attribut le soigne et lui rend sa phase.",
+   "detail": "À 75, 50 et 25 % de ses PV, il invoque loin de lui une invocation invulnérable (Force, Puissance puis Esprit de Crocoburio) ; tant qu'elle vit, il est invulnérable. Collée à lui en fin de tour, l'invocation le soigne et lui rend sa phase.",
    "mechanics": [
     "gen-z-05-5394"
    ]
