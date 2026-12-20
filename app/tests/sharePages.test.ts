@@ -36,6 +36,9 @@ describe("the preview pages of shared links (F20)", () => {
     expect(page).toContain('<meta property="og:url" content="https://dofight.github.io/d/1/">');
     expect(page).toContain('<meta http-equiv="refresh" content="0; url=/app/?d=1">');
     expect(page).toContain('<meta name="robots" content="noindex">');
+    // the logo, small beside the text (owner, 2026-12-20)
+    expect(page).toContain('<meta property="og:image" content="https://dofight.github.io/images/share.png">');
+    expect(page).toContain('<meta name="twitter:card" content="summary">');
     const english = pages.get("en/d/1/index.html")!;
     expect(english).toContain('<meta property="og:title" content="Royal Gobball&#39;s Court">');
     expect(english).toContain("Dungeon level 30 · Boss: Royal Gobball · 2 monsters.");

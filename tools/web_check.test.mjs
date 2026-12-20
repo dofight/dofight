@@ -96,7 +96,7 @@ function site({ fr = "", en = "", extra = [], skip = [] } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "dofight-site-"));
   const page = (lang, body) =>
     `<!doctype html><html lang="${lang}"><head><meta name="google-site-verification" content="x"></head><body><main id="top"><section id="features"></section><section id="faq"></section>${body}</main></body></html>`;
-  const files = { "index.html": page("fr", fr), "en/index.html": page("en", en), "robots.txt": "x", "sitemap.xml": "x", ".nojekyll": "", "images/og.jpg": "x", "images/favicon.png": "x", "d/1/index.html": "x", "en/d/1/index.html": "x", "m/147/index.html": "x", "en/m/147/index.html": "x" };
+  const files = { "index.html": page("fr", fr), "en/index.html": page("en", en), "robots.txt": "x", "sitemap.xml": "x", ".nojekyll": "", "images/og.jpg": "x", "images/share.png": "x", "images/favicon.png": "x", "d/1/index.html": "x", "en/d/1/index.html": "x", "m/147/index.html": "x", "en/m/147/index.html": "x" };
   for (const p of extra) files[p] = "x";
   for (const [p, body] of Object.entries(files)) {
     if (skip.includes(p)) continue;

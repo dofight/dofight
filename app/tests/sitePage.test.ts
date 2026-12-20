@@ -240,7 +240,7 @@ describe("the presentation's own pictures (app/site/images)", () => {
     const { readdirSync } = await import("node:fs");
     const names = readdirSync(resolve(SITE, "images"));
     const backdrops = ["bg-badges.webp", "bg-follow.webp", "bg-look.webp", "bg-songes.webp", "bg-spells.webp", "bg-trust.webp"];
-    expect(names.sort()).toEqual([...backdrops, "corner-en.png", "corner-fr.png", "favicon.png", "hero-bg.jpg", "logo.png", "og.jpg"]);
+    expect(names.sort()).toEqual([...backdrops, "corner-en.png", "corner-fr.png", "favicon.png", "hero-bg.jpg", "logo.png", "og.jpg", "share.png"]);
     for (const name of names) {
       const bytes = readFileSync(resolve(SITE, "images", name));
       // the sections' backdrops (tools/site_backgrounds.py): no ICCP, EXIF or XMP chunk, and light enough to come

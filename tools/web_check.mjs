@@ -51,7 +51,7 @@ export const SITE_BUDGET = { html: 40 * 1024, firstScreen: 300 * 1024 };
 /** What the presentation is made of; « .nojekyll » is the one hidden file it needs (GitHub Pages serves files as
  * they are). */
 export const SITE_ALLOWED = new Set([".html", ".png", ".jpg", ".webp", ".txt", ".xml"]);
-export const SITE_NEEDS = ["index.html", "en/index.html", "robots.txt", "sitemap.xml", ".nojekyll", "images/og.jpg", "images/favicon.png"];
+export const SITE_NEEDS = ["index.html", "en/index.html", "robots.txt", "sitemap.xml", ".nojekyll", "images/og.jpg", "images/share.png", "images/favicon.png"];
 export const PAGES = { fr: "index.html", en: "en/index.html" };
 /** Where the preview pages of shared links are: a dungeon's (« d ») and a boss's (« m »), in each language. */
 export const PREVIEWS = ["d", "m", "en/d", "en/m"];
