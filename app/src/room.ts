@@ -18,6 +18,8 @@ export interface Room {
   placeless?: true;
   /** Songe mode's hovered groups, as a shared link holds them (site.ts `groupParam`, F20). */
   group?: GroupLink;
+  /** The group came from a shared link: its title says « Groupe partagé », not « Groupe survolé » (owner, F20). */
+  shared?: true;
 }
 
 function inSubarea(s: Snapshot, area: string): Monster[] {

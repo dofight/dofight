@@ -185,7 +185,7 @@ async function refreshView(): Promise<void> {
 /** A room as the panel shows it: its dungeon, monsters and title in the interface language. */
 function shown(r: Room): Room {
   // a group's title in the interface language, whatever it was when the group was read or opened (Fable, F20)
-  if (r.group) r = { ...r, title: groupTitle(r.group) };
+  if (r.group) r = { ...r, title: groupTitle(r.group, r.shared) };
   if (!view || view === snap) return r;
   const dungeon = r.dungeon ? view.dungeons.get(r.dungeon.id) ?? r.dungeon : null;
   const title = r.dungeon ? dungeon!.name : zoneName(english, r.title);
@@ -422,8 +422,10 @@ function songeTick(lines: OcrLine[]): void {
   showRoom();
 }
 
-/** The title of Songe mode's hovered groups: « Groupe survolé · Niv. 180 », « Groupes survolés ». */
-function groupTitle(g: GroupLink): string {
+/** The title of Songe mode's hovered groups: « Groupe survolé · Niv. 180 », « Groupes survolés »; « Groupe partagé »
+ * for one opened from a shared link (owner, 2026-12-20, F20). */
+function groupTitle(g: GroupLink, shared?: boolean): string {
+  if (shared) return g.many ? t("songe.sharedTitleMany") : g.level !== null ? t("songe.sharedTitle", { level: g.level }) : t("songe.sharedTitleNoLevel");
   return g.many ? t("songe.titleMany") : g.level !== null ? t("songe.title", { level: g.level }) : t("songe.titleNoLevel");
 }
 
@@ -3240,7 +3242,7 @@ function openGroup(place: { g: string }, linked: boolean): void {
     return;
   }
   const monsters = known.monsters.map((m) => snap!.monsters.get(m.id)!);
-  room = { dungeon: null, title: groupTitle(known), monsters, counts: new Map(known.monsters.map((m) => [m.id, m.count])), group: known };
+  room = { dungeon: null, title: groupTitle(known, true), monsters, counts: new Map(known.monsters.map((m) => [m.id, m.count])), group: known, shared: true };
   searching = true;
   flipped.clear();
   levels.clear();
