@@ -463,3 +463,15 @@ def test_prune_english_drops_texts_no_summary_shows_and_keeps_the_rest(tmp_path)
     assert gone == ["Tuer le Bouftou Royal en premier."]
     assert sorted(english["text"]) == sorted(used)
     assert english["token"] == {"Pesanteur": "Gravity", "inutilisé": "unused"}
+
+
+def test_a_word_of_the_games_description_made_a_proper_noun_is_found():
+    # Vortex's « jusqu'à l'Action » (owner, 2026-12-20): a hidden passive's name, not a state or spell players see
+    from tools.summaries import lexicon, unknown_proper_nouns
+    snapshot = {"monsters": [{"name": "Vortex", "subareas": []}, {"name": "Krokille", "subareas": []}],
+                "spells": [{"name": "Heurage", "effects": [{"text": "État Zombi (1 tour)", "then": [{"text": "État Pesanteur"}]}]}],
+                "dungeons": []}
+    words = lexicon(snapshot, {}, {"Repos": "saison du jeu"})
+    assert unknown_proper_nouns("Jusqu'à l'Action, Vortex a les états Invulnérable", words) == ["Action", "Invulnérable"]
+    assert unknown_proper_nouns("les Krokilles en état Zombi, puis Pesanteur, en Repos", words) == []
+    assert unknown_proper_nouns("Heurage le téléporte. Vortex frappe.", words) == []

@@ -39,6 +39,57 @@ AGREES = re.compile(r"\b[Ee]lle\b|\b(?:[Ss]i|pas|ni)\s+(?!(?:poussées?|portées
 SELF_LUI = re.compile(r"\bautour de lui\b|\blui-même\b", re.IGNORECASE)
 
 
+# a capitalised word inside a sentence: after a lower-case word, a comma or « l' / d' » (owner, 2026-12-20, Vortex's
+# « l'Action »: a word from the game's description, never seen by players, made a proper noun)
+PROPER_NOUN = re.compile(r"(?:(?<=[a-zàâçéèêëîïôûù,;:»)] )|(?<=\b[lLdD]['’]))([A-ZÀÂÇÉÈÊËÎÏÔÛÙ][\w'’-]*)")
+WORDS = re.compile(r"[\wÀ-ÿ]+")
+
+
+def lexicon(snapshot: dict, vocab: dict, allowed: dict | None = None) -> set:
+    """The words a card may capitalise: those of the game's names (monsters, spells, dungeons and their rooms,
+    sub-areas, the states named in spell effects), the badge labels, and the allowlist (`data/summaries/words.json`)."""
+    names = [m.get("name") or "" for m in snapshot.get("monsters") or []]
+    names += [a for m in snapshot.get("monsters") or [] for a in m.get("subareas") or []]
+    names += [s.get("name") or "" for s in snapshot.get("spells") or []]
+
+    def effects(items):
+        for e in items or []:
+            yield e.get("text") or ""
+            yield from effects(e.get("then"))
+    for s in snapshot.get("spells") or []:
+        names += list(effects(s.get("effects"))) + list(effects(s.get("critEffects")))
+    for d in snapshot.get("dungeons") or []:
+        names += [d.get("name") or ""] + [m.get("name") or "" for m in d.get("maps") or []]
+    for t in (vocab.get("tags") or vocab).values() if isinstance(vocab, dict) else []:
+        if isinstance(t, dict):
+            names += [t.get("label") or "", t.get("labelEn") or ""]
+    words = {w.casefold() for n in names for w in WORDS.findall(n)}
+    return words | {w.casefold() for w in (allowed or {})}
+
+
+def unknown_proper_nouns(text: str, words: set) -> list:
+    """The capitalised words of a card text that are no game name, no badge label and not on the allowlist (a plural
+    « Krokilles » counts as its singular)."""
+    out = []
+    for w in PROPER_NOUN.findall(text or ""):
+        parts = [x for x in WORDS.findall(w) if x[:1].isupper()]
+        for x in parts:
+            f = x.casefold()
+            if not ({f, f[:-1] if f.endswith(("s", "x")) else f, f[:-2] if f.endswith("es") else f} & words):
+                out.append(x)
+    return out
+
+
+def written_texts(summary: dict) -> list:
+    """The texts of a summary written by the generation (strategy, details, written badge parameters)."""
+    texts = [summary.get("strategy")]
+    texts += [t.get("param") for t in summary.get("roomTags") or [] if t.get("source") != "spells"]
+    for entry in (summary.get("monsters") or {}).values():
+        texts.append(entry.get("detail"))
+        texts += [t.get("param") for t in entry.get("tags") or [] if t.get("source") != "spells"]
+    return [t for t in texts if t]
+
+
 def load_json(path: Path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
