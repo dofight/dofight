@@ -366,3 +366,8 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   - A card written for a zone (`monsters-written.json`) says nothing of a monster that does not live there: the
     Abraknyde Chétif's poison under Motivation Sylvestre, which only an Abrakne gives, is not written in the Forêt
     d'Amakna.
+- 2026-12-20 (owner, Vortex): an effect whose value depends on a state, an hour, a phase or a counter says at which
+  moment it is read, when that moment and the effect are apart: « avec le bonus de l'Heure de sa mort », never « de
+  l'Heure en cours » in a sentence about the revival a turn later. Who gets it and when goes with it (Vortex gets the
+  bonus at the death, the monster when it comes back), and whether repeats add up (« ses bonus se cumulent d'Heure
+  en Heure »). When the sheet's lines give two moments for one effect, the game's state descriptions decide.
