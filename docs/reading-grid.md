@@ -96,7 +96,8 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
 `"mechanics"`. The room header shows a chip (« ⓘ Cycle lunaire »); hovering it shows the sheet beside the panel.
 
 - Form: `title`, `gist` (one sentence: what the mechanic is), `points` (1 to 12, one row each, at most 160
-  characters, in the order the fight follows), `guide` (the guide's section, with its anchor), `status` (`draft` until
+  characters, in the order the fight follows; a sheet of steps, marked `"steps": true`, may have 14, owner,
+  2026-12-20), `guide` (the guide's section, with its anchor), `status` (`draft` until
   the owner reviews it).
 - A sheet of steps (a cycle, phases, thresholds, tiers, seasons) reads in one glance: one point per step, in its
   order, « Name : everything this step does » (what it gives on entering, what it passes on at death, its own

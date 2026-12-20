@@ -287,6 +287,14 @@ def test_mechanics_need_title_points_and_https_guide():
     assert len(errors) == 2 and all("bad" in e for e in errors)
 
 
+def test_a_sheet_of_steps_may_have_14_points_and_others_12():
+    thirteen = [f"Étape {i} : +{i} PM" for i in range(13)]
+    assert any("needs 1 to 12 points" in e for e in validate_mechanics({"x": {**SHEET, "points": thirteen}}))
+    assert validate_mechanics({"x": {**SHEET, "points": thirteen, "steps": True}}) == []
+    assert any("needs 1 to 14 points" in e for e in validate_mechanics({"x": {**SHEET, "points": thirteen * 2, "steps": True}}))
+    assert any("steps is true or absent" in e for e in validate_mechanics({"x": {**SHEET, "steps": "yes"}}))
+
+
 def test_room_names_unknown_mechanic():
     errors = validate(summary(mechanics=["nope"]), VOCAB, SNAPSHOT, mechanics={"lunar-cycle": SHEET})
     assert any("unknown mechanic 'nope'" in e for e in errors)

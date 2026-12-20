@@ -142,12 +142,14 @@ def validate(summary: dict, vocab: dict, snapshot: dict, mechanics: dict | None 
 
 
 MECHANIC_POINTS_MAX = 12
+# a sheet of steps (`"steps": true`: a cycle, phases, tiers, one point per step) may have 14 (owner, 2026-12-20, F19)
+MECHANIC_STEP_POINTS_MAX = 14
 MECHANIC_TEXT_MAX = 160
 
 
 def validate_mechanics(mechanics: dict) -> list:
-    """Errors in mechanics.json: each sheet has a title, a gist, 1 to 12 points (160 characters at most, like the
-    gist), an https guide link when it has one, and a status."""
+    """Errors in mechanics.json: each sheet has a title, a gist, 1 to 12 points (14 for a sheet of steps, marked
+    `"steps": true`; 160 characters at most, like the gist), an https guide link when it has one, and a status."""
     errors = []
     for mid, sheet in mechanics.items():
         where = f"mechanic {mid}"
@@ -159,8 +161,11 @@ def validate_mechanics(mechanics: dict) -> list:
         if not gist.strip() or len(gist) > MECHANIC_TEXT_MAX:
             errors.append(f"{where}: gist missing or longer than {MECHANIC_TEXT_MAX} characters")
         points = sheet.get("points") or []
-        if not 1 <= len(points) <= MECHANIC_POINTS_MAX:
-            errors.append(f"{where}: needs 1 to {MECHANIC_POINTS_MAX} points")
+        if sheet.get("steps") not in (None, True):
+            errors.append(f"{where}: steps is true or absent")
+        most = MECHANIC_STEP_POINTS_MAX if sheet.get("steps") is True else MECHANIC_POINTS_MAX
+        if not 1 <= len(points) <= most:
+            errors.append(f"{where}: needs 1 to {most} points")
         errors += [f"{where}: point longer than {MECHANIC_TEXT_MAX} characters: {p[:40]}…" for p in points if len(p) > MECHANIC_TEXT_MAX]
         guide = sheet.get("guide")
         if guide is not None and not str(guide).startswith("https://"):
