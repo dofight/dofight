@@ -4478,7 +4478,7 @@
    "Un monstre tué de nouveau à la même Heure (état Même heure) n'est plus ressuscité. Si Vortex meurt, les monstres en état Zombi meurent aussi.",
    "Tant qu'il est invulnérable, tous les 3 tours dès son tour 4, Heurage donne aux autres monstres le bonus de l'Heure en cours ; ces bonus se cumulent.",
    "Tant qu'il est invulnérable, Vortex met en état Insoignable (1 tour) tes personnages à 2 cases ou moins du monstre en état Zombi qu'il vise.",
-   "Vortex devient vulnérable après 25 tours, quand plus aucun monstre ne l'accompagne : tout le monde est téléporté à sa position de début de combat.",
+   "Vortex devient vulnérable quand chaque monstre a été tué deux fois à la même Heure, pas avant son 26e tour ; tout le monde revient alors à sa case de départ.",
    "À ce moment, ses états Invulnérable et Indéplaçable et son malus de PM sont retirés, et les monstres encore en vie meurent (sauf l'Auroraire).",
    "Vortex reprend l'état Invulnérable 1 tour et passe son tour : on le frappe au tour suivant. Ensuite, Heurage le téléporte au corps à corps de l'Auroraire.",
    "Quand il devient vulnérable, si un monstre a été tué à chacune des 12 Heures, tes personnages subissent ensuite x75 % de dommages."

@@ -7555,10 +7555,10 @@
   "Tant qu'il n'est pas vulnérable, Vortex a les états Invulnérable et Indéplaçable et -100 PM. Au début du combat, il invoque l'Auroraire sur la 12e Heure.": "Until he becomes vulnerable, Vortex has the Invulnerable and Unmovable states and -100 MP. At the start of the fight, he summons the Aurour on the 12th Hour.",
   "Tant qu'il est invulnérable, tous les 3 tours dès son tour 4, Heurage donne aux autres monstres le bonus de l'Heure en cours ; ces bonus se cumulent.": "While he is invulnerable, every 3 turns from his turn 4, Clockrock gives the other monsters the bonus of the current Hour; these bonuses stack.",
   "Tant qu'il est invulnérable, Vortex met en état Insoignable (1 tour) tes personnages à 2 cases ou moins du monstre en état Zombi qu'il vise.": "While he is invulnerable, Vortex puts your characters within 2 cells of the Zombie-state monster he targets in the Unhealable state (1 turn).",
-  "Vortex devient vulnérable après 25 tours, quand plus aucun monstre ne l'accompagne : tout le monde est téléporté à sa position de début de combat.": "Vortex becomes vulnerable after 25 turns, when no monster is left with him: everyone is teleported to their starting position.",
   "À ce moment, ses états Invulnérable et Indéplaçable et son malus de PM sont retirés, et les monstres encore en vie meurent (sauf l'Auroraire).": "At that moment, his Invulnerable and Unmovable states and MP penalty are removed, and the monsters still alive die (except the Aurour).",
   "Quand il devient vulnérable, si un monstre a été tué à chacune des 12 Heures, tes personnages subissent ensuite x75 % de dommages.": "When he becomes vulnerable, if a monster was killed in each of the 12 Hours, your characters then take x75% damage.",
-  "jusqu'à être seul (25 tours)": "until alone (25 turns)"
+  "jusqu'à être seul (25 tours)": "until alone (25 turns)",
+  "Vortex devient vulnérable quand chaque monstre a été tué deux fois à la même Heure, pas avant son 26e tour ; tout le monde revient alors à sa case de départ.": "Vortex becomes vulnerable once every monster has been killed twice at the same Hour, not before his 26th turn; everyone then goes back to their starting cell."
  },
  "token": {
   "il les change en ennemis": "turns them into enemies",
