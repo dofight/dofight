@@ -77,14 +77,14 @@
   "title": "Réaction saisonnière",
   "gist": "Après 5 attaques subies, chaque monstre déclenche un effet selon la saison. Face à la Déchireuse, l'Autel de la Chasse le rejoue, affaibli, en fin de tour.",
   "points": [
-   "Naissances : Ébourifauve -1 PO à tous ; Voracle invisible et soigné ; Domptueuse passe ton tour ; Déchireuse attire d'1 case.",
-   "Chasse : Ébourifauve pose un glyphe (50 % des PV actuels) ; Voracle +10 % critique aux monstres ; Domptueuse échange de place ; Déchireuse +200 Puissance.",
-   "Repos : Ébourifauve renvoie le prochain sort ; Voracle repousse de 3 ; Domptueuse téléporte symétriquement ; Déchireuse désenvoûte tout le monde.",
-   "Bonus de saison pour tout le combat : Naissances +1 PM, Chasse +20 % de dommages finaux, Repos +20 % de vitalité.",
+   "Naissance : +1 PM ; Ébourifauve -1 PO à tous ; Voracle invisible et soigné ; Domptueuse passe ton tour ; Déchireuse attire d'1 case.",
+   "Chasse : +20 % de dommages finaux ; Ébourifauve pose un glyphe (50 % des PV actuels) ; Voracle +10 % critique aux monstres ; Domptueuse échange de place ; Déchireuse +200 Puissance.",
+   "Repos : +20 % de vitalité ; Ébourifauve renvoie le prochain sort ; Voracle repousse de 3 ; Domptueuse téléporte symétriquement ; Déchireuse désenvoûte tout le monde.",
    "Achever un monstre à 4 attaques subies évite son effet."
   ],
   "guide": "https://www.dofuspourlesnoobs.com/autel-de-la-dechireuse.html",
-  "status": "draft"
+  "status": "draft",
+  "steps": true
  },
  "kimbo-glyphs": {
   "title": "Glyphes du Disciple",

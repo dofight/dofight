@@ -146,11 +146,13 @@ MECHANIC_POINTS_MAX = 12
 # 14, then 15 for the Auroraire's twelve hours)
 MECHANIC_STEP_POINTS_MAX = 15
 MECHANIC_TEXT_MAX = 160
+# a point of a sheet of steps may be 200 characters: one step says everything it does (owner, 2026-12-20, F19)
+MECHANIC_STEP_TEXT_MAX = 200
 
 
 def validate_mechanics(mechanics: dict) -> list:
     """Errors in mechanics.json: each sheet has a title, a gist, 1 to 12 points (15 for a sheet of steps, marked
-    `"steps": true`; 160 characters at most, like the gist), an https guide link when it has one, and a status."""
+    `"steps": true`, whose points may be 200 characters; otherwise 160 at most, like the gist), an https guide link when it has one, and a status."""
     errors = []
     for mid, sheet in mechanics.items():
         where = f"mechanic {mid}"
@@ -167,7 +169,8 @@ def validate_mechanics(mechanics: dict) -> list:
         most = MECHANIC_STEP_POINTS_MAX if sheet.get("steps") is True else MECHANIC_POINTS_MAX
         if not 1 <= len(points) <= most:
             errors.append(f"{where}: needs 1 to {most} points")
-        errors += [f"{where}: point longer than {MECHANIC_TEXT_MAX} characters: {p[:40]}…" for p in points if len(p) > MECHANIC_TEXT_MAX]
+        longest = MECHANIC_STEP_TEXT_MAX if sheet.get("steps") is True else MECHANIC_TEXT_MAX
+        errors += [f"{where}: point longer than {longest} characters: {p[:40]}…" for p in points if len(p) > longest]
         guide = sheet.get("guide")
         if guide is not None and not str(guide).startswith("https://"):
             errors.append(f"{where}: guide must be an https link")

@@ -293,6 +293,10 @@ def test_a_sheet_of_steps_may_have_15_points_and_others_12():
     assert validate_mechanics({"x": {**SHEET, "points": thirteen, "steps": True}}) == []
     assert validate_mechanics({"x": {**SHEET, "points": thirteen + ["Fin : +1 PA", "Après : +2 PA"], "steps": True}}) == []
     assert any("needs 1 to 15 points" in e for e in validate_mechanics({"x": {**SHEET, "points": thirteen * 2, "steps": True}}))
+    long = "Chasse : " + "x" * 180
+    assert any("longer than 160" in e for e in validate_mechanics({"x": {**SHEET, "points": [long]}}))
+    assert validate_mechanics({"x": {**SHEET, "points": [long], "steps": True}}) == []
+    assert any("longer than 200" in e for e in validate_mechanics({"x": {**SHEET, "points": [long + "y" * 20], "steps": True}}))
     assert any("steps is true or absent" in e for e in validate_mechanics({"x": {**SHEET, "steps": "yes"}}))
 
 

@@ -352,10 +352,6 @@
   "Niveau 190 seulement : celui qui survit à l'autre OS un personnage par tour : les tuer dans le même tour global.": "Level 190 only: whichever outlives the other one-shots a character each turn: kill both in the same round.",
   "Niveau 190 seulement : aux tours 6, 11, 16…, Grozilla doit commencer son tour à 2 PO ou moins de Grasmera, sinon Apocalypse OS toute l'équipe.": "Level 190 only: on turns 6, 11, 16…, Grozilla must start his turn within 2 range of Grasmera, or Apocalypse one-shots the whole team.",
   "Réaction saisonnière": "Seasonal Reaction",
-  "Naissances : Ébourifauve -1 PO à tous ; Voracle invisible et soigné ; Domptueuse passe ton tour ; Déchireuse attire d'1 case.": "Naissance: Touslecat -1 range to all; Voracle invisible and healed; Killtamer skips your turn; Ripper pulls 1 cell.",
-  "Chasse : Ébourifauve pose un glyphe (50 % des PV actuels) ; Voracle +10 % critique aux monstres ; Domptueuse échange de place ; Déchireuse +200 Puissance.": "Chasse: Touslecat places a glyph (50% current HP); Voracle +10% crit to monsters; Killtamer swaps places; Ripper +200 Power.",
-  "Repos : Ébourifauve renvoie le prochain sort ; Voracle repousse de 3 ; Domptueuse téléporte symétriquement ; Déchireuse désenvoûte tout le monde.": "Repos: Touslecat reflects the next spell; Voracle pushes back 3; Killtamer teleports symmetrically; Ripper dispels everyone.",
-  "Bonus de saison pour tout le combat : Naissances +1 PM, Chasse +20 % de dommages finaux, Repos +20 % de vitalité.": "Season bonus for the whole fight: Naissance +1 MP, Chasse +20% final damage, Repos +20% vitality.",
   "Achever un monstre à 4 attaques subies évite son effet.": "Finishing a monster at 4 attacks taken avoids its effect.",
   "Glyphes du Disciple": "Disciple's Glyphs",
   "Les glyphes du Disciple du Kimbo retirent au Kimbo 400 % de résistances dans deux éléments pour 1 tour.": "Kimbo's Disciple's glyphs remove 400% resistance in two elements from the Kimbo for 1 turn.",
@@ -7558,7 +7554,10 @@
   "À ce moment, ses états Invulnérable et Indéplaçable et son malus de PM sont retirés, et les monstres encore en vie meurent (sauf l'Auroraire).": "At that moment, his Invulnerable and Unmovable states and MP penalty are removed, and the monsters still alive die (except the Aurour).",
   "Quand il devient vulnérable, si un monstre a été tué à chacune des 12 Heures, tes personnages subissent ensuite x75 % de dommages.": "When he becomes vulnerable, if a monster was killed in each of the 12 Hours, your characters then take x75% damage.",
   "jusqu'à être seul (25 tours)": "until alone (25 turns)",
-  "Vortex devient vulnérable quand chaque monstre a été tué deux fois à la même Heure, pas avant son 26e tour ; tout le monde revient alors à sa case de départ.": "Vortex becomes vulnerable once every monster has been killed twice at the same Hour, not before his 26th turn; everyone then goes back to their starting cell."
+  "Vortex devient vulnérable quand chaque monstre a été tué deux fois à la même Heure, pas avant son 26e tour ; tout le monde revient alors à sa case de départ.": "Vortex becomes vulnerable once every monster has been killed twice at the same Hour, not before his 26th turn; everyone then goes back to their starting cell.",
+  "Naissance : +1 PM ; Ébourifauve -1 PO à tous ; Voracle invisible et soigné ; Domptueuse passe ton tour ; Déchireuse attire d'1 case.": "Naissance: +1 MP; Touslecat -1 range to all; Voracle invisible and healed; Killtamer skips your turn; Ripper pulls 1 cell.",
+  "Chasse : +20 % de dommages finaux ; Ébourifauve pose un glyphe (50 % des PV actuels) ; Voracle +10 % critique aux monstres ; Domptueuse échange de place ; Déchireuse +200 Puissance.": "Chasse: +20% final damage; Touslecat places a glyph (50% current HP); Voracle +10% crit to monsters; Killtamer swaps places; Ripper +200 Power.",
+  "Repos : +20 % de vitalité ; Ébourifauve renvoie le prochain sort ; Voracle repousse de 3 ; Domptueuse téléporte symétriquement ; Déchireuse désenvoûte tout le monde.": "Repos: +20% vitality; Touslecat reflects the next spell; Voracle pushes back 3; Killtamer teleports symmetrically; Ripper dispels everyone."
  },
  "token": {
   "il les change en ennemis": "turns them into enemies",
