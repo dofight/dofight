@@ -1433,7 +1433,7 @@
   "points": [
    "Chaque coup qu'il subit soigne celui qui frappe 2 fois de 100 % des dommages infligés ; ses PV baissent quand même.",
    "Chaque coup le téléporte à sa position précédente. Si une entité s'y trouve (téléfrag), il se soigne de 15 % de ses PV max.",
-   "Case départ : il se téléporte en symétrique, renvoie le personnage visé à sa case de début de combat et lui retire 6 PA (1 tour). Les retraits se cumulent.",
+   "Case départ : il se téléporte de l'autre côté de sa cible, la renvoie à sa case de début de combat et lui retire 6 PA (1 tour). Les retraits se cumulent.",
    "Dansorcellement, 2 fois par tour : il échange sa place avec un personnage, lui retire 4 PM (1 tour) et le met en Pesanteur.",
    "Tourbilaule attire tes personnages vers lui : de 6 cases à 4 cases ou moins, de 3 cases à 5 cases, de 1 case jusqu'à 11 cases.",
    "Enfumage : il se téléporte et retire 100 Puissance (1 tour) à tes personnages à 2 cases ou moins de sa case d'arrivée."
@@ -1532,8 +1532,8 @@
    "Quand sa Syncrise touche une cible, il passe à la forme suivante et l'état Invulnérable lui est retiré ; il le reprend au début d'un de ses tours suivants.",
    "Coniféroce : +30 % dommages finaux ; Syncrise : dommages Terre en croix de 10 cases",
    "Scorbois : +50 % dommages finaux ; Syncrise : dommages Air en croix diagonale de 10 cases",
-   "Dracinaire : +25 % dommages finaux ; Syncrise : attire de 3 cases tous les personnages en ligne de vue",
-   "Troncaille : aucun bonus de dommages finaux ; Syncrise : échange de place avec le personnage le plus proche",
+   "Dracinaire : +25 % dommages finaux ; Syncrise : attire de 3 cases tous les personnages et invocations en ligne de vue",
+   "Troncaille : aucun bonus de dommages finaux ; Syncrise : échange de place avec le personnage ou l'invocation le plus proche",
    "En mode Avancé, chaque Mandragon prend l'état Invulnérable au début de son premier tour.",
    "Un Mandragon qui commence son tour seul et avec l'état Invulnérable invoque un Mandragon de forme au hasard.",
    "Lui retirer PA, PM ou PO pour lui donner la forme d'un autre monstre : il lance alors une Syncrise, et si elle touche, l'état Invulnérable lui est retiré.",
@@ -1627,7 +1627,7 @@
    "Exhalation Toxique retire 30 % de résistances dans tous les éléments (2 tours) aux personnages à 3 cases de la case visée, qui est à son contact.",
    "Toxine surprise : si un personnage touché subit des dommages sous 2 tours, ceux des monstres à 3 cases lui sont redirigés 2 tours (désenvoûtable).",
    "Mord Mollet retire 2 PM (3 en coup critique) (1 tour) au CaC pour 1 PA : il peut le lancer sur plusieurs personnages à son contact.",
-   "Soin Diffus vole de la vie. Si sa cible est soignée dans le tour, les monstres au contact de la cible sont soignés de 100 % des dommages subis (?)."
+   "Soin Diffus vole de la vie. Si sa cible est soignée dans le tour, les monstres à son contact sont soignés de 100 % des dommages qu'elle vient de subir."
   ],
   "status": "draft"
  },
@@ -2898,7 +2898,7 @@
   "points": [
    "Le Moon invoque le Darkli Moon une seule fois. Le Darkli Moon a l'état Invulnérable tout le combat.",
    "Le Darkli Moon invoque un totem par tour pendant 4 tours : Feu, Eau, Air et Terre, dans un ordre au hasard.",
-   "Le Darkli Moon pose un glyphe de la couleur de chaque totem.",
+   "À la fin de son tour, le Darkli Moon pose sur sa case un glyphe de la couleur de chaque totem.",
    "Un totem sur son glyphe retire au Moon 200 % de résistance dans son élément, tant que ce totem est en vie.",
    "Frappé dans son élément, un totem est attiré en ligne vers l'attaquant. Il a 100 % de résistance dans cet élément.",
    "Tous les 5 tours, le Darkli Moon tue tous les totems et recommence, dans un nouvel ordre.",
@@ -3065,7 +3065,7 @@
    "L'Attribut (Force, Puissance ou Esprit de Crocoburio) est invulnérable et le rend invulnérable tant qu'il vit.",
    "Pour ce combat, ton personnage a Planter Crocobur (pose l'épée Crocobur) et Récupérer Crocobur ; l'épée vole 16 à 20 PV aux monstres collés à elle.",
    "Au début de son tour, l'épée tue l'Attribut collé à elle : Crocoburio n'est plus invulnérable. Si l'épée meurt, Planter Crocobur ne revient que dans 3 tours.",
-   "Si l'Attribut finit son tour collé à lui, il est soigné de 25 % de ses PV max, reprend sa phase, +200 Puissance, perd l'état Invulnérable ; l'Attribut meurt.",
+   "Si l'Attribut finit son tour collé à lui, il est soigné de 25 % de ses PV max, reprend sa phase, +200 Puissance ; l'Attribut meurt.",
    "Phase par phase : aura de 5, 8 puis 11 cases ; Fuite -50, -75, -100 ; soins reçus x75 %, x50 %, puis l'état Insoignable ; Érosion 10, 20, 30 %.",
    "Sous 25 % de ses PV, sans l'état Esprit de Crocoburio : plus d'aura ni de Bourbier, et ses sorts n'ont plus leurs malus de Fuite, de soins ni d'Érosion.",
    "Si l'Esprit de Crocoburio meurt après la fin de son premier tour, Crocoburio meurt aussi."
@@ -3945,7 +3945,7 @@
    "Avec les états Lumière Rouge, Verte, Bleue et Jaune, il passe en état Lumière Prismatique (2 tours) : son aura retire des Résistances dans tous les éléments.",
    "Avec l'état Lumière Prismatique (aura), Face cachée de la Lune tape en Terre, Feu, Eau et Air au lieu de Neutre, puis cet état est retiré à tous.",
    "Glaive Impartial tape selon ses PV actuels ; avec l'état Lumière Prismatique (aura), il tape aussi selon ses PV manquants.",
-   "En mode Aventure : ses résistances sont plus basses, Face cachée de la Lune retire moins de Portée et il n'invoque pas les Prismantiques."
+   "En mode Aventure : résistances plus basses, Face cachée de la Lune retire moins de Portée ; un de chaque Prismantique est là dès le début."
   ],
   "status": "draft"
  },
@@ -4438,11 +4438,11 @@
   "points": [
    "Jusqu'à l'Action, Vortex a les états Invulnérable et Indéplaçable et -100 PM. Au début du combat, il invoque l'Auroraire sur la 12e Heure.",
    "L'Auroraire avance d'une Heure au début du tour de chaque personnage, et quand un personnage déclenche le Glyphe téléporteur d'un monstre.",
-   "Un monstre tué revient au début du tour suivant en état Zombi, avec 20 % de ses PV : lui et Vortex gagnent le bonus de l'Heure en cours, une fois par Heure.",
+   "Un monstre tué revient au début du tour de Vortex en état Zombi, avec 20 % de ses PV : lui et Vortex gagnent le bonus de l'Heure en cours, une fois par Heure.",
    "Heures I à VI : +10 % Critique et +200 Dommages Critiques ; Intaclable ; +400 Intelligence ; +2 PM ; dommages subis x70 % ; +400 Chance.",
    "Heures VII à XII : +150 Résistances Critiques ; +4 PA ; +400 Force ; Inébranlable ; +30 % Vitalité ; +400 Agilité.",
    "Un monstre tué de nouveau à la même Heure (état Même heure) n'est plus ressuscité. Si Vortex meurt, les monstres en état Zombi meurent aussi.",
-   "Avant l'Action, tous les 3 tours dès son tour 4, Heurage donne aux autres monstres le bonus de l'Heure en cours ; ces bonus se cumulent tant que Vortex vit.",
+   "Avant l'Action, tous les 3 tours dès son tour 4, Heurage donne aux autres monstres le bonus de l'Heure en cours ; ces bonus se cumulent.",
    "Avant l'Action, Vortex met en état Insoignable (1 tour) tes personnages à 2 cases ou moins du monstre en état Zombi qu'il vise.",
    "L'Action vient après 25 tours, quand plus aucun monstre n'accompagne Vortex : tout le monde est téléporté à sa position de début de combat.",
    "À l'Action, les états Invulnérable et Indéplaçable et le malus de PM de Vortex sont retirés, et les monstres encore en vie meurent (sauf l'Auroraire).",
@@ -4795,7 +4795,6 @@
   "gist": "Le sort de quête Craquelure désactive son état Invulnérable pour 1 tour.",
   "points": [
    "La quête « Lumière sur l'ombre » donne à tes personnages le sort Craquelure (1 PO) : il désactive l'état Invulnérable du Craqueleur 1 tour, puis l'état revient.",
-   "Le lanceur de Craquelure prend l'état Thermolacté pour 1 tour : Brume Glaciale, Enchevêtrement Glacial et Érosion Glaciale l'épargnent.",
    "Le lancer à chaque tour avec un personnage différent, et le frapper ce tour-là."
   ],
   "status": "draft"

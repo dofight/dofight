@@ -28,10 +28,10 @@
     },
     {
      "id": "summons",
-     "param": "un chat, 1 combat sur 3"
+     "param": "chats au hasard"
     }
    ],
-   "detail": "Il est Invulnérable jusqu'à être le dernier monstre en vie. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, 1 fois sur 3, il invoque une créature parmi cinq. Tes personnages ont +12 PA.",
+   "detail": "Il est Invulnérable jusqu'à être le dernier monstre en vie. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, il invoque des créatures tirées au hasard parmi cinq. Tes personnages ont +12 PA.",
    "guide": "https://www.dofuspourlesnoobs.com/ecaflipus.html"
   },
   "4299": {

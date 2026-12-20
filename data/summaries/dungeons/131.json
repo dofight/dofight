@@ -37,7 +37,7 @@
     },
     {
      "id": "moves_self",
-     "param": "téléportation symétrique"
+     "param": "de l'autre côté de sa cible"
     }
    ],
    "detail": "Invulnérable tant que ses 2 Kitsounebi vivent. Un Kitsounebi tué seul revient au début du tour du Koumiho, et son tueur subit 35 % de ses PV actuels en Air. Les 2 morts avant ce tour : l'état Invulnérable est retiré, phase 2.",

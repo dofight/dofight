@@ -288,14 +288,14 @@
    "tags": [
     {
      "id": "reflect",
-     "param": "les sorts, si frappé"
+     "param": "sorts qui ôtent PV ou PA"
     },
     {
      "id": "moves",
      "param": "attire"
     }
    ],
-   "detail": "Il protège lui-même ou un autre monstre : frappé ou visé par un retrait de PA, celui-ci renvoie les sorts pendant 1 tour."
+   "detail": "Il protège lui-même ou un autre monstre : pendant 1 tour, celui-ci renvoie les sorts qui lui font perdre des PV ou des PA."
   },
   "789": {
    "tags": [
@@ -313,10 +313,10 @@
    "tags": [
     {
      "id": "reflect",
-     "param": "les sorts, si frappé"
+     "param": "sorts qui ôtent PV ou PA"
     }
    ],
-   "detail": "Il protège lui-même ou un autre monstre : frappé ou visé par un retrait de PA, celui-ci renvoie les sorts pendant 1 tour."
+   "detail": "Il protège lui-même ou un autre monstre : pendant 1 tour, celui-ci renvoie les sorts qui lui font perdre des PV ou des PA."
   },
   "759": {
    "tags": [

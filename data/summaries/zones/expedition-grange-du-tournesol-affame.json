@@ -77,7 +77,7 @@
      "param": "Puissance autour de soi"
     }
    ],
-   "detail": "Protection des Champs attire de 5 cases. Fuyez ! Pauvres fous ! retire 100 Puissance aux personnages en croix de 1 case autour de lui et les téléporte en symétrique. Attiré près de lui, un personnage est à 3 cases ou moins d'un monstre.",
+   "detail": "Protection des Champs attire de 5 cases. Fuyez ! Pauvres fous ! retire 100 Puissance aux personnages à son contact et les téléporte symétriquement par rapport à lui. Attiré près de lui, un personnage est à 3 cases ou moins d'un monstre.",
    "deductions": [
     {
      "text": "Attiré près de lui, un personnage est à 3 cases ou moins d'un monstre.",

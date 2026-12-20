@@ -56,7 +56,7 @@
      "param": "arme, en carré autour de soi"
     }
    ],
-   "detail": "Bonussocac : frappé à l'arme, il gagne 30 Puissance, répercute 30 % des dommages en carré autour de lui. Pixor : frappé ou visé par un retrait PA/PM, il renvoie les sorts 1 tour (désenvoûtable). Cactanus : sa cible subit +15 % de dommages."
+   "detail": "Bonussocac : frappé à l'arme, il gagne 30 Puissance, répercute 30 % des dommages en carré autour de lui. Pixor : 1 tour, il renvoie les sorts qui lui font perdre des PV, PA ou PM (désenvoûtable). Cactanus : sa cible subit +15 % de dommages."
   },
   "4606": {
    "tags": [
@@ -77,7 +77,7 @@
      "param": "1 PM"
     }
    ],
-   "detail": "Mouerté érode sa cible ; sous un état Tactique, l'érosion touche en croix de 1 case. Percépine le fait avancer de 4 cases vers sa cible et se téléporter en symétrique. Camocacterre le rend invisible 2 tours (désenvoûtable)."
+   "detail": "Mouerté érode sa cible ; sous un état Tactique, l'érosion touche en croix de 1 case. Percépine le fait avancer de 4 cases vers sa cible et se téléporter de l'autre côté de sa cible. Camocacterre le rend invisible 2 tours (désenvoûtable)."
   },
   "4607": {
    "tags": [

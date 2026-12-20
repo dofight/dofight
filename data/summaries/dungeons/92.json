@@ -24,7 +24,7 @@
      "param": "Darkli Moon"
     }
    ],
-   "detail": "Il a 200 % de résistance dans chaque élément. Un totem posé sur son glyphe lui retire celle de son élément. Marteau de Moon retire PA, PM et PO, cumulable. Choc Sismique téléporte par symétrie tes personnages qu'il touche.",
+   "detail": "Il a 200 % de résistance dans chaque élément. Un totem sur son glyphe lui retire celle de son élément. Marteau de Moon retire PA, PM et PO, cumulable. Choc Sismique téléporte tes personnages touchés de l'autre côté de la case visée.",
    "mechanics": [
     "gen-92-226"
    ]

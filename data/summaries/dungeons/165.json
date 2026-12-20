@@ -69,7 +69,7 @@
    "tags": [
     {
      "id": "reflect",
-     "param": "1er sort qui le vise, en Repos"
+     "param": "1er sort de dommages, en Repos"
     },
     {
      "id": "glyphs",
@@ -96,7 +96,7 @@
      "param": "résistances"
     }
    ],
-   "detail": "En saison Repos, sa réaction lui donne les états Ripochet et Pesanteur, et il renvoie les sorts qui le visent jusqu'au premier renvoyé. En Chasse, qui finit son tour sur son glyphe perd 50 % de ses PV actuels."
+   "detail": "En saison Repos, sa réaction lui donne les états Ripochet et Pesanteur, et il renvoie les sorts qui lui font perdre des PV, jusqu'au premier renvoyé. En Chasse, qui finit son tour sur son glyphe perd 50 % de ses PV actuels."
   },
   "8039": {
    "tags": [

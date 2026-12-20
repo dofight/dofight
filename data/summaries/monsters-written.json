@@ -29,10 +29,10 @@
     },
     {
      "id": "summons",
-     "param": "une figure, 1 combat sur 3"
+     "param": "figures au hasard"
     }
    ],
-   "detail": "Il est Invulnérable jusqu'à être le dernier monstre en vie. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, 1 fois sur 3, il invoque une créature parmi cinq. Tes personnages ont +12 PA.",
+   "detail": "Il est Invulnérable jusqu'à être le dernier monstre en vie. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, il invoque des créatures tirées au hasard parmi cinq. Tes personnages ont +12 PA.",
    "guide": "https://www.dofuspourlesnoobs.com/ecaflipus.html"
   },
   "4363": {
@@ -47,10 +47,10 @@
     },
     {
      "id": "summons",
-     "param": "un chat, 1 combat sur 3"
+     "param": "chats au hasard"
     }
    ],
-   "detail": "Il est Invulnérable jusqu'à être le dernier monstre en vie. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, 1 fois sur 3, il invoque une créature parmi cinq. Tes personnages ont +12 PA.",
+   "detail": "Il est Invulnérable jusqu'à être le dernier monstre en vie. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, il invoque des créatures tirées au hasard parmi cinq. Tes personnages ont +12 PA.",
    "guide": "https://www.dofuspourlesnoobs.com/ecaflipus.html"
   },
   "4364": {
@@ -65,10 +65,10 @@
     },
     {
      "id": "summons",
-     "param": "un parasite, 1 combat sur 3"
+     "param": "parasites au hasard"
     }
    ],
-   "detail": "Il est Invulnérable jusqu'à être le dernier monstre en vie. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, 1 fois sur 3, il invoque une créature parmi cinq. Tes personnages ont +12 PA.",
+   "detail": "Il est Invulnérable jusqu'à être le dernier monstre en vie. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, il invoque des créatures tirées au hasard parmi cinq. Tes personnages ont +12 PA.",
    "guide": "https://www.dofuspourlesnoobs.com/ecaflipus.html"
   },
   "5228": {
@@ -384,7 +384,7 @@
      "param": "PA"
     }
    ],
-   "detail": "Quand Mot Lésant ou Mot Tourbillonnant touche un de tes personnages, les autres monstres à 1 ou 2 cases du Codem sont soignés des dommages subis. Mot Excitant donne 2 PA pendant 4 tours à un autre monstre."
+   "detail": "Quand Mot Lésant ou Mot Tourbillonnant touche un de tes personnages, les autres monstres à 1 ou 2 cases du Codem sont soignés des dommages que ce personnage vient de subir. Mot Excitant donne 2 PA pendant 4 tours à un autre monstre."
   },
   "4000": {
    "tags": [
@@ -798,18 +798,18 @@
    "tags": [
     {
      "id": "reflect",
-     "param": "sorts, une fois frappé"
+     "param": "sorts qui ôtent PV ou PA"
     },
     {
      "id": "moves",
      "param": "repousse en ligne"
     }
    ],
-   "detail": "Renvoi Fantômatique va sur elle ou un autre monstre : dès que le porteur subit des dommages ou un retrait de PA, il renvoie 1 tour les sorts qui le visent. Le désenvoûter avant de frapper : sinon tes sorts te reviennent.",
+   "detail": "Renvoi Fantômatique va sur elle ou un autre monstre : pendant 1 tour, le porteur renvoie les sorts qui lui font perdre des PV ou des PA. Le désenvoûter avant de frapper : sinon tes sorts te reviennent.",
    "deductions": [
     {
      "text": "Le désenvoûter avant de frapper : sinon tes sorts te reviennent.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -2093,20 +2093,20 @@
      "param": "repousse de 4 cases"
     }
    ],
-   "detail": "Controoll : sa cible devient Inébranlable et revient à sa case de départ à la fin de son tour ; déplacée de force (pas en marchant), elle perd 3 PA, 3 PM et subit des dommages Air. Frappé en Air ou Eau, il se soigne (Absorption, 2 tours)."
+   "detail": "Controoll : sa cible devient Inébranlable et finit son tour ramenée à sa case de début de tour ; déplacée de force (pas en marchant), elle perd 3 PA, 3 PM et subit des dommages Air. Frappé en Air ou Eau, il se soigne (Absorption, 2 tours)."
   },
   "2637": {
    "tags": [
     {
      "id": "reflect",
-     "param": "sorts, une fois frappé"
+     "param": "sorts qui ôtent PV ou PA"
     },
     {
      "id": "moves",
      "param": "repousse de 6 cases"
     }
    ],
-   "detail": "Miroir Magique : dès qu'il subit des dommages ou une tentative de retrait de PA, il renvoie les sorts qui le visent pendant 5 tours (désenvoûtable). Bouge de là repousse de 6 cases."
+   "detail": "Miroir Magique : pendant 5 tours, il renvoie les sorts qui lui font perdre des PV ou des PA (désenvoûtable). Bouge de là repousse de 6 cases."
   },
   "2791": {
    "tags": [

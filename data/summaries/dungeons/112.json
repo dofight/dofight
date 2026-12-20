@@ -148,7 +148,7 @@
      "param": "Pépite croquante si frappé"
     }
    ],
-   "detail": "Enrobage soigne les monstres en croix de 1 case et leur donne 2 PM. Le Croqueleur reçoit ces 2 PM où qu'il soit (désenvoûtable). Chocoskarfarce : les monstres à 1 ou 2 cases de sa cible sont soignés des dommages qu'elle subit."
+   "detail": "Enrobage soigne les monstres en croix de 1 case et leur donne 2 PM. Le Croqueleur reçoit ces 2 PM où qu'il soit (désenvoûtable). Chocoskarfarce : les monstres à 1 ou 2 cases de sa cible sont soignés des dommages qu'elle vient de subir."
   },
   "5681": {
    "tags": [

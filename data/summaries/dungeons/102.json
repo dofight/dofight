@@ -119,7 +119,7 @@
     },
     {
      "id": "moves_self",
-     "param": "charge en ligne"
+     "param": "charge, passe derrière sa cible"
     }
    ],
    "detail": "Chaque fois qu'un de tes personnages subit des dommages, le Morsquale gagne 20 Puissance pendant 2 tours (désenvoûtable). Pattes Harassent : pendant 2 tours, les soins que reçoit sa cible sont réduits (x80 %)."
