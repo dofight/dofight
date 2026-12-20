@@ -371,3 +371,6 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   l'Heure en cours » in a sentence about the revival a turn later. Who gets it and when goes with it (Vortex gets the
   bonus at the death, the monster when it comes back), and whether repeats add up (« ses bonus se cumulent d'Heure
   en Heure »). When the sheet's lines give two moments for one effect, the game's state descriptions decide.
+- 2026-12-20 (owner, Vortex's « l'Action »): a word taken from the game's description or a passive's name, which the
+  player never sees as a state or a spell, is not made a proper noun on a card (« jusqu'à l'Action »): write what
+  the player sees (« tant qu'il n'est pas vulnérable », « quand il devient vulnérable »).

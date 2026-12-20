@@ -4468,20 +4468,20 @@
  },
  "gen-87-3835": {
   "title": "Les Heures de Vortex",
-  "gist": "Un monstre tué revient avec le bonus de l'Heure de sa mort ; Vortex, Invulnérable jusqu'à l'Action, le gagne aussi dès cette mort, une fois par Heure.",
+  "gist": "Un monstre tué revient avec le bonus de l'Heure de sa mort ; Vortex le gagne aussi dès cette mort, une fois par Heure, et le garde tout le combat.",
   "points": [
-   "Jusqu'à l'Action, Vortex a les états Invulnérable et Indéplaçable et -100 PM. Au début du combat, il invoque l'Auroraire sur la 12e Heure.",
+   "Tant qu'il n'est pas vulnérable, Vortex a les états Invulnérable et Indéplaçable et -100 PM. Au début du combat, il invoque l'Auroraire sur la 12e Heure.",
    "L'Auroraire avance d'une Heure au début du tour de chaque personnage, et quand un personnage déclenche le Glyphe téléporteur d'un monstre.",
    "Un monstre tué revient au début du tour de Vortex en état Zombi (20 % de ses PV) avec le bonus de l'Heure de sa mort ; ces bonus se cumulent de mort en mort.",
    "Heures I à VI : +10 % Critique et +200 Dommages Critiques ; Intaclable ; +400 Intelligence ; +2 PM ; dommages subis x70 % ; +400 Chance.",
    "Heures VII à XII : +150 Résistances Critiques ; +4 PA ; +400 Force ; Inébranlable ; +30 % Vitalité ; +400 Agilité.",
    "Un monstre tué de nouveau à la même Heure (état Même heure) n'est plus ressuscité. Si Vortex meurt, les monstres en état Zombi meurent aussi.",
-   "Avant l'Action, tous les 3 tours dès son tour 4, Heurage donne aux autres monstres le bonus de l'Heure en cours ; ces bonus se cumulent.",
-   "Avant l'Action, Vortex met en état Insoignable (1 tour) tes personnages à 2 cases ou moins du monstre en état Zombi qu'il vise.",
-   "L'Action vient après 25 tours, quand plus aucun monstre n'accompagne Vortex : tout le monde est téléporté à sa position de début de combat.",
-   "À l'Action, les états Invulnérable et Indéplaçable et le malus de PM de Vortex sont retirés, et les monstres encore en vie meurent (sauf l'Auroraire).",
+   "Tant qu'il est invulnérable, tous les 3 tours dès son tour 4, Heurage donne aux autres monstres le bonus de l'Heure en cours ; ces bonus se cumulent.",
+   "Tant qu'il est invulnérable, Vortex met en état Insoignable (1 tour) tes personnages à 2 cases ou moins du monstre en état Zombi qu'il vise.",
+   "Vortex devient vulnérable après 25 tours, quand plus aucun monstre ne l'accompagne : tout le monde est téléporté à sa position de début de combat.",
+   "À ce moment, ses états Invulnérable et Indéplaçable et son malus de PM sont retirés, et les monstres encore en vie meurent (sauf l'Auroraire).",
    "Vortex reprend l'état Invulnérable 1 tour et passe son tour : on le frappe au tour suivant. Ensuite, Heurage le téléporte au corps à corps de l'Auroraire.",
-   "À l'Action, si un monstre a été tué à chacune des 12 Heures, tes personnages subissent ensuite x75 % de dommages."
+   "Quand il devient vulnérable, si un monstre a été tué à chacune des 12 Heures, tes personnages subissent ensuite x75 % de dommages."
   ],
   "status": "draft"
  },

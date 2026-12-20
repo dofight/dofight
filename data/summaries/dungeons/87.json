@@ -20,11 +20,11 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "jusqu'à l'Action, après 25 tours"
+     "param": "jusqu'à être seul (25 tours)"
     },
     {
      "id": "phase",
-     "param": "l'Action, après 25 tours"
+     "param": "seul, après 25 tours"
     },
     {
      "id": "revives",
