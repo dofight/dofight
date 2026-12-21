@@ -52,7 +52,7 @@
      "param": "Cochon de Farle"
     }
    ],
-   "detail": "Elle a +20 % Résistance (tous éléments) pour tout le combat, et 4000 Bouclier désenvoûtable au bout de 2 tours, puis tous les 3 tours. À sa mort, tes personnages reçoivent l'état Masque de boue. Au bout de 10 tours, elle se tue."
+   "detail": "Elle a +20 % Résistance (tous éléments) pour tout le combat, et 4000 Bouclier désenvoûtable au bout de 2 tours, puis tous les 3 tours. À sa mort, tes personnages gagnent ces bonus (état Masque de boue). Au bout de 10 tours, elle se tue."
   },
   "7862": {
    "tags": [

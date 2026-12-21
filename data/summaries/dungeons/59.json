@@ -33,7 +33,7 @@
      "param": "se téléporte, sans Invulnérable"
     }
    ],
-   "detail": "Au début du tour de chaque joueur, deux glyphes sont posés sous ce joueur pour tout le combat. Invulnérable, il peut invoquer un Sporakne. Quand un Sporakne qu'il a invoqué meurt sur un Glyphe Daidisse, son état Invulnérable est retiré.",
+   "detail": "Au début du tour de chaque joueur, deux glyphes sont posés sous ce joueur pour tout le combat. Invulnérable, il peut invoquer un Sporakne. Si son Sporakne meurt sur un Glyphe Daidisse (tue en fin de tour), son état Invulnérable est retiré.",
    "mechanics": [
     "gen-59-2968"
    ],
@@ -43,7 +43,7 @@
      "status": "à vérifier"
     },
     {
-     "text": "Loute attire de 3 cases : un personnage attiré sur un Glyphe Daivain y commence son tour suivant.",
+     "text": "Loute attire de 3 cases : un personnage attiré sur un Glyphe Daivain (tue en début de tour) y commence son tour suivant.",
      "status": "à vérifier"
     },
     {
