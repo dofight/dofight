@@ -40,6 +40,7 @@ export const COMMANDS: Record<string, Answer> = {
   side_show: (args) => deskOf().show(label(args), !!args?.resizable),
   side_fold: (args) => deskOf().fold(label(args), !!args?.folded, Number(args?.height)),
   side_detached: (args) => deskOf().detach(label(args)),
+  side_keyboard: none, // a frame of the page takes the keyboard at a click anyway
   // never reached from a browser tab
   send_report: unavailable("send_report"),
   install_ocr: unavailable("install_ocr"),

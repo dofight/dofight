@@ -24,11 +24,11 @@ describe("drawCard (F7: a monster's card in its own window)", () => {
   it("keeps the level field being typed in, its bar, and « + N autres sorts » opened", () => {
     const box = document.createElement("div");
     drawCard(box, card(lvl(""), '<details class="spmore"><summary>+2</summary></details>'));
-    const field = box.querySelector("input")!;
+    const field = box.querySelector(".lvlstats input")!;
     const bar = box.querySelector(".peek-bar");
     box.querySelector("details")!.open = true;
     drawCard(box, card(lvl("60"), '<details class="spmore"><summary>+2</summary></details>'));
-    expect(box.querySelector("input")).toBe(field);
+    expect(box.querySelector(".lvlstats input")).toBe(field);
     expect(field.value).toBe("60");
     expect(box.querySelector(".peek-bar")).toBe(bar);
     expect(box.querySelector("details")!.open).toBe(true);

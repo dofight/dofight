@@ -828,6 +828,29 @@ mark.hit{background:var(--gold-soft);color:inherit;border-radius:3px;box-shadow:
 #peek:not(.detached) .peek-fold{display:none}
 #peek.folded>:not(.toast)>:not(.peek-bar){display:none}
 #peek.folded>:not(.toast){overflow:hidden}
+/* « Chercher dans la fiche » (owner, 2026-12-21; render/sheetFind.ts): a 🔍 in the bar, its row under the bar's title,
+   inside the bar so it stays at the top while the sheet scrolls; the match looked at in solid gold */
+.peek-bar:has(.sheet-find:not([hidden])){flex-wrap:wrap;height:auto;row-gap:4px;padding-bottom:4px}
+.peek-find{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);cursor:pointer;margin-left:auto;flex:none}
+.peek-find:hover,.peek-find[aria-expanded="true"]{background:var(--line);color:var(--fg)}
+.peek-find .ic{width:14px;height:14px}
+.peek-find~.peek-fold{margin-left:0}
+.sheet-find{order:1;flex:1 0 100%;display:flex;align-items:center;gap:4px;box-sizing:border-box;background:var(--bg);border:1px solid var(--gold);border-radius:8px;padding:0 2px 0 8px;cursor:auto;color:var(--fg)}
+.sheet-find[hidden]{display:none}
+.sheet-find .find-ic{display:inline-flex;color:var(--gold)}
+.sheet-find .find-ic .ic{width:13px;height:13px}
+.sheet-find-q{flex:1;min-width:0;background:none;border:0;color:var(--fg);font:inherit;font-size:12.5px;padding:4px 0;user-select:text}
+.sheet-find-q:focus-visible{outline:none}
+.sheet-find-q::placeholder{color:var(--muted)}
+.sheet-find-count{flex:none;color:var(--muted);font-size:12px;white-space:nowrap}
+.sheet-find button{display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;border-radius:5px;background:none;color:var(--muted);cursor:pointer;flex:none}
+.sheet-find button:hover{background:var(--line);color:var(--fg)}
+.sheet-find button .ic{width:12px;height:12px}
+.sheet-find-prev .ic{transform:rotate(-90deg)}
+.sheet-find-next .ic{transform:rotate(90deg)}
+#peek.folded .sheet-find{display:none}
+#peek mark.hit{scroll-margin-block:64px 12px} /* scrolled to, never under the bar that sticks at the top */
+#peek mark.hit.cur{background:var(--gold);color:var(--bg)}
 /* a sheet's title in its bar (barHead): a mechanic's, « Comment y aller »'s, « Succès »'s, cut with « … » if narrow */
 .peek-bar .bar-head>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* folded, the bar sits in the middle: as much room above as below (owner, 2026-11-27: the sheet's own bottom padding

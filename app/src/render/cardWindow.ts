@@ -1,5 +1,6 @@
 import { patchStats } from "./monster";
 import { sheetBar } from "./sheetBar";
+import { findWords } from "./sheetFind";
 import { esc } from "./html";
 import { t } from "../i18n";
 import type { CardSheetAsk } from "../sides";
@@ -29,6 +30,7 @@ function barWords(bar: Element): void {
   say(bar.querySelector(".peek-close"), t("peek.closeDetached"));
   const fold = bar.querySelector(".peek-fold");
   say(fold, t(fold?.getAttribute("aria-expanded") === "false" ? "peek.unfold" : "peek.fold"));
+  findWords(bar);
 }
 
 /** Lays the card out: the first time with its bar, then in place, keeping what the player is doing in it (the level

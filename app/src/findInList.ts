@@ -35,15 +35,16 @@ export const matches = (text: string, query: string): boolean => {
   return !q || text.includes(q);
 };
 
-/** Wraps each match of `query` in the text under `root` in <mark class="hit"> (accents and case ignored). */
-export function highlight(root: HTMLElement, query: string): void {
+/** Wraps each match of `query` in the text under `root` in <mark class="hit"> (accents and case ignored), except
+ * under `skip` (a pinned sheet's bar). */
+export function highlight(root: HTMLElement, query: string, skip?: string): void {
   const q = normalize(query).trim();
   if (!q) return;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes: Text[] = [];
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const parent = (n as Text).parentElement;
-    if (parent && !parent.closest(".sr-only, mark, script, style")) nodes.push(n as Text);
+    if (parent && !parent.closest(".sr-only, mark, script, style") && !(skip && parent.closest(skip))) nodes.push(n as Text);
   }
   for (const node of nodes) {
     const text = node.data;

@@ -16,6 +16,8 @@ import { resizedByPlayer, type CardOfWindow, type StatsOfWindow } from "./sides"
 import { scrollbarsWhileScrolling } from "./scrollbars";
 import { installTooltip } from "./tooltip";
 import { cardSheetTarget, drawCard } from "./render/cardWindow";
+import { SheetFind } from "./render/sheetFind";
+import { matchesShortcut } from "./shortcut";
 
 installTooltip(document); // the page's own tooltips (tooltip.ts)
 
@@ -53,6 +55,10 @@ window.addEventListener("resize", () => applyViewHeight(document.documentElement
 document.addEventListener("click", (e) => {
   if ((e.target as Element).closest(".peek-close")) return void emit("peek:close", { label });
   if ((e.target as Element).closest(".peek-fold")) return void toggleFold();
+  if ((e.target as Element).closest(".peek-find")) return void (find.isOpen ? closeFind() : openFind());
+  if ((e.target as Element).closest(".sheet-find-next")) return void find.step(1);
+  if ((e.target as Element).closest(".sheet-find-prev")) return void find.step(-1);
+  if ((e.target as Element).closest(".sheet-find-close")) return void closeFind();
   // « Comment y aller »: a command to copy goes to the panel, which owns the clipboard
   if (sheetCopy(e.target as Element, (command) => void emit("peek:copy", { command, label }))) return;
   const link = (e.target as HTMLElement).closest<HTMLAnchorElement>("a.guide, a.quest");
@@ -63,7 +69,7 @@ document.addEventListener("click", (e) => {
 
 // text selected in the sheet (its title too): the panel copies it, this window cannot take the focus
 document.addEventListener("mouseup", (e) => {
-  if (e.button !== 0) return;
+  if (e.button !== 0 || (e.target as Element).closest?.(".sheet-find")) return; // the search's own field
   const text = takeSelection(window.getSelection(), document.getElementById("peek")!);
   if (text) void emit("peek:copytext", { text, label });
 });
@@ -114,6 +120,7 @@ void getCurrentWindow().onResized(async () => {
 function detach(tell = true): void {
   if (detached) return;
   detached = true;
+  keyboard = false; // its own window now: it keeps the keyboard whatever its search does
   if (tell) void emit("peek:detach", { label });
   // the player's own window now: a click on it gives it the focus (owner, 2026-11-20), so Escape closes it. On
   // macOS the panel conversion also has to be told, or it keeps refusing the keyboard (platform::detached_side).
@@ -166,6 +173,63 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && detached) void emit("peek:close", { label });
 });
 
+/* ---------- « Chercher dans la fiche » (owner, 2026-12-21; render/sheetFind.ts) ---------- */
+
+// The webview's own find (Ctrl+F) is not there on every system: the sheet has its own, from its bar's 🔍 or the
+// panel's search and filter shortcuts once the sheet has the keyboard. A sheet beside the panel stays there (owner,
+// 2026-12-21: not detached by the 🔍): the 🔍's click gives its window the keyboard (side_keyboard) for as long as the
+// search is open, at once, not at a second click; it grows by the search's row, as the panel sizes it.
+const find = new SheetFind(() => document.getElementById("peek")!.firstElementChild as HTMLElement | null);
+/** An attached sheet's window was given the keyboard for its search (given back when the search closes). */
+let keyboard = false;
+function openFind(): void {
+  if (document.getElementById("peek")!.classList.contains("folded")) void toggleFold();
+  if (!detached) {
+    keyboard = true;
+    void invoke("side_keyboard", { label, on: true });
+  } else if (!document.hasFocus()) void invoke("side_keyboard", { label, on: true }); // a click on its 🔍: the field takes the keys now
+  find.open();
+  if (!detached) resizeAttached();
+}
+function closeFind(): void {
+  find.close();
+  if (keyboard) releaseKeyboard();
+  if (!detached) resizeAttached();
+}
+function releaseKeyboard(): void {
+  keyboard = false;
+  if (!detached) void invoke("side_keyboard", { label, on: false });
+}
+/** The size of the last sheet the panel placed here: asked again with the search's row shown or gone. */
+let lastRender: { token: number; width?: number; minWidth?: number } | null = null;
+function resizeAttached(): void {
+  const card = document.getElementById("peek")!.firstElementChild as HTMLElement | null;
+  if (!card || !lastRender) return;
+  placedSize = null; // the panel sizes it again: not the player
+  const height = Math.ceil(sheetHeight(card) * drawnScale(document));
+  void emit("peek:size", { ...lastRender, height, label });
+}
+document.addEventListener("keydown", (e) => {
+  if (!(detached || keyboard) || !document.getElementById("peek")!.classList.contains("pinned")) return;
+  const settings = loadSettings(localStorage);
+  if (!matchesShortcut(e, settings.searchShortcut) && !matchesShortcut(e, settings.filterShortcut)) return;
+  e.preventDefault();
+  openFind();
+});
+document.addEventListener("keydown", (e) => {
+  if (!(e.target as Element).closest?.(".sheet-find")) return;
+  if (e.key === "Escape") {
+    e.stopPropagation(); // the search closes, not the sheet
+    closeFind();
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    find.step(e.shiftKey ? -1 : 1);
+  }
+}, { capture: true });
+document.addEventListener("input", (e) => {
+  if ((e.target as Element).closest?.(".sheet-find-q")) find.run();
+});
+
 // the panel copied it (or could not): the sheet says so
 void listen<{ command: string; ok: boolean; to: string }>("peek:copied", ({ payload }) => {
   if (payload.to === label) sheetCopied(document, payload.command, payload.ok);
@@ -175,6 +239,7 @@ void listen<{ token: number; html: string; pinned?: boolean; width?: number; fit
   if (payload.to !== label || detached) return;
   placedSize = null; // the panel sizes it again: not the player
   stats = payload.stats ?? null;
+  if (keyboard) releaseKeyboard(); // another sheet: its search is gone with the old one
   const box = document.getElementById("peek")!;
   // a pinned sheet (clicked, or « Comment y aller ») has its bar: moved and closed from there; a hover preview goes
   // with the pointer
@@ -206,6 +271,7 @@ void listen<{ token: number; html: string; pinned?: boolean; width?: number; fit
   const minWidth = need ? Math.ceil(need * k) : undefined;
   const height = (card ? sheetHeight(card) : box.getBoundingClientRect().height) * k;
   const width = payload.width ? Math.ceil(box.getBoundingClientRect().width * k) : undefined;
+  lastRender = { token: payload.token, width, minWidth };
   void emit("peek:size", { token: payload.token, height: Math.ceil(height), width, minWidth, label });
 });
 
@@ -214,6 +280,7 @@ void listen<{ token: number; html: string; pinned?: boolean; width?: number; fit
 void listen<{ html: string; to: string }>("peek:update", ({ payload }) => {
   if (payload.to !== label || detached) return;
   updateEffects(document.getElementById("peek")!, payload.html);
+  if (find.isOpen) find.run(true);
 });
 
 // a stats sheet at another level (F18): pinned beside the panel or a card's window it follows that card, detached its
@@ -222,6 +289,7 @@ void listen<{ html: string; stats?: StatsOfWindow; to: string }>("stats:update",
   if (payload.to !== label) return;
   if (payload.stats) stats = payload.stats;
   updateStatSheet(document.getElementById("peek")!, payload.html);
+  if (find.isOpen) find.run(true);
 });
 // an attached side window cannot take the keyboard: a press in the stats sheet's Songes field detaches the sheet
 // where it is, so the level can be typed (owner, 2026-12-17)
@@ -262,6 +330,7 @@ void listen<{ html: string; card: CardOfWindow; lang?: Lang; to: string }>("card
   if (payload.lang && host.bundled) setLang(payload.lang); // the panel's language, for its bar's words
   drawCard(document.getElementById("peek")!, payload.html);
   padForScrollbar(document.getElementById("peek")!.firstElementChild as HTMLElement); // a new element (drawCard)
+  if (find.isOpen) find.run(true); // what was searched, found again in the card drawn again
 });
 
 // its level: a grade's chip or the Songes field, drawn again by the panel at that level

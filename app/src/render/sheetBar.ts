@@ -1,5 +1,6 @@
 import { t } from "../i18n";
 import { icon } from "./icons";
+import { findButton, findRow } from "./sheetFind";
 
 /** The bar at the top of a pinned sheet: the only part that moves or detaches it, so everything under it can be
  * selected and copied (owner, 2026-11-22). It holds the sheet's title (barHead), which is not copied (owner,
@@ -8,7 +9,7 @@ export function sheetBar(pinned: boolean, head = ""): string {
   if (!pinned) return "";
   // « Réduire »: a detached sheet folds to this bar alone (owner, 2026-11-27); shown once detached (styles.css)
   const fold = `<button type="button" class="peek-fold" title="${t("peek.fold")}" aria-label="${t("peek.fold")}" aria-expanded="true">${icon("chevron")}</button>`;
-  return `<div class="peek-bar" title="${t("peek.detach")}"><span class="grip" aria-hidden="true"></span>${head ? `<span class="bar-head">${head}</span>` : ""}${fold}<button type="button" class="peek-close" title="${t("peek.close")}" aria-label="${t("peek.close")}">${icon("close")}</button></div>`;
+  return `<div class="peek-bar" title="${t("peek.detach")}"><span class="grip" aria-hidden="true"></span>${head ? `<span class="bar-head">${head}</span>` : ""}${findButton()}${findRow()}${fold}<button type="button" class="peek-close" title="${t("peek.close")}" aria-label="${t("peek.close")}">${icon("close")}</button></div>`;
 }
 
 /** A pinned sheet's title, taken out of its body for its bar (owner, 2026-11-27): the sheet starts with what
@@ -56,9 +57,9 @@ export function foldedHeight(barBottom: number, scale: number, belowCss: number,
   return Math.ceil(barBottom * scale + belowCss * zoom);
 }
 
-/** True when a press on `target` may move the sheet: on its bar, not on its ✕. */
+/** True when a press on `target` may move the sheet: on its bar, not on its buttons nor its search row. */
 export function startsSheetDrag(target: Element): boolean {
-  return !!target.closest(".peek-bar") && !target.closest("button, a");
+  return !!target.closest(".peek-bar") && !target.closest("button, a, .sheet-find");
 }
 
 /** A sheet's whole height as drawn, in CSS pixels: its cap (styles.css) lifted for the measure, so a sheet shown

@@ -52,6 +52,17 @@ fn side_detached(app: tauri::AppHandle, label: String) -> Result<(), String> {
     Ok(())
 }
 
+/// « Chercher dans la fiche » in a sheet still beside the panel (owner, 2026-12-21): its search field takes the keyboard
+/// at the 🔍's click, the sheet staying where it is (`on`), and gives it up when the search closes. Only on that click:
+/// a sheet never takes the keyboard on its own, so the game keeps it.
+#[tauri::command]
+fn side_keyboard(app: tauri::AppHandle, label: String, on: bool) -> Result<(), String> {
+    let side = app.get_webview_window(&label).ok_or("no such window")?;
+    side.set_focusable(on).map_err(|e| e.to_string())?;
+    platform::keyboard_side(&side, on);
+    Ok(())
+}
+
 /// A detached sheet folded to its bar, or unfolded (owner, 2026-11-27): the window takes `height` (logical px, the
 /// page measured it). Folded, it is held at that height (its edges still widen it); unfolded, the usual minimum is back.
 #[tauri::command]
@@ -451,6 +462,7 @@ pub fn run() {
             panel_show,
             side_show,
             side_detached,
+            side_keyboard,
             side_fold,
             save_geometry,
             set_shortcut,

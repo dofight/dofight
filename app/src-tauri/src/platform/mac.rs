@@ -946,10 +946,20 @@ pub fn show_panel(panel: &tauri::WebviewWindow, mode: &str) -> Result<(), String
 /// A sheet the player dragged away is their own window from then on: a click on it may make it the key window, so
 /// Escape closes it. The others never take the keyboard, so the game keeps it (owner, 2026-11-20).
 pub fn detached_side(side: &tauri::WebviewWindow) {
+    keyboard_side(side, true);
+}
+
+/// A sheet's search asked for the keyboard (side_keyboard, `on`), or gave it back: made the key window at once, then
+/// back to a panel that never takes the keyboard on its own (to_overlay_panel).
+pub fn keyboard_side(side: &tauri::WebviewWindow, on: bool) {
     use tauri_nspanel::ManagerExt;
     let window = side.clone();
     let _ = side.run_on_main_thread(move || {
         match window.app_handle().get_webview_panel(window.label()) {
+            Ok(panel) if !on => {
+                panel.set_becomes_key_only_if_needed(true);
+            }
+            Err(_) if !on => {}
             Ok(panel) => {
                 panel.set_becomes_key_only_if_needed(false);
                 panel.make_key_window();

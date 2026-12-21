@@ -464,6 +464,14 @@ pub fn restore_panels(_app: &tauri::AppHandle) {}
 /// macOS only: a Windows window already takes the keyboard once it is focusable.
 pub fn detached_side(_side: &tauri::WebviewWindow) {}
 
+/// A sheet's search asked for the keyboard (side_keyboard): the window is focused at once, or the click that made it
+/// focusable left it without the keyboard and a second click was needed (owner, 2026-12-21).
+pub fn keyboard_side(side: &tauri::WebviewWindow, on: bool) {
+    if on {
+        let _ = side.set_focus();
+    }
+}
+
 /// Windows shows a side window as it always did: a window here never takes the focus on its own.
 pub fn show_side(side: &tauri::WebviewWindow) {
     let _ = side.show();
