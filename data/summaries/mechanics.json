@@ -104,19 +104,6 @@
   "guide": "https://www.dofuspourlesnoobs.com/defi-du-chaloeil.html",
   "status": "draft"
  },
- "hell-mina-rage": {
-  "title": "Rage d'Hell Mina",
-  "gist": "Hell Mina a les états Lourd et Invulnérable jusqu'à 6 attaques dans les éléments qu'elle impose.",
-  "points": [
-   "À chacun de ses tours, chaque personnage reçoit un élément (état Rage Terre, Eau, Feu ou Air).",
-   "Un sort de cet élément, même lancé dans le vide, ajoute 1 à sa Rage : une fois par personnage et par élément reçu.",
-   "Sans attaque de l'élément reçu : des dégâts dans cet élément, et rien n'est ajouté.",
-   "À 5, plus aucun état n'est affiché : une dernière attaque de l'élément suffit.",
-   "À 6, elle devient vulnérable, avec +3 PM, +40 % de dommages finaux et +50 % de critique : tuer les monstres avant."
-  ],
-  "guide": "https://www.dofuspourlesnoobs.com/tertre-du-long-sommeil.html",
-  "status": "draft"
- },
  "demonic-arms": {
   "title": "Bras démoniaques",
   "gist": "Un monstre proche de toi pose une rune ; à son tour suivant, un Bras démoniaque y apparaît avec un glyphe de rayon 2.",

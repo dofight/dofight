@@ -108,7 +108,7 @@
   "Krobe": "famille de monstres, écrite ainsi dans les descriptions du jeu (« Lorsqu'un Krobe subit des dommages »)",
   "Krobes": "famille de monstres (pluriel de Krobe ; sort « Aberration des Krobes »)",
   "Kwakalorie": "état du jeu affiché",
-  "Lavée": "« Mousse Lavée » : à voir en jeu (owner) si le nom s'affiche dans les effets du boss ; sinon compter les Pépites mortes (correction prête)",
+  "Lavée": "« Mousse Lavée », comme « Enrobage Fondu » et « Morceaux Soufflés » : sous-sorts qui laissent un effet sur le boss (1 PA, « enlève les effets du sort Mousse Lavée »), donc affichés en combat (Fable, 2026-12-20 ; pas vérifié en jeu)",
   "Light": "état du jeu affiché (Light ON, Light OFF, Light Count 0 à 100 %), écrit ainsi par le jeu",
   "Lueur": "état du jeu affiché (« Lueur d'Externam »)",
   "Luminomachines": "élément du jeu avec lequel le joueur règle la lumière (« Luminomachine »)",
