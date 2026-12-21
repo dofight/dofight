@@ -987,7 +987,7 @@
  },
  "gen-165-room": {
   "title": "Réaction saisonnière",
-  "gist": "Chaque monstre porte la saison du combat et lance la réaction de cette saison au 5e coup qu'il subit.",
+  "gist": "Chaque monstre porte la saison du combat et lance la réaction de cette saison au 5e dommage qu'il subit.",
   "points": [
    "Le combat a une saison : Naissance, Chasse ou Repos. Chaque monstre prend l'état de cette saison pour tout le combat.",
    "En Naissance, chaque monstre gagne 1 PM ; en Chasse, 20 % de dommages finaux ; en Repos, 20 % de Vitalité.",
