@@ -21,3 +21,13 @@ it("is not fooled by an ordinary header or text elsewhere on screen", () => {
   expect(inDream([line("Entrée du Puits des Songes"), line("0, 0", 44)])).toBe(false);
   expect(inDream([{ ...line("Depth 3"), x: 900 }])).toBe(false); // not in the header's corner
 });
+
+it("is not fooled by a zone whose name holds « Profondeurs » or « Depths »", () => {
+  // the owner's header in La Source, 2026-12-21: « Profondeurs » is one letter from « Profondeur »
+  expect(inDream([line("La Source (Profondeurs Turquoise)"), line("1, 1", 44)])).toBe(false);
+  expect(inDream([line("La Source (Échos Hiératiques)"), line("1, 1", 44)])).toBe(false);
+  // the English client's names of Profondeurs Turquoise and Tréfonds des Trithons (data/snapshot/en)
+  expect(inDream([line("The Source (Turquoise Depths)"), line("1, 1", 44)])).toBe(false);
+  expect(inDream([line("Tritun Depths"), line("-3, 12", 44)])).toBe(false);
+  expect(inDream([line("Profondeur des abysses"), line("1, 1", 44)])).toBe(false);
+});
