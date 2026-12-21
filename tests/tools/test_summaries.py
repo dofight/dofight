@@ -483,3 +483,15 @@ def test_a_badge_starting_with_a_misspelt_name_is_found():
     words = lexicon({"monsters": [{"name": "Zœuf", "subareas": []}, {"name": "Quadrabz", "subareas": []}], "spells": [], "dungeons": []}, {})
     assert unknown_in_param("Zoeuf de Quadrabz", words) == ["Zoeuf"]
     assert unknown_in_param("Zœuf de Quadrabz", words) == []
+
+
+def test_the_names_the_fight_shows_come_from_the_client():
+    # data/snapshot/names.json (owner, 2026-12-20): states players see and the monsters' spells, passives included;
+    # a word of a longer name counts only with the whole name (« Lotus » alone is the silent state, not « Lotus du Wukang »)
+    from tools.summaries import lexicon, unknown_proper_nouns
+    snapshot = {"monsters": [], "spells": [], "dungeons": [],
+                "names": {"states": ["Zombi"], "spells": ["Action !", "Lotus du Wukang"]}}
+    words = lexicon(snapshot, {})
+    assert unknown_proper_nouns("Action ! (son passif) : il devient vulnérable, en état Zombi", words) == []
+    assert unknown_proper_nouns("puis il lance Lotus du Wukang", words) == []
+    assert unknown_proper_nouns("quand il prend l'état Lotus", words) == ["Lotus"]

@@ -95,8 +95,12 @@ def lexicon(snapshot: dict, vocab: dict, allowed: dict | None = None) -> Lexicon
     places += [a for m in snapshot.get("monsters") or [] for a in m.get("subareas") or []]
     for d in snapshot.get("dungeons") or []:
         places += [d.get("name") or ""] + [m.get("name") or "" for m in d.get("maps") or []]
-    # spells and what their effects name: a word of a longer name only with that whole name
+    # spells and what their effects name: a word of a longer name only with that whole name. data/snapshot/names.json
+    # (private/tools/client_snapshot.py names_table): the states players see and every spell of the monsters, their
+    # sub-spells and passives included (owner, 2026-12-20: they show in the fight's effects; a card explains a
+    # passive's name the first time it uses it)
     names = [s.get("name") or "" for s in snapshot.get("spells") or []]
+    names += list((snapshot.get("names") or {}).get("states") or []) + list((snapshot.get("names") or {}).get("spells") or [])
 
     def effects(items):
         for e in items or []:
@@ -502,6 +506,7 @@ def load_snapshot() -> dict:
         "monsters": load_json(snap / "monsters.json"),
         "spells": load_json(snap / "spells.json"),
         "characteristics": load_json(snap / "characteristics.json") if (snap / "characteristics.json").exists() else {},
+        "names": load_json(snap / "names.json") if (snap / "names.json").exists() else {},
     }
 
 
@@ -516,6 +521,12 @@ def main(argv=None) -> int:
         mechanics = load_json(SUMMARIES / "mechanics.json") if (SUMMARIES / "mechanics.json").exists() else {}
         errors += validate_mechanics(mechanics)
         errors += [f"mechanics.json: no English in en.json for « {t} »" for t in untranslated_mechanics(mechanics, english)]
+        # a capitalised word no player sees as a game name (owner, 2026-12-20, docs/reading-grid.md): name what the
+        # fight shows, or add the word to data/summaries/words.json with why players know it
+        words = lexicon(snapshot, vocab, load_json(SUMMARIES / "words.json")["words"]
+                        if (SUMMARIES / "words.json").exists() else {})
+        errors += unknown_word_errors(files + [SUMMARIES / n for n in ("wanted.json", "monsters-written.json")
+                                               if (SUMMARIES / n).exists()], mechanics, words)
         for file in files:
             summary = load_json(file)
             errors += validate(summary, vocab, snapshot, mechanics)
@@ -549,8 +560,8 @@ def main(argv=None) -> int:
         print(f"{n} monsters (dungeon summaries, wanted.json, monsters-written.json, else derived from spells)")
         return 0
     if command == "words":
-        # capitalised words no player sees as a game name (Vortex's « l'Action », owner, 2026-12-20). A report until
-        # the owner settles the open words, then an error of `validate`.
+        # capitalised words no player sees as a game name (Vortex's « l'Action », owner, 2026-12-20); `validate`
+        # holds the same check
         snapshot, vocab = load_snapshot(), load_json(SUMMARIES / "vocabulary.json")
         mechanics = load_json(SUMMARIES / "mechanics.json")
         words = lexicon(snapshot, vocab, load_json(SUMMARIES / "words.json")["words"]

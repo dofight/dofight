@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/autel-de-la-dechireuse.html",
  "dungeon": "Autel de la Déchireuse",
  "status": "draft",
- "strategy": "Après 5 attaques subies, chaque monstre déclenche un effet selon la saison.",
+ "strategy": "Au 5e dommage subi, chaque monstre déclenche un effet selon la saison.",
  "mechanics": [
   "osavora-seasons",
   "seasonal-reaction"

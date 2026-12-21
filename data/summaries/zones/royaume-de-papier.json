@@ -5,11 +5,11 @@
  "guideUpdated": "26/03/2024",
  "dungeon": "Souvenir d'Imagiro",
  "status": "draft",
- "strategy": "À 10 % PV, un monstre passe en Lotus (invulnérable, se soigne) et invoque son double : le tuer avant le 4e tour du Lotus, sinon il revient soigné.",
+ "strategy": "À 10 % PV, un monstre se change en lotus (invulnérable, se soigne) et invoque son double : le tuer avant le 4e tour du lotus, sinon il revient soigné.",
  "roomTags": [
   {
    "id": "state",
-   "param": "Lotus à 10 % PV, tuer son double"
+   "param": "lotus à 10 % PV, tuer son double"
   }
  ],
  "mechanics": [

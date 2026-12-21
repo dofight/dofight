@@ -59,28 +59,14 @@
   "guide": "https://www.dofuspourlesnoobs.com/antre-de-crocabulia.html",
   "status": "draft"
  },
- "grozilla-grasmera": {
-  "title": "Tyrannisé et Météoroïde",
-  "gist": "Grozilla met Tyrannisé, Grasmera met Météoroïde : chacun punit l'état que l'autre a mis.",
-  "points": [
-   "Tyrannisation (Grozilla, au CaC) met Tyrannisé ; sur une cible Météoroïde, retire aussi 50 % de ses PV actuels.",
-   "Météore (Grasmera, jusqu'à 4 PO) met Météoroïde ; sur une cible en état Tyrannisé, retire aussi 50 % de ses PV actuels.",
-   "Gravité (Grozilla) attire de 4 cases ; sur une cible Météoroïde, annule son prochain tour.",
-   "Magnétisme : Grasmera s'attire de 4 cases sur toi ; une cible en état Tyrannisé passe son prochain tour.",
-   "Niveau 190 seulement : celui qui survit à l'autre OS un personnage par tour : les tuer dans le même tour global.",
-   "Niveau 190 seulement : aux tours 6, 11, 16…, Grozilla doit commencer son tour à 2 PO ou moins de Grasmera, sinon Apocalypse OS toute l'équipe."
-  ],
-  "guide": "https://www.dofuspourlesnoobs.com/grozilla-et-grasmera.html",
-  "status": "draft"
- },
  "seasonal-reaction": {
   "title": "Réaction saisonnière",
-  "gist": "Après 5 attaques subies, chaque monstre déclenche un effet selon la saison. Face à la Déchireuse, l'Autel de la Chasse le rejoue, affaibli, en fin de tour.",
+  "gist": "Au 5e dommage subi, chaque monstre déclenche un effet selon la saison. Face à la Déchireuse, l'Autel de la Chasse le rejoue, affaibli, en fin de tour.",
   "points": [
    "Naissance : +1 PM ; Ébourifauve -1 PO à tous ; Voracle invisible et soigné ; Domptueuse passe ton tour ; Déchireuse attire d'1 case.",
    "Chasse : +20 % de dommages finaux ; Ébourifauve pose un glyphe (50 % des PV actuels) ; Voracle +10 % critique aux monstres ; Domptueuse échange de place ; Déchireuse +200 Puissance.",
    "Repos : +20 % de vitalité ; Ébourifauve renvoie le prochain sort ; Voracle repousse de 3 ; Domptueuse téléporte symétriquement ; Déchireuse désenvoûte tout le monde.",
-   "Achever un monstre à 4 attaques subies évite son effet."
+   "Achever un monstre à 4 dommages subis évite son effet ; un sort d'un autre monstre compte aussi."
   ],
   "guide": "https://www.dofuspourlesnoobs.com/autel-de-la-dechireuse.html",
   "status": "draft",
@@ -120,7 +106,7 @@
  },
  "hell-mina-rage": {
   "title": "Rage d'Hell Mina",
-  "gist": "Hell Mina est Lourde et invulnérable jusqu'à 6 attaques dans les éléments qu'elle impose.",
+  "gist": "Hell Mina a les états Lourd et Invulnérable jusqu'à 6 attaques dans les éléments qu'elle impose.",
   "points": [
    "À chacun de ses tours, chaque personnage reçoit un élément (état Rage Terre, Eau, Feu ou Air).",
    "Un sort de cet élément, même lancé dans le vide, ajoute 1 à sa Rage : une fois par personnage et par élément reçu.",
@@ -364,16 +350,16 @@
   "status": "draft"
  },
  "lotus-form": {
-  "title": "Forme Lotus",
-  "gist": "Dans les royaumes d'encre et de papier et leurs donjons, un monstre à 10 % PV passe en Lotus et invoque son double de l'autre royaume.",
+  "title": "Forme lotus",
+  "gist": "Dans les royaumes d'encre et de papier et leurs donjons, un monstre à 10 % PV se change en lotus et invoque son double de l'autre royaume.",
   "points": [
-   "En Lotus, le monstre est Invulnérable et Enraciné, et passe son tour pendant 4 tours.",
-   "Il se soigne de 25 % de ses PV max à son 2e tour de Lotus, puis de 50 % au 3e.",
+   "En lotus, le monstre est Invulnérable et Enraciné, et passe son tour pendant 4 tours.",
+   "Il se soigne de 25 % de ses PV max à son 2e tour en lotus, puis de 50 % au 3e.",
    "Son double apparaît sur la case au-dessus de lui, avec 25 % de PV en moins.",
-   "Tuer le double avant le 4e tour du Lotus : le monstre meurt pour de bon.",
-   "Sinon, le monstre tue lui-même son double et sort du Lotus : il faut le redescendre à 10 % PV.",
+   "Tuer le double avant le 4e tour du lotus : le monstre meurt pour de bon.",
+   "Sinon, le monstre tue lui-même son double et quitte sa forme de lotus : il faut le redescendre à 10 % PV.",
    "Doubles : Imetsu et Tsunam, Imiyama et Mabram, Imorok et Rokoram, Imushin et Shinlam, Imafugo et Fugokam.",
-   "Un monstre en Lotus peut être porté."
+   "Un monstre en lotus peut être porté."
   ],
   "guide": "https://www.dofuspourlesnoobs.com/memoire-d-orukam.html",
   "status": "draft"
@@ -2357,9 +2343,9 @@
   "points": [
    "Un coup au CaC subi par un monstre lui retire 1 PM non esquivable pour tout le combat, 5 fois par tour au plus ; les retraits se cumulent.",
    "Pour chaque PM qu'il utilise, il prend l'état Tofulcamp pour 1 tour.",
-   "S'il finit son tour sans l'état Tofulcamp (aucun PM utilisé) : x200 % de dommages subis et -4 PA 1 tour ; il récupère ses PM retirés, prend l'état Tofulcamp CD.",
-   "L'état Tofulcamp CD dure 2 tours (désenvoûtable) : tant qu'il l'a, finir son tour sans utiliser de PM ne lui fait rien.",
-   "Un monstre vidé de ses PM par les coups au CaC ne peut plus en utiliser : sans l'état Tofulcamp CD, il subit x200 % de dommages à la fin de son tour.",
+   "S'il finit son tour sans l'état Tofulcamp (aucun PM utilisé) : x200 % de dommages subis et -4 PA 1 tour ; il récupère ses PM retirés ; répit de 2 tours.",
+   "Ce répit de 2 tours est désenvoûtable : tant qu'il dure, finir son tour sans utiliser de PM ne lui fait rien.",
+   "Un monstre vidé de ses PM par les coups au CaC ne peut plus en utiliser : hors de ce répit, il subit x200 % de dommages à la fin de son tour.",
    "La Bécooptation du Tofuzmo donne 2 PM à un autre monstre.",
    "Tous les 8 tours, la Galliformation Royale du Tofu Royal rend tous les monstres Intaclables pendant 1 tour.",
    "Le Tofu Royal a sa propre version : il est invulnérable, et l'état Invulnérable lui est retiré 2 tours s'il finit son tour sans utiliser de PM (voir sa fiche)."
@@ -2679,11 +2665,11 @@
    "Au début du combat, il invoque un Phylactère d'Hyrkul et 16 Pylônes sur des cases fixes : statiques, indéplaçables et invulnérables.",
    "Un coup sur le Phylactère depuis une case collée à lui en croix le tue, pas celui d'une invocation ; Hyrkul perd l'état Invulnérable à son tour suivant.",
    "Chaque Pylône porte un état de direction (Haut, Droite, Bas ou Gauche) qui dépend de sa case.",
-   "Une fois le Phylactère frappé, au début du tour suivant d'Hyrkul, chaque Pylône prend un compte à rebours (états Trois, Deux, Un), puis lance Frappe d'Externam.",
+   "Une fois le Phylactère frappé, au début du tour suivant d'Hyrkul, chaque Pylône prend un compte à rebours, puis lance Frappe d'Externam.",
    "Frappe d'Externam : 1000 dommages fixes et -10 % de résistances pour tout le combat (cumulable) à tous sur 4 cases en ligne, monstres compris.",
    "L'élément de Frappe d'Externam est tiré au hasard et dépend de la direction. Elle revient tous les 1, 2 ou 3 tours et dévoile les invisibles à 2 cases.",
    "Un coup sur un Pylône, une fois par tour, attire de 3 cases (forcé) celui qui frappe ; sa Frappe d'Externam en cours est retirée et son compte repart du début.",
-   "Frapper un Pylône en état Un retire la Frappe d'Externam qu'il allait lancer au tour suivant."
+   "Frapper un Pylône au dernier tour de son compte retire la Frappe d'Externam qu'il allait lancer au tour suivant."
   ],
   "status": "draft"
  },
@@ -2804,7 +2790,7 @@
  },
  "gen-117-6026": {
   "title": "Monture de Corruption",
-  "gist": "Corruption commence monté ; ses sorts changent selon l'état Monture, qu'il perd quand un personnage collé à lui reçoit un soin.",
+  "gist": "Corruption commence monté ; ses sorts changent selon l'état Monture, qu'il perd pour 3 tours quand un personnage collé à lui reçoit un soin.",
   "points": [
    "Au début du combat, il a l'état Monture. Il peut lancer Bêche corrompue monté comme à pied.",
    "Monté, en fin de tour, il pose un glyphe-aura (cercle de 3 cases) : dommages Air et maladie au hasard à qui y entre, invocations comprises ; reposé si déplacé.",
@@ -3086,7 +3072,7 @@
   "status": "draft"
  },
  "gen-z-05-5394": {
-  "title": "Attributs de Crocoburio",
+  "title": "Phases de Crocoburio",
   "gist": "À 75, 50 et 25 % de ses PV, Crocoburio perd une phase, son aura grandit et une invocation invulnérable le rend invulnérable tant qu'elle vit.",
   "points": [
    "Au début de son tour, une aura autour de lui (taille ci-dessous) : Pesanteur et -2 PM, +25 % de résistance à distance à tous, dommages Eau à qui s'y trouve.",
@@ -4318,7 +4304,7 @@
   "title": "Garde-bouclier",
   "gist": "Un coup à distance le fait se téléporter.",
   "points": [
-   "Quand il subit des dommages à distance et n'a pas l'état Feinte, il se téléporte.",
+   "Quand il subit des dommages à distance, il se téléporte, une fois tous les 2 tours au plus.",
    "Provocaspion attire tes personnages de 3 cases, où qu'ils soient sur la carte, puis lui donne 50 Puissance 3 tours pour chaque personnage au CaC de lui.",
    "Au CaC, un premier Darmoclès met sa cible dans l'état Sursis 2 tours.",
    "Un second Darmoclès sur une cible dans l'état Sursis fait plus de dommages, retire l'état Sursis et soigne le Mantiscore.",
@@ -4478,7 +4464,7 @@
    "Un monstre tué de nouveau à la même Heure (état Même heure) n'est plus ressuscité. Si Vortex meurt, les monstres en état Zombi meurent aussi.",
    "Tant qu'il est invulnérable, tous les 3 tours dès son tour 4, Heurage donne aux autres monstres le bonus de l'Heure en cours ; ces bonus se cumulent.",
    "Tant qu'il est invulnérable, Vortex met en état Insoignable (1 tour) tes personnages à 2 cases ou moins du monstre en état Zombi qu'il vise.",
-   "Vortex devient vulnérable quand chaque monstre a été tué deux fois à la même Heure, pas avant son 26e tour ; tout le monde revient alors à sa case de départ.",
+   "Action ! (passif, dès son 26e tour) : quand chaque monstre a été tué deux fois à la même Heure, Vortex devient vulnérable et chacun revient à sa case de départ.",
    "À ce moment, ses états Invulnérable et Indéplaçable et son malus de PM sont retirés, et les monstres encore en vie meurent (sauf l'Auroraire).",
    "Vortex reprend l'état Invulnérable 1 tour et passe son tour : on le frappe au tour suivant. Ensuite, Heurage le téléporte au corps à corps de l'Auroraire.",
    "Quand il devient vulnérable, si un monstre a été tué à chacune des 12 Heures, tes personnages subissent ensuite x75 % de dommages."

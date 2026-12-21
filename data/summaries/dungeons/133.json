@@ -6,7 +6,7 @@
  "roomTags": [
   {
    "id": "state",
-   "param": "Lotus à 10 % PV, tuer son double"
+   "param": "lotus à 10 % PV, tuer son double"
   }
  ],
  "mechanics": [
@@ -119,7 +119,7 @@
      "param": "Puissance"
     }
    ],
-   "detail": "Tessellation : pendant 2 tours, les dommages que subissent les monstres à 3 cases de lui sont redirigés vers lui, et il gagne 20 Tacle par monstre. L'effet s'arrête quand il prend l'état Lotus. Bouclier par tour : de 20 à 5 % de ses PV max."
+   "detail": "Tessellation : pendant 2 tours, les dommages que subissent les monstres à 3 cases de lui sont redirigés vers lui, et il gagne 20 Tacle par monstre. L'effet s'arrête quand il se change en lotus. Bouclier par tour : de 20 à 5 % de ses PV max."
   },
   "6495": {
    "tags": [

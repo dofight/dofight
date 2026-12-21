@@ -3232,7 +3232,7 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "tant qu'un de ses Attributs vit"
+     "param": "invocation de seuil en vie"
     },
     {
      "id": "phase",

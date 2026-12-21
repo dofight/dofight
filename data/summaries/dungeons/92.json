@@ -3,7 +3,7 @@
  "dungeon": "Arbre de Moon",
  "guide": "https://www.dofuspourlesnoobs.com/arbre-de-moon.html",
  "status": "draft",
- "strategy": "Les Do repoussent ; la Domoizelle leur donne des Dommages Poussée et des PM, désenvoûtables. Le Gloutovore attire en ligne et tue au CaC (Gobage). Le Trukikol retire tous les PM dans un anneau.",
+ "strategy": "Domoizelle, Dostrogo, Dokachu, Dolbinos et Dolivar repoussent ; elle leur donne Dommages Poussée et PM, désenvoûtables. Le Gloutovore attire en ligne et tue au CaC (Gobage). Le Trukikol retire tous les PM dans un anneau.",
  "monsters": {
   "226": {
    "tags": [
@@ -206,7 +206,7 @@
      "param": "repousse de 2 cases"
     }
    ],
-   "detail": "Dorémi : chaque Do à 4 cases du Dolivar (Domoizelle, Dostrogo, Dokachu, Dolbinos, Dolivar) frappe en vol de vie tes personnages dans un cercle de 4 cases autour de ce Do, et les repousse de 2 cases."
+   "detail": "Dorémi : la Domoizelle, le Dostrogo, le Dokachu, le Dolbinos et le Dolivar à 4 cases de lui frappent en vol de vie tes personnages en cercle de 4 cases autour d'eux, et les repoussent de 2 cases."
   }
  },
  "bossSummons": {

@@ -373,9 +373,10 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   l'Heure en cours » in a sentence about the revival a turn later. Who gets it and when goes with it (Vortex gets the
   bonus at the death, the monster when it comes back), and whether repeats add up (« ses bonus se cumulent d'Heure
   en Heure »). When the sheet's lines give two moments for one effect, the game's state descriptions decide.
-- 2026-12-20 (owner, Vortex's « l'Action »): a word taken from the game's description or a passive's name, which the
-  player never sees as a state or a spell, is not made a proper noun on a card (« jusqu'à l'Action »): write what
-  the player sees (« tant qu'il n'est pas vulnérable », « quand il devient vulnérable »). A spell that puts a state or
-  an effect on a fighter is shown in game under its name (owner, same day: « Brûlis »): its name may be written; a
-  hidden passive's (« Action ! ») and a silent state's may not. `python -m tools.summaries words` lists the words to
-  settle; `data/summaries/words.json` holds the allowed ones with why.
+- 2026-12-20 (owner, Vortex's « l'Action »): a card may name a state, a spell, a sub-spell or a passive the fight
+  shows (« Brûlis », « Action ! »), never a silent state, a developers' word or a word of the game's description made
+  a name. A name that is not a state or spell of the monster's own list is explained the first time a card uses it
+  (« Action ! (son passif, dès son 26e tour) : … »), never left as a bare phase (« jusqu'à l'Action »). Names are
+  written as the game writes them (Zœuf, Tyrannisé, Lourd). `python -m tools.summaries words` checks every card
+  against the game's names (`data/snapshot/names.json`, from the client) and `data/summaries/words.json` (the other
+  allowed words, each with why).
