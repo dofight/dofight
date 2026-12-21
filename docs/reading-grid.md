@@ -76,6 +76,8 @@ the rest describes the monster.
   (« à 50 % PV » is fine).
 - A badge whose full form is over 32 characters may shorten « en coup critique » to « (crit.) », on the last item
   only, the one that happens on a critical: « Pacifiste, Insoignable (crit.) »; « (critical) » in English.
+- Likewise, a badge listing characteristics may shorten them (« Force, Agi, Int, Cha au CaC », « Rés. ») when the
+  long form is over 32 characters (owner, 2026-12-20).
 - `detail`: only for what no tag can say (a seasonal unlock, a sequence of steps). At most 240 characters.
 - `strategy`: one or two sentences, at most 220 characters: the dungeon's and its monsters' mechanics, what to
   avoid (never the boss: see the 2026-11-08 ruling below).
@@ -373,4 +375,7 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   en Heure »). When the sheet's lines give two moments for one effect, the game's state descriptions decide.
 - 2026-12-20 (owner, Vortex's « l'Action »): a word taken from the game's description or a passive's name, which the
   player never sees as a state or a spell, is not made a proper noun on a card (« jusqu'à l'Action »): write what
-  the player sees (« tant qu'il n'est pas vulnérable », « quand il devient vulnérable »).
+  the player sees (« tant qu'il n'est pas vulnérable », « quand il devient vulnérable »). A spell that puts a state or
+  an effect on a fighter is shown in game under its name (owner, same day: « Brûlis »): its name may be written; a
+  hidden passive's (« Action ! ») and a silent state's may not. `python -m tools.summaries words` lists the words to
+  settle; `data/summaries/words.json` holds the allowed ones with why.
