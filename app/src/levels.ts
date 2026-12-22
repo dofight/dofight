@@ -139,7 +139,9 @@ export interface CardCombat {
   finalMult: number;
 }
 
-export function cardCombat(m: Pick<Monster, "grades" | "scale">, at: CardLevel | undefined): CardCombat | null {
+export function cardCombat(m: Pick<Monster, "grades" | "scale" | "aventure">, at: CardLevel | undefined): CardCombat | null {
+  // La Source's Aventure card has no level to show (its grade is a fixed stand-in): no computed numbers, the base ones
+  if (m.aventure) return null;
   if (at?.kind !== "songe") {
     const grades = m.grades ?? [];
     const g = at ? gradeAt(grades, at.index) : grades[defaultGrade(grades)];

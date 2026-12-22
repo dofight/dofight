@@ -69,6 +69,12 @@ describe("a card's stats at its level", () => {
     expect(cardCombat(adventure, at)).toMatchObject({ combat, level: 25 });
     expect(sheetStats(adventure, at)?.level).toBe(25);
   });
+  it("computes nothing for an Aventure card (its level is a stand-in), as in Avancé it does", () => {
+    const combat = { str: 1, int: 2, cha: 3, agi: 4, power: 0, fixed: 0, heal: 0, crit: 0, flat: { n: 0, e: 0, f: 0, w: 0, a: 0 } };
+    const grades = [{ ...g(10, 67, 10, 1), combat }];
+    expect(cardCombat({ grades, aventure: true }, undefined)).toBeNull();
+    expect(cardCombat({ grades }, undefined)).toMatchObject({ combat, level: 10 });
+  });
   it("is the scaling in the Songes, within its bounds, and nothing without a level or a scaling", () => {
     const m = { ...abraknyde, scale: bouftou };
     expect(cardStats(m, { kind: "songe", level: 60 })).toMatchObject({ level: 60, hp: 3580 });
