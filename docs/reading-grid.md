@@ -388,3 +388,6 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
 - 2026-12-22 (owner, Moustacheron): a state taken away for a duration comes back by itself: « l'état Invulnérable lui
   est retiré 1 tour », never « …1 tour, puis revient ». « puis revient » only when the return is not given by a
   duration (a monster that leaves and comes back, « puis revient tous les 4 tours »).
+  The same holds for any thing turned off for a duration (a glyph « éteint pour 8 tours »), and for a separate
+  sentence that only says it returns at the end of that duration (« Au bout des 3 tours, l'état Invulnérable
+  revient. », « Le glyphe revient au bout de 8 tours. »): it goes.
