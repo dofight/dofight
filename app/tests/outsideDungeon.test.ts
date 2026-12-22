@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cardIn, dungeonMates } from "../src/outsideDungeon";
 import { modeAt } from "../src/sourceMode";
-import type { Monster, MonsterSummary, Snapshot, Spell } from "../src/types";
+import type { Monster, MonsterSummary, RoomSummary, Snapshot, Spell } from "../src/types";
 
 // owner, 2026-12-09: the Kwaks of the Montagne des Craqueleurs read « À sa mort, le Kwakwa perd 40 % de résistance
 // Air », a dungeon fight the zone does not have. A monster's own card leaves out what names a monster of its dungeon
@@ -128,5 +128,27 @@ describe("a card in La Source's modes", () => {
 
   it("a sub-area reads Aventure whatever the choice", () => {
     expect(modeAt(false, "avance")).toBe("aventure");
+  });
+});
+
+// owner, 2026-12-21: in a La Source sub-area, each monster card from the family's dungeon carries the family's chip
+describe("La Source sub-area family chip", () => {
+  const zoneSummary = { zone: "Jardin Ocre", dungeonId: 32, dungeon: "Nid du Kwakwa", status: "draft", monsters: {}, mechanics: ["la-source-modes", "gen-room"] } as RoomSummary;
+  it("adds the family's mechanic once, keeping the card's own", () => {
+    const s = snap({ 81: { ...KWAK, mechanics: ["own"] } });
+    const card = cardIn(s, zoneSummary, zone(s), 81, "aventure")!;
+    expect(card.mechanics).toEqual(["own", "gen-room"]);
+    expect(cardIn(s, zoneSummary, zone(s), 81, "aventure")).toBe(card);
+  });
+  it("adds nothing when the card has it already", () => {
+    const s = snap({ 81: { ...KWAK, mechanics: ["gen-room"] } });
+    expect(cardIn(s, zoneSummary, zone(s), 81, "aventure")!.mechanics).toEqual(["gen-room"]);
+  });
+  it("adds nothing in the dungeon itself, nor in a zone without the La Source mark", () => {
+    const s = snap();
+    const dungeon = { ...zoneSummary, zone: undefined, monsters: { "81": KWAK } } as RoomSummary;
+    expect(cardIn(s, dungeon, zone(s), 81, "aventure")!.mechanics).toBeUndefined();
+    const other = { ...zoneSummary, mechanics: ["gen-room"] } as RoomSummary;
+    expect(cardIn(s, other, zone(s), 81, "aventure")!.mechanics).toBeUndefined();
   });
 });

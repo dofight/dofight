@@ -97,6 +97,26 @@ const trimmed = new WeakMap<MonsterSummary, Map<string, MonsterSummary>>();
  * the mates that are not among `here` (the room's monsters). La Source's `adventure` block is laid over (Aventure) or
  * dropped (Avancé) first, so the trimming works on the text the player reads. */
 export function cardIn(s: Snapshot, summary: RoomSummary | undefined, here: readonly Monster[], id: number, mode: SourceMode): MonsterSummary | undefined {
+  const card = baseCardIn(s, summary, here, id, mode);
+  const family = (summary?.zone && summary.mechanics?.includes("la-source-modes") && !summary.monsters[String(id)] && summary.mechanics.filter((x) => x !== "la-source-modes")) || [];
+  return card && family.length ? withFamily(card, family) : card;
+}
+
+const familied = new WeakMap<MonsterSummary, Map<string, MonsterSummary>>();
+
+/** La Source sub-area: the card of a monster that comes from the family's dungeon carries the family's mechanic chip(s)
+ * (owner, 2026-12-21), once; the result is kept per card so the same object comes back. */
+function withFamily(card: MonsterSummary, family: string[]): MonsterSummary {
+  const add = family.filter((x) => !card.mechanics?.includes(x));
+  if (!add.length) return card;
+  const key = add.join("|");
+  const cached = familied.get(card) ?? new Map<string, MonsterSummary>();
+  familied.set(card, cached);
+  if (!cached.has(key)) cached.set(key, { ...card, mechanics: [...(card.mechanics ?? []), ...add] });
+  return cached.get(key)!;
+}
+
+function baseCardIn(s: Snapshot, summary: RoomSummary | undefined, here: readonly Monster[], id: number, mode: SourceMode): MonsterSummary | undefined {
   const own = summary?.monsters[String(id)];
   if (own) return shown(own, mode);
   const raw = s.monsterSummaries?.get(id);
