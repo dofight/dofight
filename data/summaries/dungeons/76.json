@@ -31,7 +31,7 @@
      "param": "échange avec le Boubourse"
     }
    ],
-   "detail": "Liquidation ajoute des dommages Eau égaux à 20 % de ses PV érodés. Au début de son tour, le Boubourse le booste ; à 0 PV, le Boubourse change de camp (voir la fiche).",
+   "detail": "Liquidation inflige des dommages Eau égaux à 20 % des PV érodés du Roi Nidas. Au début de son tour, le Boubourse le booste ; à 0 PV, le Boubourse change de camp (voir la fiche).",
    "mechanics": [
     "gen-76-3648"
    ],

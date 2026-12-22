@@ -857,8 +857,8 @@
    "Quand un de tes personnages subit des dommages de poussée, il subit aussi 100 dommages Neutre et 20 % d'érosion (1 tour).",
    "Quand Missiz Frizz subit des dommages, elle attire de 6 cases tes personnages en étoile de 7 cases autour d'elle et les met en état Surgelé (1 tour).",
    "Avant de la frapper, sortir tes personnages de ses lignes et diagonales (jusqu'à 7 cases) : sinon elle les attire et les met en état Surgelé.",
-   "Sur un personnage en état Surgelé, son sort Sang froid ajoute des dommages Eau en vol de vie.",
-   "Glace trop physique érode sa cible de 20 % et ajoute des dommages Air égaux à 35 % de ses PV érodés.",
+   "Sur un personnage en état Surgelé, son sort Sang froid inflige aussi des dommages Eau en vol de vie.",
+   "Glace trop physique érode sa cible de 20 %, puis inflige des dommages Air égaux à 35 % des PV érodés de sa cible.",
    "À partir du tour 2, tous les 3 tours, elle et ses monstres sont en état Intacleur 1 tour ; ce tour-là, tenter de retirer des PM à l'un d'eux lui donne 3 PM."
   ],
   "status": "draft"
@@ -1316,7 +1316,7 @@
    "À la fin du tour d'un personnage, les monstres à 9 cases ou plus de ce personnage gagnent 250 Bouclier et 1 PM (1 tour, désenvoûtables).",
    "Au même moment, les autres personnages à 4 cases ou moins de ce personnage gagnent un bouclier de 150 % du niveau (1 tour).",
    "Finir son tour à 8 cases ou moins des monstres : ceux à 9 cases ou plus de ce personnage gagnent ce bouclier et ce PM.",
-   "Phorce ajoute des dommages Neutre égaux à 50 % des PV qu'il a perdus par érosion.",
+   "Phorce inflige des dommages Neutre égaux à 50 % des PV que le Phossile a perdus par érosion.",
    "Bain de lave réduit de 2 tours la durée de tous les effets, bonus et malus, des personnages et invocations touchés, en croix de 1 case."
   ],
   "status": "draft"
@@ -2173,7 +2173,7 @@
    "Quand il prend l'état Infection, il entre en Déphasage : son bonus de Puissance repart de zéro, il gagne 2 PM et il se tue au bout de 6 tours.",
    "S'il n'a plus l'état Infection à la fin de son tour, le Déphasage s'arrête et ce délai repart de zéro.",
    "En état Infection, Jet Proto attire de 10 cases et Électrocution retire 6 PA au lieu de 6 PM.",
-   "Le sort Infection (dès le tour 3, tous les 3 tours) érode toute l'équipe et repousse ; en état Infection, il attire et frappe en Eau selon les PV érodés.",
+   "Le sort Infection (dès le tour 3, tous les 3 tours) érode l'équipe et repousse ; en état Infection, il attire et frappe en Eau selon les PV érodés de chacun.",
    "Le sort Infection tue les invocations des joueurs en croix de 1 case autour de lui."
   ],
   "status": "draft"

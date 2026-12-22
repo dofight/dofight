@@ -25,7 +25,7 @@
      "param": "invocations : Vitalité, Dommages"
     }
    ],
-   "detail": "Sur un personnage en état Météoroïde (donné par Grasmera Somnambule), Tyrannisation ajoute des dommages de 50 % de ses PV actuels. L'état Apocalypse d'Atomes Crochus vise une autre Grasmera, absente de ce combat.",
+   "detail": "Sur un personnage en état Météoroïde (donné par Grasmera Somnambule), Tyrannisation inflige des dommages Neutre égaux à 50 % des PV actuels du personnage. L'état Apocalypse d'Atomes Crochus vise une autre Grasmera, absente de ce combat.",
    "mechanics": [
     "gen--102-3295"
    ]
@@ -49,7 +49,7 @@
      "param": "avance de 4 cases vers sa cible"
     }
    ],
-   "detail": "Sur un personnage en état Tyrannisé (donné par Grozilla Somnambule), Météore ajoute des dommages de 50 % de ses PV actuels. Apocalypse demande l'état Apocalypse, qu'aucun monstre de ce combat ne lui donne.",
+   "detail": "Sur un personnage en état Tyrannisé (donné par Grozilla Somnambule), Météore inflige des dommages Feu égaux à 50 % des PV actuels du personnage. Apocalypse demande l'état Apocalypse, qu'aucun monstre de ce combat ne lui donne.",
    "mechanics": [
     "gen--102-3298"
    ]

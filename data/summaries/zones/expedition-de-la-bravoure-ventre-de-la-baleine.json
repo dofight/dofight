@@ -146,7 +146,7 @@
      "param": "PM"
     }
    ],
-   "detail": "Il se tue au début de son 4e tour. Ce délai repart s'il est porté, ou s'il n'a pas été frappé en Feu, Eau, Air et Terre depuis son tour précédent (l'état Infection). Brûlure d'estomac ajoute des dommages de chaque élément subi."
+   "detail": "Il se tue au début de son 4e tour. Ce délai repart s'il est porté, ou s'il n'a pas été frappé en Feu, Eau, Air et Terre depuis son tour précédent (l'état Infection). Brûlure d'estomac inflige des dommages Neutre et de chaque élément subi."
   },
   "3828": {
    "tags": [
