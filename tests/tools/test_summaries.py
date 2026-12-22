@@ -584,3 +584,18 @@ def test_source_base_text_flags_en_mode_aventure(monkeypatch):
     assert not any("La Source base" in e for e in validate(other, VOCAB, {**SNAPSHOT, "monsters": SNAPSHOT["monsters"]}))
     in_adventure = {**s, "strategy": "ok", "mechanics": [], "adventure": {"strategy": "En mode Aventure : x"}}
     assert validate(in_adventure, VOCAB, snap, sheet) == []
+
+
+def test_adventure_strategy_has_the_strategy_limit():
+    long = "x" * (VOCAB["limits"]["strategyMaxChars"] + 1)
+    errors = validate(summary(adventure={"strategy": long}), VOCAB, SNAPSHOT)
+    assert any("strategy (Aventure) longer" in e for e in errors)
+
+
+def test_source_split_applies_to_a_zone_summary_with_a_source_dungeon_id(monkeypatch):
+    import tools.summaries as summaries
+    monkeypatch.setattr(summaries, "SOURCE_SPLIT", True)
+    snap = {**SNAPSHOT, "monsters": [{"id": 147, "name": "B", "subareas": ["Zone X"]}]}
+    s = {"zone": "Zone X", "dungeonId": 212, "status": "draft", "strategy": "En mode Aventure : x",
+         "monsters": {"147": {"tags": []}}}
+    assert any("En mode Aventure" in e for e in validate(s, VOCAB, snap))

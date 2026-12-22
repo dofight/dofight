@@ -228,9 +228,9 @@ def validate(summary: dict, vocab: dict, snapshot: dict, mechanics: dict | None 
         where = f"dungeon {did} ({dungeon['name']})"
     if summary.get("status") not in STATUSES:
         errors.append(f"{where}: status must be one of {STATUSES}")
-    strategy = summary.get("strategy") or ""
-    if len(strategy) > limits["strategyMaxChars"]:
-        errors.append(f"{where}: strategy longer than {limits['strategyMaxChars']} characters")
+    for mode, text in (("", summary.get("strategy")), (" (Aventure)", adventure_room(summary)["strategy"])):
+        if len(text or "") > limits["strategyMaxChars"]:
+            errors.append(f"{where}: strategy{mode} longer than {limits['strategyMaxChars']} characters")
     expected = {str(i) for i in dungeon["monsterIds"]}
     # « bossSummons »: {boss id: [summon ids]}, the summons that drive the boss fight, shown under the boss; each one
     # has its own entry in "monsters"
