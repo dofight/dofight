@@ -98,22 +98,20 @@ const trimmed = new WeakMap<MonsterSummary, Map<string, MonsterSummary>>();
  * dropped (Avancé) first, so the trimming works on the text the player reads. */
 export function cardIn(s: Snapshot, summary: RoomSummary | undefined, here: readonly Monster[], id: number, mode: SourceMode): MonsterSummary | undefined {
   const card = baseCardIn(s, summary, here, id, mode);
-  const family = (summary?.zone && summary.mechanics?.includes("la-source-modes") && !summary.monsters[String(id)] && summary.mechanics.filter((x) => x !== "la-source-modes")) || [];
+  const family = subAreaFamily(summary);
   return card && family.length ? withFamily(card, family) : card;
 }
 
-const familied = new WeakMap<MonsterSummary, Map<string, MonsterSummary>>();
+/** La Source sub-area (a zone summary marked `la-source-modes`): the mechanic ids of its family, the mark left out. */
+function subAreaFamily(summary: RoomSummary | undefined): string[] {
+  if (!summary?.zone || !summary.mechanics?.includes("la-source-modes")) return [];
+  return summary.mechanics.filter((x) => x !== "la-source-modes");
+}
 
-/** La Source sub-area: the card of a monster that comes from the family's dungeon carries the family's mechanic chip(s)
- * (owner, 2026-12-21), once; the result is kept per card so the same object comes back. */
+/** Every monster card of a La Source sub-area carries the family's mechanic chip(s) (owner, 2026-12-21), once. */
 function withFamily(card: MonsterSummary, family: string[]): MonsterSummary {
   const add = family.filter((x) => !card.mechanics?.includes(x));
-  if (!add.length) return card;
-  const key = add.join("|");
-  const cached = familied.get(card) ?? new Map<string, MonsterSummary>();
-  familied.set(card, cached);
-  if (!cached.has(key)) cached.set(key, { ...card, mechanics: [...(card.mechanics ?? []), ...add] });
-  return cached.get(key)!;
+  return add.length ? { ...card, mechanics: [...(card.mechanics ?? []), ...add] } : card;
 }
 
 function baseCardIn(s: Snapshot, summary: RoomSummary | undefined, here: readonly Monster[], id: number, mode: SourceMode): MonsterSummary | undefined {

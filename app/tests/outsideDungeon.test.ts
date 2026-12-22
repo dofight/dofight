@@ -138,7 +138,6 @@ describe("La Source sub-area family chip", () => {
     const s = snap({ 81: { ...KWAK, mechanics: ["own"] } });
     const card = cardIn(s, zoneSummary, zone(s), 81, "aventure")!;
     expect(card.mechanics).toEqual(["own", "gen-room"]);
-    expect(cardIn(s, zoneSummary, zone(s), 81, "aventure")).toBe(card);
   });
   it("adds nothing when the card has it already", () => {
     const s = snap({ 81: { ...KWAK, mechanics: ["gen-room"] } });
@@ -150,5 +149,16 @@ describe("La Source sub-area family chip", () => {
     expect(cardIn(s, dungeon, zone(s), 81, "aventure")!.mechanics).toBeUndefined();
     const other = { ...zoneSummary, mechanics: ["gen-room"] } as RoomSummary;
     expect(cardIn(s, other, zone(s), 81, "aventure")!.mechanics).toBeUndefined();
+  });
+  it("works on a card with an Aventure block, and on a card the zone file writes itself", () => {
+    const s = snap({ 81: { tags: [], detail: "Avancé", adventure: { detail: "Aventure" } } });
+    expect(cardIn(s, zoneSummary, zone(s), 81, "aventure")).toEqual({ tags: [], detail: "Aventure", mechanics: ["gen-room"] });
+    const own = { ...zoneSummary, monsters: { "81": KWAK } } as RoomSummary;
+    expect(cardIn(s, own, zone(s), 81, "aventure")!.mechanics).toEqual(["gen-room"]);
+  });
+  it("leaves the card alone when the zone has no family mechanic", () => {
+    const s = snap();
+    const only = { ...zoneSummary, mechanics: ["la-source-modes"] } as RoomSummary;
+    expect(cardIn(s, only, zone(s), 81, "aventure")!.mechanics).toBeUndefined();
   });
 });
