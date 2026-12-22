@@ -385,7 +385,7 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   glaise inflige des dommages Eau égaux à 40 % des PV qui manquent au monstre »). Damage computed from life says
   whose life it is, the caster's or the target's, never a bare « ses PV » when either could be meant; when it is the
   monster's own, say what it means for the player (« plus il est blessé, plus il frappe fort »).
-- 2026-12-22 (owner, Moustacheron): a state taken away for a duration comes back by itself: « l'état Invulnérable lui
+- 2026-12-22 (owner, the Klime): a state taken away for a duration comes back by itself: « l'état Invulnérable lui
   est retiré 1 tour », never « …1 tour, puis revient ». « puis revient » only when the return is not given by a
   duration (a monster that leaves and comes back, « puis revient tous les 4 tours »).
   The same holds for any thing turned off for a duration (a glyph « éteint pour 8 tours »), and for a separate
