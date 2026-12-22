@@ -1991,7 +1991,6 @@
   "status": "draft",
   "adventure": {
    "points": [
-    "Toujours 5 monstres, quel que soit le nombre de personnages : le Déni de la Juge et un exemplaire de chaque Prismantique.",
     "Un Prismantique est en état Statue tout le combat : ni déplacé, ni porté, ni téléporté, ni échangé ; il le perd à son tour et quand un personnage le frappe.",
     "Frappé par un personnage, il se rapproche de son attaquant et gagne 100 % PM pour 1 tour.",
     "Nacréléon : aura (étoile de 2 cases, 2 tours, désenvoûtable) qui retire des Résistances Feu et met en état Lumière Rouge.",
@@ -2040,7 +2039,7 @@
   ],
   "status": "draft",
   "adventure": {
-   "gist": "Chaque monstre du donjon reprend à chacun de ses tours l'état Vents d'Émeraude et du Bouclier, et repousse ceux qui le frappent.",
+   "gist": "Chaque monstre reprend à chacun de ses tours l'état Vents d'Émeraude et du Bouclier, et repousse ceux qui le frappent.",
    "points": [
     "Au début de son tour, chaque monstre prend l'état Vents d'Émeraude et du Bouclier pour 1 tour : il ne peut ni être taclé ni tacler.",
     "Frappé à distance, il repousse l'attaquant de 1 case.",
@@ -4007,6 +4006,7 @@
   "status": "draft",
   "adventure": {
    "points": [
+    "Toujours 5 monstres, quel que soit le nombre de personnages : le Déni de la Juge et un exemplaire de chaque Prismantique.",
     "État Statue tout le combat, sauf pendant son tour et pendant les 2 tours où il a l'état Lumière Prismatique.",
     "Frappé par un personnage, il se rapproche de son attaquant et gagne 100 % PM pour 1 tour.",
     "Quand il gagne une Lumière (Rouge, Verte, Bleue ou Jaune), il pose une aura (étoile de 2 cases, 2 tours).",

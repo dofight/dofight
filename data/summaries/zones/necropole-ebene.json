@@ -1,0 +1,12 @@
+{
+ "zone": "Nécropole Ébène",
+ "dungeonId": 210,
+ "dungeon": "Puits des Ombrâmes",
+ "status": "draft",
+ "strategy": "Ne laisse pas deux Ombrâmes à même distance de toi : elles attaquent ensemble. Un obstacle entre vous l'empêche, sauf pour l'Ékocâtrix à 3 cases ou moins. Écarte tes personnages : Sépulkrâne et Drâkéron frappent en zone.",
+ "monsters": {},
+ "mechanics": [
+  "la-source-modes",
+  "gen-210-room"
+ ]
+}

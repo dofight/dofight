@@ -1,0 +1,12 @@
+{
+ "zone": "Écailles Pourpres",
+ "dungeonId": 212,
+ "dungeon": "Arène Vitrifiée",
+ "status": "draft",
+ "strategy": "Avec un personnage sur une braise, frappe un Charbosaure éteint pour l'enflammer. Concentre ensuite tes coups sur lui : ses résistances Neutre, Eau et Terre baissent pendant ses 2 tours enflammés.",
+ "monsters": {},
+ "mechanics": [
+  "la-source-modes",
+  "gen-212-room"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "zone": "Tour d'Ivoire",
+ "dungeonId": 218,
+ "dungeon": "Ordalie des Justes",
+ "status": "draft",
+ "strategy": "Frappe un Prismantique loin des autres monstres, sinon son aura les gagne. Sors des auras : chacune retire des Résistances dans l'élément du sort de sa couleur (Alerte Rouge, Rayon Vert, Signal Bleu, Vigilance Jaune).",
+ "monsters": {},
+ "mechanics": [
+  "la-source-modes",
+  "gen-218-room"
+ ]
+}

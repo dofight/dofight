@@ -1,0 +1,12 @@
+{
+ "zone": "Mont Émeraude",
+ "dungeonId": 214,
+ "dungeon": "Cachette du Vent Voyageur",
+ "status": "draft",
+ "strategy": "Frappe ces monstres à distance et accepte le recul : celui que tu touches te repousse de 1 case. Évite le CaC : frappé au contact, un monstre téléporte et repousse ceux à côté de lui.",
+ "monsters": {},
+ "mechanics": [
+  "la-source-modes",
+  "gen-214-room"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "zone": "Profondeurs Turquoise",
+ "dungeonId": 220,
+ "dungeon": "Échos Hiératiques",
+ "status": "draft",
+ "strategy": "Finis ton tour hors des Échos et des cases qui les bordent en croix. Une explosion augmente aussi les dommages que tu subis pendant 2 tours, et ces hausses se cumulent.",
+ "monsters": {},
+ "mechanics": [
+  "la-source-modes",
+  "gen-220-room"
+ ]
+}
