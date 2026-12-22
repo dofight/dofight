@@ -93,11 +93,11 @@ export function renderSpellSheet(
     // the target's swatch in its own colour: the caster's, lighter, when the spell is cast on itself
     .map(([cls, key]) => `<span><i class="sw ${cls}${cls === "tg" && around ? " self" : ""}"></i>${esc(t(key as Key))}</span>`).join("");
   const grid = `<div class="pgrid">${spellGrid(sp, "big")}</div><div class="plegend">${legend}</div>`;
-  // the game's own tooltip text, last and folded: never open when drawn (F3, owner 2026-12-21)
+  // the game's own tooltip text, folded just before the effects: never open when drawn (F3, owner 2026-12-21)
   const description = sp.description
     ? `<details class="pdesc"><summary>${esc(t("spell.description"))}</summary><div class="pdtext">${descriptionHtml(sp.description)}</div></details>`
     : "";
-  return `<div class="pop"><b class="pname">${esc(sp.name)}</b>${gate}${head}<div class="pshape">${pills}</div>${grid}<div class="pstats">${stats}</div>${effects ? `<div class="effs${thumbs ? " zoned" : ""}">${effects}</div>` : ""}${limits.length ? `<div class="plim">${limits.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}${conditions}${description}</div>`;
+  return `<div class="pop"><b class="pname">${esc(sp.name)}</b>${gate}${head}<div class="pshape">${pills}</div>${grid}<div class="pstats">${stats}</div>${description}${effects ? `<div class="effs${thumbs ? " zoned" : ""}">${effects}</div>` : ""}${limits.length ? `<div class="plim">${limits.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}${conditions}</div>`;
 }
 
 /** The game's description as HTML: everything escaped, then only its bold and italic given back, balanced (a closing

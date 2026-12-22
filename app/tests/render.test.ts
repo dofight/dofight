@@ -44,14 +44,15 @@ const hemorasoir = spell({
 });
 
 describe("renderSpellSheet", () => {
-  it("ends with the game's description, folded", () => {
+  it("shows the game's description folded, just before the effects", () => {
     const sheet = dom(renderSpellSheet({ ...hemorasoir, description: "<b>Mode aventure :</b>\nPV < 50 % & plus" }, everyIcon));
     const block = sheet.querySelector("details.pdesc")!;
     expect(block.hasAttribute("open")).toBe(false);
     expect(block.querySelector("summary")!.textContent).toBe("Description du jeu");
     expect(block.querySelector(".pdtext b")!.textContent).toBe("Mode aventure :");
     expect(block.querySelector(".pdtext")!.textContent).toBe("Mode aventure :\nPV < 50 % & plus");
-    expect(sheet.querySelector(".pop")!.lastElementChild).toBe(block);
+    // before the effects (owner, 2026-12-21)
+    expect(block.nextElementSibling).toBe(sheet.querySelector(".effs"));
   });
 
   it("has no description block when the spell has none", () => {
