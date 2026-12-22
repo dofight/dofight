@@ -599,3 +599,15 @@ def test_source_split_applies_to_a_zone_summary_with_a_source_dungeon_id(monkeyp
     s = {"zone": "Zone X", "dungeonId": 212, "status": "draft", "strategy": "En mode Aventure : x",
          "monsters": {"147": {"tags": []}}}
     assert any("En mode Aventure" in e for e in validate(s, VOCAB, snap))
+
+
+def test_a_source_sub_area_may_leave_its_monsters_to_the_dungeons_aventure_cards():
+    # an open sub-area's card falls back to the dungeon's with its Aventure layer (app `cardIn`; Fable, 2026-12-21):
+    # the sub-area file holds its strategy and sheets only
+    snap = {**SNAPSHOT, "monsters": [{"id": 147, "name": "B", "subareas": ["Zone X"]}]}
+    s = {"zone": "Zone X", "dungeonId": 216, "status": "draft", "strategy": "Pousser les monstres.", "monsters": {}}
+    assert validate(s, VOCAB, snap) == []
+    other = {**s, "dungeonId": 7}
+    assert any("missing" in e for e in validate(other, VOCAB, snap))
+    assert any("missing" in e for e in validate({**s, "zone": None, "dungeonId": 216},
+                                                 VOCAB, {**snap, "dungeons": [{"id": 216, "name": "A", "monsterIds": [147]}]}))

@@ -245,8 +245,11 @@ def validate(summary: dict, vocab: dict, snapshot: dict, mechanics: dict | None 
     given = set((summary.get("monsters") or {}).keys())
     for extra in sorted(given - expected):
         errors.append(f"{where}: monster {extra} is not in this dungeon")
-    for missing in sorted(expected - given):
-        errors.append(f"{where}: monster {missing} is missing (use \"tags\": [])")
+    # a La Source sub-area may leave its monsters to the dungeon's cards: an open sub-area shows the dungeon's card with
+    # its Aventure layer (app `cardIn`; Fable, 2026-12-21), so the zone file holds its strategy and sheets only
+    if not (zone and did in SOURCE_DUNGEONS):
+        for missing in sorted(expected - given):
+            errors.append(f"{where}: monster {missing} is missing (use \"tags\": [])")
     errors += unknown_adventure_keys(summary, where)
     groups = [("room", summary.get("roomTags") or []), ("room (Aventure)", adventure_room(summary).get("roomTags") or [])]
     groups += [(f"monster {mid}", entry.get("tags") or []) for mid, entry in (summary.get("monsters") or {}).items()]
