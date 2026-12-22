@@ -141,34 +141,65 @@ def unknown_in_param(param: str, words) -> list:
     return out + unknown_proper_nouns(param, words)
 
 
+def sheet_texts(sheet: dict) -> list:
+    """The texts of a mechanic sheet, the Aventure ones too (title, gist, points)."""
+    adv = sheet.get("adventure") or {}
+    texts = [sheet.get("title"), sheet.get("gist"), *(sheet.get("points") or []), adv.get("gist"), *(adv.get("points") or [])]
+    return [t for t in texts if t]
+
+
 def unknown_word_errors(files: list, mechanics: dict, words: set) -> list:
     """The cards' capitalised words that are no game name, no badge label and not on the allowlist."""
     errors = []
     for file in files:
-        summary = load_json(file)
-        params = [t.get("param") for t in summary.get("roomTags") or [] if t.get("source") != "spells"]
-        params += [t.get("param") for e in (summary.get("monsters") or {}).values() for t in e.get("tags") or []
-                   if t.get("source") != "spells"]
-        for p in params:
-            errors += [f"{file.name}: « {w} » in « {p} » is no name players see" for w in unknown_in_param(p, words)]
-        texts = [summary.get("strategy")] + [e.get("detail") for e in (summary.get("monsters") or {}).values()]
-        for t in texts:
-            errors += [f"{file.name}: « {w} » in « {t[:60]}… » is no name players see"
-                       for w in unknown_proper_nouns(t, words)]
+        for view in both_modes(load_json(file)):
+            params = [t.get("param") for t in view.get("roomTags") or [] if t.get("source") != "spells"]
+            params += [t.get("param") for e in (view.get("monsters") or {}).values() for t in e.get("tags") or []
+                       if t.get("source") != "spells"]
+            for p in params:
+                errors += [f"{file.name}: « {w} » in « {p} » is no name players see" for w in unknown_in_param(p, words)]
+            texts = [view.get("strategy")] + [e.get("detail") for e in (view.get("monsters") or {}).values()]
+            for t in filter(None, texts):
+                errors += [f"{file.name}: « {w} » in « {t[:60]}… » is no name players see"
+                           for w in unknown_proper_nouns(t, words)]
     for key, sheet in mechanics.items():
-        for t in [sheet.get("title"), sheet.get("gist"), *(sheet.get("points") or [])]:
+        for t in sheet_texts(sheet):
             errors += [f"mechanic {key}: « {w} » in « {t[:60]}… » is no name players see"
                        for w in unknown_proper_nouns(t, words)]
     return errors
 
 
+# La Source has two modes (F21): the base fields are Avancé, an `adventure` block lays the Aventure ones over them; a
+# field absent from the block reads the same in both. The ids of the La Source dungeons, whose base texts must not
+# speak of the Aventure mode once the texts are split (flipped when they are written)
+SOURCE_DUNGEONS = {208, 210, 212, 214, 216, 218, 220}
+SOURCE_SPLIT = False
+ADVENTURE_KEYS = {"room": {"strategy", "roomTags"}, "monster": {"tags", "detail", "deductions"},
+                  "sheet": {"gist", "points"}}
+
+
+def adventure_room(summary: dict) -> dict:
+    """The Aventure layer of a summary as a summary of its own (strategy, roomTags, and for each monster that has a
+    block its tags, detail and deductions), so every check made on a base text runs on it too."""
+    return {"strategy": (summary.get("adventure") or {}).get("strategy"),
+            "roomTags": (summary.get("adventure") or {}).get("roomTags"),
+            "monsters": {mid: e["adventure"] for mid, e in (summary.get("monsters") or {}).items() if e.get("adventure")}}
+
+
+def both_modes(summary: dict) -> list:
+    """The summary and its Aventure layer: the views a text check goes through."""
+    return [summary, adventure_room(summary)]
+
+
 def written_texts(summary: dict) -> list:
-    """The texts of a summary written by the generation (strategy, details, written badge parameters)."""
-    texts = [summary.get("strategy")]
-    texts += [t.get("param") for t in summary.get("roomTags") or [] if t.get("source") != "spells"]
-    for entry in (summary.get("monsters") or {}).values():
-        texts.append(entry.get("detail"))
-        texts += [t.get("param") for t in entry.get("tags") or [] if t.get("source") != "spells"]
+    """The texts of a summary written by the generation (strategy, details, written badge parameters), in both modes."""
+    texts = []
+    for view in both_modes(summary):
+        texts.append(view.get("strategy"))
+        texts += [t.get("param") for t in view.get("roomTags") or [] if t.get("source") != "spells"]
+        for entry in (view.get("monsters") or {}).values():
+            texts.append(entry.get("detail"))
+            texts += [t.get("param") for t in entry.get("tags") or [] if t.get("source") != "spells"]
     return [t for t in texts if t]
 
 
@@ -216,8 +247,11 @@ def validate(summary: dict, vocab: dict, snapshot: dict, mechanics: dict | None 
         errors.append(f"{where}: monster {extra} is not in this dungeon")
     for missing in sorted(expected - given):
         errors.append(f"{where}: monster {missing} is missing (use \"tags\": [])")
-    groups = [("room", summary.get("roomTags") or [])]
+    errors += unknown_adventure_keys(summary, where)
+    groups = [("room", summary.get("roomTags") or []), ("room (Aventure)", adventure_room(summary).get("roomTags") or [])]
     groups += [(f"monster {mid}", entry.get("tags") or []) for mid, entry in (summary.get("monsters") or {}).items()]
+    groups += [(f"monster {mid} (Aventure)", entry.get("tags") or [])
+               for mid, entry in adventure_room(summary)["monsters"].items()]
     for owner, mtags in groups:
         mid = owner
         for tag in mtags:
@@ -243,35 +277,73 @@ def validate(summary: dict, vocab: dict, snapshot: dict, mechanics: dict | None 
     # the card shows the states a monster keeps the whole fight, from the game data (owner, 2026-11-27): a « state »
     # badge saying just one of them is a double (Kharnozor's « Indéplaçable »); « Indéplaçable si déplacé » says more
     lasting = {str(m["id"]): {s["name"].lower() for s in m.get("states") or []} for m in snapshot["monsters"]}
-    for mid, entry in (summary.get("monsters") or {}).items():
+    for mid, entry in [*(summary.get("monsters") or {}).items(), *adventure_room(summary)["monsters"].items()]:
         for tag in entry.get("tags") or []:
             if tag.get("id") == "state" and (tag.get("param") or "").strip().lower() in lasting.get(mid, set()):
                 errors.append(f"{where}: monster {mid}: tag state « {tag['param']} » is on the states line already: drop it")
     # a deduction is shown with a « ? » on the sentence that writes it (owner, 2026-11-30): its text must be in the card
+    # an Aventure deduction is read against the Aventure card: its own detail, else the base one (a field the block
+    # leaves out reads the same in both modes), and the sheet's Aventure points when it has some
+    adv = adventure_room(summary)
     for mid, entry in (summary.get("monsters") or {}).items():
         sheets = [(mechanics or {}).get(k) or {} for k in entry.get("mechanics") or []]
-        written = " ".join([entry.get("detail") or ""] + [t.get("param") or "" for t in entry.get("tags") or []]
-                           + [summary.get("strategy") or ""] + [p for sh in sheets for p in sh.get("points") or []])
-        for d in entry.get("deductions") or []:
-            if d.get("status") not in ("validé", "à vérifier"):
-                errors.append(f"{where}: monster {mid}: deduction status must be « validé » or « à vérifier »")
-            if (d.get("text") or "").strip().rstrip(".").lower() not in written.lower():
-                errors.append(f"{where}: monster {mid}: deduction « {d.get('text')} » is not written in the card")
-    texts = [("strategy", summary.get("strategy") or "")]
-    for mid, entry in (summary.get("monsters") or {}).items():
-        texts += [(f"monster {mid}", entry.get("detail") or "")]
-        texts += [(f"monster {mid}", t.get("param") or "") for t in entry.get("tags") or []]
+        for mode, block in (("", entry), (" (Aventure)", adv["monsters"].get(mid) or {})):
+            if mode and not block:
+                continue
+            tags = block.get("tags") if mode and "tags" in block else entry.get("tags")
+            strategy = adv["strategy"] if mode and adv["strategy"] else summary.get("strategy")
+            points = [p for sh in sheets for p in (((sh.get("adventure") or {}).get("points") if mode else None)
+                                                    or sh.get("points") or [])]
+            written = " ".join([(block.get("detail") if mode and "detail" in block else entry.get("detail")) or ""]
+                               + [t.get("param") or "" for t in tags or []] + [strategy or ""] + points)
+            for d in block.get("deductions") or []:
+                if d.get("status") not in ("validé", "à vérifier"):
+                    errors.append(f"{where}: monster {mid}{mode}: deduction status must be « validé » or « à vérifier »")
+                if (d.get("text") or "").strip().rstrip(".").lower() not in written.lower():
+                    errors.append(f"{where}: monster {mid}{mode}: deduction « {d.get('text')} » is not written in the card")
+    texts = [(f"strategy{mode}", v.get("strategy") or "") for mode, v in (("", summary), (" (Aventure)", adv))]
+    for mode, view in (("", summary), (" (Aventure)", adv)):
+        for mid, entry in (view.get("monsters") or {}).items():
+            texts += [(f"monster {mid}{mode}", entry.get("detail") or "")]
+            texts += [(f"monster {mid}{mode}", t.get("param") or "") for t in entry.get("tags") or []]
     errors += [f"{where}: {who}: « {text} » names a developers' state or spell: say what it does" for who, text in texts
                if DEV_NAME.search(text)]
-    for mid, entry in (summary.get("monsters") or {}).items():
-        if len(entry.get("detail") or "") > limits["detailMaxChars"]:
-            errors.append(f"{where}: monster {mid}: detail longer than {limits['detailMaxChars']} characters")
+    for mode, view in (("", summary), (" (Aventure)", adv)):
+        for mid, entry in (view.get("monsters") or {}).items():
+            if len(entry.get("detail") or "") > limits["detailMaxChars"]:
+                errors.append(f"{where}: monster {mid}{mode}: detail longer than {limits['detailMaxChars']} characters")
+    if SOURCE_SPLIT and did in SOURCE_DUNGEONS:
+        errors += source_base_errors(summary, where, mechanics)
     if mechanics is not None:
         errors += [f"{where}: unknown mechanic {mid!r}" for mid in summary.get("mechanics") or [] if mid not in mechanics]
         for mid, entry in (summary.get("monsters") or {}).items():
             errors += [f"{where}: monster {mid}: unknown mechanic {k!r}" for k in entry.get("mechanics") or []
                        if k not in mechanics]
     return errors
+
+
+def unknown_adventure_keys(summary: dict, where: str) -> list:
+    """An `adventure` block holds only what a mode can change: a typo (`stratgy`) would silently show nothing."""
+    errors = []
+    blocks = [(where, summary.get("adventure"), "room")]
+    blocks += [(f"{where}: monster {mid}", e.get("adventure"), "monster") for mid, e in (summary.get("monsters") or {}).items()]
+    for who, block, kind in blocks:
+        errors += [f"{who}: unknown key {k!r} in adventure" for k in sorted(set(block or {}) - ADVENTURE_KEYS[kind])]
+    return errors
+
+
+def source_base_errors(summary: dict, where: str, mechanics: dict | None) -> list:
+    """La Source's base (Avancé) texts say nothing of the Aventure mode: that goes in the `adventure` block."""
+    base = [summary.get("strategy")]
+    base += [t.get("param") for t in summary.get("roomTags") or []]
+    for entry in (summary.get("monsters") or {}).values():
+        base += [entry.get("detail")] + [t.get("param") for t in entry.get("tags") or []]
+    keys = list(summary.get("mechanics") or []) + [k for e in (summary.get("monsters") or {}).values() for k in e.get("mechanics") or []]
+    for k in keys:
+        sheet = (mechanics or {}).get(k) or {}
+        base += [sheet.get("title"), sheet.get("gist"), *(sheet.get("points") or [])]
+    return [f"{where}: « En mode Aventure » in a La Source base text: « {t[:60]} » (use the adventure block)"
+            for t in base if t and "En mode Aventure" in t]
 
 
 MECHANIC_POINTS_MAX = 12
@@ -293,17 +365,24 @@ def validate_mechanics(mechanics: dict) -> list:
             errors.append(f"{where}: no title")
         gist = sheet.get("gist") or ""
         errors += [f"{where}: « {x} » names a developers' state or spell: say what it does"
-                   for x in [sheet.get("title") or "", gist, *(sheet.get("points") or [])] if DEV_NAME.search(x)]
+                   for x in [sheet.get("title") or "", *sheet_texts({**sheet, "title": None})] if DEV_NAME.search(x)]
         if not gist.strip() or len(gist) > MECHANIC_TEXT_MAX:
             errors.append(f"{where}: gist missing or longer than {MECHANIC_TEXT_MAX} characters")
-        points = sheet.get("points") or []
         if sheet.get("steps") not in (None, True):
             errors.append(f"{where}: steps is true or absent")
         most = MECHANIC_STEP_POINTS_MAX if sheet.get("steps") is True else MECHANIC_POINTS_MAX
-        if not 1 <= len(points) <= most:
-            errors.append(f"{where}: needs 1 to {most} points")
         longest = MECHANIC_STEP_TEXT_MAX if sheet.get("steps") is True else MECHANIC_TEXT_MAX
-        errors += [f"{where}: point longer than {longest} characters: {p[:40]}…" for p in points if len(p) > longest]
+        # the Aventure block's gist and points obey the same limits as the base ones, and only what it holds
+        adv = sheet.get("adventure")
+        errors += [f"{where}: unknown key {k!r} in adventure" for k in sorted(set(adv or {}) - ADVENTURE_KEYS["sheet"])]
+        if adv and "gist" in adv and (not (adv["gist"] or "").strip() or len(adv["gist"]) > MECHANIC_TEXT_MAX):
+            errors.append(f"{where}: adventure gist missing or longer than {MECHANIC_TEXT_MAX} characters")
+        for label, points in (("", sheet.get("points") or []), (" adventure", (adv or {}).get("points"))):
+            if points is None:
+                continue
+            if not 1 <= len(points) <= most:
+                errors.append(f"{where}:{label} needs 1 to {most} points")
+            errors += [f"{where}:{label} point longer than {longest} characters: {p[:40]}…" for p in points if len(p) > longest]
         guide = sheet.get("guide")
         if guide is not None and not str(guide).startswith("https://"):
             errors.append(f"{where}: guide must be an https link")
@@ -316,8 +395,8 @@ def untranslated_mechanics(mechanics: dict, english: dict) -> list:
     """The sheets' texts (title, gist, points) with no English in data/summaries/en.json."""
     texts = []
     for sheet in mechanics.values():
-        texts += [sheet.get("title"), sheet.get("gist"), *(sheet.get("points") or [])]
-    return [t for t in texts if t and t not in english]
+        texts += sheet_texts(sheet)
+    return [t for t in texts if t not in english]
 
 
 def validate_wanted(wanted: dict, vocab: dict, snapshot: dict, mechanics: dict | None = None) -> list:
@@ -354,12 +433,7 @@ def validate_written(written: dict, vocab: dict, snapshot: dict, mechanics: dict
 def untranslated(summary: dict, english: dict) -> list:
     """The written texts of a summary with no English in data/summaries/en.json (strategy, details, badge parameters
     written by hand; parameters derived from spells are translated piece by piece and not checked here)."""
-    texts = [summary.get("strategy")]
-    texts += [t.get("param") for t in summary.get("roomTags") or [] if t.get("source") != "spells"]
-    for entry in (summary.get("monsters") or {}).values():
-        texts.append(entry.get("detail"))
-        texts += [t.get("param") for t in entry.get("tags") or [] if t.get("source") != "spells"]
-    return [t for t in texts if t and t not in english]
+    return [t for t in written_texts(summary) if t not in english]
 
 
 # the English of a badge speaks of the monster as « it », like the French's indefinite form (owner, 2026-11-26)
@@ -368,9 +442,11 @@ GENDERED = re.compile(r"\b(he|him|his|she|her|hers|himself|herself)\b", re.IGNOR
 
 def gendered_english(summary: dict, english: dict) -> list:
     """The badge parameters of a summary whose English says he / she rather than it."""
-    params = [t.get("param") for t in summary.get("roomTags") or []]
-    for entry in (summary.get("monsters") or {}).values():
-        params += [t.get("param") for t in entry.get("tags") or []]
+    params = []
+    for view in both_modes(summary):
+        params += [t.get("param") for t in view.get("roomTags") or []]
+        for entry in (view.get("monsters") or {}).values():
+            params += [t.get("param") for t in entry.get("tags") or []]
     return [f"« {p} » → « {english[p]} »" for p in params if p in english and GENDERED.search(english[p])]
 
 
@@ -464,15 +540,17 @@ def shown_texts(folder: Path) -> set:
     texts = set()
 
     def of_room(room: dict) -> None:
-        texts.add(room.get("strategy"))
-        texts.update(t.get("param") for t in room.get("roomTags") or [])
-        for entry in (room.get("monsters") or {}).values():
-            of_monster(entry)
+        for view in both_modes(room):
+            texts.add(view.get("strategy"))
+            texts.update(t.get("param") for t in view.get("roomTags") or [])
+            for entry in (view.get("monsters") or {}).values():
+                of_monster(entry)
 
     def of_monster(entry: dict) -> None:
-        texts.add(entry.get("detail"))
-        texts.update(t.get("param") for t in entry.get("tags") or [])
-        texts.update(d.get("text") for d in entry.get("deductions") or [])
+        for block in (entry, entry.get("adventure") or {}):
+            texts.add(block.get("detail"))
+            texts.update(t.get("param") for t in block.get("tags") or [])
+            texts.update(d.get("text") for d in block.get("deductions") or [])
 
     for file in sorted((folder / "dungeons").glob("*.json")) + sorted((folder / "zones").glob("*.json")):
         of_room(load_json(file))
@@ -484,7 +562,7 @@ def shown_texts(folder: Path) -> set:
             of_monster(entry)
     if (folder / "mechanics.json").exists():
         for sheet in load_json(folder / "mechanics.json").values():
-            texts.update([sheet.get("title"), sheet.get("gist"), *(sheet.get("points") or [])])
+            texts.update(sheet_texts(sheet))
     texts.discard(None)
     texts.discard("")
     return texts

@@ -495,3 +495,92 @@ def test_the_names_the_fight_shows_come_from_the_client():
     assert unknown_proper_nouns("Action ! (son passif) : il devient vulnérable, en état Zombi", words) == []
     assert unknown_proper_nouns("puis il lance Lotus du Wukang", words) == []
     assert unknown_proper_nouns("quand il prend l'état Lotus", words) == ["Lotus"]
+
+
+def test_adventure_block_validated_like_the_base():
+    # La Source (F21): an `adventure` block is checked as the base is, and holds only the keys a mode can change
+    bad_tag = summary(adventure={"roomTags": [{"id": "laser"}]},
+                      monsters={"147": {"tags": [], "adventure": {"tags": [{"id": "one_shot", "param": ""},
+                                                                           {"id": "big_damage", "param": "si frappée"}]}},
+                                "101": {"tags": []}})
+    errors = validate(bad_tag, VOCAB, SNAPSHOT)
+    assert any("laser" in e for e in errors)
+    assert any("one_shot" in e and "param" in e for e in errors)
+    assert any("indefinite" in e for e in errors)
+    typo = summary(adventure={"stratgy": "x"}, monsters={"147": {"tags": [], "adventure": {"detial": "x"}}, "101": {"tags": []}})
+    errors = validate(typo, VOCAB, SNAPSHOT)
+    assert any("'stratgy'" in e for e in errors) and any("'detial'" in e for e in errors)
+    ok = summary(adventure={"strategy": "Tuer vite.", "roomTags": [{"id": "phase", "param": "plus forts au tour 4"}]},
+                 monsters={"147": {"tags": [], "detail": "Il frappe.", "adventure": {"detail": "Il frappe fort. Le fuir.",
+                           "deductions": [{"text": "Le fuir", "status": "à vérifier"}]}}, "101": {"tags": []}})
+    assert validate(ok, VOCAB, SNAPSHOT) == []
+    # the deduction is read against the Aventure detail, not the base one
+    lost = summary(monsters={"147": {"tags": [], "detail": "Le fuir.", "adventure": {"detail": "Il frappe.",
+                             "deductions": [{"text": "Le fuir", "status": "à vérifier"}]}}, "101": {"tags": []}})
+    assert any("(Aventure)" in e and "not written" in e for e in validate(lost, VOCAB, SNAPSHOT))
+    # with no Aventure detail, the base one holds it
+    shared = summary(monsters={"147": {"tags": [], "detail": "Le fuir.", "adventure": {
+        "deductions": [{"text": "Le fuir", "status": "à vérifier"}]}}, "101": {"tags": []}})
+    assert validate(shared, VOCAB, SNAPSHOT) == []
+
+
+def test_adventure_texts_go_through_the_text_checks():
+    from tools.summaries import unknown_word_errors, written_texts
+    s = summary(adventure={"strategy": "Zorglub d'abord."},
+                monsters={"147": {"tags": [], "adventure": {"detail": "Il frappe.", "tags": [{"id": "heals", "param": "soi-même"}]}},
+                          "101": {"tags": []}})
+    assert {"Zorglub d'abord.", "Il frappe.", "soi-même"} <= set(written_texts(s))
+    assert untranslated(s, {"Tuer les Bouftous puis le Bouftou Royal.": "x"}) == ["Zorglub d'abord.", "Il frappe.", "soi-même"]
+    assert gendered_english(s, {"soi-même": "herself"})
+    errors = validate(summary(monsters={"147": {"tags": [], "adventure": {"detail": "L'Etat Pesanteur."}}, "101": {"tags": []}}), VOCAB, SNAPSHOT)
+    assert any("developers" in e and "(Aventure)" in e for e in errors)
+    assert unknown_word_errors([], {"m": {"title": "T", "gist": "G", "adventure": {"gist": "Le Zorglub."}}}, set())
+
+
+def test_mechanic_adventure_block():
+    adv = {"gist": "Une phase.", "points": ["Aventure : +1 PM."]}
+    assert validate_mechanics({"x": {**SHEET, "adventure": adv}}) == []
+    errors = validate_mechanics({"x": {**SHEET, "adventure": {"gist": "g" * 161, "points": ["p" * 161], "pointz": []}}})
+    assert len(errors) == 3
+    assert any("adventure needs 1 to 12" in e for e in validate_mechanics({"x": {**SHEET, "adventure": {"points": []}}}))
+    assert any("names a developers" in e for e in validate_mechanics({"x": {**SHEET, "adventure": {"gist": "L'Etat X."}}}))
+
+
+def test_shown_texts_include_adventure(tmp_path):
+    (tmp_path / "dungeons").mkdir()
+    (tmp_path / "dungeons" / "1.json").write_text(json.dumps(summary(
+        adventure={"strategy": "S aventure", "roomTags": [{"id": "phase", "param": "P room"}]},
+        monsters={"147": {"tags": [], "adventure": {"detail": "D aventure", "tags": [{"id": "heals", "param": "P mon"}],
+                                                    "deductions": [{"text": "Ded", "status": "à vérifier"}]}}})), encoding="utf-8")
+    (tmp_path / "mechanics.json").write_text(json.dumps({"m": {**SHEET, "adventure": {"gist": "G av", "points": ["Pt av"]}}}),
+                                             encoding="utf-8")
+    assert {"S aventure", "P room", "D aventure", "P mon", "Ded", "G av", "Pt av"} <= shown_texts(tmp_path)
+    assert untranslated_mechanics({"m": {**SHEET, "adventure": {"points": ["Pt av"]}}}, {}) \
+        == ["Cycle lunaire", "Une phase par tour.", "Pleine lune : renvoie 200 dommages.", "Pt av"]
+
+
+def test_build_monsters_keeps_adventure(tmp_path):
+    from tools.summaries import build_monsters
+    folder = tmp_path / "dungeons"
+    folder.mkdir()
+    entry = {"tags": [], "adventure": {"detail": "En aventure."}}
+    (folder / "208.json").write_text(json.dumps({"dungeonId": 208, "monsters": {"8379": entry}}), encoding="utf-8")
+    build_monsters(folder, {"monsters": [{"id": 8379, "spellIds": []}], "spells": []}, tmp_path / "monsters.json")
+    assert json.loads((tmp_path / "monsters.json").read_text(encoding="utf-8"))["8379"]["adventure"]["detail"] == "En aventure."
+
+
+def test_source_base_text_flags_en_mode_aventure(monkeypatch):
+    import tools.summaries as summaries
+    snap = {**SNAPSHOT, "dungeons": [{"id": 208, "name": "La Source", "level": 200, "monsterIds": [147], "maps": []}]}
+    sheet = {"m": {**SHEET, "points": ["En mode Aventure : x."]}}
+    s = {"dungeonId": 208, "status": "draft", "strategy": "En mode Aventure : x", "mechanics": ["m"],
+         "monsters": {"147": {"tags": []}}}
+    assert validate(s, VOCAB, snap, sheet) == []  # off until the texts are split
+    monkeypatch.setattr(summaries, "SOURCE_SPLIT", True)
+    errors = validate(s, VOCAB, snap, sheet)
+    assert len([e for e in errors if "En mode Aventure" in e]) == 2
+    other = {**s, "dungeonId": 1}
+    assert validate(summary(strategy="En mode Aventure : x"), VOCAB, SNAPSHOT) == []
+    assert not any("La Source base" in e for e in validate(other, VOCAB, {**SNAPSHOT, "monsters": SNAPSHOT["monsters"]}))
+    in_adventure = {**s, "strategy": "ok", "mechanics": [], "adventure": {"strategy": "En mode Aventure : x"}}
+    assert validate(in_adventure, VOCAB, snap, sheet) == []
