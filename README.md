@@ -76,6 +76,8 @@ glisse Dofight d'Applications à la Corbeille.
   la pastille « ⓘ » pour un aperçu, clique pour l'épingler.
 - **Les succès du donjon** : le bouton « Succès » 🏆 de l'en-tête liste ses succès (Premier, Duo,
   Spécial…) avec l'icône et la règle du jeu.
+- **Les modes de La Source** : dans un donjon de La Source, le sélecteur « Aventure | Avancé » de l'en-tête change
+  ses monstres, leurs sorts et leurs fiches.
 - **Mode Songes** : il s'active tout seul quand tu entres dans les Songes, si l'option « Mode Songes automatique »
   est activée ; survole un groupe de monstres sur la carte, ou affiche-les tous avec la touche du jeu, et Dofight
   les affiche avant le combat. Sur la fiche d'un boss que les Songes changent, un bloc « En Songes » reprend ce
@@ -181,6 +183,8 @@ Applications to the Trash.
   preview, click to pin it.
 - **The dungeon's achievements**: the header's “Achievements” 🏆 button lists its achievements (First, Duo,
   Special…) with the game's icon and rule.
+- **La Source's modes**: in a La Source dungeon, the header's “Adventure | Advanced” selector changes its monsters,
+  their spells and their sheets.
 - **Dreams mode**: it turns on by itself when you enter the Dreams, if the “Automatic Dreams mode” option is on;
   hover over a monster group on the map, or show them all with the game's own key, and Dofight shows them before the
   fight. On the card of a boss the Dreams change, an “In the Dreams” block gives what the game says
