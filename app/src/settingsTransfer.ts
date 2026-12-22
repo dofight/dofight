@@ -2,7 +2,7 @@
  * name) and the moment's Songe mode stay on this PC. */
 import { loadSettings, type Settings } from "./settings";
 
-const LOCAL: (keyof Settings)[] = ["referenceWindow", "songe"];
+const LOCAL: (keyof Settings)[] = ["referenceWindow", "songe", "sourceMode"];
 
 /** `leave`: keys this build does not use (hostSettings.ts), left out so a copy never carries their forced values. */
 export function exportSettings(s: Settings, leave: (keyof Settings)[] = []): string {

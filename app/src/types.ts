@@ -1,5 +1,6 @@
 import type { Access } from "./access";
 import type { Travel } from "./travel";
+import type { SourceMode } from "./sourceMode";
 
 export type Element = "n" | "e" | "f" | "w" | "a";
 
@@ -337,6 +338,7 @@ export interface Display {
   showArch?: boolean; // archmonsters in zone lists; false hides them
   showWanted?: boolean; // wanted-poster monsters (avis de recherche) in zone lists; false hides them
   showEvent?: boolean; // event creatures (Halouine, Nowel, Leprechauns…) in zone lists; false hides them
+  sourceMode?: SourceMode; // La Source dungeons: the mode shown (Settings.sourceMode); a sub-area is always Aventure
   songe?: boolean; // « Songes » mode on (Settings.songe): a boss's « En Songes » block unfolded, not its chip
 }
 

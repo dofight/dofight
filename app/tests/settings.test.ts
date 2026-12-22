@@ -88,6 +88,7 @@ describe("every setting survives a save and a restart (owner, 2026-12-16)", () =
   // to its default on reading (a new key whose default has another type than its values would, silently)
   const changed = (key: string, def: unknown): unknown => {
     if (key === "lang") return "en";
+    if (key === "sourceMode") return "avance";
     if (key === "theme") return "graphite";
     if (key === "referenceWindow") return "Dofus - test";
     if (key === "readingBefore") return ["autoFight", "hideWhenAway"];
@@ -112,5 +113,10 @@ describe("every setting survives a save and a restart (owner, 2026-12-16)", () =
   it("a settings key the app does not know yet is dropped, every known one is kept", () => {
     const saved = JSON.stringify({ ...DEFAULTS, showEvent: true, fromAFutureVersion: 1 });
     expect(loadSettings(store(saved)).showEvent).toBe(true);
+  });
+  it("sourceMode defaults to aventure and rejects junk", () => {
+    expect(loadSettings(store("{}")).sourceMode).toBe("aventure");
+    expect(loadSettings(store('{"sourceMode":"x"}')).sourceMode).toBe("aventure");
+    expect(loadSettings(store('{"sourceMode":"avance"}')).sourceMode).toBe("avance");
   });
 });

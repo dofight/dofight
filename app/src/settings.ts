@@ -1,5 +1,6 @@
 import type { Lang } from "./i18n";
 import type { Display } from "./types";
+import type { SourceMode } from "./sourceMode";
 
 export type Settings = Display & {
   showSpecial: boolean;
@@ -34,6 +35,8 @@ export type Settings = Display & {
   theme: string; // see theme.ts
   /** Interface language (French by default). */
   lang: Lang;
+  /** La Source dungeons: the mode cards, room summaries and mechanics show (a sub-area is always Aventure). */
+  sourceMode: SourceMode;
   referenceWindow: string | null;
   /** « Lecture de l'écran »: the permission to look at the game, moved only by the player (see reading.ts). */
   reading: boolean;
@@ -78,6 +81,7 @@ export const DEFAULTS: Settings = {
   textSize: 100,
   theme: "default",
   lang: "fr",
+  sourceMode: "aventure",
   referenceWindow: null,
   reading: true,
   readingBefore: [],
@@ -105,6 +109,8 @@ export function loadSettings(store: Pick<Storage, "getItem">): Settings {
       if (Array.isArray(value)) out.readingBefore = [...new Set(value.filter((f): f is ReadingFlag => typeof f === "string" && READING_FLAGS.includes(f)))];
     } else if (key === "lang") {
       if (value === "fr" || value === "en") out.lang = value;
+    } else if (key === "sourceMode") {
+      if (value === "aventure" || value === "avance") out.sourceMode = value;
     } else if (typeof value === typeof def && (typeof value !== "number" || Number.isFinite(value))) {
       (out as unknown as Record<string, unknown>)[key] = value;
     }
