@@ -2972,22 +2972,40 @@
  },
  "gen-208-8427": {
   "title": "Cycle de Zuhul",
-  "gist": "Zuhul lance cinq sorts scriptés dans l'ordre, chacun sur des cases marquées un tour à l'avance, et reste invulnérable tant que le Dard d'Ivoire vit.",
+  "gist": "Zuhul lance ses sorts scriptés dans un ordre fixe, en cycle ; dès Éruption Pourpre, chacun est annoncé par des cases marquées et frappe au tour suivant.",
   "points": [
-   "Au début du combat et de chaque cycle, Matrice Turquoise met le personnage qui a le moins de PV en état Encoquillé : il ne joue plus et subit 10 % des dommages.",
-   "Un personnage dans l'état Encoquillé est libéré quand tes autres personnages l'ont frappé 5 fois ; sinon il est tué au début du tour suivant de Zuhul.",
-   "À la fin de chacun de ses tours, Zuhul marque des cases ; à son tour suivant, ceux qui y sont subissent le sort : Pourpre, Émeraude, Ocre, puis Ébène.",
-   "Éruption Pourpre : dommages Feu et l'état Brûlure Pourpre, qui augmente les dommages de Calcination.",
-   "Ouragan Émeraude : dommages Air et repousse de 10 cases ceux qui sont sur les cases marquées. Geyser Ocre : dommages Terre sur les cases marquées.",
-   "Rupture Ébène tue ceux des cases marquées, désactive ces cases, tue les Morceaux de dard, invoque deux Vestiges Ébène et pose deux glyphes qui téléportent.",
-   "Puis, à chacun de ses tours, de nouvelles cases marquées deviennent des glyphes qui tuent qui y passe, y commence ou y finit son tour ; pas de Vortex.",
-   "Le Dard d'Ivoire mort, Zuhul perd l'état Invulnérable jusqu'à Rupture Ébène, qui le lui rend ; le Dard, s'il vit, y est Invulnérable et ne joue plus.",
-   "Les deux Vestiges Ébène morts, Rupture Ébène prend fin : ses glyphes, son état Invulnérable et le seuil à 20 % des PV de Zuhul sont retirés ; le cycle reprend.",
+   "Matrice Turquoise, au début du combat et de chaque cycle : met en état Encoquillé le personnage qui a le moins de PV ; il ne joue plus et ne subit que 10 % des dommages.",
+   "Encoquillé : le personnage est libéré quand tes autres personnages l'ont frappé 5 fois ; sinon il meurt au début du tour suivant de Zuhul.",
+   "Éruption Pourpre, marquée à la fin de son 1er tour : dommages Feu et état Brûlure Pourpre (Calcination lui inflige plus de dommages) sur les cases marquées.",
+   "Ouragan Émeraude, marqué à la fin de son 2e tour : dommages Air sur les cases marquées, et tout ce qui s'y trouve est repoussé de 10 cases.",
+   "Geyser Ocre, marqué à la fin de son 3e tour : dommages Terre sur les cases marquées.",
+   "Rupture Ébène, marquée à la fin de son 4e tour : tue les personnages sur les cases marquées, désactive ces cases, détruit les Morceaux de dard et invoque 2 Vestiges Ébène.",
+   "Pendant Rupture Ébène : Zuhul reprend l'état Invulnérable, le Dard d'Ivoire le prend aussi et ne joue plus ; les Vestiges Ébène sont invulnérables à distance ou au corps à corps selon leur version.",
+   "Glyphes de Rupture Ébène : des glyphes noirs bordent les zones et avancent à chacun de ses tours ; dès son 6e tour, ils tuent qui y entre, y commence ou y finit son tour.",
+   "Marques de téléportation de Rupture Ébène : 2 glyphes qui téléportent qui y entre.",
+   "Fin de Rupture Ébène, à la mort de deux Vestiges Ébène : glyphes et Marques disparaissent, Zuhul et le Dard d'Ivoire perdent l'état Invulnérable, Zuhul son seuil à 20 % PV ; le cycle reprend.",
+   "Dard d'Ivoire : ses PV s'arrêtent une fois à 10 % et il marque des cases ; à sa mort, Zuhul tue les personnages qui s'y trouvent et perd l'état Invulnérable ; des Morceaux de dard apparaissent.",
    "Typhon : 2 personnages au hasard prennent Bourrasque Émeraude ; au tour suivant de Zuhul, ceux à 3 cases ou moins de chacun subissent des dommages Air.",
-   "Vortex : poison sur les 3 personnages qui ont le plus de Fuite ; il repousse de 4 cases ceux à moins de 15 PO et attire de 4 cases ceux à 15 PO ou plus.",
+   "Vortex, jamais pendant Rupture Ébène : poison sur les 3 personnages qui ont le plus de Fuite ; il repousse de 4 cases ceux à moins de 15 PO et attire de 4 cases les autres.",
    "Sortir des cases marquées avant la fin de ton tour : elles sont frappées au tour suivant de Zuhul."
   ],
-  "status": "draft"
+  "status": "draft",
+  "steps": true,
+  "adventure": {
+   "gist": "Dans l'histoire, les cases que Zuhul marque sont frappées à son tour suivant ; Rupture Ébène n'est lancée qu'une fois par combat, aux combats 4 et 5.",
+   "points": [
+    "Encoquillé (Matrice Turquoise, combats 1 et 2) : un personnage au hasard ne joue plus ; il est tué au tour suivant de Zuhul si 5 coups ou Précision d'Aguabrial de Joris ne l'ont pas libéré.",
+    "Ouragan Émeraude (combats 2 et 3) : trois glyphes verts au hasard ; au tour suivant de Zuhul, qui est dedans subit des dommages et est repoussé de 10 cases.",
+    "Rupture Ébène, marquée à la fin de son 1er tour (combat 4) ou 2e (combat 5), jamais relancée : tue les personnages sur ses cases, les désactive, détruit les Morceaux de dard, invoque 2 Vestiges Ébène.",
+    "Pendant Rupture Ébène : Zuhul reprend l'état Invulnérable, le Dard d'Ivoire le prend aussi et ne joue plus ; les Vestiges Ébène sont invulnérables à distance ou au corps à corps selon leur version.",
+    "Glyphes de Rupture Ébène : des glyphes noirs bordent les zones, avancent à chacun de ses tours et frappent dans les 4 éléments qui y entre, y commence ou y finit son tour.",
+    "Marques de téléportation de Rupture Ébène : 2 glyphes qui téléportent qui y entre.",
+    "Fin de Rupture Ébène, à la mort de deux Vestiges Ébène : glyphes et Marques disparaissent ; l'état Invulnérable qu'elle donne à Zuhul et au Dard d'Ivoire est retiré.",
+    "Dard d'Ivoire : ses PV s'arrêtent une fois à 10 % et il marque des cases ; à sa mort, Zuhul tue les personnages qui s'y trouvent et perd l'état Invulnérable ; des Morceaux de dard apparaissent.",
+    "Typhon : 1 personnage au hasard prend Bourrasque Émeraude ; au tour suivant de Zuhul, ceux à 2 cases ou moins de ce personnage subissent des dommages Air.",
+    "Sortir des cases marquées avant la fin de ton tour : elles sont frappées au tour suivant de Zuhul."
+   ]
+  }
  },
  "gen-133-6472": {
   "title": "Paliers du Roi Imagami",
@@ -4931,5 +4949,18 @@
     "Se placer hors de sa ligne de vue avant son tour évite cette poussée."
    ]
   }
+ },
+ "gen-208-room": {
+  "title": "Renforcements de Zuhul",
+  "gist": "En Avancé, Zuhul peut être renforcé avant le combat dans une ou plusieurs couleurs : chacune amène des monstres et renforce une mécanique et un sort.",
+  "points": [
+   "Turquoise : Murhaine, Dralamet, Reptikal, Scorpioche. Tuer ces 2 derniers libère les 2 plus gros PV que la Matrice isole ; cases mortelles au 3e tour de Zuhul.",
+   "Pourpre : Lézardent, Volcroqueur. Éruption Pourpre : glyphes Feu 1 tour. Calcination : en début de tour, un empoisonné enflamme les Pourpre à 3 cases (+4 PM).",
+   "Émeraude : Dodonte, Tornagon. Ouragan Émeraude inflige plus de dommages et laisse 1 tour une zone qui frappe en Air et repousse de 10 cases ; Typhon amélioré.",
+   "Ocre : Troncaille, Dracinaire. Geyser Ocre retire tous les PM ; un monstre Ocre qui frappe un personnage en état Boue Ocre (Asphyxie) change de forme.",
+   "Ébène : Sépulkrâne, Ékocâtrix. Rupture Ébène, glyphes mortels compris, ne finit qu'à la mort de 4 Vestiges Ébène ; Vortex déclenche la Résonance des Âmes.",
+   "Ivoire : Nacréléon, Tortivoire, un 2e Dard d'Ivoire ; Zuhul ne perd l'état Invulnérable qu'à la 2e mort d'un Dard. Consécration protège aussi un monstre Ivoire."
+  ],
+  "status": "draft"
  }
 }

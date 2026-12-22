@@ -1,53 +1,60 @@
 {
  "dungeonId": 208,
  "dungeon": "Pinacle du Temple",
+ "mechanics": [
+  "la-source-modes",
+  "gen-208-room"
+ ],
  "status": "draft",
- "strategy": "Dans l'histoire, chacun des 5 combats de Zuhul lui donne un sort scripté. En mode Aventure : niveau du personnage le plus fort ; seul sort scripté : Rupture Ébène (glyphes non mortels) ; Vortex ne repousse ni n'attire.",
+ "strategy": "Sans renforcement, Zuhul combat seul avec son Dard d'Ivoire. Les renforcements, six couleurs cumulables choisies avant le combat, amènent chacun des monstres et renforcent ses sorts.",
+ "adventure": {
+  "strategy": "Joris à tes côtés : 1. Matrice Turquoise, Éruption Pourpre. 2. + Ouragan Émeraude, Typhon. 3. Geyser Ocre, Ouragan Émeraude, Asphyxie. 4. Rupture Ébène, Geyser Ocre, Vortex. 5. Dard d'Ivoire, Rupture Ébène, Consécration."
+ },
  "monsters": {
   "8427": {
    "tags": [
     {
-     "id": "invulnerable",
-     "param": "tant que le Dard d'Ivoire vit"
+     "id": "one_shot",
+     "param": "Encoquillé non libéré"
     },
     {
      "id": "one_shot",
      "param": "cases marquées de Rupture Ébène"
     },
     {
-     "id": "one_shot",
-     "param": "Encoquillé non libéré"
-    },
-    {
-     "id": "moves",
-     "param": "repousse, attire"
-    },
-    {
-     "id": "removes",
-     "param": "PA et Puissance"
-    },
-    {
-     "id": "inflicts",
-     "param": "Bourrasque Émeraude"
+     "id": "invulnerable",
+     "param": "tant que le Dard d'Ivoire vit"
     },
     {
      "id": "glyphs",
-     "param": "mortels (Rupture Ébène)"
-    },
-    {
-     "id": "summons",
-     "param": "Vestiges Ébène"
+     "param": "noirs, mortels dès son 6e tour"
     },
     {
      "id": "phase",
      "param": "cycle de cinq sorts scriptés"
     },
     {
+     "id": "inflicts",
+     "param": "Encoquillé, Bourrasque Émeraude"
+    },
+    {
+     "id": "moves",
+     "param": "repousse, attire"
+    },
+    {
+     "id": "summons",
+     "param": "Vestiges Ébène"
+    },
+    {
+     "id": "removes",
+     "param": "PA et Puissance"
+    },
+    {
      "id": "state",
      "param": "Protection Ivoire, désenvoûtable"
     }
    ],
-   "detail": "Il ne bouge pas. Son cycle : la fiche « Cycle de Zuhul ». En mode Aventure : 11 PA ; son seul sort scripté est Rupture Ébène, ses glyphes blessent sans tuer, Vortex ne repousse ni n'attire et Calcination ne retire plus de Puissance.",
+   "detail": "Seuil à 20 % PV, retiré à la mort de deux Vestiges Ébène. Consécration (désenvoûtable) réduit à 10 % les dommages du premier coup reçu, puis lui donne +10 % de résistances 2 tours. Calcination lui donne +10 Puissance à chaque lancer.",
    "mechanics": [
     "gen-208-8427"
    ],
@@ -56,7 +63,54 @@
      "text": "Sortir des cases marquées avant la fin de ton tour : elles sont frappées au tour suivant de Zuhul.",
      "status": "validé"
     }
-   ]
+   ],
+   "adventure": {
+    "tags": [
+     {
+      "id": "one_shot",
+      "param": "Encoquillé non libéré"
+     },
+     {
+      "id": "one_shot",
+      "param": "cases marquées de Rupture Ébène"
+     },
+     {
+      "id": "invulnerable",
+      "param": "tant que le Dard d'Ivoire vit"
+     },
+     {
+      "id": "glyphs",
+      "param": "noirs, dommages des 4 éléments"
+     },
+     {
+      "id": "inflicts",
+      "param": "Bourrasque Émeraude"
+     },
+     {
+      "id": "moves",
+      "param": "repousse de 10 cases"
+     },
+     {
+      "id": "summons",
+      "param": "Vestiges Ébène"
+     },
+     {
+      "id": "removes",
+      "param": "PA"
+     },
+     {
+      "id": "state",
+      "param": "Protection Ivoire, désenvoûtable"
+     }
+    ],
+    "detail": "Consécration (désenvoûtable) réduit à 50 % les dommages du premier coup reçu.",
+    "deductions": [
+     {
+      "text": "Sortir des cases marquées avant la fin de ton tour : elles sont frappées au tour suivant de Zuhul.",
+      "status": "validé"
+     }
+    ]
+   }
   },
   "8431": {
    "tags": [
@@ -70,98 +124,64 @@
     },
     {
      "id": "moves",
-     "param": "repousse"
+     "param": "repousse de 6 cases"
     }
    ],
-   "detail": "À sa mort, l'état Invulnérable de Zuhul est retiré. Ses PV s'arrêtent une fois à 10 % et il marque des cases : à sa mort, ceux qui y sont sont tués et des Morceaux de dard apparaissent. Il subit le double des dommages au corps à corps."
+   "detail": "Tant qu'il vit, Zuhul le Gardien est invulnérable. Il joue juste avant lui : qui il repousse dans un glyphe y reste. -100 % de résistance mêlée. Ses PV s'arrêtent une fois à 10 % et il marque des cases. Quitter ces cases avant de l'achever.",
+   "deductions": [
+    {
+     "text": "Quitter ces cases avant de l'achever.",
+     "status": "validé"
+    }
+   ]
   },
   "8429": {
    "tags": [
     {
      "id": "invulnerable",
      "param": "à distance"
-    },
-    {
-     "id": "kill_condition",
-     "param": "le frapper au CaC"
     }
    ],
-   "detail": "Statique. Une fois frappé, il subit le double des dommages. La mort des deux Vestiges met fin à Rupture Ébène de Zuhul et retire l'état Invulnérable qu'elle donne."
+   "detail": "Statique, invoqué par Rupture Ébène. Il subit le double des dommages. La mort de deux Vestiges Ébène met fin à Rupture Ébène, à ses glyphes et à l'état Invulnérable qu'elle donne à Zuhul le Gardien et au Dard d'Ivoire."
   },
   "8430": {
    "tags": [
     {
      "id": "invulnerable",
      "param": "au CaC"
-    },
-    {
-     "id": "kill_condition",
-     "param": "le frapper à distance"
     }
    ],
-   "detail": "Statique. Une fois frappé, il subit le double des dommages. La mort des deux Vestiges met fin à Rupture Ébène de Zuhul et retire l'état Invulnérable qu'elle donne."
-  },
-  "8454": {
-   "tags": [],
-   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
-  },
-  "8453": {
-   "tags": [],
-   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
-  },
-  "8455": {
-   "tags": [],
-   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
-  },
-  "8457": {
-   "tags": [],
-   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
-  },
-  "8459": {
-   "tags": [],
-   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
-  },
-  "8461": {
-   "tags": [],
-   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
-  },
-  "8456": {
-   "tags": [],
-   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
-  },
-  "8458": {
-   "tags": [],
-   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
-  },
-  "8460": {
-   "tags": [],
-   "detail": "Statique. Il subit le double des dommages au corps à corps et 50 % de plus à distance. Rupture Ébène de Zuhul le tue."
+   "detail": "Statique, invoqué par Rupture Ébène. Il subit le double des dommages. La mort de deux Vestiges Ébène met fin à Rupture Ébène, à ses glyphes et à l'état Invulnérable qu'elle donne à Zuhul le Gardien et au Dard d'Ivoire."
   },
   "8376": {
    "tags": [
     {
-     "id": "moves",
-     "param": "repousse"
+     "id": "invulnerable",
+     "param": "passer sur le glyphe Turquoise"
     },
     {
      "id": "glyphs",
-     "param": "Échos"
+     "param": "Échos : Eau, 20 % des PV"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 3 cases"
     }
    ],
-   "detail": "Ses sorts et les coups qu'il reçoit posent des Échos : un tour plus tard, un Écho inflige des dommages Eau et +25 % de dommages subis en croix de 1 case. En mode Aventure : les coups qu'il reçoit n'en posent pas."
+   "detail": "Seulement si Zuhul le Gardien est renforcé (Turquoise) : invoqué au début du combat. Ses sorts et les coups reçus posent des Échos ; à son tour suivant, chaque Écho frappe en Eau (20 % des PV actuels), puis +25 % de dommages subis 2 tours."
   },
   "8375": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA et PM sur un Écho"
+     "id": "invulnerable",
+     "param": "passer sur le glyphe Turquoise"
     },
     {
      "id": "glyphs",
-     "param": "Échos"
+     "param": "Échos : Eau, 20 % des PV"
     }
    ],
-   "detail": "Ses sorts et les coups qu'il reçoit posent des Échos : un tour plus tard, un Écho inflige des dommages Eau et +25 % de dommages subis en croix de 1 case. En mode Aventure : les coups qu'il reçoit n'en posent pas."
+   "detail": "Seulement si Zuhul le Gardien est renforcé (Turquoise) : invoqué au début du combat. Ses sorts et les coups reçus posent des Échos ; à son tour suivant, chaque Écho frappe en Eau (20 % des PV actuels), puis +25 % de dommages subis 2 tours."
   },
   "8391": {
    "tags": [
@@ -175,13 +195,46 @@
     },
     {
      "id": "buffs_allies",
-     "param": "PM et Fuite"
+     "param": "+2 PM et Fuite"
     }
    ],
-   "detail": "Les Ombrâmes à la même distance d'une cible l'attaquent ensemble (Résonance des Âmes). À sa mort, un glyphe donne l'état Amalgâme au premier qui y passe : un personnage y gagne +2 PA et de la Vitalité."
+   "detail": "Seulement si Zuhul le Gardien est renforcé (Ébène) : arrive à la fin du 4e tour de Zuhul. Destin tragique échange sa place avec sa cible, personnage ou monstre. Ékokerix donne +2 PM et de la Fuite aux monstres en cercle de 2 cases."
   },
-  "8435": {
-   "tags": []
+  "8454": {
+   "tags": [],
+   "detail": "Statique, il apparaît à la mort du Dard d'Ivoire. Il a -100 % de résistance mêlée et -50 % de résistance distance. Rupture Ébène le détruit."
+  },
+  "8453": {
+   "tags": [],
+   "detail": "Statique, il apparaît à la mort du Dard d'Ivoire. Il a -100 % de résistance mêlée et -50 % de résistance distance. Rupture Ébène le détruit."
+  },
+  "8455": {
+   "tags": [],
+   "detail": "Statique, il apparaît à la mort du Dard d'Ivoire. Il a -100 % de résistance mêlée et -50 % de résistance distance. Rupture Ébène le détruit."
+  },
+  "8457": {
+   "tags": [],
+   "detail": "Statique, il apparaît à la mort du Dard d'Ivoire. Il a -100 % de résistance mêlée et -50 % de résistance distance. Rupture Ébène le détruit."
+  },
+  "8459": {
+   "tags": [],
+   "detail": "Statique, il apparaît à la mort du Dard d'Ivoire. Il a -100 % de résistance mêlée et -50 % de résistance distance. Rupture Ébène le détruit."
+  },
+  "8461": {
+   "tags": [],
+   "detail": "Statique, il apparaît à la mort du Dard d'Ivoire. Il a -100 % de résistance mêlée et -50 % de résistance distance. Rupture Ébène le détruit."
+  },
+  "8456": {
+   "tags": [],
+   "detail": "Statique, il apparaît à la mort du Dard d'Ivoire. Il a -100 % de résistance mêlée et -50 % de résistance distance. Rupture Ébène le détruit."
+  },
+  "8458": {
+   "tags": [],
+   "detail": "Statique, il apparaît à la mort du Dard d'Ivoire. Il a -100 % de résistance mêlée et -50 % de résistance distance. Rupture Ébène le détruit."
+  },
+  "8460": {
+   "tags": [],
+   "detail": "Statique, il apparaît à la mort du Dard d'Ivoire. Il a -100 % de résistance mêlée et -50 % de résistance distance. Rupture Ébène le détruit."
   }
  },
  "bossSummons": {
@@ -192,7 +245,6 @@
    8429,
    8430,
    8431,
-   8435,
    8453,
    8454,
    8455,
@@ -203,8 +255,5 @@
    8460,
    8461
   ]
- },
- "mechanics": [
-  "la-source-modes"
- ]
+ }
 }
