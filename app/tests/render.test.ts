@@ -825,6 +825,10 @@ describe("written summaries as bullets", () => {
   it("splits sentences, not abbreviations", () => {
     expect(sentences("Tours impairs : +3 PO. Tsukuyomi gagne. 0 rés. poussée.")).toEqual(["Tours impairs : +3 PO.", "Tsukuyomi gagne.", "0 rés. poussée."]);
   });
+  it("keeps a numbered step with its text: one line per step (Zuhul's story fights)", () => {
+    expect(sentences("Joris à tes côtés : 1. Matrice Turquoise. 2. + Ouragan Émeraude, Typhon. 3. Geyser Ocre.")).toEqual(
+      ["Joris à tes côtés : 1. Matrice Turquoise.", "2. + Ouragan Émeraude, Typhon.", "3. Geyser Ocre."]);
+  });
   it("keeps one sentence as a line and lists several", () => {
     expect(prose("Le garder loin.", "detail")).toBe('<div class="detail">Le garder loin.</div>');
     const el = document.createElement("div");
