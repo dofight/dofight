@@ -50,7 +50,7 @@ function zoneLines(monsters: Monster[], s: Snapshot): string[] {
 
 /** La Source's « Aventure | Avancé » switch under a dungeon's name; the click is handled in main.ts. */
 const modeSwitch = (mode: SourceMode): string =>
-  `<div class="srcmode" role="group" title="${esc(t("room.modeHint"))}">${(["aventure", "avance"] as const)
+  `<div class="srcmode" role="group" title="${esc(t("room.modeHint"))}" aria-label="${esc(t("room.modeHint"))}">${(["aventure", "avance"] as const)
     .map((m) => `<button type="button" data-source-mode="${m}" aria-pressed="${m === mode}">${esc(t(m === "aventure" ? "room.modeAventure" : "room.modeAvance"))}</button>`).join("")}</div>`;
 
 /** A dungeon room (or a sub-area when `d` is null and `title` is given), boss first. */
@@ -113,12 +113,12 @@ export function renderRoom(
   // a boss's key summons (« bossSummons ») come right under it, as part of its fight
   const listed = new Set(ordered.map((m) => m.id));
   const summonsOf = (m: Monster) =>
-    (summary?.bossSummons?.[String(m.id)] ?? []).map((id) => s.monsters.get(id)).filter((x): x is Monster => !!x && !listed.has(x.id));
+    (summary?.bossSummons?.[String(m.id)] ?? []).map((id) => s.monsters.get(id)).filter((x): x is Monster => !!x && !listed.has(x.id)).map((x) => shownMonster(x, mode));
   // the monster the player searched for (owner, 2026-11-22: « ogivol »): its card first, then « Donjon associé »
   // and the rest of the zone, the searched one not repeated. A boss's summon is searched for too: it is not in the
   // zone's own list, it comes under its boss, and then it comes first instead.
   const bossOf = pinned === undefined || listed.has(pinned) ? undefined : ordered.find((m) => summonsOf(m).some((x) => x.id === pinned));
-  const first = pinned === undefined ? undefined : listed.has(pinned) ? ordered.find((m) => m.id === pinned) : bossOf && s.monsters.get(pinned);
+  const first = pinned === undefined ? undefined : listed.has(pinned) ? ordered.find((m) => m.id === pinned) : bossOf && summonsOf(bossOf).find((x) => x.id === pinned);
   const withSummons = (m: Monster) => {
     const summons = summonsOf(m).filter((x) => x.id !== first?.id);
     return card(m, undefined, summons.map((x) => x.id)) + summons.map((x) => card(x, { of: m.name })).join("");

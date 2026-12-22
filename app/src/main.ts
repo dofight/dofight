@@ -292,7 +292,9 @@ function roomHtml(r: Room): string {
   // « Chercher dans la liste »: only the monsters that match (from what their cards say, in the language shown)
   const q = finding.trim();
   const summary = summaryOf(r);
-  const v = !q ? all : { ...all, monsters: all.monsters.filter((m) => matches(monsterText(m, cardIn(view!, summary, all.monsters, m.id, modeAt(!!r.dungeon, settings.sourceMode)), view!.spells, view!.vocabulary), q)) };
+  const mode = modeAt(!!r.dungeon, settings.sourceMode);
+  // matched on the monster as its card shows it: an Avancé-only spell does not match in Aventure
+  const v = !q ? all : { ...all, monsters: all.monsters.filter((m) => matches(monsterText(shownMonster(m, mode), cardIn(view!, summary, all.monsters, m.id, mode), view!.spells, view!.vocabulary), q)) };
   // how to get there: for a searched dungeon, zone or monster (not where the player stands, nor a hovered group)
   // and « Comment y aller » when there is something to know first (the sheet beside the panel, main.ts showAccess)
   accessShown = null;
@@ -707,12 +709,13 @@ function showFind(): void {
     return;
   }
   const rows = [...document.querySelectorAll<HTMLElement>("#room .mob")];
+  const mode = modeAt(!!room?.dungeon, settings.sourceMode);
   $("find-count").textContent = t("find.count", { n: rows.length });
   if (!rows.length) document.querySelector("#room .room")?.insertAdjacentHTML("beforeend", `<p class="empty">${esc(t("find.none"))}</p>`);
   for (const row of rows) {
     highlight(row, q);
     const m = view.monsters.get(Number(row.dataset.monster));
-    if (m) for (const id of spellsMatching(m, view.spells, q)) row.querySelector(`.sp[data-spell="${id}"]`)?.classList.add("hit");
+    if (m) for (const id of spellsMatching(shownMonster(m, mode), view.spells, q)) row.querySelector(`.sp[data-spell="${id}"]`)?.classList.add("hit");
     // a match folded under « + N autres sorts » is shown: the card was kept for it
     for (const more of row.querySelectorAll<HTMLDetailsElement>("details.spmore")) {
       if (more.open || !more.querySelector(".hit, mark")) continue;
@@ -1196,8 +1199,10 @@ function renderPeekOf(id: number, roomSummary: RoomSummary | undefined, inDungeo
   }
   const v = view ?? snap;
   const m = v.monsters.get(id);
-  const summary = cardIn(v, roomSummary, here, id, modeAt(inDungeon, settings.sourceMode));
-  const html = m ? renderPeek(m, v.spells, summary, settings, iconResolver(v), v.vocabulary, levels.get(id), wasDreaming, v.songes?.get(id)) : "";
+  const mode = modeAt(inDungeon, settings.sourceMode);
+  const summary = cardIn(v, roomSummary, here, id, mode);
+  // the preview shows the monster as its card does (a La Source monster in the place's mode)
+  const html = m ? renderPeek(shownMonster(m, mode), v.spells, summary, settings, iconResolver(v), v.vocabulary, levels.get(id), wasDreaming, v.songes?.get(id)) : "";
   if (!html) return hidePeek();
   void toSide({ token: ++peekToken, html });
 }

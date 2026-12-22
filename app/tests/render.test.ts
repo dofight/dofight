@@ -509,6 +509,40 @@ describe("renderRoom", () => {
       const room = dom(renderRoom(null, [m], undefined, ss, { ...ALL, sourceMode: "avance" }, noIcon, "Écailles Pourpres"));
       expect(room.querySelector(".mob")?.textContent).not.toContain("Niv.");
     });
+
+    it("the switch group is named for screen readers, not only by its tooltip", () => {
+      const group = dom(renderRoom(arena, [m], sum, ss, ALL, noIcon)).querySelector('.srcmode[role="group"]');
+      expect(group?.getAttribute("aria-label")).toBe(group?.getAttribute("title"));
+      expect(group?.getAttribute("aria-label")).toBeTruthy();
+    });
+
+    // a boss's key summons follow the switch like the room's own monsters (208: Scorpioche, Reptikal, Ékocâtrix)
+    describe("a boss's summons", () => {
+      const boss = monster({
+        id: 8380, name: "Boss", boss: true, levelMin: 200, levelMax: 200, spellIds: [], dungeonIds: [208],
+        adventure: { levelMin: 25, levelMax: 25, hpMin: 500, hpMax: 500, ap: 8, mp: 1, res, spellIds: [] },
+      });
+      const summon = monster({
+        id: 8375, name: "Scorpioche", levelMin: 200, levelMax: 200, spellIds: [], dungeonIds: [],
+        adventure: { levelMin: 25, levelMax: 25, hpMin: 67, hpMax: 67, ap: 8, mp: 1, res, spellIds: [] },
+      });
+      const ss2 = makeSnapshot();
+      ss2.monsters.set(summon.id, summon);
+      const lair = { id: 208, name: "Antre", level: 200, monsterIds: [8380], maps: [] };
+      const sum2 = { dungeonId: 208, dungeon: "Antre", status: "reviewed", monsters: {}, bossSummons: { "8380": [8375] } } as unknown as RoomSummary;
+      const summonCard = (room: DocumentFragment | Element) => [...room.querySelectorAll(".mob")].find((c) => c.textContent?.includes("Scorpioche"))?.textContent ?? "";
+
+      it("a summon under its boss has no level in Aventure, its level in Avancé", () => {
+        expect(summonCard(dom(renderRoom(lair, [boss], sum2, ss2, ALL, noIcon)))).not.toContain("Niv.");
+        expect(summonCard(dom(renderRoom(lair, [boss], sum2, ss2, { ...ALL, sourceMode: "avance" }, noIcon)))).toContain("Niv. 200");
+      });
+
+      it("a searched summon, shown first, has no level in Aventure", () => {
+        const room = dom(renderRoom(lair, [boss], sum2, ss2, ALL, noIcon, undefined, undefined, 8375));
+        expect(summonCard(room)).toContain("Scorpioche");
+        expect(summonCard(room)).not.toContain("Niv.");
+      });
+    });
   });
 
   it("puts the boss first and says nothing when there is no summary", () => {

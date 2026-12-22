@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { inMode, isSourceRoom, modeAt, mechanicAt } from "../src/sourceMode";
-import { monster } from "./fixtures";
+import { spellsMatching } from "../src/findInList";
+import { shownMonster } from "../src/sheetLevel";
+import { monster, spell } from "./fixtures";
 
 describe("La Source modes", () => {
   it("a sub-area is Aventure whatever is chosen", () => {
@@ -33,5 +36,31 @@ describe("a mechanic sheet's mode", () => {
   it("a sheet opened from a dungeon (its chip, or a card window of a dungeon monster) follows the switch", () => {
     expect(mechanicAt(sheet, true, "avance")).toEqual({ title: "Charbosaures", gist: "Avancé", points: ["a"] });
     expect(mechanicAt(sheet, true, "aventure").gist).toBe("Aventure");
+  });
+});
+
+// F21 final review: the hover preview and « Chercher dans la liste » read a La Source monster in the place's mode, as
+// its card does (Arène Vitrifiée in Aventure: a folded Ignécaille's preview showed « Niv. 200 » and its Avancé spells)
+describe("main.ts reads La Source monsters in the place's mode", () => {
+  const main = readFileSync("src/main.ts", "utf8");
+  const body = (name: string) => {
+    const at = main.indexOf(`function ${name}(`);
+    return main.slice(at, main.indexOf("\n}\n", at));
+  };
+  it("the hover preview draws the mode's monster", () => {
+    expect(body("renderPeekOf")).toMatch(/renderPeek\(shownMonster\(m, mode\)/);
+  });
+  it("the filter matches on the mode's monster, its text and its spells", () => {
+    expect(body("roomHtml")).toMatch(/monsterText\(shownMonster\(m, mode\)/);
+    expect(body("showFind")).toMatch(/spellsMatching\(shownMonster\(m, mode\)/);
+  });
+  it("an Avancé-only spell does not match in Aventure", () => {
+    const strong = spell({ id: 32782, name: "Écaillassage", effects: [] });
+    const weak = spell({ id: 33756, name: "Morsure", effects: [] });
+    const spells = new Map([[strong.id, strong], [weak.id, weak]]);
+    const adventure = { levelMin: 25, levelMax: 25, hpMin: 67, hpMax: 67, initMin: 0, initMax: 0, ap: 8, mp: 1, res: { n: 0, e: 0, f: 0, w: 0, a: 0 }, spellIds: [33756] };
+    const m = monster({ id: 8379, name: "Ignécaille", spellIds: [32782], adventure });
+    expect(spellsMatching(shownMonster(m, "aventure"), spells, "écaillassage")).toEqual([]);
+    expect(spellsMatching(shownMonster(m, "avance"), spells, "écaillassage")).toEqual([32782]);
   });
 });
