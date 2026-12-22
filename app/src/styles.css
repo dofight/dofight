@@ -169,7 +169,7 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .mname{min-width:0;overflow-wrap:anywhere;hyphens:auto} /* cut between syllables first: « Tendancieux » fell to « Tendancieu » / « x » in the narrow panel at 110 % (owner, 2026-11-28) */
 .mob.boss .mname{color:var(--yellow)}
 .thumb{width:36px;height:36px;object-fit:contain;flex:none}
-.stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:3px 10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .stats span{display:inline-flex;align-items:center;gap:3px}
 .stats img{width:16px;height:16px}
 /* the level: a chip per grade worth a choice, the one shown lit, on a line of its own so the numbers under it never
