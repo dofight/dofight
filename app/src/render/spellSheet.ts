@@ -93,5 +93,26 @@ export function renderSpellSheet(
     // the target's swatch in its own colour: the caster's, lighter, when the spell is cast on itself
     .map(([cls, key]) => `<span><i class="sw ${cls}${cls === "tg" && around ? " self" : ""}"></i>${esc(t(key as Key))}</span>`).join("");
   const grid = `<div class="pgrid">${spellGrid(sp, "big")}</div><div class="plegend">${legend}</div>`;
-  return `<div class="pop"><b class="pname">${esc(sp.name)}</b>${gate}${head}<div class="pshape">${pills}</div>${grid}<div class="pstats">${stats}</div>${effects ? `<div class="effs${thumbs ? " zoned" : ""}">${effects}</div>` : ""}${limits.length ? `<div class="plim">${limits.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}${conditions}</div>`;
+  // the game's own tooltip text, last and folded: never open when drawn (F3, owner 2026-12-21)
+  const description = sp.description
+    ? `<details class="pdesc"><summary>${esc(t("spell.description"))}</summary><div class="pdtext">${descriptionHtml(sp.description)}</div></details>`
+    : "";
+  return `<div class="pop"><b class="pname">${esc(sp.name)}</b>${gate}${head}<div class="pshape">${pills}</div>${grid}<div class="pstats">${stats}</div>${effects ? `<div class="effs${thumbs ? " zoned" : ""}">${effects}</div>` : ""}${limits.length ? `<div class="plim">${limits.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}${conditions}${description}</div>`;
+}
+
+/** The game's description as HTML: everything escaped, then only its bold and italic given back, balanced (a closing
+ * tag with nothing open dropped, what is left open closed at the end), so the sheet's markup stays whole. */
+export function descriptionHtml(text: string): string {
+  const open: string[] = [];
+  const html = esc(text).replace(/&lt;(\/?)([bi])&gt;/g, (_, close: string, tag: string) => {
+    if (!close) {
+      open.push(tag);
+      return `<${tag}>`;
+    }
+    const at = open.lastIndexOf(tag);
+    if (at < 0) return "";
+    // what was opened inside it is closed first, innermost first
+    return open.splice(at).reverse().map((x) => `</${x}>`).join("");
+  });
+  return html + open.reverse().map((x) => `</${x}>`).join("");
 }

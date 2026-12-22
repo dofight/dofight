@@ -209,6 +209,11 @@ function resizeAttached(): void {
   const height = Math.ceil(sheetHeight(card) * drawnScale(document));
   void emit("peek:size", { ...lastRender, height, label });
 }
+// a spell's game description opened or folded (F3): the sheet beside the panel grows or shrinks with it (`toggle`
+// does not bubble, hence the capture)
+document.addEventListener("toggle", (e) => {
+  if (!detached && (e.target as Element).matches?.("details.pdesc")) resizeAttached();
+}, { capture: true });
 document.addEventListener("keydown", (e) => {
   if (!(detached || keyboard) || !document.getElementById("peek")!.classList.contains("pinned")) return;
   const settings = loadSettings(localStorage);

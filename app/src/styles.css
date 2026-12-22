@@ -270,6 +270,13 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .eff span{flex:1;min-width:0}
 .eff .disp{width:16px;height:16px} /* « désenvoûtable »: the game's white hourglass, with a dark contour so it shows on any theme */
 .plim,.pcond{display:grid;gap:1px;font-size:12.5px}
+/* the game's description (F3): folded, the same chevron as a card's « more » */
+.pdesc{font-size:12.5px}
+.pdesc>summary{cursor:pointer;list-style:none;color:var(--muted);padding:1px 4px;margin-inline:-4px;border-radius:5px;width:fit-content}
+.pdesc>summary::-webkit-details-marker{display:none}
+.pdesc>summary::after{content:"›";display:inline-block;margin-left:5px;transition:transform .15s ease}.pdesc[open]>summary::after{transform:rotate(90deg)}
+.pdesc>summary:hover{color:var(--fg);background:var(--bg)}
+.pdtext{white-space:pre-line;margin-top:3px}
 
 /* settings (Ganymède-like cards with gold switches) */
 .back{display:flex;align-items:center;gap:6px;font-size:14px}

@@ -4,7 +4,7 @@ import { patchStats, phaseThresholds, renderMonster, renderPeek, renderSpells, r
 import type { CardLevel } from "../src/levels";
 import { renderRoom } from "../src/render/panel";
 import { renderTrip } from "../src/travel";
-import { renderSpellSheet } from "../src/render/spellSheet";
+import { descriptionHtml, renderSpellSheet } from "../src/render/spellSheet";
 import { renderStatSheet, STATS_WIDTH } from "../src/render/statSheet";
 import { setLang } from "../src/i18n";
 import { unpackGrades } from "../src/load";
@@ -44,6 +44,24 @@ const hemorasoir = spell({
 });
 
 describe("renderSpellSheet", () => {
+  it("ends with the game's description, folded", () => {
+    const sheet = dom(renderSpellSheet({ ...hemorasoir, description: "<b>Mode aventure :</b>\nPV < 50 % & plus" }, everyIcon));
+    const block = sheet.querySelector("details.pdesc")!;
+    expect(block.hasAttribute("open")).toBe(false);
+    expect(block.querySelector("summary")!.textContent).toBe("Description du jeu");
+    expect(block.querySelector(".pdtext b")!.textContent).toBe("Mode aventure :");
+    expect(block.querySelector(".pdtext")!.textContent).toBe("Mode aventure :\nPV < 50 % & plus");
+    expect(sheet.querySelector(".pop")!.lastElementChild).toBe(block);
+  });
+
+  it("has no description block when the spell has none", () => {
+    expect(dom(renderSpellSheet(hemorasoir, everyIcon)).querySelector(".pdesc")).toBeNull();
+  });
+
+  it("keeps only balanced bold and italic from the game's text", () => {
+    expect(descriptionHtml("a</b> <b>b <i>c</i> <u>d</u>")).toBe("a <b>b <i>c</i> &lt;u&gt;d&lt;/u&gt;</b>");
+  });
+
   const sheet = dom(renderSpellSheet(hemorasoir, everyIcon));
   const text = plain(sheet.textContent);
 

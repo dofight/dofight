@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { askedLevel, retarget, shownMonster, updateEffects, updateStatSheet } from "../src/sheetLevel";
+import { renderSpellSheet } from "../src/render/spellSheet";
 import { monster, spell } from "./fixtures";
 
 const dom = (html: string) => {
@@ -34,6 +35,16 @@ describe("a sheet that follows its card's level", () => {
     expect(page.querySelector(".eff")?.textContent).toBe("132 à 153");
     expect(page.querySelector(".bar")).toBe(bar);
     expect(updateEffects(dom("<div></div>"), "<div class='effs'></div>")).toBe(false);
+  });
+
+  it("leaves the game's description as the player left it, opened or folded (F3)", () => {
+    const sp = spell({ id: 1, name: "Chambranle", effects: [{ text: "46 à 54", icon: 7, dispellable: false }], description: "Texte" });
+    const page = dom(renderSpellSheet(sp, () => null));
+    page.querySelector("details.pdesc")!.setAttribute("open", "");
+    const other = renderSpellSheet({ ...sp, effects: [{ text: "132 à 153", icon: 7, dispellable: false }] }, () => null);
+    expect(updateEffects(page, other)).toBe(true);
+    expect(page.querySelector(".eff")?.textContent).toContain("132 à 153");
+    expect(page.querySelector("details.pdesc")!.hasAttribute("open")).toBe(true);
   });
 });
 

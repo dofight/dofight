@@ -185,6 +185,8 @@ export interface Spell {
    * builder: a state of the Invulnérable family it must have or not have, or the phases of the fight it casts it in
    * (« 1 », « 3 », or the client's names for a boss whose phases are named; none named: before the first). */
   gate?: SpellGate[];
+  /** The game's tooltip text (bold and italic only, F3), from the snapshot; absent when it has none. */
+  description?: string;
 }
 
 export type SpellGate = { state: string; has: boolean } | { phases: string[]; named?: boolean };
