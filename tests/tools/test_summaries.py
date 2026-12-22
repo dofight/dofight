@@ -581,12 +581,20 @@ def test_source_base_text_flags_en_mode_aventure(monkeypatch):
     monkeypatch.setattr(summaries, "SOURCE_SPLIT", False)
     assert validate(s, VOCAB, snap, sheet) == []
     monkeypatch.setattr(summaries, "SOURCE_SPLIT", True)
-    assert len([e for e in errors if "En mode Aventure" in e]) == 2
+    assert len([e for e in validate(s, VOCAB, snap, sheet) if "En mode Aventure" in e]) == 2
     other = {**s, "dungeonId": 1}
     assert validate(summary(strategy="En mode Aventure : x"), VOCAB, SNAPSHOT) == []
     assert not any("La Source base" in e for e in validate(other, VOCAB, {**SNAPSHOT, "monsters": SNAPSHOT["monsters"]}))
     in_adventure = {**s, "strategy": "ok", "mechanics": [], "adventure": {"strategy": "En mode Aventure : x"}}
     assert validate(in_adventure, VOCAB, snap, sheet) == []
+
+
+def test_source_base_text_flags_en_mode_aventure_in_any_case():
+    # mid-sentence or in capitals, it is the same slip (F21 final review)
+    snap = {**SNAPSHOT, "dungeons": [{"id": 208, "name": "La Source", "level": 200, "monsterIds": [147], "maps": []}]}
+    s = {"dungeonId": 208, "status": "draft", "strategy": "Plus simple en mode aventure.",
+         "monsters": {"147": {"tags": [], "detail": "EN MODE AVENTURE, il frappe moins."}}}
+    assert len([e for e in validate(s, VOCAB, snap) if "En mode Aventure" in e]) == 2
 
 
 def test_adventure_strategy_has_the_strategy_limit():

@@ -346,7 +346,7 @@ def source_base_errors(summary: dict, where: str, mechanics: dict | None) -> lis
         sheet = (mechanics or {}).get(k) or {}
         base += [sheet.get("title"), sheet.get("gist"), *(sheet.get("points") or [])]
     return [f"{where}: « En mode Aventure » in a La Source base text: « {t[:60]} » (use the adventure block)"
-            for t in base if t and "En mode Aventure" in t]
+            for t in base if t and "en mode aventure" in t.casefold()]
 
 
 MECHANIC_POINTS_MAX = 12
