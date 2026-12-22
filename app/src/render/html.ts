@@ -21,10 +21,11 @@ export const CATEGORY_ICON: Record<string, number> = {
 export const categoryName = (category: string): string => (category in CATEGORY_ICON ? t(`category.${category}` as Key) : category);
 
 /** Sentences of a written summary: split after « . », « ! » or « ? » when the next word starts a sentence (a capital,
- * a digit, a sign or « « »), so « 0 rés. poussée » stays whole; never right after a step number (« 1. »), which stays
- * with its step's text: one line per step (F21, Zuhul's story fights). */
+ * a digit, a sign or « « »), so « 0 rés. poussée » stays whole. A step number (« 1. » at the start, after « : » or
+ * after a sentence) stays with its step's text, one line per step (F21, Zuhul's story fights), while « phase 2. »
+ * still ends its sentence. */
 export function sentences(text: string): string[] {
-  return text.split(/(?<=[.!?])(?<!(?:^|[\s:])\d+\.)\s+(?=[A-ZÀ-ÖØ-Þ0-9«+\-])/u).map((s) => s.trim()).filter(Boolean);
+  return text.split(/(?<=[.!?])(?<!(?:^|[.!?:]\s+)\d+\.)\s+(?=[A-ZÀ-ÖØ-Þ0-9«+\-])/u).map((s) => s.trim()).filter(Boolean);
 }
 
 // « 1er », « 2e », « 13e »: a number with its ordinal suffix, alone (not « 1e5 », « F2e »)

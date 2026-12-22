@@ -829,6 +829,11 @@ describe("written summaries as bullets", () => {
     expect(sentences("Joris à tes côtés : 1. Matrice Turquoise. 2. + Ouragan Émeraude, Typhon. 3. Geyser Ocre.")).toEqual(
       ["Joris à tes côtés : 1. Matrice Turquoise.", "2. + Ouragan Émeraude, Typhon.", "3. Geyser Ocre."]);
   });
+  it("still cuts after a sentence that ends in a number", () => {
+    expect(sentences("Il passe en phase 2. À 0 PV, il se soigne.")).toEqual(["Il passe en phase 2.", "À 0 PV, il se soigne."]);
+    expect(sentences("Elle l'attire de 4. Si elle subit des dommages, elle fuit.")).toEqual(
+      ["Elle l'attire de 4.", "Si elle subit des dommages, elle fuit."]);
+  });
   it("keeps one sentence as a line and lists several", () => {
     expect(prose("Le garder loin.", "detail")).toBe('<div class="detail">Le garder loin.</div>');
     const el = document.createElement("div");
