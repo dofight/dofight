@@ -824,8 +824,7 @@
    "Les monstres collés à ce personnage gagnent alors 50 Dommages pendant 4 tours (désenvoûtable).",
    "Quand un monstre subit des dommages de poussée, les monstres collés à lui sont soignés et gagnent 50 Dommages pendant 4 tours (désenvoûtable).",
    "Sans l'état Invulnérable, il peut ressusciter le dernier monstre mort avec 10 % de ses PV, en état Zombi.",
-   "Sans l'état Invulnérable, il peut lancer Scie licate : dommages Terre selon les PV qu'il a perdus, et il échange sa place avec sa cible.",
-   "Au bout des 3 tours, l'état Invulnérable revient."
+   "Sans l'état Invulnérable, il peut lancer Scie licate : dommages Terre selon les PV qu'il a perdus, et il échange sa place avec sa cible."
   ],
   "status": "draft"
  },
@@ -1555,7 +1554,7 @@
    "À partir de son tour 2 (relance 3 tours), il invoque un Yokaï Givrefoux ou un Yomi Givrefoux, celui des deux qui manque.",
    "Quand le Yokaï Givrefoux est déplacé dans une diagonale du Tengu Givrefoux, celui-ci prend l'état Floutage (2 tours).",
    "Quand le Yomi Givrefoux subit des dommages d'arme, tout ce qui est en ligne avec lui prend l'état Fulguration (2 tours), le Tengu Givrefoux compris.",
-   "Avec les états Floutage et Fulguration à la fois, il peut lancer Toison givrée : l'état Invulnérable est retiré pendant 4 tours, puis il revient.",
+   "Avec les états Floutage et Fulguration à la fois, il peut lancer Toison givrée : l'état Invulnérable est retiré pendant 4 tours.",
    "Sans l'état Invulnérable, il peut lancer Farce au CaC (dommages Air selon ses PV perdus, et Terre).",
    "Avec l'état Floutage seul, il peut lancer Torgnole givrée : 30 % d'érosion à tes personnages sur toute la carte (1 tour).",
    "Avec l'état Fulguration seul, il peut lancer Mornifle : il tue le personnage ou l'invocation visé au CaC (relance 3 tours).",
@@ -4252,7 +4251,7 @@
   "gist": "Le Shogun Tofugawa est dans l'état Invulnérable : quand il gagne l'état Lueur d'Externam, donné par Lanterne des Spiritueurs, cet état lui est retiré 2 tours.",
   "points": [
    "Au début du combat, il est dans l'état Invulnérable et l'état Intaclable.",
-   "Quand il gagne l'état Lueur d'Externam, l'état Invulnérable lui est retiré 2 tours, puis revient.",
+   "Quand il gagne l'état Lueur d'Externam, l'état Invulnérable lui est retiré 2 tours.",
    "Au même moment, l'état Intaclable lui est retiré 1 tour et il perd 50 % d'Esquive PM.",
    "Il gagne l'état Brume Spectrale 4 tours : tant qu'il l'a, gagner de nouveau l'état Lueur d'Externam ne retire pas l'état Invulnérable.",
    "Il invoque un Assaïshin n'importe où sur la carte.",
@@ -4285,8 +4284,7 @@
    "Gouverne ail frappe aussi en Eau tes personnages sur une ligne de 3 cases en travers, centrée sur la case visée.",
    "À ce moment, tous les autres Hamracks frappent en Feu à 1 ou 2 cases autour d'eux et meurent.",
    "Sans l'état Invulnérable, Ben attire de 3 cases en croix de 4 cases autour de lui et frappe selon les PV qu'il a perdus.",
-   "Dès son 5e tour, un Hamrack tue tout personnage en croix de 1 case autour de lui, et meurt.",
-   "Après 5 tours, l'état Invulnérable de Ben revient."
+   "Dès son 5e tour, un Hamrack tue tout personnage en croix de 1 case autour de lui, et meurt."
   ],
   "status": "draft"
  },
@@ -4296,7 +4294,7 @@
   "points": [
    "Au début du combat, il invoque les Marionnettes Blanche, Bleue, Rouge, Verte et Grise, et prend l'état Invulnérable.",
    "Chaque Marionnette a 200 % de résistance dans un élément. Quand l'une d'elles meurt, le Maître des Pantins perd l'état Acte qui lui est lié (1 à 5).",
-   "Au début de son tour, s'il n'a plus aucun état Acte, l'état Invulnérable est retiré pendant 2 tours, puis revient.",
+   "Au début de son tour, s'il n'a plus aucun état Acte, l'état Invulnérable est retiré pendant 2 tours.",
    "Invulnérable, il peut lancer Ensecret dès son tour 5, tous les 4 tours : il réinvoque chaque Marionnette morte.",
    "Vulnérable, Tirer les ficelles : en croix de 1 case, les effets sur tes personnages perdent 2 tours ; il leur vole 100 d'une caractéristique et les frappe.",
    "Bunraku : dans 1 tour, une Petite Marionnette apparaît près du personnage visé, dans ton camp, sauf si un autre de tes personnages frappe celui-ci avant.",
@@ -4312,7 +4310,7 @@
    "Il invoque un Pantin à 1 ou 2 cases de lui, tous les 3 tours au plus.",
    "Quand le Pantin passe sous 10 % de ses PV, le personnage le plus proche du Pantin en prend le contrôle 2 tours, et le Pantin prend l'état Invulnérable 2 tours.",
    "Approcher du Pantin le personnage qui doit le jouer avant de le passer sous 10 % de ses PV : c'est le plus proche qui en prend le contrôle.",
-   "Contrôlé, le Pantin peut lancer Dénouement à 1 ou 2 PO, sur la case de Dramak : l'état Invulnérable de Dramak est retiré 2 tours, puis revient.",
+   "Contrôlé, le Pantin peut lancer Dénouement à 1 ou 2 PO, sur la case de Dramak : l'état Invulnérable de Dramak est retiré 2 tours.",
    "Le Pantin meurt après son Dénouement, au bout de 2 tours, ou dès qu'il n'est plus contrôlé.",
    "Marionnette : le personnage visé perd tous ses PA et PM 1 tour ; au début de son tour, il soigne les monstres et frappe tes personnages à 2 cases de lui.",
    "Écarter tes personnages de celui en état Marionnette : au début de son tour, il frappe ceux à 2 cases de lui."
@@ -4467,7 +4465,7 @@
    "Cycle, tous les 2 tours (toute la carte) : le dernier monstre mort revient avec 25 % de ses propres PV, en état Zombi.",
    "État Zombi : si Grolloum meurt, ses Zombis meurent aussi.",
    "Gelée blanche, sur un monstre en état Zombi : +200 Dommages pendant 1 tour.",
-   "Quand ce Zombi meurt collé à Grolloum (croix de 1 case) avant le tour suivant de Grolloum, l'état Invulnérable de Grolloum est retiré 1 tour, puis revient.",
+   "Quand ce Zombi meurt collé à Grolloum (croix de 1 case) avant le tour suivant de Grolloum, l'état Invulnérable de Grolloum est retiré 1 tour.",
    "Invulnérable, il peut lancer Banquise : au CaC, sur une ligne de 5 cases, dégâts Eau en vol de vie et -4 PO à tes personnages ; il se soigne.",
    "Sans l'état Invulnérable, il peut lancer Frimas : dégâts Feu qui grandissent avec les PV qu'il a perdus, et il échange de place avec sa cible.",
    "Toute tentative de lui retirer des PM, esquivée ou non, lui donne 8000 % de résistances pendant 1 tour.",
@@ -4885,7 +4883,7 @@
   "title": "Craquelure",
   "gist": "Le sort de quête Craquelure désactive son état Invulnérable pour 1 tour.",
   "points": [
-   "La quête « Lumière sur l'ombre » donne à tes personnages le sort Craquelure (1 PO) : il désactive l'état Invulnérable du Craqueleur 1 tour, puis l'état revient.",
+   "La quête « Lumière sur l'ombre » donne à tes personnages le sort Craquelure (1 PO) : il désactive l'état Invulnérable du Craqueleur 1 tour.",
    "Le lancer à chaque tour avec un personnage différent, et le frapper ce tour-là."
   ],
   "status": "draft"

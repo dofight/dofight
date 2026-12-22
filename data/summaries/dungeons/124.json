@@ -66,7 +66,7 @@
      "param": "qui l'éteint : -10 % résistances"
     }
    ],
-   "detail": "Statique, 1 PV. Un personnage en état Extinction des feux qui entre dans son glyphe l'éteint pour 8 tours. Il perd l'état et prend -10 % de résistances pendant 4 tours. Le glyphe revient au bout de 8 tours."
+   "detail": "Statique, 1 PV. Un personnage en état Extinction des feux qui entre dans son glyphe l'éteint pour 8 tours. Il perd l'état et prend -10 % de résistances pendant 4 tours."
   },
   "6309": {
    "tags": [

@@ -3,6 +3,9 @@
  "dungeon": "Tombe du Shogun Tofugawa",
  "guide": "https://www.dofuspourlesnoobs.com/tombe-du-shogun-tofugawa.html",
  "guideUpdated": "?",
+ "mechanics": [
+  "lanterne-des-spiritueurs"
+ ],
  "status": "draft",
  "strategy": "Presque tous poussent ou attirent. Le Shogun Tofugawa a l'état Intaclable, retiré 1 tour quand il gagne l'état Lueur d'Externam. Un personnage dans l'état Lueur d'Externam subit environ moitié moins de dommages.",
  "monsters": {
@@ -163,8 +166,5 @@
   "6388": [
    6457
   ]
- },
- "mechanics": [
-  "lanterne-des-spiritueurs"
- ]
+ }
 }
