@@ -55,7 +55,7 @@ it("a click on « Avancé » saves the choice, draws the list again and the pinn
   expect(pressed()).toBe("avance");
   await vi.waitFor(() => expect(sheets.length).toBeGreaterThan(before));
   expect(sheets.at(-1)!.html).not.toContain(GIST);
-  expect(sheets.at(-1)!.html).toContain("passent d\u2019une forme");
+  expect(sheets.at(-1)!.html).toContain("passent de l\u2019une \u00e0 l\u2019autre");
   expect(sheets.at(-1)!.pinned).toBe(true);
   expect(chip().getAttribute("aria-expanded")).toBe("true"); // still pinned: a second click closes it
 });

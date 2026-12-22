@@ -6,8 +6,120 @@
   "gen-214-room"
  ],
  "status": "draft",
- "strategy": "Les monstres sont invulnérables à distance sous Vents d'Émeraude. Un coup en mêlée ou des dommages de poussée le leur retirent pour 1 tour.\n\nEn mode Aventure : un bouclier à la place ; niveau du personnage le plus fort.",
+ "strategy": "Au début de son tour, chaque monstre prend l'état Vents d'Émeraude : immunisé à distance, il repousse qui le frappe de loin. Frappé au CaC, il téléporte et repousse ceux à son contact, puis perd l'état jusqu'à son tour.",
+ "adventure": {
+  "strategy": "Au début de son tour, chaque monstre prend l'état Vents d'Émeraude et du Bouclier ; il repousse qui le frappe de loin. Frappé au CaC, il téléporte et repousse ceux à son contact, puis perd l'état jusqu'à son tour."
+ },
  "monsters": {
+  "8422": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "1 PM"
+    },
+    {
+     "id": "erodes",
+     "param": "autour de soi"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "+1 PM autour de soi"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance vers sa cible"
+    },
+    {
+     "id": "moves",
+     "param": "repousse"
+    }
+   ],
+   "detail": "Lézarcèlement le rapproche de sa cible, lui vole 1 PM et la repousse de 2 cases, jusqu'à deux fois par cible et par tour. Lézalerte donne 1 PM (1 tour) à lui et aux autres monstres à 5 cases autour de lui ; désenvoûtable.",
+   "adventure": {
+    "detail": "Lézarcèlement le rapproche de sa cible, lui vole 1 PM et la repousse de 1 case, une fois par cible et par tour. Lézalerte donne 1 PM (1 tour) à lui et aux autres monstres à 5 cases autour de lui ; désenvoûtable."
+   }
+  },
+  "8423": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "se téléporte sur la case visée"
+    },
+    {
+     "id": "moves",
+     "param": "repousse autour de la case visée"
+    }
+   ],
+   "detail": "Taekwondodo inflige en plus des dommages Neutre égaux à 20 % des PV qu'il a perdus (30 % en coup critique). Dodomination le téléporte sur la case visée et repousse de 2 cases ceux en croix de 1 case autour.",
+   "adventure": {
+    "detail": "Taekwondodo inflige en plus des dommages Neutre égaux à 10 % des PV qu'il a perdus. Dodomination le téléporte sur la case visée et repousse de 1 case ceux en croix de 1 case autour."
+   }
+  },
+  "8424": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Résistances Poussée"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance vers sa cible"
+    },
+    {
+     "id": "erodes"
+    }
+   ],
+   "detail": "Griffes de Vent le rapproche de sa cible et lui retire 100 Résistances Poussée (1 tour). Poussée ensuite contre un obstacle, elle subit des dommages de poussée accrus. Souffle Tempétueux repousse de 4 cases ceux du cône, monstres compris.",
+   "deductions": [
+    {
+     "text": "Poussée ensuite contre un obstacle, elle subit des dommages de poussée accrus.",
+     "status": "validé"
+    }
+   ],
+   "adventure": {
+    "tags": [
+     {
+      "id": "moves",
+      "param": "repousse de 1 case"
+     },
+     {
+      "id": "removes",
+      "param": "Résistances Poussée"
+     },
+     {
+      "id": "moves_self",
+      "param": "avance vers sa cible"
+     },
+     {
+      "id": "erodes"
+     }
+    ],
+    "detail": "Griffes de Vent le rapproche de sa cible et lui retire 20 Résistances Poussée (1 tour). Poussée ensuite contre un obstacle, elle subit des dommages de poussée accrus. Souffle Tempétueux repousse de 1 case, monstres compris.",
+    "deductions": [
+     {
+      "text": "Poussée ensuite contre un obstacle, elle subit des dommages de poussée accrus.",
+      "status": "validé"
+     }
+    ]
+   }
+  },
+  "8425": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "bouclier autour de soi"
+    },
+    {
+     "id": "moves",
+     "param": "attire et repousse"
+    }
+   ],
+   "detail": "Ballon d'air attire de 2 cases ceux du cône, monstres compris, et donne du Bouclier pour 2 tours aux monstres à 3 cases autour de lui ; désenvoûtable. Plumes Tranchantes repousse sa cible."
+  },
   "8426": {
    "tags": [
     {
@@ -27,90 +139,66 @@
      "param": "dommages Air à son tour suivant"
     },
     {
-     "id": "area_damage",
-     "param": "plus fort sous 50 % de ses PV"
-    },
-    {
      "id": "erodes",
      "param": "doublée sous 50 % de ses PV"
     }
    ],
-   "detail": "Au début de son tour, Montagne Solitaire repousse tous ceux en ligne de vue : 4 cases dès 70 % de ses PV, 6 de 50 à 70 %, 8 de 30 à 50 %, plus rien en dessous. En mode Aventure, ces poussées sont plus courtes et Alcyon a moins de portée.",
+   "detail": "Alcyon ramène sa cible à sa case d'avant. Hurlevent téléporte de l'autre côté ceux autour de la case visée et les repousse, sauf elle-même. Sous 50 % de ses PV, Cage aux oiseaux et Melancholia font plus de dommages ; Melancholia érode plus.",
+   "mechanics": [
+    "gen-214-8426"
+   ],
    "deductions": [
     {
-     "text": "plus rien en dessous",
+     "text": "Un monstre qu'elle pousse contre un obstacle subit des dommages de poussée et perd l'état Vents d'Émeraude jusqu'à son prochain tour.",
+     "status": "validé"
+    },
+    {
+     "text": "Se placer hors de sa ligne de vue avant son tour évite cette poussée.",
+     "status": "validé"
+    },
+    {
+     "text": "Sous 30 % de ses PV : plus aucune poussée.",
      "status": "validé"
     }
-   ]
-  },
-  "8422": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "1 PM"
-    },
-    {
-     "id": "erodes",
-     "param": "autour de soi"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "+1 PM autour de soi"
-    }
    ],
-   "detail": "Lézarcèlement le fait avancer vers sa cible, lui vole 1 PM puis la repousse de 2 cases. Lézalerte donne 1 PM, désenvoûtable, à lui et aux autres monstres en cercle de 5 cases. En mode Aventure, Lézarcèlement ne repousse que de 1 case."
-  },
-  "8423": {
-   "tags": [
-    {
-     "id": "moves_self",
-     "param": "se téléporte"
-    },
-    {
-     "id": "moves",
-     "param": "repousse autour de soi"
-    },
-    {
-     "id": "removes",
-     "param": "Critique"
-    }
-   ],
-   "detail": "Taekwondodo ajoute des dommages Neutre égaux à 20 % des PV qu'il a perdus. Dodomination le téléporte et repousse de 2 cases ceux en croix de 1 case autour de lui. En mode Aventure : 10 % au lieu de 20, poussée de 1 case."
-  },
-  "8424": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Résistances Poussée"
-    },
-    {
-     "id": "moves",
-     "param": "repousse de 4 cases"
-    },
-    {
-     "id": "erodes"
-    }
-   ],
-   "detail": "Griffes de Vent retire 100 Résistances Poussée pour 1 tour. Souffle Tempétueux repousse de 4 cases en cône : poussée contre un obstacle, sa cible subit alors plus de dommages. En mode Aventure : retrait de 20, poussée de 1 case.",
-   "deductions": [
-    {
-     "text": "poussée contre un obstacle, sa cible subit alors plus de dommages",
-     "status": "validé"
-    }
-   ]
-  },
-  "8425": {
-   "tags": [
-    {
-     "id": "buffs_allies",
-     "param": "bouclier autour de soi"
-    },
-    {
-     "id": "moves",
-     "param": "attire et repousse"
-    }
-   ],
-   "detail": "Ballon d'air vole de la vie en cône, attire de 2 cases et donne un bouclier désenvoûtable pour 2 tours aux monstres en cercle de 3 cases. Plumes Tranchantes repousse de 2 cases. En mode Aventure : poussée de 1 case, bouclier réduit."
+   "adventure": {
+    "tags": [
+     {
+      "id": "moves",
+      "param": "repousse tout en ligne de vue"
+     },
+     {
+      "id": "moves",
+      "param": "téléporte et repousse"
+     },
+     {
+      "id": "moves",
+      "param": "ramène à sa case précédente"
+     },
+     {
+      "id": "glyphs",
+      "param": "dommages Air à son tour suivant"
+     },
+     {
+      "id": "erodes"
+     }
+    ],
+    "detail": "Alcyon ramène sa cible à sa case d'avant. Hurlevent téléporte de l'autre côté ceux autour de la case visée et les repousse, sauf elle-même. Sous 50 % de ses PV, Cage aux oiseaux et Melancholia font plus de dommages.",
+    "deductions": [
+     {
+      "text": "Un monstre qu'elle pousse contre un obstacle subit des dommages de poussée et perd l'état Vents d'Émeraude jusqu'à son prochain tour.",
+      "status": "validé"
+     },
+     {
+      "text": "Se placer hors de sa ligne de vue avant son tour évite cette poussée.",
+      "status": "validé"
+     },
+     {
+      "text": "Sous 30 % de ses PV : plus aucune poussée.",
+      "status": "validé"
+     }
+    ]
+   }
   }
  }
 }

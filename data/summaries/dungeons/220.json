@@ -6,15 +6,47 @@
   "gen-220-room"
  ],
  "status": "draft",
- "strategy": "Les monstres posent des Échos. Tirer depuis un Écho puis en sortir avant le tour du monstre qui l'a posé : dedans, tes dommages à distance sont normaux, mais l'Écho frappe tes personnages quand il se déclenche.",
+ "strategy": "La plupart des sorts des monstres posent un Écho, qui explose au début du tour suivant de son lanceur, en croix de 1 case autour de ses cases. Tes dommages à distance sont fortement réduits, sauf depuis un Écho.",
+ "adventure": {
+  "strategy": "La plupart des sorts des monstres posent un Écho, qui explose au début du tour suivant de son lanceur, en croix de 1 case autour de ses cases. Finir son tour hors de cette zone : l'explosion inflige 20 % des PV actuels."
+ },
  "monsters": {
   "8374": {
-   "tags": [],
-   "detail": "Intolérage retire 2 PM à sa cible et pose un Écho en cercle de 2 cases autour d'elle. En mode Aventure : frapper Murhaine ne pose plus d'Écho et Intolérage pose le sien sur la seule case visée."
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM"
+    }
+   ],
+   "detail": "Intolérage retire 2 PM à sa cible et pose un Écho en cercle de 2 cases autour de cette cible : privé de PM, un personnage peine à en sortir avant l'explosion.",
+   "deductions": [
+    {
+     "text": "privé de PM, un personnage peine à en sortir avant l'explosion",
+     "status": "validé"
+    }
+   ],
+   "adventure": {
+    "detail": "Intolérage retire 2 PM à sa cible et pose un Écho sur la case de cette cible : privé de PM, un personnage peine à en sortir avant l'explosion.",
+    "deductions": [
+     {
+      "text": "privé de PM, un personnage peine à en sortir avant l'explosion",
+      "status": "validé"
+     }
+    ]
+   }
   },
   "8375": {
    "tags": [],
-   "detail": "Scorplouf pose un Écho en croix de 3 cases, Aquaillassage sur la seule case visée. En mode Aventure : frapper Scorpioche ne pose plus d'Écho, les zones d'Écho des deux sorts s'inversent et Scorplouf retire PA et PM sur un Écho."
+   "detail": "Scorplouf pose un Écho en croix de 3 cases autour de sa cible. Aquaillassage pose un Écho sur la case de sa cible.",
+   "adventure": {
+    "tags": [
+     {
+      "id": "removes",
+      "param": "PA et PM sur un Écho"
+     }
+    ],
+    "detail": "Scorplouf pose un Écho sur la case de sa cible et, dans sa croix de 3 cases, retire 1 PA et 2 PM à tes personnages sur un Écho (les 2 PM aussi aux monstres). Aquaillassage pose un Écho en croix de 3 cases autour de sa cible."
+   }
   },
   "8376": {
    "tags": [
@@ -23,7 +55,16 @@
      "param": "repousse de 3 cases"
     }
    ],
-   "detail": "Vents marins repousse sa cible de 3 cases et pose un Écho en carré. Geyser pose un Écho en carré de 1 case. En mode Aventure : Vents marins ne repousse que d'1 case et pose son Écho en croix de 3 cases, Geyser sur la case visée."
+   "detail": "Geyser pose un Écho en carré de 1 case autour de sa cible. Vents marins repousse sa cible de 3 cases et pose un Écho sur la case visée.",
+   "adventure": {
+    "tags": [
+     {
+      "id": "moves",
+      "param": "repousse de 1 case"
+     }
+    ],
+    "detail": "Geyser pose un Écho sur la case de sa cible. Vents marins repousse sa cible de 1 case et pose un Écho en croix de 3 cases autour de la case visée."
+   }
   },
   "8377": {
    "tags": [
@@ -36,7 +77,10 @@
      "param": "Puissance, désenvoûtable"
     }
    ],
-   "detail": "Humidification soigne les monstres en croix de 1 case (25 % de leurs PV max) et leur donne de la Puissance. Hydrocanon pose un Écho sur sa cible et 5 cases derrière. En mode Aventure : il soigne moins, Hydrocanon pose l'Écho en croix."
+   "detail": "Humidification soigne de 25 % de leurs PV max les monstres en croix de 1 case autour de sa cible et leur donne 100 Puissance. Hydrocanon pose un Écho en ligne de 6 cases : la case visée et 5 derrière.",
+   "adventure": {
+    "detail": "Humidification soigne de 10 % de leurs PV max les monstres en croix de 1 case autour de sa cible et leur donne de la Puissance. Hydrocanon pose un Écho en croix de 3 cases autour de sa cible."
+   }
   },
   "8378": {
    "tags": [
@@ -57,16 +101,47 @@
      "param": "Échos et runes Miroir brisé"
     }
    ],
-   "detail": "Son état change à chacun de ses tours (Flux, puis Jusant, Reflet, Remous) et dit comment elle déplace tous tes personnages. En mode Aventure : plus de cycle, seul Ressac les attire ; la frapper au CaC ne répercute plus de dommages.",
+   "detail": "Au début de chacun de ses tours, elle déplace tes personnages selon son état (Flux, Jusant, Reflet, Remous). Abysses pose un Écho en cercle de 1 à 3 cases autour de sa cible. Ressac attire de 3 cases tes personnages en ligne de vue.",
    "mechanics": [
     "gen-220-8378"
    ],
    "deductions": [
     {
-     "text": "Tirer depuis un Écho puis en sortir avant le tour du monstre qui l'a posé : dedans, tes dommages à distance sont normaux, mais l'Écho frappe tes personnages quand il se déclenche.",
+     "text": "parfois sur un Écho posé depuis",
+     "status": "validé"
+    },
+    {
+     "text": "seul un autre personnage peut l'en sortir",
      "status": "validé"
     }
-   ]
+   ],
+   "adventure": {
+    "tags": [
+     {
+      "id": "moves",
+      "param": "attire de 3 cases, Ressac"
+     },
+     {
+      "id": "team_damage",
+      "param": "Ressac, en ligne de vue"
+     },
+     {
+      "id": "glyphs",
+      "param": "Échos et runes Miroir brisé"
+     }
+    ],
+    "detail": "Abysses pose un Écho en cercle de 1 à 3 cases autour de sa cible. Ressac attire de 3 cases tes personnages en ligne de vue.",
+    "deductions": [
+     {
+      "text": "seul un autre personnage peut l'en sortir",
+      "status": "validé"
+     },
+     {
+      "text": "Finir son tour hors de cette zone",
+      "status": "validé"
+     }
+    ]
+   }
   }
  }
 }
