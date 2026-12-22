@@ -57,7 +57,17 @@ describe("a card's stats at its level", () => {
   });
   it("is the grade picked, and nothing for a level that is no grade", () => {
     expect(cardStats(abraknyde, { kind: "grade", index: 2 })).toMatchObject({ hp: 560, init: 720, res: { n: 12 } });
-    expect(cardStats(abraknyde, { kind: "grade", index: 9 })).toBeNull();
+    // a grade chosen in Avancé can be past the Aventure grades after a mode change: the last one
+    expect(cardStats({ grades: [g(25, 67, 10, 1), g(25, 80, 12, 2)] }, { kind: "grade", index: 4 })).toMatchObject({ hp: 80 });
+    expect(cardStats({ grades: [] }, { kind: "grade", index: 1 })).toBeNull();
+  });
+  it("a grade chosen in Avancé is clamped to the Aventure grades", () => {
+    const combat = { str: 1, int: 2, cha: 3, agi: 4, power: 0, fixed: 0, heal: 0, crit: 0, flat: { n: 0, e: 0, f: 0, w: 0, a: 0 } };
+    const adventure = { grades: [{ ...g(25, 67, 10, 1), combat }] };
+    const at = { kind: "grade", index: 3 } as const;
+    expect(cardStats(adventure, at)).toMatchObject({ level: 25, hp: 67 });
+    expect(cardCombat(adventure, at)).toMatchObject({ combat, level: 25 });
+    expect(sheetStats(adventure, at)?.level).toBe(25);
   });
   it("is the scaling in the Songes, within its bounds, and nothing without a level or a scaling", () => {
     const m = { ...abraknyde, scale: bouftou };

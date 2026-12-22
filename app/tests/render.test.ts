@@ -427,6 +427,55 @@ describe("renderRoom", () => {
     expect(sub.querySelector("[data-spell]")?.getAttribute("data-spell")).toBe("33756"); // a sub-area is always Aventure
   });
 
+  describe("La Source's mode switch", () => {
+    const strong = spell({ id: 32782, name: "Écaillassage", effects: [{ text: "25 dommages Terre", icon: 4, dispellable: false }] });
+    const ss = makeSnapshot();
+    ss.spells.set(strong.id, strong);
+    const m = monster({
+      id: 8379, name: "Ignécaille", levelMin: 200, levelMax: 200, ap: 12, mp: 5, spellIds: [32782], dungeonIds: [212],
+      adventure: { levelMin: 25, levelMax: 25, hpMin: 67, hpMax: 67, ap: 8, mp: 1, res, spellIds: [32782] },
+    });
+    const arena = { id: 212, name: "Arène Vitrifiée", level: 200, monsterIds: [8379], maps: [] };
+    const sum = {
+      dungeonId: 212, dungeon: "Arène Vitrifiée", status: "reviewed", strategy: "Texte avancé.", monsters: {},
+      adventure: { strategy: "Texte aventure." },
+    } as unknown as RoomSummary;
+
+    it("a La Source dungeon has the switch, Aventure pressed by default", () => {
+      const html = renderRoom(arena, [m], sum, ss, ALL, noIcon);
+      expect(html).toContain('data-source-mode="aventure" aria-pressed="true"');
+      expect(html).toContain('data-source-mode="avance" aria-pressed="false"');
+      expect(renderRoom(arena, [m], sum, ss, { ...ALL, sourceMode: "avance" }, noIcon)).toContain('data-source-mode="avance" aria-pressed="true"');
+    });
+
+    it("no switch outside La Source", () => {
+      expect(renderRoom(autel, monsters, undefined, s, ALL, noIcon)).not.toContain("data-source-mode");
+    });
+
+    it("a La Source sub-area shows the Aventure label, no switch", () => {
+      const room = dom(renderRoom(null, [m], undefined, ss, { ...ALL, sourceMode: "avance" }, noIcon, "Écailles Pourpres"));
+      expect(room.querySelector(".srcmode-label")?.textContent).toBe("Aventure");
+      expect(room.querySelector("[data-source-mode]")).toBeNull();
+    });
+
+    it("Avancé shows the base strategy, Aventure the adventure one", () => {
+      const text = (mode: "aventure" | "avance") => dom(renderRoom(arena, [m], sum, ss, { ...ALL, sourceMode: mode }, noIcon)).querySelector(".strat")?.textContent;
+      expect(text("aventure")).toBe("Texte aventure.");
+      expect(text("avance")).toBe("Texte avancé.");
+    });
+
+    it("the card follows the switch: level 200 in Avancé", () => {
+      const card = (mode: "aventure" | "avance") => dom(renderRoom(arena, [m], sum, ss, { ...ALL, sourceMode: mode }, noIcon)).querySelector(".mob")?.textContent ?? "";
+      expect(card("avance")).toContain("Niv. 200");
+      expect(card("aventure")).toContain("Niv. 25");
+    });
+
+    it("a sub-area stays Aventure in Avancé", () => {
+      const room = dom(renderRoom(null, [m], undefined, ss, { ...ALL, sourceMode: "avance" }, noIcon, "Écailles Pourpres"));
+      expect(room.querySelector(".mob")?.textContent).toContain("Niv. 25");
+    });
+  });
+
   it("puts the boss first and says nothing when there is no summary", () => {
     const room = dom(renderRoom(autel, monsters, undefined, s, ALL, noIcon));
     expect(room.querySelector(".mob")?.classList.contains("boss")).toBe(true);

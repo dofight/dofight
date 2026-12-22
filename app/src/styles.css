@@ -110,6 +110,11 @@ button:not(:disabled),a[href],[role=button],[role=radio],[role=option],select,in
 .dj{display:flex;justify-content:space-between;align-items:baseline;gap:0 8px} /* one line: a long name wraps beside its level, the level stays top right (owner, 2026-11-26: at 110 % it went under the name) */
 .dj b{flex:1 1 auto;min-width:0;overflow-wrap:break-word;font-size:16px;color:var(--yellow)}
 .dj small{flex:none;color:var(--muted);font-size:13px;white-space:nowrap}
+.srcmode{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px} /* under the name, so a narrow panel never squeezes it */
+.srcmode button,.srcmode-label{font:inherit;font-size:12px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted)}
+.srcmode button{cursor:pointer}
+.srcmode button[aria-pressed="true"]{color:var(--fg);border-color:var(--gold);background:var(--gold-soft)}
+.srcmode-label{display:inline-block;margin-top:4px}
 .dj-acts{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px} /* side by side: « Succès » left, the way there right; too narrow for both, the way there goes under on the left, alone on its line (no staircase, owner 2026-11-26); alone, on the left */
 .dj-acts .achv{font-size:12.5px}
 .dj-acts .achv img{width:15px;height:15px}

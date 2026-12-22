@@ -200,7 +200,8 @@ export function levelRow(m: Monster, at: CardLevel | undefined, songe: boolean, 
   // grades, the first of them (distinctGrades)
   const stops = distinctGrades(grades);
   const sameAs = (i: number) => stops.find((j) => gradeKey(grades[j]) === gradeKey(grades[i])) ?? i;
-  const index = sameAs(at?.kind === "grade" ? at.index : defaultGrade(grades));
+  // a stored index past this monster's grades (the other La Source mode has more) is its last grade
+  const index = sameAs(at?.kind === "grade" ? Math.min(at.index, grades.length - 1) : defaultGrade(grades));
   const boss = m.boss ? `${t("monster.boss")} · ` : "";
   // grades that share a level: the chips are numbered, the level written beside them (« Niv. 60 grade [1][2]… »)
   const shared = new Set(stops.map((i) => grades[i].level)).size < stops.length;

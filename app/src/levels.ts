@@ -102,13 +102,17 @@ export function gradeOfLevel(grades: Grade[], level: number): number | null {
   return at.length === 1 ? at[0] : null;
 }
 
+/** The grade a stored index stands for. In La Source a card's level is kept by place, and the Aventure and Avancé
+ * monsters do not have the same number of grades: an index past the shown ones is the last grade, not nothing. */
+const gradeAt = (grades: Grade[], index: number): Grade | undefined => grades[Math.min(index, grades.length - 1)];
+
 /** The stats a card shows at its level; null when there is no sure one (the card keeps its ranges). By default,
  * the lowest grade (defaultGrade). */
 export function cardStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel | undefined): LevelStats | null {
   const grades = m.grades ?? [];
   if (!grades.length && at?.kind !== "songe") return null;
   if (!at) return grades[defaultGrade(grades)];
-  if (at.kind === "grade") return grades[at.index] ?? null;
+  if (at.kind === "grade") return gradeAt(grades, at.index) ?? null;
   if (at.level === null || !m.scale) return null;
   const stats = songeStats(m.scale, Math.min(SONGE_MAX, Math.max(SONGE_MIN, at.level)));
   // the Songes start from the reference grade: its spell levels
@@ -130,7 +134,7 @@ export interface CardCombat {
 export function cardCombat(m: Pick<Monster, "grades" | "scale">, at: CardLevel | undefined): CardCombat | null {
   if (at?.kind !== "songe") {
     const grades = m.grades ?? [];
-    const g = at ? grades[at.index] : grades[defaultGrade(grades)];
+    const g = at ? gradeAt(grades, at.index) : grades[defaultGrade(grades)];
     return g?.combat ? { combat: g.combat, level: g.level, flatMult: 1, finalMult: 1 } : null;
   }
   const scale = m.scale;

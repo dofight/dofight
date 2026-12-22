@@ -8,7 +8,7 @@ import { renderMechanicChips } from "./mechanic";
 import { renderMonster, renderTags, tagLabel } from "./monster";
 import { cardIn } from "../outsideDungeon";
 import { shownMonster } from "../sheetLevel";
-import { modeAt } from "../sourceMode";
+import { inMode, isSourceRoom, modeAt, type SourceMode } from "../sourceMode";
 
 const KIND_RANK: Record<NonNullable<Monster["kind"]>, number> = {
   normal: 0, archmonster: 1, wanted: 2, special: 3, event: 4, expedition: 5, summon: 6, player_summon: 7, nowhere: 8,
@@ -48,6 +48,11 @@ function zoneLines(monsters: Monster[], s: Snapshot): string[] {
   return [...byWhat].map(([what, names]) => `${names.join(", ")} (${what})`);
 }
 
+/** La Source's « Aventure | Avancé » switch under a dungeon's name; the click is handled in main.ts. */
+const modeSwitch = (mode: SourceMode): string =>
+  `<div class="srcmode" role="group" title="${esc(t("room.modeHint"))}">${(["aventure", "avance"] as const)
+    .map((m) => `<button type="button" data-source-mode="${m}" aria-pressed="${m === mode}">${esc(t(m === "aventure" ? "room.modeAventure" : "room.modeAvance"))}</button>`).join("")}</div>`;
+
 /** A dungeon room (or a sub-area when `d` is null and `title` is given), boss first. */
 export function renderRoom(
   d: Dungeon | null,
@@ -80,13 +85,17 @@ export function renderRoom(
   const shareBtn = share ? `<button type="button" class="share" data-share title="${esc(t("room.shareHint"))}">${navIcon("link")}<span class="lbl">${esc(t("room.share"))}</span></button>` : "";
   // the name and its level on one line; « Succès » (left) and the way there (right) on the next, the way there on
   // the left when there is no « Succès » (owner, 2026-11-26: the level beside the name, as on a monster's card)
+  // La Source: a monster is its Aventure or its Avancé self; an open sub-area is always Aventure (modeAt)
+  const mode = modeAt(!!d, show.sourceMode ?? "aventure");
+  const source = isSourceRoom(monsters);
   const head = d
-    ? `<div class="dj"><b>${esc(d.name)}</b><small>${t("monster.level", { level: d.level })}</small>${shareBtn}</div>`
-    : `<div class="dj"><b>${esc(title ?? "")}</b>${shareBtn}</div>`;
+    ? `<div class="dj"><b>${esc(d.name)}</b><small>${t("monster.level", { level: d.level })}</small>${shareBtn}</div>${source ? modeSwitch(mode) : ""}`
+    : `<div class="dj"><b>${esc(title ?? "")}</b>${shareBtn}</div>${source ? `<span class="srcmode-label">${esc(t("room.modeAventure"))}</span>` : ""}`;
   const acts = achv || trip ? `<div class="dj-acts">${achv}${trip}</div>` : "";
-  const written = summary?.strategy ?? "";
-  const strategy = empty ? `<div class="strat">${esc(t("room.noMonsters"))}</div>` : !show.roomSummary ? "" : summary?.strategy !== undefined || d ? (written ? prose(frenchSpaces(written), "strat") : "") : zoneSummaryHtml(monsters, s);
-  const roomTags = show.roomSummary ? renderTags(summary?.roomTags ?? [], s.vocabulary, show, icon, "tags roomtags") : "";
+  const text = summary && inMode(summary, mode);
+  const written = text?.strategy ?? "";
+  const strategy = empty ? `<div class="strat">${esc(t("room.noMonsters"))}</div>` : !show.roomSummary ? "" : text?.strategy !== undefined || d ? (written ? prose(frenchSpaces(written), "strat") : "") : zoneSummaryHtml(monsters, s);
+  const roomTags = show.roomSummary ? renderTags(text?.roomTags ?? [], s.vocabulary, show, icon, "tags roomtags") : "";
   const mechanics = show.roomSummary ? renderMechanicChips(summary?.mechanics, s.mechanics) : "";
   const guide = summary?.guide && /^https:\/\//.test(summary.guide)
     ? `<a class="guide" href="${esc(summary.guide)}" target="_blank" rel="noopener">${t("room.guide")}${navIcon("external")}</a>`
@@ -97,8 +106,6 @@ export function renderRoom(
   // searched for always shows)
   const hidden = (m: Monster) =>
     (show.showSpecial === false && m.kind === "special") || (show.showArch === false && m.kind === "archmonster") || (show.showWanted === false && m.kind === "wanted") || (show.showEvent === false && m.kind === "event");
-  // La Source: a monster is its Aventure or its Avancé self; an open sub-area is always Aventure (modeAt)
-  const mode = modeAt(!!d, show.sourceMode ?? "aventure");
   const shown = monsters.filter((m) => !hidden(m) || m.id === pinned).map((m) => shownMonster(m, mode));
   const ordered = [...shown].sort((a, b) => Number(b.boss) - Number(a.boss) || KIND_RANK[a.kind ?? "normal"] - KIND_RANK[b.kind ?? "normal"]);
   const card = (m: Monster, summon?: { of: string }, summons?: number[]) =>
