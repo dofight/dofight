@@ -2,6 +2,7 @@
  "dungeonId": 218,
  "dungeon": "Ordalie des Justes",
  "mechanics": [
+  "la-source-modes",
   "gen-218-room"
  ],
  "status": "draft",

@@ -2,6 +2,7 @@
  "dungeonId": 212,
  "dungeon": "Arène Vitrifiée",
  "mechanics": [
+  "la-source-modes",
   "gen-212-room"
  ],
  "status": "draft",

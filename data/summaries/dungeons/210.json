@@ -2,6 +2,7 @@
  "dungeonId": 210,
  "dungeon": "Puits des Ombrâmes",
  "mechanics": [
+  "la-source-modes",
   "gen-210-room"
  ],
  "status": "draft",

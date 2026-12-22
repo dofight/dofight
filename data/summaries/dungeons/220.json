@@ -2,6 +2,7 @@
  "dungeonId": 220,
  "dungeon": "Échos Hiératiques",
  "mechanics": [
+  "la-source-modes",
   "gen-220-room"
  ],
  "status": "draft",

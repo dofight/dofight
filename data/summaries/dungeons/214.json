@@ -2,6 +2,7 @@
  "dungeonId": 214,
  "dungeon": "Cachette du Vent Voyageur",
  "mechanics": [
+  "la-source-modes",
   "gen-214-room"
  ],
  "status": "draft",

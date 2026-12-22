@@ -1516,23 +1516,36 @@
   "status": "draft"
  },
  "gen-216-room": {
-  "title": "Formes et Syncrise",
-  "gist": "Les Mandragons changent de forme ; deux monstres de même forme déclenchent une Syncrise, et l'état Invulnérable est retiré à celui dont la Syncrise touche.",
+  "title": "Formes des Mandragons",
+  "gist": "Les Mandragons changent de forme ; deux de même forme lancent une Syncrise, qui leur retire l'état Invulnérable si elle touche un personnage ou une invocation.",
   "points": [
-   "Les sorts, PM et résistances d'un Mandragon suivent sa forme, dans l'ordre ci-dessous ; après Troncaille, retour à Coniféroce.",
-   "Il passe à la forme suivante quand il subit une tentative de retrait de PA ou PM (même esquivée) ou un retrait de PO, et sous 75 % de ses PV.",
-   "Au début de son tour, il lance une Syncrise si un autre monstre a la même forme que lui ; plus ils sont de même forme, plus ils subissent de dommages.",
-   "Quand sa Syncrise touche une cible, il passe à la forme suivante et l'état Invulnérable lui est retiré ; il le reprend au début d'un de ses tours suivants.",
-   "Coniféroce : +30 % dommages finaux ; Syncrise : dommages Terre en croix de 10 cases",
-   "Scorbois : +50 % dommages finaux ; Syncrise : dommages Air en croix diagonale de 10 cases",
-   "Dracinaire : +25 % dommages finaux ; Syncrise : attire de 3 cases tous les personnages et invocations en ligne de vue",
-   "Troncaille : aucun bonus de dommages finaux ; Syncrise : échange de place avec le personnage ou l'invocation le plus proche",
-   "En mode Avancé, chaque Mandragon prend l'état Invulnérable au début de son premier tour.",
-   "Un Mandragon qui commence son tour seul et avec l'état Invulnérable invoque un Mandragon de forme au hasard.",
-   "Lui retirer PA, PM ou PO pour lui donner la forme d'un autre monstre : il lance alors une Syncrise, et si elle touche, l'état Invulnérable lui est retiré.",
-   "En mode Aventure, les monstres ont le niveau du plus fort personnage ; toute Syncrise fait des dommages Terre en croix de 10 cases sans changer la forme."
+   "Cycle des formes : Coniféroce → Scorbois → Dracinaire → Troncaille → Coniféroce. Chaque Mandragon commence dans la forme de son nom ; ses sorts, PM et résistances suivent sa forme.",
+   "Changement de forme : un Mandragon passe à la forme suivante à chaque tentative de lui retirer PA ou PM (esquivée ou non), à chaque retrait de PO, et quand ses PV passent sous 75, 50 puis 25 %.",
+   "Syncrise : au début de son tour, un Mandragon qui a la même forme qu'un autre monstre lance l'effet de sa forme, puis passe à la forme suivante si elle touche un personnage ou une invocation.",
+   "Invulnérable : chaque Mandragon l'a dès son premier tour ; il ne le perd que si sa Syncrise touche un personnage ou une invocation, et pour 3 tours, quelle que soit sa forme.",
+   "Plus il y a de Mandragons de même forme, plus ils subissent de dommages.",
+   "Coniféroce : Syncrise : dommages Terre en croix de 10 cases ; dommages finaux +30 %.",
+   "Scorbois : Syncrise : dommages Air en croix diagonale de 10 cases ; dommages finaux +50 %.",
+   "Dracinaire : Syncrise qui attire de 3 cases chaque personnage ou invocation en ligne de vue ; dommages finaux +25 %.",
+   "Troncaille : Syncrise qui échange sa place avec le personnage ou l'invocation le plus proche ; aucun bonus de dommages finaux.",
+   "Le dernier Mandragon en jeu, s'il est invulnérable, en invoque un autre au hasard au début de son tour.",
+   "Retirer PA, PM ou PO à un Mandragon le fait avancer d'une forme : en mettre deux de même forme, avec un personnage ou une invocation dans la zone de leur Syncrise, leur retire l'état Invulnérable."
   ],
-  "status": "draft"
+  "status": "draft",
+  "steps": true,
+  "adventure": {
+   "gist": "Les Mandragons passent d'une forme à l'autre ; deux de même forme déclenchent une Syncrise qui frappe en croix.",
+   "points": [
+    "Cycle des formes : Coniféroce → Scorbois → Dracinaire → Troncaille → Coniféroce. Chaque Mandragon commence dans la forme de son nom ; ses sorts, PM et résistances suivent sa forme.",
+    "Changement de forme : un Mandragon passe à la forme suivante à chaque tentative de lui retirer PA ou PM (esquivée ou non), à chaque retrait de PO, et quand ses PV passent sous 75, 50 puis 25 %.",
+    "Syncrise : au début de son tour, un Mandragon qui a la même forme qu'un autre monstre inflige des dommages Terre en croix de 10 cases, quelle que soit sa forme, et garde sa forme.",
+    "Plus il y a de Mandragons de même forme, plus ils subissent de dommages.",
+    "Coniféroce : dommages finaux +30 %.",
+    "Scorbois : dommages finaux +50 %.",
+    "Dracinaire : dommages finaux +25 %.",
+    "Troncaille : aucun bonus de dommages finaux."
+   ]
+  }
  },
  "gen-58-2967": {
   "title": "Retirer l'état Invulnérable",
@@ -4813,6 +4826,18 @@
    "À sa mort, elle tue tous tes personnages qui n'ont pas l'état Sérum ; aucun monstre de ce combat ne le pose.",
    "Sérum : seul un sort de joueur le pose, Sortilège d'Albert Paisse : sur le lanceur et ses alliés, toute la carte, 2 tours.",
    "Le personnage qui fait la quête reçoit ce sort à la grille ; le lancer juste avant de tuer La Bête."
+  ],
+  "status": "draft"
+ },
+ "la-source-modes": {
+  "title": "La Source : Aventure et Avancé",
+  "gist": "Chaque donjon de la Source se joue en deux modes : Aventure, la trame de la Source, et Avancé, le donjon au niveau 200.",
+  "points": [
+   "Aventure : la trame de la Source, jouée pendant les quêtes, sans clef.",
+   "Aventure : chaque monstre prend le niveau du personnage le plus fort du combat, au moins 25 (un boss au moins 30).",
+   "Sous-zones ouvertes de la Source : les monstres y sont toujours en Aventure, et Dofight les montre en Aventure.",
+   "Avancé : le donjon au niveau 200, ouvert en finissant la trame de la Source (succès « Le héraut des siècles »).",
+   "Dofight : dans un donjon, le sélecteur de mode « Aventure | Avancé » montre les monstres, sorts et fiches du mode choisi. Aventure par défaut."
   ],
   "status": "draft"
  }

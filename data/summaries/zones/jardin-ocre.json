@@ -1,0 +1,12 @@
+{
+ "zone": "Jardin Ocre",
+ "dungeonId": 216,
+ "dungeon": "Archives d'Écorce",
+ "status": "draft",
+ "strategy": "Ne finis pas ton tour en ligne avec un Mandragon : s'il a la même forme qu'un autre, sa Syncrise inflige des dommages Terre en croix de 10 cases. Un retrait de PA, PM ou PO fait changer un Mandragon de forme.",
+ "monsters": {},
+ "mechanics": [
+  "la-source-modes",
+  "gen-216-room"
+ ]
+}

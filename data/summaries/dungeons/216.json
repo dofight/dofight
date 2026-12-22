@@ -2,10 +2,14 @@
  "dungeonId": 216,
  "dungeon": "Archives d'Écorce",
  "mechanics": [
+  "la-source-modes",
   "gen-216-room"
  ],
  "status": "draft",
- "strategy": "Les Mandragons changent de forme et ont l'état Invulnérable, retiré quand leur Syncrise touche ; elle peut t'échanger de place ou t'attirer de 3 cases.\n\nEn mode Aventure : Syncrise Terre ; ni Invulnérable ni invocation.",
+ "strategy": "Deux Mandragons de même forme lancent une Syncrise au début de leur tour : ils te frappent en croix, t'attirent ou échangent de place avec toi. Elle seule les rend vulnérables en touchant un personnage ou une invocation.",
+ "adventure": {
+  "strategy": "Ne finis pas ton tour en ligne avec un Mandragon : s'il a la même forme qu'un autre, sa Syncrise inflige des dommages Terre en croix de 10 cases. Un retrait de PA, PM ou PO fait changer un Mandragon de forme."
+ },
  "monsters": {
   "8417": {
    "tags": [
@@ -19,7 +23,11 @@
     },
     {
      "id": "moves",
-     "param": "pousse, attire, échange"
+     "param": "pousse, attire, échange de place"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
     },
     {
      "id": "steals",
@@ -30,7 +38,28 @@
      "param": "un Mandragon si seul"
     }
    ],
-   "detail": "Il commence en Troncaille. Selon la forme : Troncaille pousse et retire des PM, Dracinaire échange de place et attire, Coniféroce pose un glyphe Terre, Scorbois vole des PA et pousse. En mode Aventure : ni état Invulnérable ni invocation."
+   "detail": "Commence en forme Troncaille : Écorçage repousse de 2 cases, Enracinement retire 2 PM non esquivables en croix de 1 case.",
+   "adventure": {
+    "tags": [
+     {
+      "id": "no_ap_mp_removal",
+      "param": "le fait changer de forme"
+     },
+     {
+      "id": "moves",
+      "param": "pousse, attire, échange de place"
+     },
+     {
+      "id": "removes",
+      "param": "PM"
+     },
+     {
+      "id": "steals",
+      "param": "PA en forme Scorbois, cumulable"
+     }
+    ],
+    "detail": "Commence en forme Troncaille : Écorçage repousse de 2 cases, Enracinement retire 1 PM non esquivable en croix de 1 case."
+   }
   },
   "8418": {
    "tags": [
@@ -44,7 +73,11 @@
     },
     {
      "id": "moves",
-     "param": "pousse, attire, échange"
+     "param": "pousse, attire, échange de place"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
     },
     {
      "id": "steals",
@@ -55,7 +88,27 @@
      "param": "un Mandragon si seul"
     }
    ],
-   "detail": "Il commence en Dracinaire. Selon la forme : Troncaille pousse et retire des PM, Dracinaire échange de place et attire, Coniféroce pose un glyphe Terre, Scorbois vole des PA et pousse. En mode Aventure : ni état Invulnérable ni invocation."
+   "detail": "Commence en forme Dracinaire : Rapatracine attire de 2 cases, Transplantation échange sa place avec sa cible, Sève Nourricière soigne les monstres en croix de 1 case.",
+   "adventure": {
+    "tags": [
+     {
+      "id": "no_ap_mp_removal",
+      "param": "le fait changer de forme"
+     },
+     {
+      "id": "moves",
+      "param": "pousse, attire, échange de place"
+     },
+     {
+      "id": "removes",
+      "param": "PM"
+     },
+     {
+      "id": "steals",
+      "param": "PA en forme Scorbois, cumulable"
+     }
+    ]
+   }
   },
   "8419": {
    "tags": [
@@ -69,7 +122,11 @@
     },
     {
      "id": "moves",
-     "param": "pousse, attire, échange"
+     "param": "pousse, attire, échange de place"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
     },
     {
      "id": "steals",
@@ -80,7 +137,27 @@
      "param": "un Mandragon si seul"
     }
    ],
-   "detail": "Il commence en Coniféroce. Selon la forme : Troncaille pousse et retire des PM, Dracinaire échange de place et attire, Coniféroce pose un glyphe Terre, Scorbois vole des PA et pousse. En mode Aventure : ni état Invulnérable ni invocation."
+   "detail": "Commence en forme Coniféroce : Résinage pose pour 2 tours un glyphe qui inflige des dommages Terre à qui y entre, Aiguillage frappe en cercle de 2 cases.",
+   "adventure": {
+    "tags": [
+     {
+      "id": "no_ap_mp_removal",
+      "param": "le fait changer de forme"
+     },
+     {
+      "id": "moves",
+      "param": "pousse, attire, échange de place"
+     },
+     {
+      "id": "removes",
+      "param": "PM"
+     },
+     {
+      "id": "steals",
+      "param": "PA en forme Scorbois, cumulable"
+     }
+    ]
+   }
   },
   "8420": {
    "tags": [
@@ -94,7 +171,11 @@
     },
     {
      "id": "moves",
-     "param": "pousse, attire, échange"
+     "param": "pousse, attire, échange de place"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
     },
     {
      "id": "steals",
@@ -105,7 +186,28 @@
      "param": "un Mandragon si seul"
     }
    ],
-   "detail": "Il commence en Scorbois. Selon la forme : Troncaille pousse et retire des PM, Dracinaire échange de place et attire, Coniféroce pose un glyphe Terre, Scorbois vole des PA et pousse. En mode Aventure : ni état Invulnérable ni invocation."
+   "detail": "Commence en forme Scorbois : Osmose Amère vole 2 PA en cercle de 2 cases, Crue Racinaire repousse de 3 cases.",
+   "adventure": {
+    "tags": [
+     {
+      "id": "no_ap_mp_removal",
+      "param": "le fait changer de forme"
+     },
+     {
+      "id": "moves",
+      "param": "pousse, attire, échange de place"
+     },
+     {
+      "id": "removes",
+      "param": "PM"
+     },
+     {
+      "id": "steals",
+      "param": "PA en forme Scorbois, cumulable"
+     }
+    ],
+    "detail": "Commence en forme Scorbois : Osmose Amère vole 1 PA en cercle de 2 cases, Crue Racinaire repousse de 3 cases."
+   }
   },
   "8421": {
    "tags": [
@@ -114,27 +216,47 @@
      "param": "sauf si sa Syncrise touche"
     },
     {
-     "id": "inflicts",
-     "param": "Dommages subis +15 %, cumulable"
-    },
-    {
      "id": "phase",
      "param": "forme du plus proche Mandragon"
     },
     {
-     "id": "moves",
-     "param": "pousse, attire, échange"
+     "id": "heals",
+     "param": "soi-même"
     },
     {
-     "id": "heals",
-     "param": "soi-même, par monstre en vue"
+     "id": "moves",
+     "param": "pousse, attire, échange de place"
+    },
+    {
+     "id": "inflicts",
+     "param": "dommages subis +15 %, cumulable"
     },
     {
      "id": "summons",
      "param": "un Mandragon si seul"
     }
    ],
-   "detail": "Au début de son tour, elle prend la forme du plus proche Mandragon. Ses Syncrises commencent au tour 2 et ne changent pas sa forme. Polymorphose prend l'élément de sa forme. En mode Aventure : Syncrise Terre ; ni Invulnérable ni invocation."
+   "detail": "Au début de son tour, elle prend la forme du Mandragon le plus proche et se soigne pour chaque monstre dans sa ligne de vue. Syncrises dès son 2e tour. Polymorphose prend l'élément de sa forme.",
+   "adventure": {
+    "tags": [
+     {
+      "id": "phase",
+      "param": "forme du plus proche Mandragon"
+     },
+     {
+      "id": "heals",
+      "param": "soi-même"
+     },
+     {
+      "id": "moves",
+      "param": "pousse"
+     },
+     {
+      "id": "inflicts",
+      "param": "dommages subis +15 %, cumulable"
+     }
+    ]
+   }
   }
  }
 }
