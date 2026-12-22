@@ -171,9 +171,9 @@ def unknown_word_errors(files: list, mechanics: dict, words: set) -> list:
 
 # La Source has two modes (F21): the base fields are Avancé, an `adventure` block lays the Aventure ones over them; a
 # field absent from the block reads the same in both. The ids of the La Source dungeons, whose base texts must not
-# speak of the Aventure mode once the texts are split (flipped when they are written)
+# speak of the Aventure mode once the texts are split (on since every La Source text was rewritten, 2026-12-22)
 SOURCE_DUNGEONS = {208, 210, 212, 214, 216, 218, 220}
-SOURCE_SPLIT = False
+SOURCE_SPLIT = True
 ADVENTURE_KEYS = {"room": {"strategy", "roomTags"}, "monster": {"tags", "detail", "deductions"},
                   "sheet": {"gist", "points"}}
 

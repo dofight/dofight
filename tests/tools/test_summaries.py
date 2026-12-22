@@ -575,9 +575,12 @@ def test_source_base_text_flags_en_mode_aventure(monkeypatch):
     sheet = {"m": {**SHEET, "points": ["En mode Aventure : x."]}}
     s = {"dungeonId": 208, "status": "draft", "strategy": "En mode Aventure : x", "mechanics": ["m"],
          "monsters": {"147": {"tags": []}}}
-    assert validate(s, VOCAB, snap, sheet) == []  # off until the texts are split
-    monkeypatch.setattr(summaries, "SOURCE_SPLIT", True)
+    assert summaries.SOURCE_SPLIT  # on since every La Source text was rewritten (F21, 2026-12-22)
     errors = validate(s, VOCAB, snap, sheet)
+    assert len([e for e in errors if "En mode Aventure" in e]) == 2
+    monkeypatch.setattr(summaries, "SOURCE_SPLIT", False)
+    assert validate(s, VOCAB, snap, sheet) == []
+    monkeypatch.setattr(summaries, "SOURCE_SPLIT", True)
     assert len([e for e in errors if "En mode Aventure" in e]) == 2
     other = {**s, "dungeonId": 1}
     assert validate(summary(strategy="En mode Aventure : x"), VOCAB, SNAPSHOT) == []
