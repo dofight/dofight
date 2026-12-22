@@ -123,7 +123,7 @@ const fr: Copy = {
     {
       id: "spells",
       title: "Les fiches de sort",
-      text: "Clique sur un sort : sa portée et sa zone sont dessinées sur une grille, et ses effets sont tirés des données du jeu. Les dégâts et les soins affichés tiennent compte du niveau du monstre.",
+      text: "Clique sur un sort : sa portée et sa zone sont dessinées sur une grille, et ses effets sont tirés des données du jeu, avec la description du jeu repliée juste au-dessus. Les dégâts et les soins affichés tiennent compte du niveau du monstre.",
       shots: [{ id: "spell", alt: "La fiche d'un sort : sa grille et ses effets" }],
     },
     {
@@ -243,7 +243,7 @@ const en: Copy = {
     {
       id: "spells",
       title: "Spell sheets",
-      text: "Click a spell: its range and its area are drawn on a grid, and its effects come from the game's data. The damage and healing shown take the monster's level into account.",
+      text: "Click a spell: its range and its area are drawn on a grid, and its effects come from the game's data, with the game's own description folded just above them. The damage and healing shown take the monster's level into account.",
       shots: [{ id: "spell", alt: "A spell's sheet: its grid and its effects" }],
     },
     {
