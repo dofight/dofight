@@ -114,7 +114,7 @@ button:not(:disabled),a[href],[role=button],[role=radio],[role=option],select,in
 .srcmode button,.srcmode-label{font:inherit;font-size:12px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted)}
 .srcmode button{cursor:pointer}
 .srcmode button[aria-pressed="true"]{color:var(--fg);border-color:var(--gold);background:var(--gold-soft)}
-.srcmode-label{display:inline-block;margin-top:4px}
+.srcmode-label{display:inline-block;width:fit-content;align-self:flex-start;margin-top:4px}
 .dj-acts{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px} /* side by side: « Succès » left, the way there right; too narrow for both, the way there goes under on the left, alone on its line (no staircase, owner 2026-11-26); alone, on the left */
 .dj-acts .achv{font-size:12.5px}
 .dj-acts .achv img{width:15px;height:15px}

@@ -89,7 +89,7 @@ export function renderRoom(
   const mode = modeAt(!!d, show.sourceMode ?? "aventure");
   const source = isSourceRoom(monsters);
   const head = d
-    ? `<div class="dj"><b>${esc(d.name)}</b><small>${t("monster.level", { level: d.level })}</small>${shareBtn}</div>${source ? modeSwitch(mode) : ""}`
+    ? `<div class="dj"><b>${esc(d.name)}</b>${mode === "avance" || !source ? `<small>${t("monster.level", { level: d.level })}</small>` : ""}${shareBtn}</div>${source ? modeSwitch(mode) : ""}`
     : `<div class="dj"><b>${esc(title ?? "")}</b>${shareBtn}</div>${source ? `<span class="srcmode-label">${esc(t("room.modeAventure"))}</span>` : ""}`;
   const acts = achv || trip ? `<div class="dj-acts">${achv}${trip}</div>` : "";
   const text = summary && inMode(summary, mode);

@@ -69,4 +69,24 @@ describe("hidden deductions in La Source's Aventure blocks", () => {
     m.adventure = { detail: "Il court. Il soigne ses alliés.", deductions: [{ text: "Il soigne ses alliés.", status: "à vérifier" }] };
     expect(hideDeductions(base).snap.summaries.get(124)!.monsters["6249"].adventure!.detail).toBe("Il court.");
   });
+
+  it("keeps a base sentence that only an Aventure deduction writes, and the base's still go from both", () => {
+    const base = snap();
+    const m = base.summaries.get(124)!.monsters["6249"];
+    m.detail = "Il court. Il soigne ses alliés.";
+    m.adventure = { detail: "Il court. Il soigne ses alliés. Garder un personnage loin des monstres.", deductions: [{ text: "Il soigne ses alliés.", status: "à vérifier" }] };
+    const out = hideDeductions(base).snap.summaries.get(124)!.monsters["6249"];
+    expect(out.detail).toBe("Il court. Il soigne ses alliés.");
+    expect(out.adventure!.detail).toBe("Il court.");
+  });
+
+  it("strips a room's strategy and a sheet's points with the base's deductions only", () => {
+    const base = snap();
+    base.summaries.get(124)!.monsters["6249"].adventure = { deductions: [{ text: "Un point d'Aventure.", status: "à vérifier" }] };
+    base.mechanics!.get("room")!.points = ["Un point vrai.", "Un point d'Aventure."];
+    base.mechanics!.get("room")!.adventure = { points: ["Un point d'Aventure.", "Autre."] };
+    const { snap: s } = hideDeductions(base);
+    expect(s.mechanics!.get("room")!.points).toEqual(["Un point vrai.", "Un point d'Aventure."]);
+    expect(s.mechanics!.get("room")!.adventure!.points).toEqual(["Autre."]);
+  });
 });

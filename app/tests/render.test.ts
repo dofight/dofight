@@ -10,7 +10,8 @@ import { setLang } from "../src/i18n";
 import { unpackGrades } from "../src/load";
 import { prose, sentences } from "../src/render/html";
 import { renderMechanicSheet } from "../src/render/mechanic";
-import type { Characteristics, Display, RoomSummary } from "../src/types";
+import type { Characteristics, Display, Monster, RoomSummary } from "../src/types";
+import { shownMonster } from "../src/sheetLevel";
 import { badgeText, makeSnapshot, monster, plain, res, spell, VOCAB } from "./fixtures";
 
 const ALL: Display = {
@@ -467,12 +468,46 @@ describe("renderRoom", () => {
     it("the card follows the switch: level 200 in Avancé", () => {
       const card = (mode: "aventure" | "avance") => dom(renderRoom(arena, [m], sum, ss, { ...ALL, sourceMode: mode }, noIcon)).querySelector(".mob")?.textContent ?? "";
       expect(card("avance")).toContain("Niv. 200");
-      expect(card("aventure")).toContain("Niv. 25");
+      expect(card("aventure")).not.toContain("Niv.");
+    });
+
+    it("an Aventure card has no level, grade chips, life nor initiative; AP, MP and resistances stay", () => {
+      const aventure = dom(renderRoom(arena, [m], sum, ss, ALL, everyIcon));
+      expect(aventure.querySelector(".lvlchips")).toBeNull();
+      const stats = aventure.querySelector(".mob .stats")?.textContent ?? "";
+      expect(stats).not.toContain("67");
+      expect(aventure.querySelector('[aria-label^="Initiative"]')).toBeNull();
+      expect(stats).toContain("8");
+      expect(aventure.querySelector(".resrow")).not.toBeNull();
+      const avance = dom(renderRoom(arena, [m], sum, ss, { ...ALL, sourceMode: "avance" }, everyIcon));
+      expect(avance.querySelector('[aria-label^="Initiative"]')).not.toBeNull();
+    });
+
+    it("the header shows the dungeon's level in Avancé only", () => {
+      const head = (mode: "aventure" | "avance") => dom(renderRoom(arena, [m], sum, ss, { ...ALL, sourceMode: mode }, noIcon)).querySelector(".dj")?.textContent ?? "";
+      expect(head("aventure")).not.toContain("Niv.");
+      expect(head("avance")).toContain("Niv. 200");
+      expect(dom(renderRoom(autel, monsters, undefined, s, ALL, noIcon)).querySelector(".dj")?.textContent).toContain("Niv.");
+    });
+
+    it("the stats sheet of an Aventure card has no level line, life nor initiative", () => {
+      const table = { hp: { id: 0, name: { fr: "Points de vie", en: "HP" }, icon: "" }, groups: [{ name: { fr: "G", en: "G" }, rows: [{ id: 1, name: { fr: "PA", en: "AP" }, icon: "" }, { id: 44, name: { fr: "Initiative", en: "Initiative" }, icon: "" }] }] } as unknown as Characteristics;
+      const g = (level: number) => ({ level, hp: 60, init: 90, ap: 8, mp: 1, res: { n: 0, e: 0, f: 0, w: 0, a: 0 } });
+      const withGrades = { ...m, grades: [g(200)], adventure: { ...m.adventure!, grades: [g(10)] } };
+      const sheet = (mon: Monster) => dom(renderStatSheet(mon, table, undefined, false, noIcon));
+      const av = sheet(shownMonster(withGrades, "aventure"));
+      expect(av.querySelector(".lvl.stats")).toBeNull();
+      expect(av.querySelector('[data-id="0"]')).toBeNull();
+      expect(av.querySelector('[data-id="44"]')).toBeNull();
+      expect(av.querySelector('[data-id="1"]')).not.toBeNull();
+      const adv = sheet(shownMonster(withGrades, "avance"));
+      expect(adv.querySelector(".lvl.stats")).not.toBeNull();
+      expect(adv.querySelector('[data-id="44"]')).not.toBeNull();
     });
 
     it("a sub-area stays Aventure in Avancé", () => {
       const room = dom(renderRoom(null, [m], undefined, ss, { ...ALL, sourceMode: "avance" }, noIcon, "Écailles Pourpres"));
-      expect(room.querySelector(".mob")?.textContent).toContain("Niv. 25");
+      expect(room.querySelector(".mob")?.textContent).not.toContain("Niv.");
     });
   });
 
@@ -960,12 +995,12 @@ describe("the card at one level (owner, 2026-12-12)", () => {
     expect(norm(c.querySelector(".stats"))).toContain("440 – 690");
   });
 
-  it("draws the Aventure grades in an open sub-area", () => {
+  it("draws no grade chips, level, life nor initiative on an Aventure card in an open sub-area", () => {
     const m = { ...abra, adventure: { levelMin: 10, levelMax: 12, hpMin: 40, hpMax: 46, initMin: 100, initMax: 109, ap: 6, mp: 2, res: abra.res, spellIds: [], grades: [g(10, 40, 100, 1), g(12, 46, 109, 2)] } };
     const room = dom(renderRoom(null, [m], undefined, s, ALL, everyIcon, "Zone"));
-    expect(chipLabels(room)).toEqual(["10", "12"]);
-    expect(norm(room.querySelector(".stats"))).toContain("40");
-    expect(chosen(room)).toEqual({ value: "0", label: "10" });
+    expect(chipLabels(room)).toEqual([]);
+    expect(norm(room.querySelector(".stats"))).not.toContain("40");
+    expect(norm(room.querySelector(".stats"))).not.toContain("Niv.");
   });
 
   it("draws the stats on their own, to be replaced in place", () => {

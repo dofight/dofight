@@ -39,30 +39,43 @@ function stripText(text: string, deduced: string[], edits: TextEdit[]): string {
 
 const stripTags = (tags: Tag[], deduced: string[]): Tag[] => tags.filter((t) => !(t.param && writes(t.param, deduced)));
 
-function stripMonster(s: MonsterSummary, deduced: string[], edits: TextEdit[]): MonsterSummary {
-  if (!deduced.length) return s;
-  const tags = stripTags(s.tags, deduced);
-  const detail = s.detail ? stripText(s.detail, deduced, edits) : s.detail;
-  // La Source: its Aventure badges and detail, the same way (F21)
+/** What a place's cards deduced: `base` the Avancé texts' deductions, `both` those and the Aventure ones. An Aventure
+ * text is the base's with changes, so it may write either; a base text never writes an Aventure-only deduction. */
+interface Deduced {
+  base: string[];
+  both: string[];
+}
+
+const noneDeduced = (): Deduced => ({ base: [], both: [] });
+const joined = (a: Deduced, b: Deduced): Deduced => ({ base: [...a.base, ...b.base], both: [...a.both, ...b.both] });
+
+/** A card's deductions: its base's and, apart, its Aventure block's (La Source, F21). */
+const ofCard = (s: MonsterSummary): Deduced => {
+  const base = (s.deductions ?? []).map((d) => d.text);
+  return { base, both: [...base, ...(s.adventure?.deductions ?? []).map((d) => d.text)] };
+};
+
+function stripMonster(s: MonsterSummary, d: Deduced, edits: TextEdit[]): MonsterSummary {
+  if (!d.both.length) return s;
+  const tags = stripTags(s.tags, d.base);
+  const detail = s.detail ? stripText(s.detail, d.base, edits) : s.detail;
+  // La Source: its Aventure badges and detail, with the base's deductions and its own (F21)
   const a = s.adventure;
-  const adventure = a && { ...a, ...(a.tags ? { tags: stripTags(a.tags, deduced) } : {}), ...(a.detail ? { detail: stripText(a.detail, deduced, edits) } : {}) };
+  const adventure = a && { ...a, ...(a.tags ? { tags: stripTags(a.tags, d.both) } : {}), ...(a.detail ? { detail: stripText(a.detail, d.both, edits) } : {}) };
   return { ...s, tags, ...(s.detail !== undefined ? { detail } : {}), ...(adventure ? { adventure } : {}) };
 }
 
-/** A card's deductions: its base's and its Aventure block's (La Source, F21), each hidden wherever it is written. */
-const ofCard = (s: MonsterSummary) => [...(s.deductions ?? []), ...(s.adventure?.deductions ?? [])].map((d) => d.text);
-
-function stripRoom(r: RoomSummary, edits: TextEdit[], sheets: Map<string, string[]>): RoomSummary {
-  const all = Object.values(r.monsters).flatMap(ofCard);
+function stripRoom(r: RoomSummary, edits: TextEdit[], sheets: Map<string, Deduced>): RoomSummary {
+  const all = Object.values(r.monsters).map(ofCard).reduce(joined, noneDeduced());
   const monsters: Record<string, MonsterSummary> = {};
   for (const [id, s] of Object.entries(r.monsters)) {
     monsters[id] = stripMonster(s, ofCard(s), edits);
-    for (const key of s.mechanics ?? []) sheets.set(key, [...(sheets.get(key) ?? []), ...ofCard(s)]);
+    for (const key of s.mechanics ?? []) sheets.set(key, joined(sheets.get(key) ?? noneDeduced(), ofCard(s)));
   }
-  for (const key of r.mechanics ?? []) sheets.set(key, [...(sheets.get(key) ?? []), ...all]);
-  const strategy = r.strategy && all.length ? stripText(r.strategy, all, edits) : r.strategy;
+  for (const key of r.mechanics ?? []) sheets.set(key, joined(sheets.get(key) ?? noneDeduced(), all));
+  const strategy = r.strategy && all.base.length ? stripText(r.strategy, all.base, edits) : r.strategy;
   const a = r.adventure;
-  const adventure = a && { ...a, ...(a.strategy && all.length ? { strategy: stripText(a.strategy, all, edits) } : {}) };
+  const adventure = a && { ...a, ...(a.strategy && all.both.length ? { strategy: stripText(a.strategy, all.both, edits) } : {}) };
   return { ...r, monsters, ...(r.strategy !== undefined ? { strategy } : {}), ...(adventure ? { adventure } : {}) };
 }
 
@@ -70,18 +83,18 @@ function stripRoom(r: RoomSummary, edits: TextEdit[], sheets: Map<string, string
 export function hideDeductions(snap: Snapshot): { snap: Snapshot; edits: TextEdit[] } {
   const edits: TextEdit[] = [];
   if (!HIDE_DEDUCTIONS) return { snap, edits };
-  const sheets = new Map<string, string[]>();
+  const sheets = new Map<string, Deduced>();
   const summaries = new Map([...snap.summaries].map(([id, r]) => [id, stripRoom(r, edits, sheets)]));
   const zoneSummaries = snap.zoneSummaries && new Map([...snap.zoneSummaries].map(([z, r]) => [z, stripRoom(r, edits, sheets)]));
   const monsterSummaries = snap.monsterSummaries && new Map([...snap.monsterSummaries].map(([id, s]) => {
-    for (const key of s.mechanics ?? []) sheets.set(key, [...(sheets.get(key) ?? []), ...ofCard(s)]);
+    for (const key of s.mechanics ?? []) sheets.set(key, joined(sheets.get(key) ?? noneDeduced(), ofCard(s)));
     return [id, stripMonster(s, ofCard(s), edits)];
   }));
   const mechanics = snap.mechanics && new Map([...snap.mechanics].map(([key, m]): [string, Mechanic] => {
-    const deduced = sheets.get(key) ?? [];
-    if (!deduced.length) return [key, m];
-    const adventure = m.adventure?.points ? { adventure: { ...m.adventure, points: m.adventure.points.filter((p) => !writes(p, deduced)) } } : {};
-    return [key, { ...m, points: m.points.filter((p) => !writes(p, deduced)), ...adventure }];
+    const deduced = sheets.get(key);
+    if (!deduced?.both.length) return [key, m];
+    const adventure = m.adventure?.points ? { adventure: { ...m.adventure, points: m.adventure.points.filter((p) => !writes(p, deduced.both)) } } : {};
+    return [key, { ...m, points: m.points.filter((p) => !writes(p, deduced.base)), ...adventure }];
   }));
   return { snap: { ...snap, summaries, ...(zoneSummaries ? { zoneSummaries } : {}), ...(monsterSummaries ? { monsterSummaries } : {}), ...(mechanics ? { mechanics } : {}) }, edits };
 }

@@ -112,6 +112,9 @@ export interface Monster {
    * (its level follows the strongest character; the game keeps it as a grade of its own, with its own copies of the
    * spells). The fields above are the Avancé monster, the dungeon at level 200. */
   adventure?: Pick<Monster, "levelMin" | "levelMax" | "hpMin" | "hpMax" | "initMin" | "initMax" | "ap" | "mp" | "res" | "spellIds" | "grades">;
+  /** Set by sheetLevel.ts `shownMonster` on a La Source monster shown as its Aventure self (never in the snapshot): its
+   * level is the strongest character's, so the card shows no level, grade, life nor initiative. */
+  aventure?: true;
   dungeonIds: number[];
   subareas: string[];
   /** Why a creature has several entries: normal (lives somewhere), expedition, wanted (avis de recherche), summon

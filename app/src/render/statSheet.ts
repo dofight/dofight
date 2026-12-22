@@ -7,6 +7,9 @@ import { levelRow } from "./monster";
 /** The stats sheet's width beside the panel: two columns of characteristics (styles.css .statsheet). */
 export const STATS_WIDTH = 320;
 
+/** The game's id of the Initiative characteristic. */
+const INITIATIVE_ID = 44;
+
 /** A number as the card writes it: thousands apart, « min – max » when no level is sure. */
 const shown = (v: number | [number, number]): string =>
   (Array.isArray(v) ? `${v[0]} – ${v[1]}` : `${v}`).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
@@ -37,8 +40,10 @@ export function renderStatSheet(
     const cls = `srow${v === 0 ? " zero" : ""}${ref ? " ref" : ""}${approx ? " approx" : ""}`;
     return `<div class="${cls}" data-id="${r.id}">${r.icon ? img(icon, r.icon) : ""}<span class="sn">${esc(r.name[lang] || r.name.fr)}</span><span class="sv">${approx ? "≈\u00a0" : ""}${shown(v)}</span></div>`;
   };
+  // La Source's Aventure card shows no life nor initiative (as the card): its level is the strongest character's
+  const adv = m.aventure === true;
   const groups = table.groups
-    .map((g) => `<section class="sgroup"><h4>${esc(g.name[lang] || g.name.fr)}</h4><div class="srows">${g.rows.map(row).join("")}</div></section>`)
+    .map((g) => `<section class="sgroup"><h4>${esc(g.name[lang] || g.name.fr)}</h4><div class="srows">${g.rows.filter((r) => !(adv && r.id === INITIATIVE_ID)).map(row).join("")}</div></section>`)
     .join("");
   const has = (set: Set<number>) => table.groups.some((g) => g.rows.some((r) => set.has(r.id)));
   const notes = m.scale
@@ -46,6 +51,6 @@ export function renderStatSheet(
     : [];
   const note = notes.length ? `<p class="srefnote">${notes.map(esc).join("<br>")}</p>` : "";
   return `<div class="pop statsheet" data-monster="${m.id}"><b class="pname">${esc(m.name)}</b><div class="prange"><span class="k">${esc(t("stats.title"))}</span></div>` +
-    `<div class="lvl stats">${levelRow(m, at, songe, controls)}</div>` +
-    `<div class="sgroups"><div class="srows hp">${row(table.hp)}</div>${groups}</div>${note}</div>`;
+    (adv ? "" : `<div class="lvl stats">${levelRow(m, at, songe, controls)}</div>`) +
+    `<div class="sgroups">${adv ? "" : `<div class="srows hp">${row(table.hp)}</div>`}${groups}</div>${note}</div>`;
 }

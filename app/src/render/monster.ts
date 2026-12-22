@@ -247,9 +247,12 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
   const now = cardStats(m, at);
   const parts: string[] = [];
   if (show.details) {
+    // La Source's Aventure card (sheetLevel.ts `shownMonster`): its level is the strongest character's, so no level, grade,
+    // life nor initiative (owner, 2026-12-21); its AP, MP and resistances stay
+    const adv = m.aventure === true;
     const hp = now ? range(now.hp, now.hp) : range(m.hpMin, m.hpMax);
     const init = now ? range(now.init, now.init) : range(m.initMin, m.initMax);
-    const initSpan = `<span aria-label="${esc(t("monster.initiative"))} ${init}">${img(icon, "characteristics/tx_initiative.webp") || `${t("monster.initiative")} `}${init}</span>`;
+    const initSpan = adv ? "" : `<span aria-label="${esc(t("monster.initiative"))} ${init}">${img(icon, "characteristics/tx_initiative.webp") || `${t("monster.initiative")} `}${init}</span>`;
     // F18 (owner, 2026-12-17): a document icon right after the initiative opens the stats sheet beside the card, as a
     // spell row does (hover shows it, a click pins it); with it in one item that does not wrap, so it never starts a
     // line alone. Not in the hover preview, which the pointer never reaches. Its tooltip always, the hover preview on
@@ -259,8 +262,8 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
       ? `<button type="button" class="allstats" data-stats="${m.id}" aria-expanded="false" aria-label="${say}" title="${say}">${navIcon("sheet")}</button>`
       : "";
     parts.push(
-      `<div class="lvl stats">${levelRow(m, at, songe, controls)}` +
-        `<span>${img(icon, "characteristics/tx_lifePoints.webp") || `${t("monster.hp")} `}${hp}</span>${phaseSpan}` +
+      `<div class="lvl stats">${adv ? "" : levelRow(m, at, songe, controls)}` +
+        `${adv ? "" : `<span>${img(icon, "characteristics/tx_lifePoints.webp") || `${t("monster.hp")} `}${hp}</span>`}${phaseSpan}` +
         `<span>${img(icon, "characteristics/tx_actionPoints.webp") || `${t("monster.ap")} `}${now?.ap ?? m.ap}</span><span>${img(icon, "characteristics/tx_movementPoints.webp") || `${t("monster.mp")} `}${now?.mp ?? m.mp}</span>` +
         // its initiative, after the MP (owner, 2026-12-12); its name for screen readers, no tooltip. HP, AP, MP and
         // initiative take the game's characteristic icons, the stats sheet's own (owner, 2026-12-17)

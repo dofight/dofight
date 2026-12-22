@@ -9,7 +9,7 @@ import type { Monster, Spell } from "./types";
 /** The monster as its card shows it in `mode` (sourceMode.ts `modeAt`): a La Source monster is its Aventure self or its
  * Avancé one; any other monster is itself. */
 export function shownMonster(m: Monster, mode: SourceMode): Monster {
-  return m.adventure ? (inMode(m, mode) as Monster) : m;
+  return m.adventure ? ({ ...inMode(m, mode), ...(mode === "aventure" ? { aventure: true } : {}) } as Monster) : m;
 }
 
 /** The game spell a spell key stands for (a level other than its last is grade × 1,000,000 + id). */
