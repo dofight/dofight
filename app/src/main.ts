@@ -42,6 +42,7 @@ import { highlight, matches, monsterText, spellsMatching } from "./findInList";
 import { patchStats, renderMonster, renderPeek, renderSpells, renderStats } from "./render/monster";
 import { cardCombat, readLevel, type CardCombat, type CardLevel } from "./levels";
 import { askedLevel, retarget, shownMonster } from "./sheetLevel";
+import { modeAt } from "./sourceMode";
 import { renderStatSheet, STATS_WIDTH } from "./render/statSheet";
 import { renderRoom } from "./render/panel";
 import { renderSpellSheet } from "./render/spellSheet";
@@ -291,7 +292,7 @@ function roomHtml(r: Room): string {
   // « Chercher dans la liste »: only the monsters that match (from what their cards say, in the language shown)
   const q = finding.trim();
   const summary = summaryOf(r);
-  const v = !q ? all : { ...all, monsters: all.monsters.filter((m) => matches(monsterText(m, cardIn(view!, summary, all.monsters, m.id), view!.spells, view!.vocabulary), q)) };
+  const v = !q ? all : { ...all, monsters: all.monsters.filter((m) => matches(monsterText(m, cardIn(view!, summary, all.monsters, m.id, modeAt(!!r.dungeon, settings.sourceMode)), view!.spells, view!.vocabulary), q)) };
   // how to get there: for a searched dungeon, zone or monster (not where the player stands, nor a hovered group)
   // and « Comment y aller » when there is something to know first (the sheet beside the panel, main.ts showAccess)
   accessShown = null;
@@ -1180,22 +1181,22 @@ function hidePeek(force = false): void {
 function showPeek(row: HTMLElement): void {
   if (!snap || !room) return;
   peekAnchor = { base: win, top: row.getBoundingClientRect().top };
-  renderPeekOf(Number(row.dataset.monster), summaryOf(room), room.monsters);
+  renderPeekOf(Number(row.dataset.monster), summaryOf(room), !!room.dungeon, room.monsters);
 }
 
-function renderPeekOf(id: number, roomSummary: RoomSummary | undefined, here: readonly Monster[] = []): void {
+function renderPeekOf(id: number, roomSummary: RoomSummary | undefined, inDungeon: boolean, here: readonly Monster[] = []): void {
   if (!snap) return;
   if (!haveSpells) {
     // the card shows its spells: it waits for them, unless the pointer has left meanwhile (hidePeek)
     const token = (peekWaiting = peekToken);
     whenSpells().then(() => {
-      if (token === peekToken) renderPeekOf(id, roomSummary, here);
+      if (token === peekToken) renderPeekOf(id, roomSummary, inDungeon, here);
     }, () => {});
     return;
   }
   const v = view ?? snap;
   const m = v.monsters.get(id);
-  const summary = cardIn(v, roomSummary, here, id);
+  const summary = cardIn(v, roomSummary, here, id, modeAt(inDungeon, settings.sourceMode));
   const html = m ? renderPeek(m, v.spells, summary, settings, iconResolver(v), v.vocabulary, levels.get(id), wasDreaming, v.songes?.get(id)) : "";
   if (!html) return hidePeek();
   void toSide({ token: ++peekToken, html });
@@ -1223,12 +1224,12 @@ void listen<{ id?: number; spell?: number; mechanic?: string; songes?: number; s
   // a monster's stats sheet (F18): its chevron hovered, at the default level, the level written (nothing to click)
   const statsOf = payload.stats !== undefined ? (view ?? snap).monsters.get(payload.stats) : undefined;
   if (payload.stats !== undefined) {
-    const html = statsOf ? statsSheetHtml(shownMonster(statsOf, true), undefined, false) : "";
+    const html = statsOf ? statsSheetHtml(shownMonster(statsOf, modeAt(true, settings.sourceMode)), undefined, false) : "";
     if (html) void toSide({ token: ++peekToken, html, width: STATS_WIDTH });
   } else if (payload.songes !== undefined) { if (songes) void toSide({ token: ++peekToken, html: renderSongesSheet(songes) }); }
   else if (sheet) void toSide({ token: ++peekToken, html: renderMechanicSheet(sheet) });
   else if (spell) void toSide({ token: ++peekToken, html: renderSpellSheet(spell, iconResolver(snap)), width: SPELL_WIDTH });
-  else if (payload.id !== undefined) renderPeekOf(payload.id, d ? (view ?? snap).summaries.get(d.id) : undefined);
+  else if (payload.id !== undefined) renderPeekOf(payload.id, d ? (view ?? snap).summaries.get(d.id) : undefined, !!d);
 });
 
 // the preview window measured itself: size it and place it beside the panel, level with the hovered row
@@ -1392,7 +1393,7 @@ const panelStats = (id: number): StatsOfWindow => ({ id, inDungeon: !!room?.dung
 /** A monster as the panel's card shows it: in an open sub-area a La Source monster is its Aventure self. */
 function panelMonster(id: number): Monster | undefined {
   const found = (view ?? snap)?.monsters.get(id);
-  return found && room ? shownMonster(found, !!room.dungeon) : undefined;
+  return found && room ? shownMonster(found, modeAt(!!room.dungeon, settings.sourceMode)) : undefined;
 }
 
 /** A monster's stats sheet at a level; "" without the characteristics table. `controls`: its chips or Songes field
@@ -1409,7 +1410,7 @@ function sheetAt(sp: HTMLElement): { combat: CardCombat | null; computed: boolea
   const id = Number(sp.closest<HTMLElement>(".mob")?.dataset.monster);
   const found = id ? (view ?? snap)?.monsters.get(id) : undefined;
   if (!found || !room) return undefined;
-  return { combat: cardCombat(shownMonster(found, !!room.dungeon), levels.get(id)), computed: settings.computedDamage };
+  return { combat: cardCombat(shownMonster(found, modeAt(!!room.dungeon, settings.sourceMode)), levels.get(id)), computed: settings.computedDamage };
 }
 
 /** What the pointer is over: a mechanic's chip, a spell, a folded monster, or nothing of the three. */
@@ -1498,7 +1499,7 @@ function setCardLevel(id: number, level: CardLevel): void {
   const node = $("room").querySelector<HTMLElement>(`.lvlstats[data-monster="${id}"]`);
   if (node) {
     // the control itself stays: the drag goes on, the field keeps the typing
-    patchStats(node, renderStats(m, levels.get(id), wasDreaming, iconResolver(v), settings, cardIn(v, summaryOf(room), room.monsters, id)));
+    patchStats(node, renderStats(m, levels.get(id), wasDreaming, iconResolver(v), settings, cardIn(v, summaryOf(room), room.monsters, id, modeAt(!!room.dungeon, settings.sourceMode))));
     // the spells of the new grade, when they are other spell levels (the box is left alone otherwise: a « + N autres
     // sorts » opened stays open)
     const box = node.closest(".mob")?.querySelector<HTMLElement>(".spellbox");
@@ -1666,7 +1667,7 @@ const cardOf = (c: CardWin): CardOfWindow => ({ id: c.id, dungeon: c.dungeon, zo
 /** The monster as its card shows it: in an open sub-area a La Source monster is its Aventure self (shownMonster). */
 function cardMonster(c: CardOfWindow): Monster | undefined {
   const found = (view ?? snap)?.monsters.get(c.id);
-  return found && shownMonster(found, c.dungeon !== null);
+  return found && shownMonster(found, modeAt(c.dungeon !== null, settings.sourceMode));
 }
 
 /** The whole card, unfolded, at the window's own level; "" until the spells are there. */
@@ -1677,7 +1678,7 @@ function cardWindowHtml(c: CardOfWindow): string {
   if (!m) return "";
   const place = c.dungeon !== null ? v.summaries.get(c.dungeon) : c.zone ? v.zoneSummaries?.get(c.zone) : undefined;
   const here = c.here.map((id) => v.monsters.get(id)).filter((x): x is Monster => !!x);
-  const card = renderMonster(m, v.spells, cardIn(v, place, here, c.id), settings, iconResolver(v), true, v.vocabulary, undefined, undefined, undefined, v.mechanics, v.bossAchievements?.get(c.id), c.level, wasDreaming, true, v.songes?.get(c.id));
+  const card = renderMonster(m, v.spells, cardIn(v, place, here, c.id, modeAt(c.dungeon !== null, settings.sourceMode)), settings, iconResolver(v), true, v.vocabulary, undefined, undefined, undefined, v.mechanics, v.bossAchievements?.get(c.id), c.level, wasDreaming, true, v.songes?.get(c.id));
   // `peek`: no chevron (nothing to fold); « + N autres sorts » stays a choice, the player can click there
   return card.replace(/^<div class="mob\b/, '<div class="mob peek card-own');
 }
@@ -1712,7 +1713,7 @@ function refreshCards(): void {
 /** The monster a stats sheet shows, as the card it came from shows it. */
 function statsMonster(s: StatsOfWindow): Monster | undefined {
   const found = (view ?? snap)?.monsters.get(s.id);
-  return found && shownMonster(found, s.inDungeon);
+  return found && shownMonster(found, modeAt(s.inDungeon, settings.sourceMode));
 }
 
 // a stats sheet's chip or Songes field (F18): pinned beside the panel it sets its card's level, both ways; detached

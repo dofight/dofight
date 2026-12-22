@@ -13,8 +13,12 @@ describe("a sheet that follows its card's level", () => {
   it("takes the monster as the panel shows it: its Aventure self in an open sub-area", () => {
     const g = { level: 10, hp: 46, init: 109, ap: 6, mp: 2, res: { n: 0, e: 0, f: 0, w: 0, a: 0 } };
     const m = monster({ id: 8374, name: "Murhaine", adventure: { levelMin: 10, levelMax: 10, hpMin: 46, hpMax: 46, initMin: 109, initMax: 109, ap: 6, mp: 2, res: g.res, spellIds: [33777], grades: [g] } });
-    expect(shownMonster(m, false).spellIds).toEqual([33777]);
-    expect(shownMonster(m, true)).toBe(m);
+    expect(shownMonster(m, "aventure").spellIds).toEqual([33777]);
+    expect(shownMonster(m, "avance").levelMin).toBe(m.levelMin);
+    expect(shownMonster(m, "avance")).not.toHaveProperty("adventure");
+    expect(shownMonster(m, "avance").spellIds).toEqual(m.spellIds);
+    const plain = monster({ id: 1 });
+    expect(shownMonster(plain, "aventure")).toBe(plain);
   });
 
   it("finds the same spell in the redrawn spells, at its new level, or nothing", () => {

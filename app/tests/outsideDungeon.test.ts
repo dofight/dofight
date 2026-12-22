@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cardIn, dungeonMates } from "../src/outsideDungeon";
+import { modeAt } from "../src/sourceMode";
 import type { Monster, MonsterSummary, Snapshot, Spell } from "../src/types";
 
 // owner, 2026-12-09: the Kwaks of the Montagne des Craqueleurs read « À sa mort, le Kwakwa perd 40 % de résistance
@@ -37,15 +38,15 @@ const zone = (s: Snapshot) => [s.monsters.get(81)!];
 describe("a monster's own card outside its dungeon", () => {
   it("leaves out, in an open zone, the badges and sentences that name its dungeon's boss", () => {
     const s = snap();
-    const card = cardIn(s, undefined, zone(s), 81)!;
+    const card = cardIn(s, undefined, zone(s), 81, "aventure")!;
     expect(card.tags.map((t) => t.param)).toEqual(["repousse de 3 cases", "PM"]);
     expect(card.detail).toBe("Wakolanterne : sa cible subit 10 % de dommages en plus.");
   });
 
   it("keeps everything in the dungeon's summary, and in a room that holds the boss (an expedition, a Songe)", () => {
     const s = snap();
-    expect(cardIn(s, s.summaries.get(32), zone(s), 81)).toBe(KWAK);
-    expect(cardIn(s, undefined, [s.monsters.get(81)!, s.monsters.get(85)!], 81)).toBe(KWAK);
+    expect(cardIn(s, s.summaries.get(32), zone(s), 81, "aventure")).toBe(KWAK);
+    expect(cardIn(s, undefined, [s.monsters.get(81)!, s.monsters.get(85)!], 81, "aventure")).toBe(KWAK);
   });
 
   it("leaves out a dungeon-only monster named in passing, and « le boss », in French and in English", () => {
@@ -56,19 +57,19 @@ describe("a monster's own card outside its dungeon", () => {
     s.monsters.set(82, monster(82, "Koalak Sanguin", false));
     s.monsters.set(83, monster(83, "Bambouto", false));
     const t = { ...s, dungeonMates: dungeonMates(s) };
-    expect(cardIn(t, undefined, [t.monsters.get(82)!], 82)!.detail).toBe("Il donne des PA à un autre monstre.");
-    expect(cardIn(t, undefined, [t.monsters.get(83)!], 83)!.detail).toBe("Photosynthesis heals the monsters around him. Drhessing makes another monster cast Bodhy.");
+    expect(cardIn(t, undefined, [t.monsters.get(82)!], 82, "aventure")!.detail).toBe("Il donne des PA à un autre monstre.");
+    expect(cardIn(t, undefined, [t.monsters.get(83)!], 83, "aventure")!.detail).toBe("Photosynthesis heals the monsters around him. Drhessing makes another monster cast Bodhy.");
   });
 
   it("keeps what names its own summons, met wherever it is (the Champ à Gnons's Champa Explosif)", () => {
     const s = snap({ 81: { tags: [{ id: "summons", param: "Champa Explosif" }], detail: "Il invoque un Champa Explosif." } });
     expect(s.dungeonMates!.get(81)).toEqual([85, 86]);
-    expect(cardIn(s, undefined, zone(s), 81)!.detail).toBe("Il invoque un Champa Explosif.");
+    expect(cardIn(s, undefined, zone(s), 81, "aventure")!.detail).toBe("Il invoque un Champa Explosif.");
   });
 
   it("drops a detail left empty, and changes nothing for a name that only holds the boss's", () => {
     const s = snap({ 81: { tags: [{ id: "moves", param: "Crache-Kwakwa" }], detail: "À sa mort, le Kwakwa perd 40 % de résistance Air." } });
-    const card = cardIn(s, undefined, zone(s), 81)!;
+    const card = cardIn(s, undefined, zone(s), 81, "aventure")!;
     expect(card.detail).toBeUndefined();
     expect(card.tags.map((t) => t.param)).toEqual(["Crache-Kwakwa"]);
   });
@@ -77,7 +78,7 @@ describe("a monster's own card outside its dungeon", () => {
     const s = snap({ 81: { tags: [], detail: "Sheer Kwakwa also hits the monsters in the area. The Kwakwa revives." } });
     s.spells.set(2, { id: 2, name: "Sheer Kwakwa", effects: [] } as unknown as Spell);
     s.monsters.set(81, { ...s.monsters.get(81)!, spellIds: [1, 2] });
-    expect(cardIn(s, undefined, zone(s), 81)!.detail).toBe("Sheer Kwakwa also hits the monsters in the area.");
+    expect(cardIn(s, undefined, zone(s), 81, "aventure")!.detail).toBe("Sheer Kwakwa also hits the monsters in the area.");
   });
 
   // stage 0 of the web page (2026-12-14): done for every monster of the game at each start, it took 262 ms of a
@@ -93,5 +94,39 @@ describe("a monster's own card outside its dungeon", () => {
 
   it("gives a boss no mates: its card is its own fight", () => {
     expect(snap().dungeonMates!.has(85)).toBe(false);
+  });
+});
+
+// La Source (F21): a card reads in the mode of its place
+describe("a card in La Source's modes", () => {
+  const ADV: MonsterSummary = { tags: [{ id: "moves" }], detail: "Avancé", adventure: { detail: "Aventure", tags: [] } };
+
+  it("a fallback card gets its Aventure text, or its Avancé one", () => {
+    const s = snap({ 8379: ADV });
+    const here = [monster(8379, "Lez", false)];
+    expect(cardIn(s, undefined, here, 8379, "aventure")?.detail).toBe("Aventure");
+    expect(cardIn(s, undefined, here, 8379, "avance")?.detail).toBe("Avancé");
+    expect(cardIn(s, undefined, here, 8379, "aventure")).not.toHaveProperty("adventure");
+  });
+
+  it("a zone file's own entry follows the mode", () => {
+    const s = snap();
+    const own = { ...s.summaries.get(32)!, monsters: { "8379": ADV } };
+    expect(cardIn(s, own, [], 8379, "aventure")?.tags).toEqual([]);
+    expect(cardIn(s, own, [], 8379, "avance")?.tags).toEqual([{ id: "moves" }]);
+  });
+
+  it("an Aventure and an Avancé result of the same trimmed card never collide", () => {
+    const card: MonsterSummary = { tags: [], detail: "Avancé. Le Kwakwa meurt. Sain.", adventure: { detail: "Aventure. Le Kwakwa meurt. Sain." } };
+    const s = snap({ 81: card });
+    const first = cardIn(s, undefined, zone(s), 81, "avance")!.detail;
+    const second = cardIn(s, undefined, zone(s), 81, "aventure")!.detail;
+    expect(first).toBe("Avancé. Sain.");
+    expect(second).toBe("Aventure. Sain.");
+    expect(cardIn(s, undefined, zone(s), 81, "avance")!.detail).toBe("Avancé. Sain.");
+  });
+
+  it("a sub-area reads Aventure whatever the choice", () => {
+    expect(modeAt(false, "avance")).toBe("aventure");
   });
 });

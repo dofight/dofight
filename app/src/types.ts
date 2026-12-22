@@ -234,6 +234,8 @@ export interface Mechanic {
   points: string[];
   guide?: string;
   status?: "draft" | "reviewed";
+  /** La Source: what differs in Aventure, laid over the base (Avancé) fields (sourceMode.ts `inMode`). */
+  adventure?: { gist?: string; points?: string[] };
 }
 
 export interface MonsterSummary {
@@ -246,6 +248,8 @@ export interface MonsterSummary {
   /** Advice deduced from the game data, word for word as its card writes it; « à vérifier » until the guide or the
    *  owner confirms it, shown with a « ? » that opens a prefilled suggestion (owner, 2026-11-30). */
   deductions?: { text: string; status: "validé" | "à vérifier" }[];
+  /** La Source: what differs in Aventure, laid over the base (Avancé) fields (sourceMode.ts `inMode`). */
+  adventure?: { tags?: Tag[]; detail?: string; deductions?: MonsterSummary["deductions"] };
 }
 
 /** One dungeon's summary (data/summaries/dungeons/<id>.json), monsters keyed by monster id. */
@@ -267,6 +271,8 @@ export interface RoomSummary {
   /** The summons that drive a boss fight, by boss id: shown as cards right under the boss. */
   bossSummons?: Record<string, number[]>;
   monsters: Record<string, MonsterSummary>;
+  /** La Source: what differs in Aventure, laid over the base (Avancé) fields (sourceMode.ts `inMode`). */
+  adventure?: { strategy?: string; roomTags?: Tag[] };
 }
 
 export interface TagSpec {

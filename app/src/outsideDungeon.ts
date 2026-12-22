@@ -11,6 +11,7 @@
  * Who is named is decided by id once (`dungeonMates`), the words in the language shown (the names, and the clauses
  * in French and English), so the English card loses the same things as the French one. */
 import { sentences } from "./render/html";
+import { inMode, type SourceMode } from "./sourceMode";
 import type { DungeonMates, Monster, MonsterSummary, RoomSummary, Snapshot, SpellEffect } from "./types";
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -87,14 +88,19 @@ function trim(card: MonsterSummary, names: string[], boss: boolean, spells: stri
   return out;
 }
 
+/** The card in `mode`; a card with no Aventure block is returned as it is (the same object, so its trimming is kept). */
+const shown = (card: MonsterSummary, mode: SourceMode): MonsterSummary => (card.adventure ? inMode(card, mode) : card);
+
 const trimmed = new WeakMap<MonsterSummary, Map<string, MonsterSummary>>();
 
-/** The card `room` shows for monster `id`: the room summary's entry, else the monster's own card without the mates
- * that are not among `here` (the room's monsters). */
-export function cardIn(s: Snapshot, summary: RoomSummary | undefined, here: readonly Monster[], id: number): MonsterSummary | undefined {
+/** The card `room` shows for monster `id` in `mode`: the room summary's entry, else the monster's own card without
+ * the mates that are not among `here` (the room's monsters). La Source's `adventure` block is laid over (Aventure) or
+ * dropped (Avancé) first, so the trimming works on the text the player reads. */
+export function cardIn(s: Snapshot, summary: RoomSummary | undefined, here: readonly Monster[], id: number, mode: SourceMode): MonsterSummary | undefined {
   const own = summary?.monsters[String(id)];
-  if (own) return own;
-  const card = s.monsterSummaries?.get(id);
+  if (own) return shown(own, mode);
+  const raw = s.monsterSummaries?.get(id);
+  const card = raw && shown(raw, mode);
   const mates = s.dungeonMates?.get(id);
   if (!card || !mates) return card;
   // by name too: a monster can have a twin of another id (an expedition's Domoizelle)
@@ -102,9 +108,10 @@ export function cardIn(s: Snapshot, summary: RoomSummary | undefined, here: read
   const absent = mates.map((x) => s.monsters.get(x)).filter((x): x is Monster => !!x && !present.has(x.name));
   if (!absent.length) return card;
   const names = [...new Set(absent.map((x) => x.name))];
-  const key = names.join("|");
-  const cached = trimmed.get(card) ?? new Map<string, MonsterSummary>();
-  trimmed.set(card, cached);
+  // the cache is on the stored card, one entry per mode and per set of absent mates: a card with an Aventure block is a new object each time
+  const key = `${mode}|${names.join("|")}`;
+  const cached = trimmed.get(raw) ?? new Map<string, MonsterSummary>();
+  trimmed.set(raw, cached);
   if (!cached.has(key)) {
     const m = s.monsters.get(id);
     const spells = [...(m?.spellIds ?? [])].map((x) => s.spells.get(x)?.name ?? "").filter(Boolean).sort((a, b) => b.length - a.length);

@@ -7,6 +7,8 @@ import { icon as navIcon } from "./icons";
 import { renderMechanicChips } from "./mechanic";
 import { renderMonster, renderTags, tagLabel } from "./monster";
 import { cardIn } from "../outsideDungeon";
+import { shownMonster } from "../sheetLevel";
+import { modeAt } from "../sourceMode";
 
 const KIND_RANK: Record<NonNullable<Monster["kind"]>, number> = {
   normal: 0, archmonster: 1, wanted: 2, special: 3, event: 4, expedition: 5, summon: 6, player_summon: 7, nowhere: 8,
@@ -35,7 +37,7 @@ function zoneLines(monsters: Monster[], s: Snapshot): string[] {
   let listed = 0;
   for (const m of monsters) {
     if ((m.kind ?? "normal") !== "normal") continue; // wanted, special, event monsters are not met by chance
-    const tags = (cardIn(s, undefined, monsters, m.id)?.tags ?? []).filter((tag) => s.vocabulary.tags[tag.id]?.category === "danger");
+    const tags = (cardIn(s, undefined, monsters, m.id, "aventure")?.tags ?? []).filter((tag) => s.vocabulary.tags[tag.id]?.category === "danger");
     if (!tags.length) continue;
     // « poison PA », not « poison pa »: only the first letter is lowered
     const what = tags.map((tag) => `${lowerFirst(tagLabel(s.vocabulary.tags[tag.id]))}${tag.param ? ` ${tag.param}` : ""}`).join(", ");
@@ -95,11 +97,12 @@ export function renderRoom(
   // searched for always shows)
   const hidden = (m: Monster) =>
     (show.showSpecial === false && m.kind === "special") || (show.showArch === false && m.kind === "archmonster") || (show.showWanted === false && m.kind === "wanted") || (show.showEvent === false && m.kind === "event");
-  // La Source's open sub-areas are always in Aventure: there a monster is its Aventure self (types.ts `adventure`)
-  const shown = monsters.filter((m) => !hidden(m) || m.id === pinned).map((m) => (!d && m.adventure ? { ...m, ...m.adventure } : m));
+  // La Source: a monster is its Aventure or its Avancé self; an open sub-area is always Aventure (modeAt)
+  const mode = modeAt(!!d, show.sourceMode ?? "aventure");
+  const shown = monsters.filter((m) => !hidden(m) || m.id === pinned).map((m) => shownMonster(m, mode));
   const ordered = [...shown].sort((a, b) => Number(b.boss) - Number(a.boss) || KIND_RANK[a.kind ?? "normal"] - KIND_RANK[b.kind ?? "normal"]);
   const card = (m: Monster, summon?: { of: string }, summons?: number[]) =>
-    renderMonster(m, s.spells, cardIn(s, summary, monsters, m.id), show, icon, isOpen(m.id), s.vocabulary, counts?.get(m.id), summon, summons, s.mechanics, s.bossAchievements?.get(m.id), levelOf(m.id), songe, true, s.songes?.get(m.id));
+    renderMonster(m, s.spells, cardIn(s, summary, monsters, m.id, mode), show, icon, isOpen(m.id), s.vocabulary, counts?.get(m.id), summon, summons, s.mechanics, s.bossAchievements?.get(m.id), levelOf(m.id), songe, true, s.songes?.get(m.id));
   // a boss's key summons (« bossSummons ») come right under it, as part of its fight
   const listed = new Set(ordered.map((m) => m.id));
   const summonsOf = (m: Monster) =>

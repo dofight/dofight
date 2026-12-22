@@ -405,7 +405,7 @@ describe("renderRoom", () => {
 
   // La Source (3.8): the open sub-areas are always in Aventure (monsters at the player's level, their own copies of
   // the spells); a dungeon shows the Avancé monster (the guide, Arène Vitrifiée, mode aventure)
-  it("a La Source monster shows its Aventure spells in a sub-area, its Avancé ones in a dungeon", () => {
+  it("a La Source monster shows its Aventure spells in a sub-area, and in a dungeon by the chosen mode", () => {
     const strong = spell({ id: 32782, name: "Écaillassage", effects: [{ text: "25 dommages Terre", icon: 4, dispellable: false }] });
     const weak = spell({ id: 33756, name: "Écaillassage", effects: [{ text: "8 à 10 dommages Terre", icon: 4, dispellable: false }] });
     const ss = makeSnapshot();
@@ -419,8 +419,12 @@ describe("renderRoom", () => {
     const zone = dom(renderRoom(null, [m], undefined, ss, ALL, noIcon, "Écailles Pourpres"));
     expect(zone.querySelector("[data-spell]")?.getAttribute("data-spell")).toBe("33756");
     const arena = { id: 212, name: "Arène Vitrifiée", level: 200, monsterIds: [8379], maps: [] };
-    const dungeon = dom(renderRoom(arena, [m], undefined, ss, ALL, noIcon));
+    const chosen = dom(renderRoom(arena, [m], undefined, ss, ALL, noIcon));
+    expect(chosen.querySelector("[data-spell]")?.getAttribute("data-spell")).toBe("33756"); // the default mode is Aventure
+    const dungeon = dom(renderRoom(arena, [m], undefined, ss, { ...ALL, sourceMode: "avance" }, noIcon));
     expect(dungeon.querySelector("[data-spell]")?.getAttribute("data-spell")).toBe("32782");
+    const sub = dom(renderRoom(null, [m], undefined, ss, { ...ALL, sourceMode: "avance" }, noIcon, "Écailles Pourpres"));
+    expect(sub.querySelector("[data-spell]")?.getAttribute("data-spell")).toBe("33756"); // a sub-area is always Aventure
   });
 
   it("puts the boss first and says nothing when there is no summary", () => {

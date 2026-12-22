@@ -1,14 +1,15 @@
 /** A spell's sheet that follows the level of the card it was opened from (owner, 2026-12-12): the monster as the
  * panel shows it, the same spell found again when the grade changes its spell levels, and the sheet's effects
  * replaced in place (the side window keeps its size and place). */
+import { inMode, type SourceMode } from "./sourceMode";
 import { clampSonge, SONGE_MAX, SONGE_MIN, type CardLevel } from "./levels";
 import { patchStats } from "./render/monster";
 import type { Monster, Spell } from "./types";
 
-/** The monster as its card shows it: in an open sub-area (no dungeon), a La Source monster is its Aventure self
- * (panel.ts renderRoom). */
-export function shownMonster(m: Monster, inDungeon: boolean): Monster {
-  return !inDungeon && m.adventure ? { ...m, ...m.adventure } : m;
+/** The monster as its card shows it in `mode` (sourceMode.ts `modeAt`): a La Source monster is its Aventure self or its
+ * Avancé one; any other monster is itself. */
+export function shownMonster(m: Monster, mode: SourceMode): Monster {
+  return m.adventure ? (inMode(m, mode) as Monster) : m;
 }
 
 /** The game spell a spell key stands for (a level other than its last is grade × 1,000,000 + id). */
