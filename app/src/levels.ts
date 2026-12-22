@@ -106,6 +106,14 @@ export function gradeOfLevel(grades: Grade[], level: number): number | null {
  * monsters do not have the same number of grades: an index past the shown ones is the last grade, not nothing. */
 const gradeAt = (grades: Grade[], index: number): Grade | undefined => grades[Math.min(index, grades.length - 1)];
 
+/** The level a card shows, for « Partager » (main.ts): its Songes level as set, or its grade's, read from the monster
+ * as the card shows it (sheetLevel.ts `shownMonster`) and clamped to its grades as `cardStats` is; undefined when no
+ * level is known. */
+export function shownLevel(m: Pick<Monster, "grades"> | undefined, at: CardLevel): number | null | undefined {
+  if (at.kind === "songe") return at.level;
+  return m?.grades?.length ? gradeAt(m.grades, at.index)?.level : undefined;
+}
+
 /** The stats a card shows at its level; null when there is no sure one (the card keeps its ranges). By default,
  * the lowest grade (defaultGrade). */
 export function cardStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel | undefined): LevelStats | null {

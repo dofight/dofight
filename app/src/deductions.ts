@@ -37,14 +37,20 @@ function stripText(text: string, deduced: string[], edits: TextEdit[]): string {
   return to;
 }
 
+const stripTags = (tags: Tag[], deduced: string[]): Tag[] => tags.filter((t) => !(t.param && writes(t.param, deduced)));
+
 function stripMonster(s: MonsterSummary, deduced: string[], edits: TextEdit[]): MonsterSummary {
   if (!deduced.length) return s;
-  const tags: Tag[] = s.tags.filter((t) => !(t.param && writes(t.param, deduced)));
+  const tags = stripTags(s.tags, deduced);
   const detail = s.detail ? stripText(s.detail, deduced, edits) : s.detail;
-  return { ...s, tags, ...(s.detail !== undefined ? { detail } : {}) };
+  // La Source: its Aventure badges and detail, the same way (F21)
+  const a = s.adventure;
+  const adventure = a && { ...a, ...(a.tags ? { tags: stripTags(a.tags, deduced) } : {}), ...(a.detail ? { detail: stripText(a.detail, deduced, edits) } : {}) };
+  return { ...s, tags, ...(s.detail !== undefined ? { detail } : {}), ...(adventure ? { adventure } : {}) };
 }
 
-const ofCard = (s: MonsterSummary) => (s.deductions ?? []).map((d) => d.text);
+/** A card's deductions: its base's and its Aventure block's (La Source, F21), each hidden wherever it is written. */
+const ofCard = (s: MonsterSummary) => [...(s.deductions ?? []), ...(s.adventure?.deductions ?? [])].map((d) => d.text);
 
 function stripRoom(r: RoomSummary, edits: TextEdit[], sheets: Map<string, string[]>): RoomSummary {
   const all = Object.values(r.monsters).flatMap(ofCard);
@@ -55,7 +61,9 @@ function stripRoom(r: RoomSummary, edits: TextEdit[], sheets: Map<string, string
   }
   for (const key of r.mechanics ?? []) sheets.set(key, [...(sheets.get(key) ?? []), ...all]);
   const strategy = r.strategy && all.length ? stripText(r.strategy, all, edits) : r.strategy;
-  return { ...r, monsters, ...(r.strategy !== undefined ? { strategy } : {}) };
+  const a = r.adventure;
+  const adventure = a && { ...a, ...(a.strategy && all.length ? { strategy: stripText(a.strategy, all, edits) } : {}) };
+  return { ...r, monsters, ...(r.strategy !== undefined ? { strategy } : {}), ...(adventure ? { adventure } : {}) };
 }
 
 /** The snapshot with every deduction left out, and the French texts it shortened (for the English, `withEdits`). */
@@ -71,7 +79,9 @@ export function hideDeductions(snap: Snapshot): { snap: Snapshot; edits: TextEdi
   }));
   const mechanics = snap.mechanics && new Map([...snap.mechanics].map(([key, m]): [string, Mechanic] => {
     const deduced = sheets.get(key) ?? [];
-    return [key, deduced.length ? { ...m, points: m.points.filter((p) => !writes(p, deduced)) } : m];
+    if (!deduced.length) return [key, m];
+    const adventure = m.adventure?.points ? { adventure: { ...m.adventure, points: m.adventure.points.filter((p) => !writes(p, deduced)) } } : {};
+    return [key, { ...m, points: m.points.filter((p) => !writes(p, deduced)), ...adventure }];
   }));
   return { snap: { ...snap, summaries, ...(zoneSummaries ? { zoneSummaries } : {}), ...(monsterSummaries ? { monsterSummaries } : {}), ...(mechanics ? { mechanics } : {}) }, edits };
 }

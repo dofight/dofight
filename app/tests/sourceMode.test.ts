@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inMode, isSourceRoom, modeAt } from "../src/sourceMode";
+import { inMode, isSourceRoom, modeAt, mechanicAt } from "../src/sourceMode";
 import { monster } from "./fixtures";
 
 describe("La Source modes", () => {
@@ -20,5 +20,18 @@ describe("La Source modes", () => {
     const adventure = { levelMin: 1, levelMax: 1, hpMin: 1, hpMax: 1, initMin: 0, initMax: 0, ap: 6, mp: 3, res: { n: 0, e: 0, f: 0, w: 0, a: 0 }, spellIds: [], grades: undefined };
     expect(isSourceRoom([monster({ id: 1, name: "A", adventure })])).toBe(true);
     expect(isSourceRoom([monster({ id: 2, name: "B" })])).toBe(false);
+  });
+});
+
+// F21: a mechanic sheet is read in the mode of the place its chip belongs to (main.ts showMechanic, cardSheet, the
+// settings' example)
+describe("a mechanic sheet's mode", () => {
+  const sheet = { title: "Charbosaures", gist: "Avancé", points: ["a"], adventure: { gist: "Aventure" } };
+  it("a sheet opened from a sub-area is Aventure even in Avancé", () => {
+    expect(mechanicAt(sheet, false, "avance").gist).toBe("Aventure");
+  });
+  it("a sheet opened from a dungeon (its chip, or a card window of a dungeon monster) follows the switch", () => {
+    expect(mechanicAt(sheet, true, "avance")).toEqual({ title: "Charbosaures", gist: "Avancé", points: ["a"] });
+    expect(mechanicAt(sheet, true, "aventure").gist).toBe("Aventure");
   });
 });

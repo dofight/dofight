@@ -124,16 +124,22 @@ function translateTags(t: Translations, tags: Tag[]): Tag[] {
 }
 
 function translateMonster(t: Translations, s: MonsterSummary): MonsterSummary {
-  return { ...s, tags: translateTags(t, s.tags), ...(s.detail ? { detail: translateText(t, s.detail) } : {}) };
+  const a = s.adventure;
+  // La Source: its Aventure block, translated as the base fields are (F21)
+  const adventure = a && { ...a, ...(a.tags ? { tags: translateTags(t, a.tags) } : {}), ...(a.detail ? { detail: translateText(t, a.detail) } : {}) };
+  return { ...s, tags: translateTags(t, s.tags), ...(s.detail ? { detail: translateText(t, s.detail) } : {}), ...(adventure ? { adventure } : {}) };
 }
 
 function translateRoom(t: Translations, r: RoomSummary): RoomSummary {
   const monsters: Record<string, MonsterSummary> = {};
   for (const [id, s] of Object.entries(r.monsters)) monsters[id] = translateMonster(t, s);
+  const a = r.adventure;
+  const adventure = a && { ...a, ...(a.strategy ? { strategy: translateText(t, a.strategy) } : {}), ...(a.roomTags ? { roomTags: translateTags(t, a.roomTags) } : {}) };
   return {
     ...r,
     strategy: r.strategy ? translateText(t, r.strategy) : r.strategy,
     ...(r.roomTags ? { roomTags: translateTags(t, r.roomTags) } : {}),
+    ...(adventure ? { adventure } : {}),
     monsters,
   };
 }
@@ -160,7 +166,9 @@ export function englishView(fr: Snapshot, en: English): Snapshot {
   for (const [id, s] of fr.monsterSummaries ?? []) monsterSummaries.set(id, translateMonster(t, s));
   const mechanics = new Map<string, Mechanic>();
   for (const [id, m] of fr.mechanics ?? []) {
-    mechanics.set(id, { ...m, title: translateText(t, m.title), gist: translateText(t, m.gist), points: m.points.map((p) => translateText(t, p)) });
+    const a = m.adventure;
+    const adventure = a && { ...a, ...(a.gist ? { gist: translateText(t, a.gist) } : {}), ...(a.points ? { points: a.points.map((p) => translateText(t, p)) } : {}) };
+    mechanics.set(id, { ...m, title: translateText(t, m.title), gist: translateText(t, m.gist), points: m.points.map((p) => translateText(t, p)), ...(adventure ? { adventure } : {}) });
   }
   // the game's own English for the achievements; a dungeon the English file lacks keeps its French list
   const achievements = new Map<number, Achievement[]>();

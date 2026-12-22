@@ -23,6 +23,8 @@ export interface Boot {
   fails?: (path: string) => boolean;
   /** Holds a data file back until the promise it gives resolves (a slow network). */
   hold?: (path: string) => Promise<void> | undefined;
+  /** Changes a data file as it is served (a summary the data does not hold yet). */
+  patch?: (path: string, json: unknown) => unknown;
 }
 
 export interface Booted {
@@ -56,7 +58,8 @@ export async function bootWebPanel(opts: Boot = {}): Promise<Booted> {
     await opts.hold?.(path);
     try {
       const text = readFileSync(resolve(DATA, path), "utf-8");
-      return { ok: true, status: 200, json: async () => JSON.parse(text) };
+      const json = JSON.parse(text);
+      return { ok: true, status: 200, json: async () => (opts.patch ? opts.patch(path, json) : json) };
     } catch {
       return { ok: false, status: 404, json: async () => null };
     }

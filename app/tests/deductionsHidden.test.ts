@@ -43,3 +43,30 @@ describe("hidden deductions", () => {
     expect(t.text["Il est invulnérable. Il tue l'équipe."]).toBe("It is invulnerable. It kills the team.");
   });
 });
+
+// F21: a La Source card's Aventure text writes deductions as its base does; they are left out the same way
+describe("hidden deductions in La Source's Aventure blocks", () => {
+  it("leaves out the Aventure badges, detail, strategy and sheet points that write one", () => {
+    const base = snap();
+    const room = base.summaries.get(124)!;
+    room.adventure = { strategy: "Courir. Garder un personnage loin des monstres." };
+    room.monsters["6249"].adventure = {
+      tags: [{ id: "one_shot", param: "resté au CaC entre ses tours" }, { id: "summons", param: "Feux" }],
+      detail: "En Aventure il frappe fort. Garder un personnage loin des monstres.",
+    };
+    base.mechanics!.get("room")!.adventure = { points: ["Un point d'Aventure.", "Garder un personnage loin des monstres."] };
+    const { snap: s } = hideDeductions(base);
+    const m = s.summaries.get(124)!.monsters["6249"];
+    expect(m.adventure!.tags!.map((t) => t.param)).toEqual(["Feux"]);
+    expect(m.adventure!.detail).toBe("En Aventure il frappe fort.");
+    expect(s.summaries.get(124)!.adventure!.strategy).toBe("Courir.");
+    expect(s.mechanics!.get("room")!.adventure!.points).toEqual(["Un point d'Aventure."]);
+  });
+
+  it("leaves out an Aventure-only deduction", () => {
+    const base = snap();
+    const m = base.summaries.get(124)!.monsters["6249"];
+    m.adventure = { detail: "Il court. Il soigne ses alliés.", deductions: [{ text: "Il soigne ses alliés.", status: "à vérifier" }] };
+    expect(hideDeductions(base).snap.summaries.get(124)!.monsters["6249"].adventure!.detail).toBe("Il court.");
+  });
+});

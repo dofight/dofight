@@ -40,9 +40,9 @@ import { esc } from "./render/html";
 import { applyIcons, icon } from "./render/icons";
 import { highlight, matches, monsterText, spellsMatching } from "./findInList";
 import { patchStats, renderMonster, renderPeek, renderSpells, renderStats } from "./render/monster";
-import { cardCombat, readLevel, type CardCombat, type CardLevel } from "./levels";
+import { cardCombat, readLevel, shownLevel, type CardCombat, type CardLevel } from "./levels";
 import { askedLevel, retarget, shownMonster } from "./sheetLevel";
-import { modeAt } from "./sourceMode";
+import { mechanicAt, modeAt, type SourceMode } from "./sourceMode";
 import { renderStatSheet, STATS_WIDTH } from "./render/statSheet";
 import { renderRoom } from "./render/panel";
 import { renderSpellSheet } from "./render/spellSheet";
@@ -1227,7 +1227,7 @@ void listen<{ id?: number; spell?: number; mechanic?: string; songes?: number; s
     const html = statsOf ? statsSheetHtml(shownMonster(statsOf, modeAt(true, settings.sourceMode)), undefined, false) : "";
     if (html) void toSide({ token: ++peekToken, html, width: STATS_WIDTH });
   } else if (payload.songes !== undefined) { if (songes) void toSide({ token: ++peekToken, html: renderSongesSheet(songes) }); }
-  else if (sheet) void toSide({ token: ++peekToken, html: renderMechanicSheet(sheet) });
+  else if (sheet) void toSide({ token: ++peekToken, html: renderMechanicSheet(mechanicAt(sheet, true, settings.sourceMode)) });
   else if (spell) void toSide({ token: ++peekToken, html: renderSpellSheet(spell, iconResolver(snap)), width: SPELL_WIDTH });
   else if (payload.id !== undefined) renderPeekOf(payload.id, d ? (view ?? snap).summaries.get(d.id) : undefined, !!d);
 });
@@ -1301,7 +1301,9 @@ function showMechanic(mech: HTMLElement, delay: number, pin = false): void {
     const sheet = (view ?? snap)?.mechanics?.get(mech.dataset.mechanic ?? "");
     if (!sheet && !songes) return;
     peekAnchor = { base: win, top: mech.getBoundingClientRect().top };
-    void toSide({ token: ++peekToken, html: songes ? renderSongesSheet(songes) : renderMechanicSheet(sheet!, { link: pin }), pinned: pin });
+    // in the mode of the room it belongs to (F21: a La Source sub-area's is Aventure)
+    const html = songes ? renderSongesSheet(songes) : renderMechanicSheet(mechanicAt(sheet!, !!room?.dungeon, settings.sourceMode), { link: pin });
+    void toSide({ token: ++peekToken, html, pinned: pin });
   }, delay);
 }
 
@@ -1466,7 +1468,8 @@ $("room").addEventListener("pointerleave", () => {
   if (!pinned && !cardPin) hidePeek(); // a pinned sheet can be reached with the pointer (its « Guide » link)
 });
 $("room").addEventListener("pointerdown", (e) => {
-  if ((e.target as HTMLElement).closest(".mech, .sp, .allstats, .access, .achv")) return; // the click below pins or unpins
+  // the click below pins or unpins; the La Source switch keeps a pinned mechanic sheet, drawn again in its mode
+  if ((e.target as HTMLElement).closest(".mech, .sp, .allstats, .access, .achv, [data-source-mode]")) return;
   hidePeek(true); // a click unfolds the row: the preview goes (a pinned sheet too)
 });
 // a click (or Enter) on a mechanic's chip or a spell pins its sheet beside the panel, even with the hover preview
@@ -1756,7 +1759,7 @@ function cardSheet(c: CardWin, ask: NonNullable<CardSheetAsk>, pin: boolean): { 
   }
   if ("mechanic" in ask) {
     const sheet = v.mechanics?.get(ask.mechanic);
-    return sheet ? { html: renderMechanicSheet(sheet, { link: pin }) } : null;
+    return sheet ? { html: renderMechanicSheet(mechanicAt(sheet, c.dungeon !== null, settings.sourceMode), { link: pin }) } : null;
   }
   if ("stats" in ask) {
     // at the window's own level (F18); pinned, its chips or Songes field set that window's level
@@ -2709,6 +2712,17 @@ document.addEventListener("pointerdown", (e) => {
 });
 $("q").addEventListener("focus", () => ($("results").hidden = false));
 
+/** « Aventure | Avancé » in a La Source dungeon's header (F21): the choice is saved and the list drawn again (the card
+ * windows and a sheet pinned from one follow, refreshCards); a mechanic sheet pinned from the panel stays pinned,
+ * drawn again in the new mode. */
+function switchSourceMode(mode: SourceMode): void {
+  if (mode === settings.sourceMode) return;
+  const mechanic = pinned?.matches(".mech:not([data-songes])") ? pinned.dataset.mechanic : undefined;
+  update({ sourceMode: mode });
+  const chip = mechanic && [...document.querySelectorAll<HTMLElement>("#room .mech")].find((x) => x.dataset.mechanic === mechanic);
+  if (chip) showMechanic(chip, 0, true);
+}
+
 document.addEventListener("click", async (e) => {
   const target = e.target as HTMLElement;
   const res = target.closest<HTMLElement>("#results .res-item");
@@ -2745,6 +2759,11 @@ document.addEventListener("click", async (e) => {
     showCopied(travel, ok);
     return;
   }
+  const sourceMode = target.closest<HTMLElement>("#room [data-source-mode]");
+  if (sourceMode) {
+    switchSourceMode(sourceMode.dataset.sourceMode === "avance" ? "avance" : "aventure");
+    return;
+  }
   const share = target.closest<HTMLElement>("#room [data-share]");
   if (share) {
     // a link to the web version showing the same list (F20): copied, the player pastes it where he wants
@@ -2752,7 +2771,7 @@ document.addEventListener("click", async (e) => {
     const levelOf = (id: number): number | null | undefined => {
       const at = levelsRoom === room ? levels.get(id) : undefined;
       if (!at) return undefined;
-      return at.kind === "songe" ? at.level : snap?.monsters.get(id)?.grades?.[at.index]?.level;
+      return shownLevel(panelMonster(id), at); // the grades the card shows (a La Source monster's mode, F21)
     };
     const place = room && placeOfRoom(room.group ? { ...room, group: withLevels(room.group, levelOf) } : room);
     // a dungeon or a boss: its preview page, which names it in Discord (web/sharePages.ts, built from the same data)

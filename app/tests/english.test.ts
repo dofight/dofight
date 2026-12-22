@@ -115,3 +115,22 @@ describe("English mechanic sheets", () => {
     expect(sheet).toMatchObject({ title: "Lunar cycle", gist: "One phase per turn.", points: ["Pas encore traduit."] });
   });
 });
+
+// F21: La Source's Aventure blocks are read in the English interface too, translated as the base fields are
+describe("English La Source modes", () => {
+  it("translates the adventure blocks of a room, a monster and a mechanic sheet", () => {
+    const fr = makeSnapshot();
+    fr.summaries.set(212, { dungeonId: 212, dungeon: "Arène Vitrifiée", status: "draft", strategy: "Le garder loin.",
+      adventure: { strategy: "X", roomTags: [{ id: "one_shot", param: "PA, PM" }] },
+      monsters: { "8383": { tags: [], adventure: { tags: [{ id: "one_shot", param: "PA" }], detail: "X" } } } });
+    fr.mechanics = new Map([["gen-212-room", { title: "Cycle lunaire", gist: "Une phase par tour.", points: [], adventure: { gist: "X", points: ["X"] } }]]);
+    const en = { monsters: new Map(), dungeons: new Map(), spells: new Map(), zoneEn: new Map(), zoneFr: new Map(),
+      translations: { ...t, text: { ...t.text, X: "Y" } } } as unknown as Parameters<typeof englishView>[1];
+    const view = englishView(fr, en);
+    const room = view.summaries.get(212)!;
+    expect(room.adventure).toEqual({ strategy: "Y", roomTags: [{ id: "one_shot", param: "AP, MP" }] });
+    expect(room.monsters["8383"].adventure).toEqual({ tags: [{ id: "one_shot", param: "AP" }], detail: "Y" });
+    expect(view.mechanics!.get("gen-212-room")!.adventure).toEqual({ gist: "Y", points: ["Y"] });
+    expect(fr.summaries.get(212)!.adventure!.strategy).toBe("X"); // the French is left as it was
+  });
+});

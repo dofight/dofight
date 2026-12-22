@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { unpackGrades } from "../src/load";
-import { cardCombat, cardStats, clampSonge, distinctGrades, defaultGrade, gradeOfLevel, MORE_IDS, readLevel, sheetStats, SONGE_MAX, SONGE_MIN, songeHp, songeStats } from "../src/levels";
+import { cardCombat, cardStats, clampSonge, shownLevel, distinctGrades, defaultGrade, gradeOfLevel, MORE_IDS, readLevel, sheetStats, SONGE_MAX, SONGE_MIN, songeHp, songeStats } from "../src/levels";
 import type { Grade, Monster, Scale } from "../src/types";
 
 // the Bouftou (101): reference grade level 30, 280 HP, 5 AP, 4 MP, no initiative bonus
@@ -333,5 +333,21 @@ describe("the Songes characteristics above the reference level: the game's (owne
     // the Tofu Royal (reference 120, Sagesse 600): 7 + q × 600
     const q = 200 ** 1.26 / (7 + 120 ** 1.26);
     expect(sheetStats(of(382), { kind: "songe", level: 200 })!.value(12)).toBe(Math.round(7 + q * 600));
+  });
+});
+
+// « Partager » shares the level each card shows: a grade's level is read from the monster as the card shows it (a
+// La Source monster's Aventure grades), its index clamped to its grades as the card's stats are (F21)
+describe("the level a card shows, for « Partager »", () => {
+  const grades = [10, 20, 30].map((level) => ({ level, hp: 1, init: 0, ap: 6, mp: 3, res: { n: 0, e: 0, f: 0, w: 0, a: 0 } }) as unknown as Grade);
+  it("is the grade's level, clamped to the grades the card has", () => {
+    expect(shownLevel({ grades }, { kind: "grade", index: 1 })).toBe(20);
+    expect(shownLevel({ grades }, { kind: "grade", index: 4 })).toBe(30);
+    expect(shownLevel({ grades: [] }, { kind: "grade", index: 0 })).toBeUndefined();
+    expect(shownLevel(undefined, { kind: "grade", index: 0 })).toBeUndefined();
+  });
+  it("is the Songes level as set", () => {
+    expect(shownLevel({ grades }, { kind: "songe", level: 180 })).toBe(180);
+    expect(shownLevel({ grades }, { kind: "songe", level: null })).toBeNull();
   });
 });
