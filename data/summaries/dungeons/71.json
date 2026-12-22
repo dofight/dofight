@@ -10,7 +10,7 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "sauf poussée subie sans reculer"
+     "param": "sauf entité poussée contre lui"
     },
     {
      "id": "inflicts",
@@ -29,14 +29,14 @@
      "param": "Dommages et Tacle"
     }
    ],
-   "detail": "Invulnérable : dès son tour 3, quand il subit des dommages de poussée sans être poussé, cet état est retiré 1 tour. Un personnage qui finit son tour sur un glyphe Peau de pêche prend l'état Peau lisse, qui protège de l'état Pacifiste.",
+   "detail": "Invulnérable : dès son tour 3, pousser une autre entité contre lui (personnage, invocation ou monstre) le lui retire 1 tour. Un personnage qui finit son tour sur un glyphe Peau de pêche prend l'état Peau lisse, qui empêche l'état Pacifiste.",
    "mechanics": [
     "gen-71-3384"
    ],
    "deductions": [
     {
-     "text": "sauf poussée subie sans reculer",
-     "status": "validé"
+     "text": "sauf entité poussée contre lui",
+     "status": "à vérifier"
     }
    ]
   },

@@ -3624,7 +3624,7 @@
   "gist": "Klime est invulnérable ; au début du tour de chaque monstre, tes personnages sans l'état Peau lisse prennent l'état Pacifiste.",
   "points": [
    "Au début du combat, il est en état Invulnérable et tes personnages prennent l'état Peau lisse (2 tours).",
-   "Dès son tour 3, quand il subit des dommages de poussée sans être poussé lui-même, l'état Invulnérable est retiré 1 tour ; ce coup-là ne passe pas.",
+   "Dès son tour 3, pousser une autre entité contre lui (personnage, invocation ou monstre) lui retire l'état Invulnérable 1 tour ; ce coup-là ne passe pas.",
    "Chaque monstre, au début de son tour, pose sous lui un glyphe Peau de pêche (2 tours) ; tes personnages sans Peau lisse prennent l'état Pacifiste (1 tour).",
    "Un personnage qui finit son tour sur un glyphe Peau de pêche prend l'état Peau lisse (1 tour) ; un monstre y gagne +300 Dommages (2 tours, désenvoûtable).",
    "Sans l'état Invulnérable, il peut lancer Cuir à feu doux : lui et les autres monstres retournent à leur position de début de tour.",
@@ -4481,7 +4481,7 @@
    "Au début du combat, Klime prend l'état Invulnérable et tes personnages l'état Peau lisse pour 2 tours (pas les invocations).",
    "Au début du tour de chaque monstre, Klime compris : glyphe Peau de pêche (2 tours) sur sa case, et état Pacifiste (1 tour) à tes personnages sans Peau lisse.",
    "Qui finit son tour sur un glyphe Peau de pêche : un personnage prend l'état Peau lisse pour 1 tour, un monstre gagne des dommages pour 2 tours (désenvoûtable).",
-   "À partir de son tour 3, des dommages de poussée subis sans être déplacé lui retirent l'état Invulnérable pour 1 tour, après ce coup : ce coup-là reste bloqué.",
+   "À partir de son tour 3, pousser une autre entité contre lui (personnage, invocation ou monstre) lui retire l'état Invulnérable 1 tour ; ce coup-là reste bloqué.",
    "Sans l'état Invulnérable, il peut lancer Cuir à feu doux : lui et les autres monstres reviennent à leur case de début de tour et gagnent Tacle et dommages.",
    "Un personnage téléfragué par ce retour perd 6 PM pour 1 tour (8 en coup critique)."
   ],

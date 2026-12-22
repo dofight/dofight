@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/palais-de-dantineacutea.html",
  "guideUpdated": "05/10/2026",
  "status": "draft",
- "strategy": "Un personnage Pacifiste (Enlacement du Tourthon) marqué par la Poussette Mortelle du Diondin meurt s'il subit des dommages de poussée sans être poussé. Le Tourthon renvoie des dommages aux Insoignables qui le frappent.",
+ "strategy": "Un personnage Pacifiste (Enlacement du Tourthon) marqué par la Poussette Mortelle du Diondin meurt si on pousse contre lui une autre entité. Le Tourthon renvoie des dommages aux Insoignables qui le frappent.",
  "monsters": {
   "4444": {
    "tags": [
@@ -147,7 +147,7 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "Pacifiste heurté par une poussée"
+     "param": "entité poussée contre Pacifiste"
     },
     {
      "id": "moves",
@@ -162,7 +162,7 @@
      "param": "recule de 2 cases"
     }
    ],
-   "detail": "Poussette Mortelle marque les personnages en état Pacifiste alignés avec sa cible, jusqu'à la fin de leur tour : un personnage marqué qui subit des dommages de poussée sans être poussé meurt. Sa cible est repoussée de 4 cases."
+   "detail": "Poussette Mortelle marque les personnages en état Pacifiste alignés avec sa cible, jusqu'à la fin de leur tour : chacun meurt si on pousse contre lui un personnage, une invocation ou un monstre. Sa cible est repoussée de 4 cases."
   }
  },
  "bossSummons": {

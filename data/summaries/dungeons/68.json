@@ -10,7 +10,7 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "sauf poussée subie sans bouger"
+     "param": "sauf entité poussée contre lui"
     },
     {
      "id": "inflicts",
@@ -33,7 +33,7 @@
      "param": "attire"
     }
    ],
-   "detail": "En état Invulnérable dès le début du combat. À partir de son tour 3, s'il subit des dommages de poussée sans être déplacé, l'état Invulnérable lui est retiré 1 tour. Moustacheron fait plus de dommages selon ses PV manquants.",
+   "detail": "En état Invulnérable dès le début du combat. À partir de son tour 3, pousser une autre entité contre lui (personnage, invocation ou monstre) lui retire l'état Invulnérable 1 tour. Moustacheron fait plus de dommages selon ses PV manquants.",
    "mechanics": [
     "gen-68-3384"
    ],
