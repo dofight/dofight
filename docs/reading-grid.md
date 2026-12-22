@@ -380,3 +380,8 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   written as the game writes them (Zœuf, Tyrannisé, Lourd). `python -m tools.summaries words` checks every card
   against the game's names (`data/snapshot/names.json`, from the client) and `data/summaries/words.json` (the other
   allowed words, each with why).
+- 2026-12-22 (owner, Clef en glaise): « ajoute des dommages » only when the hit they are added to is named in the
+  same sentence (« chaque coup que subit sa cible lui ajoute… »); otherwise the spell « inflige » them (« Clef en
+  glaise inflige des dommages Eau égaux à 40 % des PV qui manquent au monstre »). Damage computed from life says
+  whose life it is, the caster's or the target's, never a bare « ses PV » when either could be meant; when it is the
+  monster's own, say what it means for the player (« plus il est blessé, plus il frappe fort »).
