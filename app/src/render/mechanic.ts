@@ -4,11 +4,12 @@ import { withPositions } from "../travel";
 import { esc, escText } from "./html";
 import { icon as navIcon, songesIcon } from "./icons";
 
-/** The chips of a room's mechanics (« ⓘ Cycle lunaire »), in the room header; ids with no sheet are skipped. "" when
- * there is none. Hovering a chip previews its sheet beside the panel, a click pins it (main.ts). */
-export function renderMechanicChips(ids: string[] | undefined, mechanics: Map<string, Mechanic> | undefined, extra = ""): string {
+/** The chips of a room's mechanics (« ⓘ Cycle lunaire »), in the room header; ids with no sheet are skipped, and so
+ * are, in La Source's Aventure (`aventure`), the sheets that exist only in Avancé. "" when there is none. Hovering a
+ * chip previews its sheet beside the panel, a click pins it (main.ts). */
+export function renderMechanicChips(ids: string[] | undefined, mechanics: Map<string, Mechanic> | undefined, extra = "", aventure = false): string {
   const chips = (ids ?? [])
-    .filter((id) => mechanics?.has(id))
+    .filter((id) => mechanics?.has(id) && !(aventure && mechanics.get(id)!.adventure?.absent))
     .map((id) => `<button class="mech" aria-expanded="false" data-mechanic="${esc(id)}">${navIcon("info")}${esc(mechanics!.get(id)!.title)}</button>`);
   if (extra) chips.push(extra);
   return chips.length ? `<div class="mechs">${chips.join("")}</div>` : "";

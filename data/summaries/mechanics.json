@@ -4959,6 +4959,9 @@
    "Ébène : Sépulkrâne, Ékocâtrix. Rupture Ébène, glyphes mortels compris, ne finit qu'à la mort de 4 Vestiges Ébène ; Vortex déclenche la Résonance des Âmes.",
    "Ivoire : Nacréléon, Tortivoire, un 2e Dard d'Ivoire ; Zuhul ne perd l'état Invulnérable qu'à la 2e mort d'un Dard. Consécration protège aussi un monstre Ivoire."
   ],
-  "status": "draft"
+  "status": "draft",
+  "adventure": {
+   "absent": true
+  }
  }
 }

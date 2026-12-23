@@ -96,7 +96,7 @@ export function renderRoom(
   const written = text?.strategy ?? "";
   const strategy = empty ? `<div class="strat">${esc(t("room.noMonsters"))}</div>` : !show.roomSummary ? "" : text?.strategy !== undefined || d ? (written ? prose(frenchSpaces(written), "strat") : "") : zoneSummaryHtml(monsters, s);
   const roomTags = show.roomSummary ? renderTags(text?.roomTags ?? [], s.vocabulary, show, icon, "tags roomtags") : "";
-  const mechanics = show.roomSummary ? renderMechanicChips(summary?.mechanics, s.mechanics) : "";
+  const mechanics = show.roomSummary ? renderMechanicChips(summary?.mechanics, s.mechanics, "", source && mode === "aventure") : "";
   const guide = summary?.guide && /^https:\/\//.test(summary.guide)
     ? `<a class="guide" href="${esc(summary.guide)}" target="_blank" rel="noopener">${t("room.guide")}${navIcon("external")}</a>`
     : "";

@@ -175,7 +175,7 @@ def unknown_word_errors(files: list, mechanics: dict, words: set) -> list:
 SOURCE_DUNGEONS = {208, 210, 212, 214, 216, 218, 220}
 SOURCE_SPLIT = True
 ADVENTURE_KEYS = {"room": {"strategy", "roomTags"}, "monster": {"tags", "detail", "deductions"},
-                  "sheet": {"gist", "points"}}
+                  "sheet": {"gist", "points", "absent"}}
 
 
 def adventure_room(summary: dict) -> dict:
@@ -378,6 +378,9 @@ def validate_mechanics(mechanics: dict) -> list:
         # the Aventure block's gist and points obey the same limits as the base ones, and only what it holds
         adv = sheet.get("adventure")
         errors += [f"{where}: unknown key {k!r} in adventure" for k in sorted(set(adv or {}) - ADVENTURE_KEYS["sheet"])]
+        # a sheet that exists only in Avancé (owner, 2026-12-22): the app hides its chip in Aventure; nothing to lay over
+        if adv and "absent" in adv and (adv["absent"] is not True or set(adv) != {"absent"}):
+            errors.append(f"{where}: adventure absent is true and alone in its block")
         if adv and "gist" in adv and (not (adv["gist"] or "").strip() or len(adv["gist"]) > MECHANIC_TEXT_MAX):
             errors.append(f"{where}: adventure gist missing or longer than {MECHANIC_TEXT_MAX} characters")
         for label, points in (("", sheet.get("points") or []), (" adventure", (adv or {}).get("points"))):

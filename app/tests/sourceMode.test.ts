@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { inMode, isSourceRoom, modeAt, mechanicAt } from "../src/sourceMode";
 import { spellsMatching } from "../src/findInList";
 import { shownMonster } from "../src/sheetLevel";
+import { renderMechanicChips } from "../src/render/mechanic";
 import { monster, spell } from "./fixtures";
 
 describe("La Source modes", () => {
@@ -62,5 +63,24 @@ describe("main.ts reads La Source monsters in the place's mode", () => {
     const m = monster({ id: 8379, name: "Ignécaille", spellIds: [32782], adventure });
     expect(spellsMatching(shownMonster(m, "aventure"), spells, "écaillassage")).toEqual([]);
     expect(spellsMatching(shownMonster(m, "avance"), spells, "écaillassage")).toEqual([32782]);
+  });
+});
+
+// a sheet that exists only in Avancé (owner, 2026-12-22: 208's reinforcements) has no chip in Aventure
+describe("a sheet absent in Aventure", () => {
+  const mechanics = new Map([
+    ["renforts", { title: "Renforts", gist: "Avancé", points: ["a"], adventure: { absent: true as const } }],
+    ["cycle", { title: "Cycle", gist: "G", points: ["b"] }],
+  ]);
+  it("its chip is left out in Aventure", () => {
+    const html = renderMechanicChips(["renforts", "cycle"], mechanics, "", true);
+    expect(html).not.toContain("renforts");
+    expect(html).toContain("cycle");
+  });
+  it("its chip shows in Avancé", () => {
+    expect(renderMechanicChips(["renforts", "cycle"], mechanics)).toContain("renforts");
+  });
+  it("no row at all when it was the only one", () => {
+    expect(renderMechanicChips(["renforts"], mechanics, "", true)).toBe("");
   });
 });

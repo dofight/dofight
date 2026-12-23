@@ -546,6 +546,14 @@ def test_mechanic_adventure_block():
     assert any("names a developers" in e for e in validate_mechanics({"x": {**SHEET, "adventure": {"gist": "L'Etat X."}}}))
 
 
+def test_mechanic_absent_in_aventure():
+    # a sheet that exists only in Avancé says so (owner, 2026-12-22: 208's reinforcements): the app hides its chip in
+    # Aventure; « absent » is true or not there, and leaves no Aventure text beside it
+    assert validate_mechanics({"x": {**SHEET, "adventure": {"absent": True}}}) == []
+    assert any("absent" in e for e in validate_mechanics({"x": {**SHEET, "adventure": {"absent": False}}}))
+    assert any("absent" in e for e in validate_mechanics({"x": {**SHEET, "adventure": {"absent": True, "gist": "G"}}}))
+
+
 def test_shown_texts_include_adventure(tmp_path):
     (tmp_path / "dungeons").mkdir()
     (tmp_path / "dungeons" / "1.json").write_text(json.dumps(summary(

@@ -238,7 +238,7 @@ export interface Mechanic {
   guide?: string;
   status?: "draft" | "reviewed";
   /** La Source: what differs in Aventure, laid over the base (Avancé) fields (sourceMode.ts `inMode`). */
-  adventure?: { gist?: string; points?: string[] };
+  adventure?: { gist?: string; points?: string[]; /** the sheet exists only in Avancé: no chip in Aventure (owner, 2026-12-22) */ absent?: true };
 }
 
 export interface MonsterSummary {
