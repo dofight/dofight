@@ -73,7 +73,8 @@ glisse Dofight d'Applications à la Corbeille.
   sur leur ligne.
 - **Résistances et sorts** de chaque monstre, avec le détail de chaque sort.
 - **Les grosses mécaniques expliquées** (cycle lunaire, vagues de monstres, modificateurs de dimension…) : survole
-  la pastille « ⓘ » pour un aperçu, clique pour l'épingler.
+  la pastille « ⓘ » pour un aperçu, clique pour l'épingler. Dans une fiche épinglée (mécanique, sort ou
+  monstre), la loupe ou Ctrl+F (⌘F sur Mac) cherche un mot.
 - **Les succès du donjon** : le bouton « Succès » 🏆 de l'en-tête liste ses succès (Premier, Duo,
   Spécial…) avec l'icône et la règle du jeu.
 - **Les modes de La Source** : dans un donjon de La Source, le sélecteur « Aventure | Avancé » de l'en-tête change
@@ -82,7 +83,7 @@ glisse Dofight d'Applications à la Corbeille.
   est activée ; survole un groupe de monstres sur la carte, ou affiche-les tous avec la touche du jeu, et Dofight
   les affiche avant le combat. Sur la fiche d'un boss que les Songes changent, un bloc « En Songes » reprend ce
   qu'en dit le jeu (« Aberration de … »).
-- **Recherche** d'un donjon, d'une sous-zone ou d'un monstre (Ctrl+F dans Dofight) ; pour un donjon, « Aller en
+- **Recherche** d'un donjon, d'une sous-zone ou d'un monstre (Ctrl+F dans le panneau, ⌘F sur Mac) ; pour un donjon, « Aller en
   [x,y] » copie la commande de voyage à coller dans le tchat.
 - **Filtrer les résultats** : tape un sort, un badge ou un effet (« pousse », « PA »…) pour ne garder que les
   monstres concernés (Ctrl+Maj+F, ⌘⇧F sur Mac).
@@ -180,7 +181,7 @@ Applications to the Trash.
   The boss is expanded; the others show their dangers on their line.
 - **Resistances and spells** of each monster, with a detailed sheet for each spell.
 - **The big mechanics explained** (lunar cycle, monster waves, dimension modifiers…): hover over the “ⓘ” chip for a
-  preview, click to pin it.
+  preview, click to pin it. In a pinned sheet or monster card, the magnifier or Ctrl+F (⌘F on a Mac) finds a word.
 - **The dungeon's achievements**: the header's “Achievements” 🏆 button lists its achievements (First, Duo,
   Special…) with the game's icon and rule.
 - **La Source's modes**: in a La Source dungeon, the header's “Adventure | Advanced” selector changes its monsters,
@@ -189,7 +190,7 @@ Applications to the Trash.
   hover over a monster group on the map, or show them all with the game's own key, and Dofight shows them before the
   fight. On the card of a boss the Dreams change, an “In the Dreams” block gives what the game says
   about it (“… Aberration”).
-- **Search** for a dungeon, a subarea or a monster (Ctrl+F in Dofight); for a dungeon, “Go to [x,y]” copies the
+- **Search** for a dungeon, a subarea or a monster (Ctrl+F in the panel, ⌘F on a Mac); for a dungeon, “Go to [x,y]” copies the
   travel command to paste in the chat.
 - **Filter the results**: type a spell, a badge or an effect (“push”, “AP”…) to keep only the monsters concerned
   (Ctrl+Shift+F, ⌘⇧F on a Mac).

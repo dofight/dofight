@@ -107,7 +107,7 @@ const fr: Copy = {
     {
       id: "badges",
       title: "Badges de danger et fiches de mécanique",
-      text: "Chaque monstre porte ses badges, de deux types : Danger et Mécanique. Ouvre sa fiche pour ses résistances et ses sorts. Les grosses mécaniques de donjon ou de zone (cycle lunaire, vagues de monstres…) ont leur propre fiche : survole la pastille « ⓘ », clique pour l'épingler.",
+      text: "Chaque monstre porte ses badges, de deux types : Danger et Mécanique. Ouvre sa fiche pour ses résistances et ses sorts. Les grosses mécaniques de donjon ou de zone (cycle lunaire, vagues de monstres…) ont leur propre fiche : survole la pastille « ⓘ », clique pour l'épingler. Une fois épinglée, la fiche a une loupe pour y chercher un mot.",
       shots: [{ id: "badges", alt: "La fiche d'un boss et ses badges" }],
     },
     {
@@ -227,7 +227,7 @@ const en: Copy = {
     {
       id: "badges",
       title: "Danger badges and mechanic sheets",
-      text: "Each monster carries its badges, of two kinds: Danger and Mechanic. Open its card for its resistances and its spells. Big dungeon or zone mechanics (the lunar cycle, monster waves…) have a sheet of their own: hover over the “ⓘ” chip, click to pin it.",
+      text: "Each monster carries its badges, of two kinds: Danger and Mechanic. Open its card for its resistances and its spells. Big dungeon or zone mechanics (the lunar cycle, monster waves…) have a sheet of their own: hover over the “ⓘ” chip, click to pin it. Once pinned, the sheet gets a magnifier to find a word in it.",
       shots: [{ id: "badges", alt: "A boss's card and its badges" }],
     },
     {
