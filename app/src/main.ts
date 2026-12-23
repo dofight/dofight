@@ -55,7 +55,8 @@ import { scanOutcome } from "./screen/scan";
 import { search, type Result } from "./search";
 import { DEFAULTS, loadSettings, TEXT_SIZES, updateSettings, type Settings } from "./settings";
 import { capturing as capturingGame, READING, readingPatch } from "./reading";
-import { applyHost, host, storage } from "./host";
+import { applyHost, host, storage, WEB } from "./host";
+import { blockNativeFind } from "./nativeFind";
 import { forHost, patchForHost, unusable } from "./hostSettings";
 import { addressOf, focusAtStart, groupOfParam, withLevels, keepPlace, keptPlace, pageLang, placeOfResult, placeOfRoom, placeOfSearch, resultOfPlace, shareLink, type GroupLink, type Place } from "./site";
 import { exportSettings, importSettings } from "./settingsTransfer";
@@ -760,6 +761,9 @@ $("find-q").addEventListener("keydown", (e) => {
     else (e.target as HTMLInputElement).blur();
   }
 });
+// the installed app's windows never open the webview's own find, even while the settings show (nativeFind.ts); the
+// web version leaves the browser's find alone
+if (!WEB) blockNativeFind(document);
 // inside Dofight (the panel has the keyboard once clicked; nothing global, owner 2026-11-25), set in Paramètres →
 // Fenêtre: the search shortcut (Ctrl+F) puts the cursor in the search box, the filter one (Ctrl+Shift+F) opens the bar
 // over the list; never the webview's own find

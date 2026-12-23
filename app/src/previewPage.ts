@@ -1,13 +1,15 @@
 import { emit, listen } from "@tauri-apps/api/event";
 import { applyI18n, setLang } from "./i18n";
 import { KEY, loadSettings } from "./settings";
-import { host } from "./host";
+import { host, WEB } from "./host";
 import { pageLang } from "./site";
 import { applyTextSize, applyTheme } from "./theme";
 import { scrollbarsWhileScrolling } from "./scrollbars";
 import { installTooltip } from "./tooltip";
+import { blockNativeFind } from "./nativeFind";
 
 installTooltip(document); // the page's own tooltips (tooltip.ts)
+if (!WEB) blockNativeFind(document); // never the webview's own find (nativeFind.ts)
 
 // same theme as the overlay; follows it when the player picks another one (settings live in the shared storage)
 // same look as the overlay: theme and background opacity

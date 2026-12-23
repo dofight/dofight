@@ -8,7 +8,8 @@ import { barHead, followScrollbar, foldedHeight, measureBarWidth, sheetBar, shee
 import { showToast } from "./render/toast";
 import { sheetCopied, sheetCopy } from "./render/accessSheet";
 import { KEY, loadSettings } from "./settings";
-import { host } from "./host";
+import { blockNativeFind } from "./nativeFind";
+import { host, WEB } from "./host";
 import { pageLang } from "./site";
 import { applyTextSize, applyTheme, applyViewHeight, drawnScale, pagePx, stylePx } from "./theme";
 import { onMac, watchPointer } from "./pointerWatch";
@@ -173,6 +174,8 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && detached) void emit("peek:close", { label });
 });
 
+if (!WEB) blockNativeFind(document); // Ctrl+F is the sheet's own search, never the webview's (nativeFind.ts)
+
 /* ---------- « Chercher dans la fiche » (owner, 2026-12-21; render/sheetFind.ts) ---------- */
 
 // The webview's own find (Ctrl+F) is not there on every system: the sheet has its own, from its bar's 🔍 or the
@@ -215,7 +218,9 @@ document.addEventListener("toggle", (e) => {
   if (!detached && (e.target as Element).matches?.("details.pdesc")) resizeAttached();
 }, { capture: true });
 document.addEventListener("keydown", (e) => {
-  if (!(detached || keyboard) || !document.getElementById("peek")!.classList.contains("pinned")) return;
+  // any pinned sheet that has the keys: one beside the panel clicked anywhere, not only through its 🔍 (owner,
+  // 2026-12-22: Ctrl+F opened the webview's find there)
+  if (!document.getElementById("peek")!.classList.contains("pinned")) return;
   const settings = loadSettings(localStorage);
   if (!matchesShortcut(e, settings.searchShortcut) && !matchesShortcut(e, settings.filterShortcut)) return;
   e.preventDefault();
