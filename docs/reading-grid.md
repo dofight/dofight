@@ -391,3 +391,9 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   The same holds for any thing turned off for a duration (a glyph « éteint pour 8 tours »), and for a separate
   sentence that only says it returns at the end of that duration (« Au bout des 3 tours, l'état Invulnérable
   revient. », « Le glyphe revient au bout de 8 tours. »): it goes.
+- 2026-12-22 (owner, the Virustine: « dommage de poussée est plus juste que pousser contre. Un obstacle ici ? Les
+  mots sont importants »): what a push-damage effect needs is said in the game's words, « dommages de poussée »
+  (« Quand il subit des dommages de poussée, il perd 1 PM »), never « le pousser contre un obstacle ». An entity is an
+  obstacle too, so the phrase reads as a wall and keeps one of the two ways a plain « Si dommages de poussée subis »
+  fires (pushed into something, or something pushed into him; owner, C9). Only a trigger the game narrows says which
+  (the Klime: « pousser une autre entité contre lui »).
