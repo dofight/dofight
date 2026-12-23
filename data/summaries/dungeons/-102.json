@@ -115,11 +115,11 @@
      "param": "Dommages"
     }
    ],
-   "detail": "Souffle Percutant lui donne aussi des Dommages Poussée : le personnage repoussé contre un obstacle subit des dommages.",
+   "detail": "Souffle Percutant lui donne aussi des Dommages Poussée : ses poussées infligent davantage de dommages de poussée.",
    "deductions": [
     {
-     "text": "le personnage repoussé contre un obstacle subit des dommages",
-     "status": "validé"
+     "text": "ses poussées infligent davantage de dommages de poussée",
+     "status": "à vérifier"
     }
    ]
   }

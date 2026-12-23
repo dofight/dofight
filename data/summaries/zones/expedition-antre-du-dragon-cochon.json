@@ -124,7 +124,7 @@
      "status": "à vérifier"
     },
     {
-     "text": "Croutage repousse de 16 cases et met en Pesanteur (2 tours) : sur un personnage marqué par Cochonnerie, cette poussée contre un obstacle pose ses glyphes.",
+     "text": "Croutage repousse de 16 cases et met en Pesanteur (2 tours) : si un personnage marqué par Cochonnerie subit des dommages de poussée, ses glyphes sont posés.",
      "status": "à vérifier"
     }
    ]

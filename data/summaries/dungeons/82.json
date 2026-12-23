@@ -76,11 +76,11 @@
      "param": "avance de 5 cases"
     }
    ],
-   "detail": "Sans l'état Indéplaçable, il renvoie 50 % des dommages à qui le frappe, qui subit aussi des dommages Neutre au début de son tour suivant. Le pousser contre un obstacle avant de le frapper : en état Indéplaçable, il ne renvoie rien.",
+   "detail": "Sans l'état Indéplaçable, il renvoie 50 % des dommages à qui le frappe, qui subit aussi des dommages Neutre au début de son tour suivant. Lui infliger des dommages de poussée avant de le frapper : en état Indéplaçable, il ne renvoie rien.",
    "deductions": [
     {
-     "text": "Le pousser contre un obstacle avant de le frapper : en état Indéplaçable, il ne renvoie rien.",
-     "status": "validé"
+     "text": "Lui infliger des dommages de poussée avant de le frapper : en état Indéplaçable, il ne renvoie rien.",
+     "status": "à vérifier"
     }
    ]
   },

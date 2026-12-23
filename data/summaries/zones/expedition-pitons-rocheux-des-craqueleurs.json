@@ -14,8 +14,11 @@
    "param": "Rocailleuse : Rés. et Esquive"
   }
  ],
+ "mechanics": [
+  "gen-x-pitons-rocheux-des-craqueleurs-room"
+ ],
  "status": "draft",
- "strategy": "À la fin de son tour, chaque monstre pose une aura : un personnage dedans prend l'état Craqueboulisation (PM à 0, dommages subis doublés). Le frapper au CaC ou le pousser retire la Couche rocailleuse des monstres autour.",
+ "strategy": "Chaque monstre pose une aura en fin de tour : un personnage dedans passe en Craqueboulisation (PM à 0, dommages subis x2). Les dommages au CaC ou de poussée qu'il subit retirent la Couche rocailleuse des monstres autour.",
  "monsters": {
   "7842": {
    "tags": [
@@ -121,8 +124,5 @@
    ],
    "detail": "Pierrekiroul attire un personnage de 4 cases, en ligne et sans ligne de vue. Gratin de gravier donne un bouclier de 10 % de ses PV max pour 2 tours, à lui et aux autres monstres à 5 cases ; désenvoûtable."
   }
- },
- "mechanics": [
-  "gen-x-pitons-rocheux-des-craqueleurs-room"
- ]
+ }
 }

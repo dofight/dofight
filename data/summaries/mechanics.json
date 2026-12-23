@@ -2034,7 +2034,7 @@
    "Frappé au CaC, il téléporte de l'autre côté de lui ceux en croix de 1 case autour de lui, les repousse de 2 cases, puis perd l'état jusqu'à son prochain tour.",
    "S'il subit des dommages de poussée, il repousse de 2 cases ceux en croix de 1 case autour de lui, puis perd l'état jusqu'à son prochain tour.",
    "Sans l'état, il ne repousse plus qui le frappe à distance.",
-   "Le frapper d'abord au CaC ou le pousser contre un obstacle permet de le toucher à distance jusqu'à son prochain tour."
+   "Le frapper d'abord au CaC ou lui infliger des dommages de poussée permet de le toucher à distance jusqu'à son prochain tour."
   ],
   "status": "draft",
   "adventure": {
@@ -2360,14 +2360,14 @@
  },
  "gen-x-pitons-rocheux-des-craqueleurs-room": {
   "title": "Craqueboulisation",
-  "gist": "Les monstres mettent tes personnages en Craqueboulisation ; frapper au CaC ou pousser un tel personnage retire la Couche rocailleuse aux monstres autour de lui.",
+  "gist": "Infliger des dommages au CaC ou de poussée à un de tes personnages en Craqueboulisation retire la Couche rocailleuse aux monstres autour de lui.",
   "points": [
    "Chaque monstre a l'état Couche rocailleuse : +20 % et +100 résistances, +200 Esquive PA et PM (Craqueleur Légendaire : +50 %, +200 et +500).",
    "À la fin de son tour, chaque monstre pose une aura sur sa case pour 1 tour : un personnage dedans prend l'état Craqueboulisation pour tout le combat.",
    "En état Craqueboulisation, un personnage a -100 PM non esquivables, subit x200 % de dommages et gagne un bouclier de 30 % de ses PV max.",
    "Frappé au CaC par un personnage, il perd l'état ; les monstres à son contact perdent la Couche rocailleuse 3 tours et subissent 200 % des dommages qu'il subit.",
-   "Poussé par un personnage, il perd l'état ; les monstres autour de lui (carré de 3 cases) perdent la Couche rocailleuse 2 tours.",
-   "Seuls les dommages venus de ton camp comptent : un monstre qui pousse un personnage en Craqueboulisation ne retire rien."
+   "Si un personnage lui inflige des dommages de poussée, il perd l'état ; les monstres autour de lui (carré de 3 cases) perdent la Couche rocailleuse 2 tours.",
+   "Seuls les dommages venus de ton camp comptent : un monstre qui inflige des dommages de poussée à un personnage en Craqueboulisation ne retire rien."
   ],
   "status": "draft"
  },
@@ -4341,7 +4341,7 @@
    "Quand il la lance, chaque personnage qui porte déjà cet état, sur toute la carte, est tué et remplacé par un Cochon de Farle.",
    "L'état (3 tours) dure plus que la relance (2 tours) : tant qu'un personnage le porte, n'en laisser aucun à son CaC, sinon le lancer suivant le tue.",
    "Cochonnerie marque sa cible 2 tours : si elle subit des dommages de poussée, il pose autour d'elle un glyphe-aura Insoignable et un glyphe Eau (fin de tour).",
-   "Croutage repousse de 16 cases et met en Pesanteur (2 tours) : sur un personnage marqué par Cochonnerie, cette poussée contre un obstacle pose ses glyphes.",
+   "Croutage repousse de 16 cases et met en Pesanteur (2 tours) : si un personnage marqué par Cochonnerie subit des dommages de poussée, ses glyphes sont posés.",
    "Porkorossoufle (cône de 4 cases) : 10 % d'Érosion qui se cumule et, pendant 2 tours, des dégâts Feu à la fin du tour de chaque personnage touché."
   ],
   "status": "draft"
@@ -4932,7 +4932,7 @@
    "Entre 50 et 70 % de ses PV : 6 cases.",
    "Entre 30 et 50 % de ses PV : 8 cases.",
    "Sous 30 % de ses PV : plus aucune poussée.",
-   "Un monstre qu'elle pousse contre un obstacle subit des dommages de poussée et perd l'état Vents d'Émeraude jusqu'à son prochain tour.",
+   "Si cette poussée inflige des dommages de poussée à un monstre, il perd l'état Vents d'Émeraude jusqu'à son prochain tour.",
    "Se placer hors de sa ligne de vue avant son tour évite cette poussée."
   ],
   "status": "draft",
@@ -4943,7 +4943,7 @@
     "Entre 50 et 70 % de ses PV : 2 cases.",
     "Entre 30 et 50 % de ses PV : 3 cases.",
     "Sous 30 % de ses PV : plus aucune poussée.",
-    "Un monstre qu'elle pousse contre un obstacle subit des dommages de poussée et perd l'état Vents d'Émeraude jusqu'à son prochain tour.",
+    "Si cette poussée inflige des dommages de poussée à un monstre, il perd l'état Vents d'Émeraude jusqu'à son prochain tour.",
     "Se placer hors de sa ligne de vue avant son tour évite cette poussée."
    ]
   }

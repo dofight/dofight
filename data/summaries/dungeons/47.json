@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-squelettes.html",
  "guideUpdated": "12/11/2024",
  "status": "draft",
- "strategy": "Tous les monstres sauf le Chafer Invisible ont une Résistance Poussée négative : les pousser contre un obstacle les blesse davantage. Do Fus Rah ! du Chafer Draugr leur donne de la Résistance Poussée.",
+ "strategy": "Tous les monstres sauf le Chafer Invisible ont une Résistance Poussée négative : ils subissent davantage de dommages de poussée. Do Fus Rah ! du Chafer Draugr leur donne de la Résistance Poussée.",
  "monsters": {
   "3238": {
    "tags": [
@@ -20,8 +20,8 @@
    "detail": "Dès le tour 2, il peut lancer Bunshin : il crée des illusions, puis son tour se termine. Kikoha retire 1 PM non esquivable à sa cible, une fois par cible et par tour. Bushido vole de la vie au CaC, en ligne.",
    "deductions": [
     {
-     "text": "les pousser contre un obstacle les blesse davantage",
-     "status": "validé"
+     "text": "ils subissent davantage de dommages de poussée",
+     "status": "à vérifier"
     }
    ]
   },

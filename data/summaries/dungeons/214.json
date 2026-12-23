@@ -73,11 +73,11 @@
      "id": "erodes"
     }
    ],
-   "detail": "Griffes de Vent le rapproche de sa cible et lui retire 100 Résistances Poussée (1 tour). Poussée ensuite contre un obstacle, elle subit des dommages de poussée accrus. Souffle Tempétueux repousse de 4 cases ceux du cône, monstres compris.",
+   "detail": "Griffes de Vent le rapproche de sa cible et lui retire 100 Résistances Poussée (1 tour) : elle subit davantage de dommages de poussée. Souffle Tempétueux repousse de 4 cases ceux du cône, monstres compris.",
    "deductions": [
     {
-     "text": "Poussée ensuite contre un obstacle, elle subit des dommages de poussée accrus.",
-     "status": "validé"
+     "text": "elle subit davantage de dommages de poussée",
+     "status": "à vérifier"
     }
    ],
    "adventure": {
@@ -98,11 +98,11 @@
       "id": "erodes"
      }
     ],
-    "detail": "Griffes de Vent le rapproche de sa cible et lui retire 20 Résistances Poussée (1 tour). Poussée ensuite contre un obstacle, elle subit des dommages de poussée accrus. Souffle Tempétueux repousse de 1 case, monstres compris.",
+    "detail": "Griffes de Vent le rapproche de sa cible et lui retire 20 Résistances Poussée (1 tour) : elle subit davantage de dommages de poussée. Souffle Tempétueux repousse de 1 case, monstres compris.",
     "deductions": [
      {
-      "text": "Poussée ensuite contre un obstacle, elle subit des dommages de poussée accrus.",
-      "status": "validé"
+      "text": "elle subit davantage de dommages de poussée",
+      "status": "à vérifier"
      }
     ]
    }
@@ -149,8 +149,8 @@
    ],
    "deductions": [
     {
-     "text": "Un monstre qu'elle pousse contre un obstacle subit des dommages de poussée et perd l'état Vents d'Émeraude jusqu'à son prochain tour.",
-     "status": "validé"
+     "text": "Si cette poussée inflige des dommages de poussée à un monstre, il perd l'état Vents d'Émeraude jusqu'à son prochain tour.",
+     "status": "à vérifier"
     },
     {
      "text": "Se placer hors de sa ligne de vue avant son tour évite cette poussée.",
@@ -186,8 +186,8 @@
     "detail": "Alcyon ramène sa cible à sa case d'avant. Hurlevent téléporte de l'autre côté ceux autour de la case visée et les repousse, sauf elle-même. Sous 50 % de ses PV, Cage aux oiseaux et Melancholia font plus de dommages.",
     "deductions": [
      {
-      "text": "Un monstre qu'elle pousse contre un obstacle subit des dommages de poussée et perd l'état Vents d'Émeraude jusqu'à son prochain tour.",
-      "status": "validé"
+      "text": "Si cette poussée inflige des dommages de poussée à un monstre, il perd l'état Vents d'Émeraude jusqu'à son prochain tour.",
+      "status": "à vérifier"
      },
      {
       "text": "Se placer hors de sa ligne de vue avant son tour évite cette poussée.",

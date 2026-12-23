@@ -88,7 +88,7 @@
      "param": "3 tours ni bougé ni -PM"
     }
    ],
-   "detail": "La pousser contre un obstacle lui retire 1 PM pour le combat sans casser sa condition ; à 0 PM elle passe ses tours. Un échange de place du Tabacille remet sa condition à zéro et lui rend ses PM."
+   "detail": "Quand elle subit des dommages de poussée, elle perd 1 PM pour le combat sans casser sa condition, tant qu'elle n'est pas déplacée. Un échange de place du Tabacille remet sa condition à zéro et lui rend ses PM."
   },
   "5748": {
    "tags": [
