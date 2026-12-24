@@ -1,7 +1,7 @@
 import { frenchSpaces, t } from "../i18n";
 import type { Aberration, Mechanic } from "../types";
 import { withPositions } from "../travel";
-import { esc, escText } from "./html";
+import { esc, escText, guideLink } from "./html";
 import { icon as navIcon, songesIcon } from "./icons";
 
 /** The chips of a room's mechanics (« ⓘ Cycle lunaire »), in the room header; ids with no sheet are skipped, and so
@@ -54,7 +54,7 @@ export function renderMechanicSheet(m: Mechanic, opts: { link?: boolean } = {}):
   const points = m.points.map(point).join("");
   const guide =
     opts.link && m.guide && /^https:\/\//.test(m.guide)
-      ? `<a class="guide" href="${esc(m.guide)}" target="_blank" rel="noopener">${t("room.guide")}${navIcon("external")}</a>`
+      ? guideLink(m.guide, t("room.guide"))
       : "";
   return `<div class="mob peek mech-sheet"><b>${esc(m.title)}</b><div class="gist">${escText(frenchSpaces(m.gist))}</div><ul class="bullets">${points}</ul>${guide}</div>`;
 }

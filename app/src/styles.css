@@ -130,8 +130,9 @@ button:not(:disabled),a[href],[role=button],[role=radio],[role=option],select,in
 @media (pointer:coarse){.dj .share{padding:12px;margin:-10px -12px -12px -10px}} /* a finger's 40 px on the web version */
 .roomhead{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .strat{font-size:13.5px}
-.guide{display:inline-flex;align-items:center;gap:3px;justify-self:start;font-size:12.5px;color:var(--blue)} /* the link is as wide as its text */
-.guide .ic{width:14px;height:14px;transition:transform .15s ease}
+.guide{display:inline-block;justify-self:start;font-size:12.5px;color:var(--blue)} /* the link is as wide as its text */
+.guide .end{white-space:nowrap}
+.guide .ic{width:14px;height:14px;margin-left:3px;vertical-align:calc(.35em - 7px);transition:transform .15s ease}
 /* how to get there: the nearest zaap, then the /travel command to copy */
 .trip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12.5px}
 .trip .go{color:var(--muted)}
@@ -529,7 +530,7 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 #guide-top{display:grid;gap:8px}
 /* the guide's buttons stay at the bottom of the panel: a third row under its scrolling steps */
 #view-guide.view.paged{grid-template-rows:auto minmax(0,1fr) auto}
-.guide-nav{display:grid;gap:4px;justify-items:center;padding:8px 10px;border-top:1px solid var(--line);background:rgba(var(--win),max(var(--alpha,1),.94))}
+.guide-nav{container-type:inline-size;display:grid;gap:4px;justify-items:center;padding:8px 10px;border-top:1px solid var(--line);background:rgba(var(--win),max(var(--alpha,1),.94))}
 .guide-nav .tour-nav{width:100%}
 #guide-skip[hidden]{display:none}
 /* the game's corner in the window beside the panel, its part for the step ringed */
@@ -570,6 +571,8 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .tour-nav #tour-prev{justify-self:start}
 .tour-nav #tour-count{text-align:center}
 .tour-nav #tour-next{justify-self:end}
+/* a narrow panel has no room for the three side by side: the count goes above the buttons */
+@container (max-width:269px){.tour-nav #tour-count{grid-area:1/1/auto/-1}.tour-nav #tour-next{grid-column:3}}
 /* « Visiter le panneau » is a long button: it takes the count's room, and its own line in a narrow panel */
 .tour-nav.offer{display:flex;flex-wrap:wrap;justify-content:space-between}
 .tour-nav.offer #tour-count{display:none}

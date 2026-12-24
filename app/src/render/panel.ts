@@ -1,7 +1,7 @@
 import { achievementsButton } from "../travel";
 import type { Display, Dungeon, Monster, RoomSummary, Snapshot } from "../types";
 import { frenchSpaces, t } from "../i18n";
-import { esc, escText, prose, type IconUrl } from "./html";
+import { esc, escText, guideLink, prose, type IconUrl } from "./html";
 import type { CardLevel } from "../levels";
 import { icon as navIcon } from "./icons";
 import { renderMechanicChips } from "./mechanic";
@@ -100,7 +100,7 @@ export function renderRoom(
   const roomTags = show.roomSummary ? renderTags(text?.roomTags ?? [], s.vocabulary, show, icon, "tags roomtags") : "";
   const mechanics = show.roomSummary ? renderMechanicChips(summary?.mechanics, s.mechanics, "", source && mode === "aventure") : "";
   const guide = summary?.guide && /^https:\/\//.test(summary.guide)
-    ? `<a class="guide" href="${esc(summary.guide)}" target="_blank" rel="noopener">${t("room.guide")}${navIcon("external")}</a>`
+    ? guideLink(summary.guide, t("room.guide"))
     : "";
   // boss first, then the zone's own monsters, archmonsters, wanted, special and event monsters (stable within a group)
   // special creatures (Œuf de Pwâk, Krtek, chests…) are listed in zones but not met by chance: hidden unless the player asks for them

@@ -1,5 +1,6 @@
 import { getLang, t, type Key } from "../i18n";
 import { withPositions } from "../travel";
+import { icon } from "./icons";
 
 /** Icon URL for a path under data/icons/, or null when that icon was not downloaded. */
 export type IconUrl = (path: string) => string | null;
@@ -11,6 +12,12 @@ export function esc(value: unknown): string {
 export function img(icon: IconUrl, path: string, attrs = ""): string {
   const url = icon(path);
   return url ? `<img src="${esc(url)}" alt="" ${attrs}>` : "";
+}
+
+/** The link to a written guide. Its arrow stays with the last word when the text takes two lines (owner, 2026-12-24). */
+export function guideLink(url: string, label: string): string {
+  const cut = label.lastIndexOf(" ") + 1;
+  return `<a class="guide" href="${esc(url)}" target="_blank" rel="noopener">${esc(label.slice(0, cut))}<span class="end">${esc(label.slice(cut))}${icon("external")}</span></a>`;
 }
 
 export const CATEGORY_ICON: Record<string, number> = {

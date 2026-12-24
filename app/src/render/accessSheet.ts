@@ -1,8 +1,7 @@
 import type { PlaceAccess, Req, Text } from "../access";
 import { frenchSpaces, getLang, t } from "../i18n";
 import { marks, renderRoute, renderTrip, routeOf, showCopied, withPositions, type Trip } from "../travel";
-import { esc, escText } from "./html";
-import { icon } from "./icons";
+import { esc, escText, guideLink } from "./html";
 
 /* « Comment y aller » (owner, 2026-11-20): what a dungeon or zone needs before going there, then the way there, in
  * the side window beside the panel (pinned by a click on the header's button, as a mechanic sheet). */
@@ -43,7 +42,7 @@ export function renderAccessSheet(title: string, pa: PlaceAccess | null, trip: T
   const route = trip ? routeOf(trip.to) : [];
   const way = trip ? `<section class="way"><h3>${line(t("access.route"))}</h3>${route.length ? renderRoute(route, false, trip.zaaps) : renderTrip(trip)}</section>` : "";
   const guide = pa?.guide && /^https:\/\//.test(pa.guide)
-    ? `<a class="guide" href="${esc(pa.guide)}" target="_blank" rel="noopener">${esc(t("access.guide"))}${icon("external")}</a>`
+    ? guideLink(pa.guide, t("access.guide"))
     : "";
   return `<div class="mob peek access-sheet"><b class="title">${line(t("access.title", { place: title }))}</b>${needs}${way}${guide}</div>`;
 }

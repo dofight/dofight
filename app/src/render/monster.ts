@@ -5,7 +5,7 @@ import type { Aberration, Achievement, Display, Element, Mechanic, Monster, Mons
 import { renderMechanicChips, renderSongesBlock, songesChip } from "./mechanic";
 import { SHOW_DEDUCTIONS } from "../report";
 import { achievementsButton } from "../travel";
-import { CATEGORY_ICON, categoryName, esc, escText, img, prose, type IconUrl } from "./html";
+import { CATEGORY_ICON, categoryName, esc, escText, guideLink, img, prose, type IconUrl } from "./html";
 import { icon as navIcon } from "./icons";
 import { dispellableBoost, gateText, isPhase, phaseChip, rangeCaption, rangeMarks, rangeTip, spellGate, spellOrder, type Gate } from "../reach";
 
@@ -162,7 +162,7 @@ export function renderMonster(
   if (chips) parts.push(chips);
   // a monster with its own guide (a wanted poster's « On recherche » guide page)
   if (summary?.guide && /^https:\/\//.test(summary.guide)) {
-    parts.push(`<a class="guide" href="${esc(summary.guide)}" target="_blank" rel="noopener">${t("room.guide")}${navIcon("external")}</a>`);
+    parts.push(guideLink(summary.guide, t("room.guide")));
   }
   if (songes && show.songe) parts.push(renderSongesBlock(songes));
   const spellBox = renderSpells(m, at, spells, show, icon);

@@ -560,6 +560,13 @@ describe("renderRoom", () => {
     expect(link.href).toBe(summary.guide);
   });
 
+  it("keeps the guide link's arrow on the line of its last word", () => {
+    const summary: RoomSummary = { dungeonId: 165, dungeon: "x", status: "reviewed", strategy: "x", guide: "https://www.dofuspourlesnoobs.com/autel-de-la-dechireuse.html", monsters: {} };
+    const end = dom(renderRoom(autel, monsters, summary, s, ALL, noIcon)).querySelector("a.guide .end")!;
+    expect(end.textContent).toBe("Noobs");
+    expect(end.querySelector("svg")).not.toBeNull();
+  });
+
   it("shows room-level tags under the room summary", () => {
     const summary: RoomSummary = { dungeonId: 165, dungeon: "x", status: "reviewed", strategy: "x", roomTags: [{ id: "phase", param: "plus forts au tour 4" }], monsters: {} };
     const room = dom(renderRoom(autel, monsters, summary, s, ALL, noIcon));
