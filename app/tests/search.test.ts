@@ -39,6 +39,25 @@ describe("search", () => {
     expect(search(t, "hin")[0]).toMatchObject({ kind: "monster", monsterId: 3848 });
   });
 
+  it("puts the monsters named as typed before the dungeons that only hold one (« bouf », UX review, 2026-12-24)", () => {
+    const t = makeSnapshot();
+    const base = t.monsters.get(101)!;
+    t.dungeons.set(900, { id: 900, name: "Serre du Royalmouth", level: 120, monsterIds: [910], maps: [] });
+    t.monsters.set(910, { ...base, id: 910, name: "Boufmouth", dungeonIds: [900] });
+    const r = search(t, "bouf");
+    const at = (label: string) => r.findIndex((x) => x.label === label);
+    expect(at("Bouftou")).toBeGreaterThanOrEqual(0);
+    expect(at("Bouftou")).toBeLessThan(at("Serre du Royalmouth"));
+    expect(at("Boufmouth")).toBeLessThan(at("Serre du Royalmouth"));
+  });
+
+  it("keeps a dungeon named as typed before its monster, even with the monster's whole name", () => {
+    const t = makeSnapshot();
+    t.monsters.set(910, { ...t.monsters.get(101)!, id: 910, name: "Comte Harebourg", dungeonIds: [900] });
+    t.dungeons.set(900, { id: 900, name: "Donjon du Comte Harebourg", level: 200, monsterIds: [910], maps: [] });
+    expect(search(t, "comte harebourg").map((x) => x.kind)).toEqual(["dungeon", "monster"]);
+  });
+
   it("tolerates a typo", () => {
     expect(search(s, "dechirreuse").some((x) => x.dungeonId === 165)).toBe(true);
   });
