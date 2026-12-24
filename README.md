@@ -88,7 +88,7 @@ glisse Dofight d'Applications à la Corbeille.
 - **Filtrer les résultats** : tape un sort, un badge ou un effet (« pousse », « PA »…) pour ne garder que les
   monstres concernés (Ctrl+Maj+F, ⌘⇧F sur Mac).
 - **Ouverture automatique** : il s'ouvre au début du combat et se ferme à la fin ; Ctrl+Maj+D l'affiche ou le cache.
-- **Réglages** : thèmes assortis à ceux de Dofus, taille du texte, opacité, interface en français ou en anglais ;
+- **Paramètres** : thèmes assortis à ceux de Dofus, taille du texte, opacité, interface en français ou en anglais ;
   un cadenas fige la position et la taille du panneau.
 
 **Version web** : pour chercher un monstre, une sous-zone ou un donjon sans rien installer,

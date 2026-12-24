@@ -118,7 +118,7 @@ it("moves the opacity slider quickly", () => {
   expect(performance.now() - started).toBeLessThan(2000);
 });
 
-it("groups the window options in their own card; Apparence keeps language, theme and text size", () => {
+it("groups the window options in their own card; Apparence keeps language, theme, text size and opacity", () => {
   const card = (title: string) => [...document.querySelectorAll("#view-settings .card")].find((c) => plain(c.querySelector("h2")?.textContent) === title)!;
   const names = (c: Element) => [...c.querySelectorAll(".switch .optname label")].map((s) => plain(s.textContent));
   const win = card("Fenêtre");
@@ -127,7 +127,6 @@ it("groups the window options in their own card; Apparence keeps language, theme
   // the search shortcut (global) and the filter one (inside Dofight) next to it (owner, 2026-11-25)
   expect(caps(win.querySelector("#search-shortcut"))).toBe("Ctrl + F");
   expect(caps(win.querySelector("#filter-shortcut"))).toBe("Ctrl + Maj + F");
-  expect(win.querySelector("#opacity")).not.toBeNull();
   // everything that looks at the game sits under the screen reading's own switch (owner, 2026-11-18)
   const reading = card("Lecture de l'écran");
   expect(names(reading)).toEqual(["Suivre ta sous-zone automatiquement", "Ouvrir automatiquement en combat", "Mode Songes automatique", "Masquer hors du jeu"]);
@@ -137,8 +136,9 @@ it("groups the window options in their own card; Apparence keeps language, theme
   expect(look.querySelector("#lang")).not.toBeNull();
   expect(look.querySelector("#themes")).not.toBeNull();
   expect(look.querySelector("#text-size")).not.toBeNull();
+  expect(look.querySelector("#opacity")).not.toBeNull();
   expect(card("Accessibilité")).toBeUndefined();
-  expect([...document.querySelectorAll("#opts-kinds .optname")].map((s) => plain(s.textContent))).toEqual(["Monstres de la sous-zone ou du donjon", "Archimonstres", "Avis de recherche", "Monstres spéciaux", "Monstres d'événement"]);
+  expect([...document.querySelectorAll("#opts-kinds .optname")].map((s) => plain(s.textContent))).toEqual(["Archimonstres", "Avis de recherche", "Monstres spéciaux", "Monstres d'événement"]);
   expect(plain(document.querySelector('.switch:has([data-key="expandAll"]) .optname')!.textContent)).toBe("Déplier tous les monstres");
   expect(plain(document.querySelector('.switch:has([data-key="thumbnails"]) .optname')!.textContent)).toBe("Image du monstre");
 });
@@ -288,6 +288,27 @@ it("a monster searched for stays unfolded after « Filtrer les résultats » is 
   songe.click();
   expect(plain(open().querySelector(".mname")?.textContent)).toBe("Ogivol Scalarcin");
   expect(open().dataset.open).toBe("true");
+});
+
+it("counts the monsters the filter keeps, and says right under it when none matches (UX review, 2026-12-24)", () => {
+  const q = document.getElementById("q") as HTMLInputElement;
+  q.value = "Repaire de Skeunk";
+  q.dispatchEvent(new Event("input", { bubbles: true }));
+  [...document.querySelectorAll<HTMLElement>("#results .res-item")].find((r) => r.textContent?.includes("Repaire de Skeunk"))!.click();
+  const find = document.getElementById("find-q") as HTMLInputElement;
+  const filter = (text: string) => {
+    find.value = text;
+    find.dispatchEvent(new Event("input", { bubbles: true }));
+    return plain(document.getElementById("find-count")!.textContent);
+  };
+  const count = (text: string) => [filter(text), document.querySelectorAll("#room .mob").length] as const;
+  expect(count("Rubise")[0]).toMatch(/^(1 monstre|[2-9] monstres)$/);
+  const [many, rows] = count("e");
+  expect(rows).toBeGreaterThan(1);
+  expect(many).toBe(`${rows} monstres`);
+  expect(filter("zzzz")).toBe("0 monstre");
+  expect(document.querySelector("#room .room")!.firstElementChild!.textContent).toBe("Aucun monstre de la liste ne correspond.");
+  filter("");
 });
 
 it("folds « + N autres sorts » back once the filter that opened it is cleared; one the player opened stays (review, 2026-11-27)", async () => {
@@ -632,7 +653,7 @@ it("copies the settings as text and pastes them back (another PC): the theme com
   const before = saved();
   (document.getElementById("settings-export") as HTMLButtonElement).click();
   await vi.waitFor(() => expect(clipboard).toContain('"dofight":"settings"'));
-  expect(plain(document.getElementById("backup-status")!.textContent)).toContain("Réglages copiés");
+  expect(plain(document.getElementById("backup-status")!.textContent)).toContain("Paramètres copiés");
   // another PC: other settings, then the paste
   const exported = JSON.parse(clipboard);
   clipboard = JSON.stringify({ ...exported, settings: { ...exported.settings, theme: "bonta", textSize: 90 } });
@@ -640,11 +661,11 @@ it("copies the settings as text and pastes them back (another PC): the theme com
   await vi.waitFor(() => expect(saved().theme).toBe("bonta"));
   expect(saved().textSize).toBe(90);
   expect(saved().referenceWindow).toBe(before.referenceWindow);
-  expect(plain(document.getElementById("backup-status")!.textContent)).toBe("Réglages appliqués.");
+  expect(plain(document.getElementById("backup-status")!.textContent)).toBe("Paramètres appliqués.");
   // not Dofight's settings: nothing changes, and the reason is said
   clipboard = "bonjour";
   (document.getElementById("settings-import") as HTMLButtonElement).click();
-  await vi.waitFor(() => expect(plain(document.getElementById("backup-status")!.textContent)).toContain("ne contient pas de réglages Dofight"));
+  await vi.waitFor(() => expect(plain(document.getElementById("backup-status")!.textContent)).toContain("ne contient pas de paramètres Dofight"));
   expect(saved().theme).toBe("bonta");
   // back as it was, for the other tests
   clipboard = JSON.stringify({ ...exported });

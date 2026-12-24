@@ -22,7 +22,8 @@ it("shows the group's monster, its count, at the Songe level of the link", () =>
   expect(card).not.toBeNull();
   expect(card.textContent).toContain("×2");
   expect(card.querySelector(".lvlrow.in-songe")).not.toBeNull();
-  expect(document.querySelector("#room .roomhead .dj b")!.textContent).toBe("Groupe partagé · Niv. 180");
+  expect(document.querySelector("#room .roomhead .dj b")!.textContent).toBe("Groupe partagé");
+  expect(document.querySelector("#room .roomhead .dj small")!.textContent).toBe("Niv. 180");
 });
 
 it("« Partager » copies the group's link, at the level a card was set to", async () => {

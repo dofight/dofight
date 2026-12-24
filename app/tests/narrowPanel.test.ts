@@ -124,3 +124,8 @@ it("keeps the stats sheet's chevron beside the initiative, 22 px, gold while ope
   expect(css).toMatch(/\.allstats:focus-visible\{outline:2px solid var\(--blue\)/);
   expect(css).not.toMatch(/\.allstats[^{]*\{[^}]*rotate/);
 });
+
+// « middle » put the « i » up to 2.8 px under the middle of the option's name (owner, 2026-12-24)
+it("centres an option's « i » on the capitals of its name, at the name's own size", () => {
+  expect(css).toMatch(/\.optname \.info\{font-size:inherit;vertical-align:calc\(\.35em - 9px\)/);
+});

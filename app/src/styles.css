@@ -95,8 +95,8 @@ button:not(:disabled),a[href],[role=button],[role=radio],[role=option],select,in
 .theme-row .scope{display:block;font-size:12px;color:var(--muted)} /* where a shortcut works: from the game too, or once in Dofight */
 /* a message that blocks the reading (no zone header, no French OCR): a warning line the player sees */
 #main-body>.status.warn:not(:empty){font-size:13px;padding:6px 10px;border-radius:8px;background:var(--warn-bg);color:var(--warn-fg);text-shadow:none}
-.empty{font-size:13px;color:var(--muted);font-style:italic}
-#room>.empty.intro{margin:4px 0;font-style:normal;line-height:1.5} /* the first screen: what shows here, and the search */
+.empty{font-size:13px;color:var(--muted)}
+#room>.empty,.room>.empty{margin:4px 0;line-height:1.5} /* what shows here, what is waited for, a filter with no match: one look (UX review, owner, 2026-12-24) */
 
 /* room and monster cards */
 .room{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
@@ -121,7 +121,7 @@ button:not(:disabled),a[href],[role=button],[role=radio],[role=option],select,in
 /* « Partager » (F20): a muted icon at the end of the title line, gold being « Succès » and the way there's; a hit box
    larger than the icon with no extra height; its word a bubble once copied, over the level for a moment, nothing
    moved (Fable's UX review, owner OK, 2026-12-17) */
-.dj .share{position:relative;flex:none;align-self:flex-start;display:inline-flex;padding:6px;margin:-4px -6px -6px -4px;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.dj .share{position:relative;flex:none;align-self:flex-start;display:inline-flex;padding:6px;margin:-3px -6px -7px -4px;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .dj .share svg{width:16px;height:16px}
 .dj .share:hover,.dj .share.copied{color:var(--yellow)}
 .dj .share.failed{color:var(--danger-fg)}
@@ -452,12 +452,13 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .i18n-pending #app{visibility:hidden}
 /* an empty message line takes no room (it stays in the page so screen readers hear what comes in) */
 /* empty message slots and results take no room (absolute: out of the grid, still in the page for screen readers) */
-.songe-reset{display:inline-flex;align-items:center;gap:4px;flex:none;align-self:center;background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);font:inherit;font-size:12px;padding:3px 8px;cursor:pointer}
+.songe-reset{display:inline-flex;flex:none;padding:6px;margin:-6px;border:0;background:none;color:var(--muted);cursor:pointer}
+.dj:has(.songe-reset){align-items:center;gap:0 14px} /* the group's level and its two icons, centred on one line (owner, 2026-12-24) */
+.dj:has(.songe-reset) .share{align-self:center;margin:-6px}
 .songe-reset[hidden]{display:none}
-.songe-reset:hover{border-color:var(--gold);color:var(--fg)}
-.songe-reset:active{background:var(--gold-soft)}
-.songe-reset .bz-icon{display:inline-flex;color:var(--gold)}
-.songe-reset .ic{width:14px;height:14px} /* the same undo icon as « Revenir à ta zone » */
+.songe-reset:hover{color:var(--yellow)}
+.songe-reset .bz-icon{display:inline-flex}
+.songe-reset .ic{width:16px;height:16px} /* the same undo icon as « Revenir à ta zone » */
 /* theme picker (Paramètres > Apparence): one small card per Dofus theme */
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
 .theme{display:grid;gap:4px;justify-items:start;padding:6px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--tb) 45%,#111);color:var(--fg);cursor:pointer;font-size:11.5px;text-align:left}
@@ -487,8 +488,6 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .themes[hidden]{display:none}
 .card h4.subcap{margin:2px 0 0;font-size:12px;font-weight:600;color:var(--muted)} /* a sub-group: its options are indented */
 .opts.sub{padding-left:14px}
-.switch.always input{cursor:default;opacity:.55} /* always on: shown for the full picture, not a choice */
-.switch.always input:hover{box-shadow:none}
 .card h3{margin:4px 0 0;font-size:13px;font-weight:700;color:var(--muted)}
 /* search bar with the « Songe » toggle beside it */
 .searchrow{display:flex;gap:6px;align-items:stretch}
@@ -582,7 +581,10 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
    Padding on an inline box only attaches to its last fragment, so the room travels with the last word (owner, 2026-11-21) */
 .optname>label:has(+.info),.optname>h2:has(+.info){padding-right:24px}
 .optname>h2{display:inline} /* the card title with its « i » (index.html) */
-.optname .info{vertical-align:middle;margin-left:-18px}
+/* centred on the capitals (.35em above the baseline): « middle » is the small letters' middle, lower. In the text's own
+   size, which a button does not inherit (owner, 2026-12-24) */
+.optname .info{font-size:inherit;vertical-align:calc(.35em - 9px);margin-left:-18px}
+.cardtitle .optname .info{font-size:15px}
 .switch label{cursor:pointer} /* the name toggles its switch */
 /* 18 px drawn, 26 px to hit */
 .info{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:help}

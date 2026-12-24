@@ -225,10 +225,10 @@ describe("the windows on a phone (a narrow page) and a touch screen", () => {
   });
 
   it("names its frames for a screen reader in the page's language", () => {
-    desk.titleOf = (label) => (label === "preview" ? "Exemple des réglages" : "Fiche");
+    desk.titleOf = (label) => (label === "preview" ? "Exemple de paramètres" : "Fiche");
     desk.retitle();
     expect(box("peek")!.querySelector("iframe")!.title).toBe("Fiche");
-    expect(box("preview")!.querySelector("iframe")!.title).toBe("Exemple des réglages");
+    expect(box("preview")!.querySelector("iframe")!.title).toBe("Exemple de paramètres");
     desk.makeSide();
     expect(box("peek-1")!.querySelector("iframe")!.title).toBe("Fiche");
   });

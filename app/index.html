@@ -50,7 +50,7 @@
         <!-- « Songe » clicked with « Lecture de l'écran » cut by hand: Songe stays off and this says why -->
         <div id="songe-off" class="status warn songe-off" role="status" data-host="reads" hidden><span data-i18n="songe.needsReading">Le mode Songes lit l'écran : active « Lecture de l'écran » dans les paramètres.</span> <button type="button" id="songe-off-go" class="pill" data-i18n="songe.openSettings">Ouvrir les paramètres</button></div>
         <button id="backzone" class="backzone" data-host="reads" hidden title="Tant qu'une recherche est affichée, la liste ne suit plus ta sous-zone" data-i18n-title="main.backZoneTitle"><span class="bz-icon" data-icon="undo" aria-hidden="true"></span><span class="bz-label" data-i18n="main.backZone">Revenir à ta sous-zone :</span><span id="backzone-name" class="bz-name"></span></button>
-        <button id="songe-reset" class="songe-reset" data-host="reads" hidden title="Effacer les groupes survolés" data-i18n-title="songe.resetTitle"><span class="bz-icon" data-icon="undo" aria-hidden="true"></span><span data-i18n="songe.reset">Réinitialiser</span></button>
+        <button id="songe-reset" class="songe-reset" data-host="reads" hidden title="Effacer les groupes survolés" data-i18n-title="songe.resetTitle"><span class="bz-icon" data-icon="undo" aria-hidden="true"></span><span class="sr-only" data-i18n="songe.reset">Réinitialiser</span></button>
         <div id="room"></div>
         </div>
       </main>
@@ -83,8 +83,6 @@
           <p id="search-shortcut-hint" class="hint" aria-live="polite"></p>
           <div class="theme-row"><span><span data-i18n="settings.filterShortcut">Raccourci pour filtrer les résultats</span><small class="scope" data-i18n="settings.scopeLocal">Une fois dans Dofight</small></span><button id="filter-shortcut" class="theme-current shortcut" title="Clique, puis appuie sur la combinaison voulue" data-i18n-title="settings.shortcutTitle"></button></div>
           <p id="filter-shortcut-hint" class="hint" aria-live="polite"></p>
-          <label class="slider" for="opacity" data-host="windows"><span data-i18n="settings.opacity">Opacité du fond :</span> <span id="opacity-value"></span></label>
-          <input id="opacity" data-host="windows" type="range" min="0" max="1" step="0.05" />
           </div>
         </div>
         <div class="card" data-card="look">
@@ -94,13 +92,15 @@
           <div class="theme-row"><span data-i18n="settings.theme">Thème</span><button id="theme-current" class="theme-current" aria-expanded="false" aria-controls="themes"><i></i><span></span><span class="chev" data-icon="chevron" aria-hidden="true"></span></button></div>
           <div id="themes" class="themes" role="radiogroup" aria-label="Thème" data-i18n-aria="settings.theme" hidden></div>
           <div class="theme-row"><span id="size-label" data-i18n="settings.textSize">Taille du texte</span><div id="text-size" class="langs sizes" role="radiogroup" aria-labelledby="size-label"></div></div>
+          <label class="slider" for="opacity" data-host="windows"><span data-i18n="settings.opacity">Opacité du fond :</span> <span id="opacity-value"></span></label>
+          <input id="opacity" data-host="windows" type="range" min="0" max="1" step="0.05" />
           </div>
         </div>
         <!-- the settings as text: to another PC, or to share (the character's name stays here) -->
         <div class="card" data-card="backup">
           <div class="cardhead"><h2 id="h-backup" data-i18n="settings.backup">Import / Export</h2><button type="button" class="fold" aria-expanded="false" aria-controls="card-backup" aria-labelledby="h-backup" data-icon="chevron"></button></div>
           <div class="cardbody" id="card-backup" hidden>
-          <p class="hint" data-i18n="settings.backupHint">Copie tes réglages pour les retrouver sur un autre PC, ou pour les partager.</p>
+          <p class="hint" data-i18n="settings.backupHint">Copie tes paramètres pour les retrouver sur un autre PC, ou pour les partager.</p>
           <div class="row"><button id="settings-export" class="pill" data-i18n="settings.export">Exporter</button><button id="settings-import" class="pill" data-i18n="settings.import">Importer</button></div>
           <p id="backup-status" class="status" role="status"></p>
           </div>

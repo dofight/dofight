@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rangeCaption, rangeMarks, spellOrder, spellReach, touchesYou } from "../src/reach";
+import { rangeCaption, rangeMarks, rangeTip, spellOrder, spellReach, touchesYou } from "../src/reach";
 import { renderMonster } from "../src/render/monster";
 import { renderSpellSheet } from "../src/render/spellSheet";
 import type { Display, SpellEffect } from "../src/types";
@@ -37,6 +37,13 @@ describe("reach", () => {
     expect(spellReach(quake, 3)).toBe(Infinity);
   });
 
+  it("says the range in words, on hover", () => {
+    const at = (rangeMin: number, rangeMax: number) => rangeTip(spell({ id: 9, name: "Loin", rangeMin, rangeMax })).replace(/\s/g, " ");
+    expect([at(1, 8), at(1, 1), at(0, 0), at(0, 5), at(6, 63), at(1, 63)]).toEqual([
+      "Portée : 1 à 8 PO", "Portée : 1 PO", "Portée : 0 PO (sur sa propre case)", "Portée : 0 à 5 PO", "Portée : à partir de 6 PO", "Portée : illimitée",
+    ]);
+  });
+
   it("captions the range and marks its shape beyond melee only", () => {
     expect(rangeCaption(pistirage)).toBe("1–8");
     expect(rangeCaption(nez)).toBe("1"); // melee: a number like any other range (owner, 2026-11-26)
@@ -58,8 +65,8 @@ describe("reach on screen", () => {
     expect(html).not.toContain("Touche");
     const order = [...html.matchAll(/data-spell="(\d+)"/g)].map((m) => Number(m[1]));
     expect(order).toEqual([1, 2, 3, 4]);
-    expect(html).toContain('<span class="rng">1–8</span><span class="mks"><span class="mk" title="En ligne"><svg class="ic ic-inLine"');
-    expect(html).toContain('<span class="rng">1</span><span class="mks"></span>'); // melee: 1, no shape
+    expect(html).toContain('<span class="rng" title="Portée\u202f: 1 à 8 PO">1–8</span><span class="mks"><span class="mk" title="En ligne"><svg class="ic ic-inLine"');
+    expect(html).toContain('<span class="rng" title="Portée\u202f: 1 PO">1</span><span class="mks"></span>'); // melee: 1, no shape
     expect(html).toContain('class="sp off"'); // the buff on himself, last and greyed
   });
 

@@ -7,7 +7,7 @@ import { SHOW_DEDUCTIONS } from "../report";
 import { achievementsButton } from "../travel";
 import { CATEGORY_ICON, categoryName, esc, escText, img, prose, type IconUrl } from "./html";
 import { icon as navIcon } from "./icons";
-import { dispellableBoost, gateText, isPhase, phaseChip, rangeCaption, rangeMarks, spellGate, spellOrder, type Gate } from "../reach";
+import { dispellableBoost, gateText, isPhase, phaseChip, rangeCaption, rangeMarks, rangeTip, spellGate, spellOrder, type Gate } from "../reach";
 
 // danger, then mechanics, then tips (owner, 2026-11-24)
 const TAG_ORDER: TagKind[] = ["danger", "mechanic"];
@@ -343,7 +343,7 @@ export function renderSpells(m: Monster, at: CardLevel | undefined, spells: Map<
         // a bonus the players can dispel: the game's hourglass, last, never dropped (owner, 2026-12-15)
         (dispellableBoost(s) ? `<span class="mk disp" title="${esc(t("spell.dispellableBoost"))}">${img(icon, "spell/dispell/1.webp") || "⧗"}</span>` : "");
       // the range and its marks in two columns of their own, so every range lines up (owner, 2026-11-26)
-      const rng = `<span class="rng">${esc(rangeCaption(s))}</span>${glyphs ? `<span class="mks">${shape}</span>` : ""}`;
+      const rng = `<span class="rng" title="${esc(rangeTip(s))}">${esc(rangeCaption(s))}</span>${glyphs ? `<span class="mks">${shape}</span>` : ""}`;
       // one that cannot touch you (a buff, a summon) is greyed, but kept: a summon or a state can be the fight
       const off = calm.includes(s) ? " off" : "";
       return `<button class="sp${off}" aria-pressed="false"${title(s)} aria-label="${esc(label(s))}" data-spell="${s.id}">${face(s)}${gateCell(s)}<span class="spn"><span class="spt">${esc(s.name)}</span></span>${badges(s)}${rng}</button>`;

@@ -317,7 +317,7 @@ function roomHtml(r: Room): string {
     levelsRoom = r;
   }
   // a shared group (a link to the web version) says itself whether it was in a Songe (site.ts GroupLink)
-  return renderRoom(v.dungeon, v.monsters, summaryOf(r), view, show, iconResolver(view), v.title, isOpen, v.pinned, v.counts, trip, !!r.empty, achievements, !!r.placeless, (id) => levels.get(id), r.group?.dreaming ?? wasDreaming, placeOfRoom(r) !== null);
+  return renderRoom(v.dungeon, v.monsters, summaryOf(r), view, show, iconResolver(view), v.title, isOpen, v.pinned, v.counts, trip, !!r.empty, achievements, !!r.placeless, (id) => levels.get(id), r.group?.dreaming ?? wasDreaming, placeOfRoom(r) !== null, r.group && !r.group.many ? r.group.level : null);
 }
 
 /* ---------- « Songe » mode: the monster groups hovered on the map ---------- */
@@ -427,11 +427,11 @@ function songeTick(lines: OcrLine[]): void {
   showRoom();
 }
 
-/** The title of Songe mode's hovered groups: « Groupe survolé · Niv. 180 », « Groupes survolés »; « Groupe partagé »
- * for one opened from a shared link (owner, 2026-12-20, F20). */
+/** The title of Songe mode's hovered groups: « Groupe survolé », « Groupes survolés »; « Groupe partagé » for one
+ * opened from a shared link (owner, 2026-12-20, F20). Its level shows beside it, as a dungeon's (UX review, 2026-12-24). */
 function groupTitle(g: GroupLink, shared?: boolean): string {
-  if (shared) return g.many ? t("songe.sharedTitleMany") : g.level !== null ? t("songe.sharedTitle", { level: g.level }) : t("songe.sharedTitleNoLevel");
-  return g.many ? t("songe.titleMany") : g.level !== null ? t("songe.title", { level: g.level }) : t("songe.titleNoLevel");
+  if (shared) return g.many ? t("songe.sharedTitleMany") : t("songe.sharedTitle");
+  return g.many ? t("songe.titleMany") : t("songe.title");
 }
 
 let wasDreaming = false;
@@ -694,7 +694,7 @@ function showRoom(): void {
   if (away) $("backzone-name").textContent = shown(zoneRoom!).title;
   // in Songe mode, « Réinitialiser » clears the hovered group in its place
   reset.hidden = !(settings.songe && room !== null && room === songeRoom);
-  // before « Partager », which stays at the end of the line (F20)
+  // an icon like « Partager », just before it: with its word, « Groupe survolé » took two lines (owner, 2026-12-24)
   const dj = document.querySelector("#room .roomhead .dj");
   if (!reset.hidden) dj?.insertBefore(reset, dj.querySelector(".share"));
   refreshCards(); // the cards in their own windows follow what the list shows (F7)
@@ -715,8 +715,8 @@ function showFind(): void {
   }
   const rows = [...document.querySelectorAll<HTMLElement>("#room .mob")];
   const mode = modeAt(!!room?.dungeon, settings.sourceMode);
-  $("find-count").textContent = t("find.count", { n: rows.length });
-  if (!rows.length) document.querySelector("#room .room")?.insertAdjacentHTML("beforeend", `<p class="empty">${esc(t("find.none"))}</p>`);
+  $("find-count").textContent = rows.length > 1 ? t("find.count", { n: rows.length }) : t(rows.length ? "find.countOne" : "find.countNone");
+  if (!rows.length) document.querySelector("#room .room")?.insertAdjacentHTML("afterbegin", `<p class="empty">${esc(t("find.none"))}</p>`);
   for (const row of rows) {
     highlight(row, q);
     const m = view.monsters.get(Number(row.dataset.monster));
@@ -2019,9 +2019,6 @@ function buildControls(): void {
   switches("opts-combat", COMBAT);
   switches("opts-display", DISPLAY);
   switches("opts-kinds", KINDS_SHOWN);
-  // the zone's and dungeon's own monsters are always listed: a switch that stays on, first of its group
-  const always = esc(t("opt.zoneMonsters"));
-  $("opts-kinds").insertAdjacentHTML("afterbegin", `<div class="switch always"><span class="optname">${always}</span><input type="checkbox" role="switch" aria-label="${always}" checked disabled></div>`);
   switches("opts-card", CARD);
   switches("opts-card2", CARD_AFTER_BADGES);
   switches("opts-badges", BADGES);

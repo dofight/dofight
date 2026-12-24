@@ -87,7 +87,7 @@ const fr: Copy = {
     nav: { features: "Fonctions", reads: "Ce qu'il lit", ankama: "Règles d'Ankama", install: "Installation", faq: "Questions" },
     webVersion: "Version web",
   },
-  frames: { sheet: "Fiche", example: "Exemple des réglages" },
+  frames: { sheet: "Fiche", example: "Exemple de paramètres" },
   kicker: "Ce que fait Dofight",
   heading: "Tu joues, Dofight affiche les monstres autour de toi",
   lead: "Dofight affiche le détail des monstres de l'endroit où tu es : sous-zone, donjon, expédition… Cela marche aussi quand tu survoles une zone sur la carte du monde.",
@@ -135,7 +135,7 @@ const fr: Copy = {
     },
     {
       id: "look",
-      title: "Ton style, tes réglages",
+      title: "Ton style, tes paramètres",
       text: "Garde seulement ce qui t'est utile : chaque élément se cache, le thème et la taille se règlent. Dofight a le même aspect que Ganymède, et ses thèmes sont assortis à ceux de Dofus. Avec l'application, il peut ne s'afficher qu'en combat : il s'ouvre tout seul au début du combat et se referme à la fin. À toi de le placer par-dessus Ganymède : il ne prend alors pas de place en plus à l'écran.",
       wide: true,
       shots: [

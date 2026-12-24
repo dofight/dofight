@@ -69,6 +69,14 @@ export function rangeCaption(sp: Spell): string {
   return rangeSpan(sp);
 }
 
+/** The same in words, on hover: the row's number has no unit (UX review, owner, 2026-12-24). */
+export function rangeTip(sp: Spell): string {
+  const { rangeMin: min, rangeMax: max } = sp;
+  if (max >= ENDLESS_RANGE) return min > 1 ? t("spell.rangeTipFrom", { min }) : t("spell.rangeTipAll");
+  if (max === 0) return t("spell.rangeTipSelf");
+  return min === max ? t("spell.rangeTipOne", { max }) : t("spell.rangeTip", { min, max });
+}
+
 /** How the range is shaped, for spells beyond melee: in a line, in a diagonal, without line of sight. */
 export function rangeMarks(sp: Spell): { icon: IconName; label: string }[] {
   if (sp.rangeMax <= 1) return [];

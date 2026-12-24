@@ -78,6 +78,8 @@ export function renderRoom(
   songe = false,
   /** What the list shows has a link (site.ts `placeOfRoom`): « Partager » copies it (F20). */
   share = false,
+  /** A hovered or shared group's level, beside its title as a dungeon's. */
+  level: number | null = null,
 ): string {
   const achv = achievements ? achievementsButton() : "";
   // « Partager »: an icon at the end of the title line, adding no line above the way there and the summary; its word
@@ -90,7 +92,7 @@ export function renderRoom(
   const source = isSourceRoom(monsters);
   const head = d
     ? `<div class="dj"><b>${esc(d.name)}</b>${mode === "avance" || !source ? `<small>${t("monster.level", { level: d.level })}</small>` : ""}${shareBtn}</div>${source ? modeSwitch(mode) : ""}`
-    : `<div class="dj"><b>${esc(title ?? "")}</b>${shareBtn}</div>${source ? `<span class="srcmode-label">${esc(t("room.modeAventure"))}</span>` : ""}`;
+    : `<div class="dj"><b>${esc(title ?? "")}</b>${level !== null ? `<small>${t("monster.level", { level })}</small>` : ""}${shareBtn}</div>${source ? `<span class="srcmode-label">${esc(t("room.modeAventure"))}</span>` : ""}`;
   const acts = achv || trip ? `<div class="dj-acts">${achv}${trip}</div>` : "";
   const text = summary && inMode(summary, mode);
   const written = text?.strategy ?? "";
