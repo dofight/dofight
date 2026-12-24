@@ -59,7 +59,7 @@ import { capturing as capturingGame, READING, readingPatch } from "./reading";
 import { applyHost, host, storage, WEB } from "./host";
 import { blockNativeFind } from "./nativeFind";
 import { forHost, patchForHost, unusable } from "./hostSettings";
-import { addressOf, focusAtStart, groupOfParam, withLevels, keepPlace, keptPlace, pageLang, placeOfResult, placeOfRoom, placeOfSearch, resultOfPlace, shareLink, type GroupLink, type Place } from "./site";
+import { SITE_ADDRESS, addressOf, focusAtStart, groupOfParam, withLevels, keepPlace, keptPlace, pageLang, placeOfResult, placeOfRoom, placeOfSearch, resultOfPlace, shareLink, type GroupLink, type Place } from "./site";
 import { exportSettings, importSettings } from "./settingsTransfer";
 import { readText, writeText } from "@tauri-apps/plugin-clipboard-manager";
 import type { Achievement, Monster, RoomSummary, Snapshot } from "./types";
@@ -2214,6 +2214,8 @@ function guideToSetting(card: string, focus: string, from: string): void {
 $("guide-open").addEventListener("click", () => openGuide());
 $("guide-back").addEventListener("click", () => closeGuide(true));
 $("guide-to-reading").addEventListener("click", () => guideToSetting("reading", "opt-reading", "guide-to-reading"));
+// the whole of what it reads, on the website: the first step keeps to the essential (UX review, owner, 2026-12-24)
+$("guide-more").addEventListener("click", () => void openUrl(`${SITE_ADDRESS}/${settings.lang === "en" ? "en/" : ""}#reads`));
 $("guide-to-shortcut").addEventListener("click", () => guideToSetting("window", "shortcut", "guide-to-shortcut"));
 $("guide-skip").addEventListener("click", () => closeGuide(true));
 // the language buttons: a radio group, like the settings' (click, or the arrows)
@@ -2311,16 +2313,24 @@ function showGuideStep(): void {
   document.querySelectorAll<HTMLElement>("#guide-steps .guide-step").forEach((card) => (card.hidden = card.dataset.step !== step.card));
   if (step.text) $("tour-text").textContent = t(step.text);
   $("guide-top").hidden = guideStep !== 0; // the language and the intro: the first step only
-  $("guide-nodofus").hidden = !(last && dofusClosed);
+  // two parts, each with its own count: the setup, then the panel's tour, offered at the setup's end and not imposed
+  // (UX review, owner, 2026-12-24: 18 steps in a row)
+  const touring = step.card === "tour";
+  const offer = !touring && !last && guideStep === SETUP.length - 1;
+  $("guide-nodofus").hidden = !((last || offer) && dofusClosed);
   // the two settings in Dofus: a ✓ once seen, else « later » while Dofus is closed
   document.querySelectorAll<HTMLElement>("#guide-steps .later").forEach((p) => (p.hidden = !dofusClosed || !p.parentElement!.querySelector<HTMLElement>(".seen")!.hidden));
-  $("tour-count").textContent = t("guide.tour.count", { n: guideStep + 1, total: guideSteps.length });
-  $("guide-skip").hidden = last;
+  $("tour-count").textContent = t("guide.tour.count", touring ? { n: guideStep + 1 - SETUP.length, total: guideSteps.length - SETUP.length } : { n: guideStep + 1, total: SETUP.length });
+  $("tour-next").parentElement!.classList.toggle("offer", offer);
+  const skip = $("guide-skip");
+  skip.hidden = last;
+  skip.dataset.i18n = offer ? "guide.tour.none" : "guide.skip";
+  skip.textContent = t(skip.dataset.i18n as Key);
   const prev = $<HTMLButtonElement>("tour-prev");
   if (guideStep === 0 && document.activeElement === prev) $("tour-next").focus({ preventScroll: true }); // a disabled button would keep the keyboard
   prev.disabled = guideStep === 0;
   const next = $("tour-next");
-  next.dataset.i18n = last ? (guideFirst ? "guide.done" : "guide.gotIt") : "guide.tour.next";
+  next.dataset.i18n = last ? (guideFirst ? "guide.done" : "guide.gotIt") : offer ? "guide.tour.start" : "guide.tour.next";
   next.textContent = t(next.dataset.i18n as Key);
   // a taken shortcut: no bubble promising it works (its card says it is taken)
   const tip = step.card === "shortcut" && shortcutTaken ? "" : t(step.tip, { keys: shortcutLabel(settings.shortcut) });

@@ -61,7 +61,7 @@ const count = () => plain(document.getElementById("tour-count")!.textContent);
 const card = () => document.querySelector<HTMLElement>("#guide-steps .guide-step:not([hidden])")!.dataset.step;
 /** Clicks « Suivant » until the last step (its button then closes the guide). */
 const toLast = () => {
-  for (let i = 0; i < 20 && !count().match(/^Étape (\d+) \/ \1$/); i++) click("tour-next");
+  for (let i = 0; i < 20 && !document.getElementById("guide-skip")!.hidden; i++) click("tour-next");
 };
 
 it("has none of the web page's Back button in the installed app: no address told, no « leave » heard", () => {
@@ -87,7 +87,7 @@ it("shows ✓ once the coordinates and the icon bar are seen in the game, not be
 });
 
 it("goes step by step: the setup in the game's corner, then the panel's tour, « C'est parti » at the end", async () => {
-  await vi.waitFor(() => expect(count()).toBe("Étape 1 / 17")); // 4 setup steps, 13 for the panel (Torkélonia has them all)
+  await vi.waitFor(() => expect(count()).toBe("Étape 1 / 4")); // the setup's own count
   expect((document.getElementById("tour-prev") as HTMLButtonElement).disabled).toBe(true);
   expect(document.getElementById("guide-top")!.hidden).toBe(false); // the language and the intro: step 1 only
   expect(last().sel).toBe('.corner-part[data-part="all"]');
@@ -106,13 +106,19 @@ it("goes step by step: the setup in the game's corner, then the panel's tour, «
   expect(card()).toBe("shortcut");
   expect(last().sel).toBe(".tour-bar");
   expect(plain(last().text)).toBe("Tout le panneau se masque, puis revient avec le même raccourci.");
+  // the setup is done: the tour is offered, not imposed (UX review, 2026-12-24)
+  expect(count()).toBe("Étape 4 / 4");
+  expect(plain(document.getElementById("tour-next")!.textContent)).toBe("Visiter le panneau");
+  expect(plain(document.getElementById("guide-skip")!.textContent)).toBe("Commencer sans la visite");
   click("tour-next");
   expect(card()).toBe("tour");
   expect(last().sel).toBe(".tour-search");
+  expect(count()).toBe("Étape 1 / 13"); // Torkélonia has them all
+  expect(plain(document.getElementById("guide-skip")!.textContent)).toBe("Quitter le tutoriel");
   click("tour-next");
   expect(last().sel).toBe(".tour-filter"); // right after the search, just under it (owner, 2026-11-28)
   for (let i = 0; i < 3; i++) click("tour-next");
-  expect(count()).toBe("Étape 9 / 17");
+  expect(count()).toBe("Étape 5 / 13");
   expect(last().sel).toBe(".roomhead .mech");
   expect(last().html).toContain('class="mech"');
   expect(plain(document.getElementById("tour-text")!.textContent)).toBe(plain(last().text)); // the same text in the panel
@@ -134,12 +140,12 @@ it("goes step by step: the setup in the game's corner, then the panel's tour, «
   expect(last().sel).toContain(".spells");
   expect(document.getElementById("guide-skip")!.hidden).toBe(false);
   toLast();
-  expect(count()).toBe("Étape 17 / 17");
+  expect(count()).toBe("Étape 13 / 13");
   expect(last().sel).toBe(".tour-menu"); // last: where to find the guide again
   expect(document.getElementById("guide-skip")!.hidden).toBe(true);
   expect(plain(document.getElementById("tour-next")!.textContent)).toBe("C'est parti");
   click("tour-prev");
-  expect(count()).toBe("Étape 16 / 17");
+  expect(count()).toBe("Étape 12 / 13");
   expect(last().sel).toBe(".tour-lock"); // the step before: the padlock
   click("tour-prev");
   expect(last().sel).toBe(".tour-gear"); // and before it the gear, the settings
@@ -157,7 +163,7 @@ it("goes to a setting and comes back to the guide, at the same step, with the se
   expect(document.activeElement).toBe(document.getElementById("shortcut"));
   click("back");
   expect(view().hidden).toBe(false);
-  expect(count()).toBe("Étape 16 / 17"); // at the same step
+  expect(count()).toBe("Étape 12 / 13"); // at the same step
   expect(document.activeElement).toBe(document.getElementById("guide-to-shortcut")); // back on the link it left by
 });
 
@@ -166,7 +172,7 @@ it("switches language from the guide itself, staying at its step; the game's cor
   expect(plain(document.getElementById("guide-title")!.textContent)).toBe("Getting started");
   expect(document.querySelector('#guide-lang .lang[data-lang="en"]')!.getAttribute("aria-checked")).toBe("true");
   expect(document.querySelector('#guide-lang .lang[data-lang="fr"]')!.getAttribute("aria-checked")).toBe("false");
-  expect(count()).toBe("Step 16 of 17");
+  expect(count()).toBe("Step 12 of 13");
   for (let i = 0; i < 16; i++) click("tour-prev");
   expect(last().html).toContain("/guide/corner-en.png");
   (document.querySelector('#guide-lang .lang[data-lang="fr"]') as HTMLButtonElement).click();
@@ -361,4 +367,10 @@ it("Dofus closed: the two settings in Dofus say « later », until the game show
   // already seen in an earlier test this session: the ✓ stays and « later » does not show
   expect(later().hidden).toBe(!document.getElementById("guide-coords-seen")!.hidden);
   click("guide-back");
+});
+
+it("opens the whole of what it reads on the website, at its « reads » part", async () => {
+  const { openUrl } = await import("@tauri-apps/plugin-opener");
+  click("guide-more");
+  expect(openUrl).toHaveBeenLastCalledWith("https://dofight.github.io/#reads");
 });

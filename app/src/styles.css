@@ -570,8 +570,12 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .tour-nav #tour-prev{justify-self:start}
 .tour-nav #tour-count{text-align:center}
 .tour-nav #tour-next{justify-self:end}
+/* « Visiter le panneau » is a long button: it takes the count's room, and its own line in a narrow panel */
+.tour-nav.offer{display:flex;flex-wrap:wrap;justify-content:space-between}
+.tour-nav.offer #tour-count{display:none}
+.tour-nav.offer .pill{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#preview.touring .tour-on{animation:none}}
-.linkish{justify-self:start;padding:0;border:0;background:none;color:var(--blue);font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:2px}
+.linkish{justify-self:start;text-align:left;padding:0;border:0;background:none;color:var(--blue);font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:2px}
 .mcount{flex:none;color:var(--gold);font-size:12px;font-weight:700;margin-left:4px}
 /* an option's « i »: why something must be set in the game, on hover or keyboard focus */
 .switch{position:relative}
