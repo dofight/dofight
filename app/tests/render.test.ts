@@ -676,6 +676,18 @@ describe("zone summary", () => {
   });
 });
 
+describe("a hovered group's summary", () => {
+  it("never calls the group a sub-area", async () => {
+    const { DEFAULTS } = await import("../src/settings");
+    const { monster } = await import("./fixtures");
+    const calm = { ...monster({ id: 1, name: "Volkorne" }), kind: "normal" as const };
+    const html = (counts?: Map<number, number>) => renderRoom(null, [calm], undefined, makeSnapshot(), DEFAULTS, () => "", "Titre", () => false, undefined, counts);
+    expect(html(new Map([[1, 2]]))).toContain("Rien de spécial à signaler.");
+    expect(html(new Map([[1, 2]]))).not.toContain("sous-zone.");
+    expect(html()).toContain("Rien de spécial dans cette sous-zone.");
+  });
+});
+
 describe("special monsters", () => {
   it("are hidden from zone lists unless the option is on", async () => {
     const { monster } = await import("./fixtures");

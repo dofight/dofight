@@ -15,6 +15,7 @@ import { cmdAsCtrl, fromKeyEvent, matchesShortcut, shortcutCaps, shortcutLabel, 
 import { initialState, step, type Action, type DirectorState } from "./screen/director";
 import { readFight, type BarState } from "./screen/fight";
 import { parseHeader } from "./screen/header";
+import { missedZone } from "./screen/missedZone";
 import { locate, roomsOfDungeon } from "./screen/locate";
 import { atRoomLevel, looksLikeName, nameIndex, readGroups, songeLevels } from "./screen/songe";
 import { inDream } from "./screen/dream";
@@ -585,6 +586,8 @@ $("songe-off-go").addEventListener("click", () => {
 
 // the zone the player is in (read on screen); after a search, a button brings its monsters back
 let zoneRoom: Room | null = null;
+/** Coordinates were read since the launch: the game's option is on (screen/missedZone.ts). */
+let coordsSeen = false;
 /** The player picked a search result: the zone read on screen no longer replaces it (F6), until « back to the zone »,
  * a scan or a zone asked for. */
 let searching = false;
@@ -685,6 +688,7 @@ function showRoom(): void {
   }
   // in Songe mode the list follows the hovered groups: no way back to the zone from there (turning Songe off does it)
   const away = !settings.songe && !!zoneRoom && room?.title !== zoneRoom.title;
+  if (status.shown?.kind === "unplaced") zoneStatus("unplaced", unplacedText()); // the list under it changed
   $("backzone").hidden = !away;
   // named as the list header names it: in the interface language (zoneRoom keeps the French title)
   if (away) $("backzone-name").textContent = shown(zoneRoom!).title;
@@ -2874,6 +2878,9 @@ let visibleBeforeHide = false;
 
 let status = initialStatus();
 let lastHeaderLog = "";
+/** Names the last zone only while its monsters are the ones listed: over a search, the line would be false. */
+const unplacedText = (): string => (zoneRoom && room?.title === zoneRoom.title ? t("status.unplacedLast", { name: shown(zoneRoom).title }) : t("status.unplaced"));
+
 /** The zone line, steadied so a single bad OCR frame never makes it blink (see screen/status.ts). */
 function zoneStatus(kind: StatusKind, text = ""): void {
   status = steadyStatus(status, { kind, text }, Date.now());
@@ -3083,9 +3090,15 @@ void listen<{ front: boolean; lines: OcrLine[]; error: string | null; bar: BarSt
       showRoom();
     }
   }
-  if (payload.front && header?.x != null) guideSeen("coords");
+  if (payload.front && header?.x != null) {
+    coordsSeen = true;
+    guideSeen("coords");
+  }
   if (payload.front && (payload.bar === "calm" || payload.bar === "fight")) guideSeen("bar");
-  if (payload.front && payload.lines.length) {
+  const missed = payload.front ? missedZone({ header, found: !!found, bar: payload.bar, follows: settings.fromHeader, songe: dreaming || settings.songe, coordsSeen }) : null;
+  if (missed === "noHeader") zoneStatus("noHeader", t("status.noHeader"));
+  else if (missed === "unplaced") zoneStatus("unplaced", unplacedText());
+  else if (payload.front && payload.lines.length) {
     if (dreaming) zoneStatus("found", ""); // inside a Songe: no zone to read, nothing to say
     else if (zoneSearch === "searching" && !found) zoneStatus("searching", t("status.fightSearching"));
     // missed: no header ever read points to the coordinates option, else the fight covered the name

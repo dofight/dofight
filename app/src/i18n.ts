@@ -153,6 +153,8 @@ const fr = {
   "scan.title": "Met Dofus au premier plan et lit son coin en haut à gauche, une seule fois",
   "scan.notFront": "Dofus n'est pas passé au premier plan : affiche sa fenêtre, puis réessaie",
   "scan.failed": "La lecture a échoué : réessaie",
+  "status.unplaced": "Dofight ne reconnaît pas ta sous-zone actuelle : passe par la recherche",
+  "status.unplacedLast": "Dofight ne reconnaît pas ta sous-zone actuelle. Monstres de la dernière reconnue : {name}",
   "scan.unknown": "Aucun monstre connu pour cette carte : passe par la recherche",
   "status.noHeader": "Dofight ne trouve pas ta sous-zone : active « Afficher les coordonnées de la carte » dans les options du jeu (Interface → Cartes)",
   // update
@@ -351,6 +353,7 @@ const fr = {
   "category.glyph": "Glyphe ou piège",
   // room
   "room.nothing": "Rien de spécial dans cette sous-zone.",
+  "room.nothingGroup": "Rien de spécial à signaler.",
   "room.noMonsters": "Aucun monstre dans cette sous-zone.",
   "room.inDungeon": "Donjon associé",
   "room.inZone": "Sous-zone associée",
@@ -619,6 +622,8 @@ const en: Record<Key, string> = {
   "scan.title": "Brings Dofus to the front and reads its top-left corner, once",
   "scan.notFront": "Dofus didn't come to the front: show its window, then try again",
   "scan.failed": "The reading failed: try again",
+  "status.unplaced": "Dofight doesn't recognise your current subarea: use the search",
+  "status.unplacedLast": "Dofight doesn't recognise your current subarea. Monsters from the last one it recognised: {name}",
   "scan.unknown": "No known monsters for this map: use the search",
   "status.noHeader": "Dofight can't find your subarea: turn on “Show map coordinates” in the game options",
   "update.title": "Updating Dofight",
@@ -807,6 +812,7 @@ const en: Record<Key, string> = {
   "category.summon": "Summon",
   "category.glyph": "Glyph or trap",
   "room.nothing": "Nothing special in this subarea.",
+  "room.nothingGroup": "Nothing special to report.",
   "room.noMonsters": "No monsters in this subarea.",
   "room.inDungeon": "Related dungeon",
   "room.inZone": "Related subarea",

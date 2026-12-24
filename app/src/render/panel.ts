@@ -24,9 +24,9 @@ export function zoneSummary(monsters: Monster[], s: Snapshot): string {
 }
 
 /** The same, as the panel shows it: « Dangers : » then one bullet per monster, all of them. */
-function zoneSummaryHtml(monsters: Monster[], s: Snapshot): string {
+function zoneSummaryHtml(monsters: Monster[], s: Snapshot, group = false): string {
   const lines = zoneLines(monsters, s);
-  if (!lines.length) return `<div class="strat">${esc(t("room.nothing"))}</div>`;
+  if (!lines.length) return `<div class="strat">${esc(t(group ? "room.nothingGroup" : "room.nothing"))}</div>`;
   return `<div class="strat">${esc(t("room.watchHead"))}<ul class="bullets">${lines.map((x) => `<li>${escText(frenchSpaces(x))}</li>`).join("")}</ul></div>`;
 }
 
@@ -94,7 +94,7 @@ export function renderRoom(
   const acts = achv || trip ? `<div class="dj-acts">${achv}${trip}</div>` : "";
   const text = summary && inMode(summary, mode);
   const written = text?.strategy ?? "";
-  const strategy = empty ? `<div class="strat">${esc(t("room.noMonsters"))}</div>` : !show.roomSummary ? "" : text?.strategy !== undefined || d ? (written ? prose(frenchSpaces(written), "strat") : "") : zoneSummaryHtml(monsters, s);
+  const strategy = empty ? `<div class="strat">${esc(t("room.noMonsters"))}</div>` : !show.roomSummary ? "" : text?.strategy !== undefined || d ? (written ? prose(frenchSpaces(written), "strat") : "") : zoneSummaryHtml(monsters, s, !!counts);
   const roomTags = show.roomSummary ? renderTags(text?.roomTags ?? [], s.vocabulary, show, icon, "tags roomtags") : "";
   const mechanics = show.roomSummary ? renderMechanicChips(summary?.mechanics, s.mechanics, "", source && mode === "aventure") : "";
   const guide = summary?.guide && /^https:\/\//.test(summary.guide)
