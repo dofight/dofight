@@ -646,8 +646,9 @@ it("settings cards fold: folded at first, a click on a title unfolds it (remembe
   eye.click();
   expect(display.hidden).toBe(displayFolded);
   eye.click();
-  // the last card (suggestion, Discord, support) has no title and never folds
-  expect(document.getElementById("report-app")!.closest(".cardbody")).toBeNull();
+  // the guide, the suggestion, the Discord and the support are the ☰ menu's alone (owner, 2026-12-25)
+  for (const id of ["guide-open", "report-app", "discord", "support"]) expect(document.getElementById(id)!.closest("#menu"), id).not.toBeNull();
+  expect(document.getElementById("version")!.closest("#view-settings")).not.toBeNull();
   (document.getElementById("back") as HTMLButtonElement).click();
 });
 

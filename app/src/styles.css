@@ -440,20 +440,6 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .pill.primary{color:var(--fg);border-color:var(--gold)}
 .pill:disabled{opacity:.5}
 #main-body>.scan:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px} /* like .songe-off */
-/* the last settings card: three actions, the same icon size and place, each in its own colour */
-.pill.act{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--fg)}
-.pill.act .act-ic{display:inline-flex;flex:none;width:18px;height:18px}
-.pill.act .act-ic .ic,.pill.act svg.act-ic{width:18px;height:18px;vertical-align:0}
-#report-app{border-color:var(--gold)}
-#report-app .act-ic{color:var(--gold)}
-#report-app:hover{background:var(--gold-soft)}
-.pill.discord{border-color:#5865f2} /* Discord's blurple */
-.pill.discord .act-ic{color:#5865f2}
-.pill.support{border-color:#ff5e5b} /* Ko-fi's red */
-.pill.support .act-ic{color:#ff5e5b}
-.pill.support .act-ic .ic{fill:currentColor}
-.pill.discord:hover{background:color-mix(in srgb,#5865f2 18%,var(--bg))}
-.pill.support:hover{background:color-mix(in srgb,#ff5e5b 18%,var(--bg))}
 /* text sitting on the see-through background (not in a card) keeps a dark outline, like Ganymède, so it stays
    readable over a bright map at any opacity */
 #room>.empty,.room>.empty,#main-body>.status,.view>.back b{text-shadow:0 0 2px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9)}
@@ -743,9 +729,9 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .menu button:hover,.menu button:focus-visible{background:var(--bg)}
 .menu .act-ic{display:inline-flex;flex:none;width:17px;height:17px}
 .menu .act-ic .ic,.menu .act-ic svg{width:17px;height:17px}
-.menu .discord-ic{color:#5865f2}
+.menu .discord-ic{color:#5865f2} /* Discord's blurple */
 .menu hr{width:100%;margin:3px 0;border:0;border-top:1px solid var(--line)}
-.menu .support{border:1px solid #ff5e5b;color:var(--fg)} /* outlined like the settings button: Ko-fi's red on the icon */
+.menu .support{border:1px solid #ff5e5b;color:var(--fg)} /* Ko-fi's red */
 .menu .support .act-ic{color:#ff5e5b}
 .menu .support:hover,.menu .support:focus-visible{background:color-mix(in srgb,#ff5e5b 18%,var(--card))}
 .menu .support .ic{fill:currentColor}

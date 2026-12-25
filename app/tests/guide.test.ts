@@ -344,7 +344,7 @@ it("reopens from the menu at its first step, « J'ai compris » at the end; it, 
   for (const close of ["done", "guide-skip", "guide-back", "escape"]) {
     localStorage.removeItem("dofight.guide");
     click("menu-btn");
-    (document.querySelector('#menu [data-go="guide-open"]') as HTMLButtonElement).click();
+    (document.querySelector("#menu #guide-open") as HTMLButtonElement).click();
     expect(view().hidden).toBe(false);
     expect(card()).toBe("reads");
     if (close === "escape") document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));

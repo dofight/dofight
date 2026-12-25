@@ -32,7 +32,7 @@ describe("the web version hides what only the installed app does", () => {
   });
 
   it("hides the settings rows that mean nothing in a browser tab, and these only", () => {
-    const off = [...document.querySelectorAll<HTMLElement>("[data-host-off]")].map((el) => el.id || el.dataset.card || el.dataset.go || el.querySelector("[for], [data-i18n]")?.getAttribute("for") || el.querySelector("[data-i18n]")?.getAttribute("data-i18n") || el.getAttribute("for") || el.tagName);
+    const off = [...document.querySelectorAll<HTMLElement>("[data-host-off]")].map((el) => el.id || el.dataset.card || el.querySelector("[for], [data-i18n]")?.getAttribute("for") || el.querySelector("[data-i18n]")?.getAttribute("data-i18n") || el.getAttribute("for") || el.tagName);
     expect(off).toEqual([
       "lock", "hide", "quit", // the window's buttons
       "guide-open", "report-app", // the ☰ menu: the guide, the report form
@@ -40,7 +40,6 @@ describe("the web version hides what only the installed app does", () => {
       "reading", // « Lecture de l'écran » and its options, the Dofus window to read
       "opt-locked", "settings.shortcut", "shortcut-hint", "settings.opacity", "opacity", // the window, the global shortcut
       "diagnostic", // the log and its folder
-      "guide-open", "report-app",
       "view-report", "view-guide", "update",
     ]);
     // kept: the language, theme and text size, every display option, the search and filter shortcuts, import / export
@@ -56,8 +55,8 @@ describe("the web version hides what only the installed app does", () => {
   });
 
   it("keeps the menu's Discord and leaves out the report", () => {
-    expect(seen(document.querySelector('#menu [data-go="discord"]'))).toBe(true);
-    expect(seen(document.querySelector('#menu [data-go="report-app"]'))).toBe(false);
+    expect(seen(document.querySelector("#menu #discord"))).toBe(true);
+    expect(seen(document.querySelector("#menu #report-app"))).toBe(false);
   });
 
   it("saves nothing of the reading: the stored settings keep what they had, the shown ones are off", () => {

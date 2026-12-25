@@ -2645,7 +2645,7 @@ function closeReport(): void {
   $("view-report").hidden = true;
   if (reportFrom === "settings") {
     openSettings(true); // the settings come back as they were, their preview included
-    $("report-app").focus({ preventScroll: true });
+    $("menu-btn").focus({ preventScroll: true }); // it was opened from the ☰ menu
   } else {
     $("view-main").hidden = false;
     // the keyboard lands back on the « Suggestion » button at the bottom of the results
@@ -2737,21 +2737,17 @@ $("report-subject-list").addEventListener("click", (e) => {
   $("report-subject-list").hidden = true;
 });
 
-/* ---------- the ☰ menu: suggestion, Discord, support (the same actions as the settings' last card) ---------- */
+/* ---------- the ☰ menu: guide, suggestion, Discord, support (only here since 2026-12-25: the settings
+ * repeated them, owner) ---------- */
 
 function showMenu(open: boolean): void {
   $("menu").hidden = !open;
   $("menu-btn").setAttribute("aria-expanded", String(open));
   if (open) document.querySelector<HTMLElement>("#menu [role=menuitem]")?.focus();
 }
-// the Discord logo of the settings button, drawn again in the menu
-$("menu").querySelector(".discord-ic")!.innerHTML = $("discord").querySelector("svg")!.outerHTML;
 $("menu-btn").addEventListener("click", () => showMenu($("menu").hidden === true));
 $("menu").addEventListener("click", (e) => {
-  const item = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
-  if (!item) return;
-  showMenu(false);
-  $(item.dataset.go!).click();
+  if ((e.target as HTMLElement).closest("[role=menuitem]")) showMenu(false); // each item has its own action
 });
 $("menu").addEventListener("keydown", (e) => {
   const items = [...document.querySelectorAll<HTMLElement>("#menu [role=menuitem]")];
