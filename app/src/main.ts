@@ -1586,9 +1586,24 @@ function setCardLevel(id: number, level: CardLevel): void {
 $("room").addEventListener("input", (e) => levelInput(e, false));
 $("room").addEventListener("change", (e) => levelInput(e, true));
 
+/** A dungeon's row of pictures: the monster's card, unfolded, at the top of the list. */
+function goToMonster(id: number): void {
+  if (!isOpen(id)) {
+    if (flipped.has(id)) flipped.delete(id);
+    else flipped.add(id);
+    showRoom();
+  }
+  const card = document.querySelector<HTMLElement>(`#room .mob[data-monster="${id}"]`);
+  if (!card) return;
+  const list = $("main-body");
+  list.scrollTop = card.offsetTop - (card.offsetParent === list ? 0 : list.offsetTop);
+  card.querySelector<HTMLElement>(".mh")?.focus({ preventScroll: true });
+}
 $("room").addEventListener("click", (e) => {
   const out = (e.target as HTMLElement).closest<HTMLElement>("#room .mdetach");
   if (out) return void openCardWindow(out.closest<HTMLElement>(".mob")!);
+  const face = (e.target as HTMLElement).closest<HTMLElement>("#room [data-goto]");
+  if (face) return goToMonster(Number(face.dataset.goto));
   const access = (e.target as HTMLElement).closest<HTMLElement>("#room .access");
   if (access) {
     if (accessOpen) hidePeek(true);

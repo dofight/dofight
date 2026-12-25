@@ -178,6 +178,11 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .mh{display:flex;align-items:center;justify-content:flex-start;gap:8px;font-weight:700}
 .mname{min-width:0;overflow-wrap:anywhere;hyphens:auto} /* cut between syllables first: « Tendancieux » fell to « Tendancieu » / « x » in the narrow panel at 110 % (owner, 2026-11-28) */
 .mob.boss .mname{color:var(--yellow)}
+.goto{display:flex;flex-wrap:wrap;gap:4px}
+.goto button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:8px;background:var(--bg);cursor:pointer}
+.goto button:hover{border-color:var(--muted)}
+.goto .boss{border-color:var(--gold)}
+.goto img{width:22px;height:22px;object-fit:contain}
 .thumb{width:36px;height:36px;object-fit:contain;flex:none}
 .stats{display:flex;gap:3px 10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .stats span{display:inline-flex;align-items:center;gap:3px}

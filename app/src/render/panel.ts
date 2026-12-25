@@ -1,7 +1,7 @@
 import { achievementsButton } from "../travel";
 import type { Display, Dungeon, Monster, RoomSummary, Snapshot } from "../types";
 import { frenchSpaces, t } from "../i18n";
-import { esc, escText, guideLink, prose, type IconUrl } from "./html";
+import { esc, escText, img, guideLink, prose, type IconUrl } from "./html";
 import type { CardLevel } from "../levels";
 import { icon as navIcon } from "./icons";
 import { renderMechanicChips } from "./mechanic";
@@ -139,6 +139,11 @@ export function renderRoom(
   // where no report is sent (the web version), the same button sends to the Discord
   const [long, short] = show.suggestDiscord ? (["room.suggestDiscord", "room.suggestDiscordShort"] as const) : (["room.suggest", "room.suggestShort"] as const);
   const suggest = show.suggest !== false ? `<button class="suggest" data-suggest-room title="${esc(t(long))}">${navIcon("edit")}${esc(t(short))}</button>` : "";
-  const roomhead = placeless ? "" : `<div class="roomhead">${head}${acts}${strategy}${roomTags}${mechanics}${guide}</div>`;
+  // a dungeon's monsters as a row of pictures, to go straight to one: under the boss and its summons, the ordinary ones
+  // of every room but the last start below the first screen (957 px down in the Miausolée du Pounicheur). The boss alone
+  // is outlined (UX review, owner, 2026-12-25). Not in a sub-area: its folded list already fits
+  const faces = d && show.thumbnails ? ordered.map((m) => [m, img(icon, `monsters/${m.id}.webp`)] as const).filter(([, face]) => face) : [];
+  const goto = faces.length > 2 ? `<div class="goto">${faces.map(([m, face]) => `<button type="button"${m.boss ? ' class="boss"' : ""} data-goto="${m.id}" title="${esc(m.name)}" aria-label="${esc(m.name)}">${face}</button>`).join("")}</div>` : "";
+  const roomhead = placeless ? "" : `<div class="roomhead">${head}${acts}${goto}${strategy}${roomTags}${mechanics}${guide}</div>`;
   return `<div class="room">${top}${sep}${roomhead}${cards}${suggest}</div>`;
 }

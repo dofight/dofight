@@ -562,6 +562,18 @@ describe("renderRoom", () => {
     expect(link.href).toBe(summary.guide);
   });
 
+  it("rows a dungeon's monsters as pictures, the boss alone outlined; none in a sub-area, nor with the pictures off", () => {
+    const pics = (path: string) => (path.startsWith("monsters/") ? `icons/${path}` : null);
+    const many = [...monsters, ...monsters.filter((m) => !m.boss).flatMap((m) => [{ ...m, id: m.id + 900000 }, { ...m, id: m.id + 910000 }])];
+    const row = dom(renderRoom(autel, many, undefined, s, ALL, pics)).querySelector(".goto")!;
+    expect(row.querySelectorAll("[data-goto]")).toHaveLength(many.length);
+    expect([...row.querySelectorAll(".boss")].map((b) => b.getAttribute("aria-label"))).toEqual(many.filter((m) => m.boss).map((m) => m.name));
+    expect([...row.children].every((b) => b.getAttribute("title") === b.getAttribute("aria-label"))).toBe(true); // the name on hover
+    expect(row.firstElementChild!.classList.contains("boss")).toBe(true);
+    expect(dom(renderRoom(null, many, undefined, s, ALL, pics, "Zone")).querySelector(".goto")).toBeNull();
+    expect(dom(renderRoom(autel, many, undefined, s, { ...ALL, thumbnails: false }, pics)).querySelector(".goto")).toBeNull();
+  });
+
   it("keeps the guide link's arrow on the line of its last word", () => {
     const summary: RoomSummary = { dungeonId: 165, dungeon: "x", status: "reviewed", strategy: "x", guide: "https://www.dofuspourlesnoobs.com/autel-de-la-dechireuse.html", monsters: {} };
     const end = dom(renderRoom(autel, monsters, summary, s, ALL, noIcon)).querySelector("a.guide .end")!;
