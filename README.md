@@ -161,7 +161,7 @@ memory, files or network traffic.
    reason. Close the message, then open System Settings → Privacy & Security, scroll down to “Security” and click
    “Open Anyway”. Then allow Dofight in System Settings → Privacy & Security → Screen Recording (“Screen & System
    Audio Recording” on macOS 15 and later), and quit and reopen it.
-3. In Dofus, turn on **“Show map coordinates”** in the options: Dofight reads the subarea name just above them.
+3. In Dofus, turn on **“Show map coordinates”** in the options (Interface → Maps): Dofight reads the subarea name just above them.
 4. Keep the icon bar in the game's top-left corner in sight, expanded or collapsed: it tells Dofight when a fight
    starts. Nothing in the game should cover that corner or the coordinates; other windows, Dofight included, don't
    get in the way.

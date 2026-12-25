@@ -76,17 +76,21 @@ button:not(:disabled),a[href],[role=button],[role=radio],[role=option],select,in
 #view-main>.pagebody{padding-top:0}
 #main-body>.status:empty{display:none}
 /* the results lie over the list, opaque, instead of pushing it down at every letter */
-.searchbox .results{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:8;max-height:min(calc(8 * 38px), calc(60vh / var(--zoom,1)));padding:4px;border-radius:10px;background:rgb(var(--win));border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.searchbox .results{container-type:inline-size;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:8;max-height:min(calc(8 * 38px), calc(60vh / var(--zoom,1)));padding:4px;border-radius:10px;background:rgb(var(--win));border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .searchbox .results:empty,.searchbox .results[hidden]{display:none}
 .results::-webkit-scrollbar{width:8px}
 .results::-webkit-scrollbar-thumb{background:color-mix(in srgb,color-mix(in srgb,var(--muted) 45%,var(--card)) calc(var(--sb) * 100%),transparent);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
 .results::-webkit-scrollbar-button{display:none}
-.res-item{display:flex;justify-content:space-between;gap:8px;align-items:baseline;text-align:left;width:100%;box-sizing:border-box;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--fg);padding:7px 10px;cursor:pointer}
+.res-item{display:flex;gap:2px 8px;align-items:center;text-align:left;width:100%;box-sizing:border-box;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--fg);padding:5px 10px 5px 8px;cursor:pointer}
 .res-item:hover,.res-item:focus-visible,.res-item[aria-selected="true"]{border-color:var(--gold);outline:none}
 .res-item[aria-selected="true"]{background:var(--gold-soft)}
 .res-item small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto} /* the info gives way first */
-.res-item>span{flex:0 0 auto;max-width:75%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.res-item>span:only-child{max-width:100%} /* no info: the label takes the row */
+.res-item .label{flex:1 0 auto;max-width:75%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res-item .label:last-child{flex:1;max-width:none} /* no info: the label takes the row */
+.res-item .pic{flex:none;display:grid;place-items:center;width:24px;height:24px;color:var(--gold)}
+.res-item img{width:24px;height:24px;object-fit:contain}
+.res-item .pic .ic{width:18px;height:18px}
+@container (max-width:259px){.res-item{flex-wrap:wrap}.res-item .label{flex:1 1 0;max-width:none}.res-item small{flex:0 0 100%;box-sizing:border-box;padding-left:32px}} /* a narrow panel: the name whole, its level and place under it */
 /* the suggestion's subject: the same results as the search, under its field */
 .subject-list{display:grid;gap:4px;margin-top:4px}
 .res-item .kind{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}

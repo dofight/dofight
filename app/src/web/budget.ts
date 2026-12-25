@@ -3,7 +3,7 @@
  * (gzipped: GitHub Pages gzips at about level 5, measured 2026-12-14), the whole folder as it sits on the site. */
 export const BUDGET = {
   js: 120 * 1024,
-  css: 12 * 1024, // 10.3 KB at 1.25.0: 10 KB failed the first build (stage 0)
+  css: 13 * 1024, // 10.3 KB at 1.25.0; 12 KB until 1.34.2 (12,282 bytes), raised by the owner, 2026-12-25
   frenchData: 2 * 1024 * 1024,
   total: 120 * 1024 * 1024,
 };

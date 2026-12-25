@@ -89,7 +89,7 @@ it("opens the settings view quickly, with the example shown by default; the play
   (document.getElementById("eye") as HTMLButtonElement).click();
   expect(JSON.parse(localStorage.getItem("dofight.settings")!).preview).toBe(true);
   const last = emitted.filter((e) => e.event === "preview:render").at(-1)!;
-  expect(plain(last.payload.label)).toBe("Exemple : Tertre du long sommeil");
+  expect(plain(last.payload.label)).toBe("Donjon : Tertre du long sommeil");
   // the dungeon's six monsters, and under each Malter its Malterego, a key summon of the summary (« bossSummons »)
   expect(last.payload.html.match(/class="mob(?:(?!summon)[^"])*"/g)).toHaveLength(6);
   expect(last.payload.html.match(/class="mob[^"]* summon"/g)).toHaveLength(5);
@@ -121,7 +121,7 @@ it("moves the opacity slider quickly", () => {
 it("groups the window options in their own card; Apparence keeps language, theme, text size and opacity", () => {
   const card = (title: string) => [...document.querySelectorAll("#view-settings .card")].find((c) => plain(c.querySelector("h2")?.textContent) === title)!;
   const names = (c: Element) => [...c.querySelectorAll(".switch .optname label")].map((s) => plain(s.textContent));
-  const win = card("Fenêtre");
+  const win = card("Fenêtre et raccourcis");
   expect(names(win)).toEqual(["Verrouiller la position et la taille"]);
   expect(win.querySelector("#shortcut")).not.toBeNull();
   // the search shortcut (global) and the filter one (inside Dofight) next to it (owner, 2026-11-25)
@@ -179,6 +179,21 @@ it("sets the text size (90 to 110 %) on the panel, remembered for the other wind
 it("lists the two kinds of badges under one card (no tips since 2026-11-30)", () => {
   const labels = [...document.querySelectorAll("#opts-badges .switch .optname")].map((s) => s.textContent);
   expect(labels).toEqual(["Danger", "Mécanique"]);
+});
+
+it("shows a search result's picture before its name, its kind left to screen readers", () => {
+  const q = document.getElementById("q") as HTMLInputElement;
+  q.value = "bouftou";
+  q.dispatchEvent(new Event("input", { bubbles: true }));
+  const rows = [...document.querySelectorAll("#results .res-item")];
+  const monster = rows.find((r) => r.querySelector('.pic img[src*="monsters/"]'))!;
+  expect(monster.querySelector(".pic img")!.getAttribute("src")).toContain("icons/monsters/");
+  expect(monster.querySelector(".pic .sr-only")!.textContent).toContain("Monstre");
+  const dungeon = rows.find((r) => r.querySelector('.pic img[src*="hud/dungeon"]'))!;
+  expect(dungeon.querySelector(".pic")!.getAttribute("title")).toBe("Donjon");
+  expect(rows.some((r) => r.querySelector(".kind"))).toBe(false); // the word itself took the names' room
+  q.value = "";
+  q.dispatchEvent(new Event("input", { bubbles: true }));
 });
 
 it("opens a monster row on click", async () => {
@@ -241,12 +256,12 @@ it("switches the whole interface to English and back from the settings", () => {
   const spells = document.querySelector<HTMLInputElement>('#view-settings input[data-key="spells"]')!;
   expect(spells.checked).toBe(JSON.parse(localStorage.getItem("dofight.settings")!).spells);
   const last = emitted.filter((e) => e.event === "preview:render").at(-1)!;
-  expect(last.payload.label).toBe("Example: Tertre du long sommeil");
+  expect(last.payload.label).toBe("Dungeon: Tertre du long sommeil");
   expect(document.getElementById("theme-current")!.textContent).toContain("Default");
   expect([...document.querySelectorAll("#report-kind option")].map((o) => o.textContent)).toContain("Dofight bug");
   pick("fr").click();
   expect(document.querySelector("#view-settings .back b")!.textContent).toBe("Paramètres");
-  expect(plain(emitted.filter((e) => e.event === "preview:render").at(-1)!.payload.label)).toBe("Exemple : Tertre du long sommeil");
+  expect(plain(emitted.filter((e) => e.event === "preview:render").at(-1)!.payload.label)).toBe("Donjon : Tertre du long sommeil");
 });
 
 it("empties the list when Songe mode is turned on, and waits for a hovered group", () => {

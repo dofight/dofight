@@ -117,7 +117,7 @@ describe("the presentation's pages", () => {
     expect(plain(en.querySelector("#ankama .lead")!.textContent)).toBe("The installed app reads one corner of the Dofus window, and nothing else; the web version reads nothing. The choice is yours.");
     expect(plain(fr.querySelector("#ankama table th")!.textContent)).toBe("La version web.");
     expect(plain(en.querySelector("#ankama table th")!.textContent)).toBe("The web version.");
-    expect(plain(fr.querySelector(".also")!.textContent)).toBe("Ctrl + Maj + D affiche ou masque Dofight, même depuis le jeu (raccourci modifiable dans Paramètres → « Fenêtre »). L'interface existe en français et en anglais.");
+    expect(plain(fr.querySelector(".also")!.textContent)).toBe("Ctrl + Maj + D affiche ou masque Dofight, même depuis le jeu (raccourci modifiable dans Paramètres → « Fenêtre et raccourcis »). L'interface existe en français et en anglais.");
     expect(plain(fr.querySelector("#faq-allowed p:last-child")!.textContent)).toBe("Les règles d'Ankama interdisent les programmes tiers non autorisés et ne nomment pas la lecture d'écran : les textes, cités, et notre avis sont plus haut.");
     expect(plain(en.querySelector("#faq-allowed p:last-child")!.textContent)).toBe("Ankama's rules forbid unauthorised third-party programs and do not name screen reading: the texts, quoted, and our view are above.");
     expect(fr.querySelectorAll("#faq-reads a[href='#reads']")).toHaveLength(1);

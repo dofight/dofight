@@ -91,7 +91,7 @@ describe("a link to a place", () => {
   });
 
   it("then follows the place picked in the search, kept for the next visit", async () => {
-    await searchAndPick("Bouftou Royal", "MonstreBouftou Royal");
+    await searchAndPick("Bouftou Royal", "Monstre Bouftou Royal");
     await vi.waitFor(() => expect(location.search).toMatch(/^\?m=\d+$/));
     expect(JSON.parse(localStorage.getItem("dofight.place")!)).toEqual({ m: Number(location.search.slice(3)) });
   });

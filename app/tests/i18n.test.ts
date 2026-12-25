@@ -68,9 +68,9 @@ describe("dictionaries", () => {
 
   it("are French by default and interpolate variables", () => {
     expect(getLang()).toBe("fr");
-    expect(plain(t("settings.example", { name: "Serre du Royalmouth" }))).toBe("Exemple : Serre du Royalmouth");
+    expect(plain(t("settings.example", { name: "Serre du Royalmouth" }))).toBe("Donjon : Serre du Royalmouth");
     setLang("en");
-    expect(plain(t("settings.example", { name: "Serre du Royalmouth" }))).toBe("Example: Serre du Royalmouth");
+    expect(plain(t("settings.example", { name: "Serre du Royalmouth" }))).toBe("Dungeon: Serre du Royalmouth");
   });
 });
 

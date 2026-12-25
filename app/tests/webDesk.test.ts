@@ -250,8 +250,8 @@ describe("the web build's size budget", () => {
   it("passes within it and names what is over", () => {
     const within = { js: 68 * 1024, css: 10.3 * 1024, frenchData: 1.7 * 1024 * 1024, total: 80 * 1024 * 1024 };
     expect(overBudget(within)).toEqual([]);
-    expect(overBudget({ ...within, css: 12.5 * 1024 })).toEqual(["css: 12.5 KB > 12.0 KB"]);
-    expect(BUDGET.css).toBe(12 * 1024); // 10 KB failed at 1.25.0 (stage 0: 10.3 KB)
+    expect(overBudget({ ...within, css: 13.5 * 1024 })).toEqual(["css: 13.5 KB > 13.0 KB"]);
+    expect(BUDGET.css).toBe(13 * 1024); // 12 KB until 1.34.2 (owner, 2026-12-25)
   });
 
   it("measures the French data the app fetches at start", async () => {

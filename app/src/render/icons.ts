@@ -13,6 +13,8 @@ const PATHS = {
   // « × »: quit Dofight, close a sheet, clear the filter. Shorter and lighter than the other icons (styles.css .ic-close):
   // full-size it read heavy and jagged at 14 px (owner, 2026-12-08: « simple and smooth »)
   close: "M7.5 7.5l9 9M16.5 7.5l-9 9",
+  // a map pin: a sub-area among the search results
+  pin: "M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21ZM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z",
   // « ↺ »: back to a previous state (the zone the player is in, the hovered group cleared)
   undo: "M3 3v5h5M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
   // « ⓘ »: a mechanic's sheet (hover it). A solid disc with the « i » cut out (Fable's design, owner 2026-11-25): a

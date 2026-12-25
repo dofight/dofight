@@ -796,7 +796,7 @@ $("find-q").addEventListener("keydown", (e) => {
 // web version leaves the browser's find alone
 if (!WEB) blockNativeFind(document);
 // inside Dofight (the panel has the keyboard once clicked; nothing global, owner 2026-11-25), set in Paramètres →
-// Fenêtre: the search shortcut (Ctrl+F) puts the cursor in the search box, the filter one (Ctrl+Shift+F) opens the bar
+// Fenêtre et raccourcis: the search shortcut (Ctrl+F) puts the cursor in the search box, the filter one (Ctrl+Shift+F) opens the bar
 // over the list; never the webview's own find
 document.addEventListener("keydown", (e) => {
   if (capturing || $("view-main").hidden) return;
@@ -817,6 +817,17 @@ let active = 0;
 const resultKind = (r: Result) => t(r.kind === "dungeon" ? "main.kindDungeon" : r.kind === "subarea" ? "main.kindZone" : "main.kindMonster");
 
 /** A result's info (level, dungeon, area…); none at all when there is nothing to say: the label takes the row. */
+/** What a result is, as a picture before its name: the monster's own, the game's horned skull for a dungeon (its
+ * icon on the world map), a map pin for a sub-area. The
+ * word took the room of the names (« Bouftou R… » in a narrow panel; UX review, owner, 2026-12-25): it stays for screen
+ * readers, and shows for a monster with no picture. */
+function resultPicture(r: Result): string {
+  const word = resultKind(r);
+  if (r.kind === "subarea") return `<span class="pic" title="${esc(word)}">${icon("pin")}<span class="sr-only">${esc(word)} </span></span>`;
+  const dungeon = r.kind === "dungeon";
+  const url = dungeon ? dataUrl("icons/hud/dungeon.png") : snap && iconResolver(snap)(`monsters/${r.monsterId}.webp`);
+  return url ? `<span class="pic"${dungeon ? ` title="${esc(word)}"` : ""}><img src="${esc(url)}" alt="" loading="lazy"><span class="sr-only">${esc(word)} </span></span>` : `<span class="kind">${esc(word)}</span>`;
+}
 const resultInfo = (r: Result) => (r.info ? `<small>${esc(r.info)}</small>` : "");
 
 function showResults(): void {
@@ -825,7 +836,7 @@ function showResults(): void {
   results = searchView ? search(searchView, q) : [];
   active = 0;
   $("results").innerHTML = results
-    .map((r, i) => `<button class="res-item" id="res-${i}" role="option" aria-selected="false" tabindex="-1" data-i="${i}"><span><span class="kind">${resultKind(r)}</span>${esc(r.label)}</span>${resultInfo(r)}</button>`)
+    .map((r, i) => `<button class="res-item" id="res-${i}" role="option" aria-selected="false" tabindex="-1" data-i="${i}">${resultPicture(r)}<span class="label">${esc(r.label)}</span>${resultInfo(r)}</button>`)
     .join("");
   // « Aucun résultat » goes to the status line, which screen readers announce (a listbox holds only options); the
   // line keeps its loading or missing-data message until the data is there
@@ -2699,7 +2710,7 @@ $("report-subject").addEventListener("input", () => {
   subjectResults = q.trim() && searchView ? search(searchView, q, 6) : [];
   const list = $("report-subject-list");
   list.innerHTML = subjectResults
-    .map((r, i) => `<button type="button" class="res-item" data-i="${i}"><span><span class="kind">${resultKind(r)}</span>${esc(r.label)}</span>${resultInfo(r)}</button>`)
+    .map((r, i) => `<button type="button" class="res-item" data-i="${i}">${resultPicture(r)}<span class="label">${esc(r.label)}</span>${resultInfo(r)}</button>`)
     .join("");
   list.hidden = subjectResults.length === 0;
 });
