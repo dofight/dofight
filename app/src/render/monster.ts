@@ -130,9 +130,10 @@ export function renderMonster(
   // F7 (owner, 2026-12-16): the card into a window of its own, from a button shown when the header is hovered, folded
   // or open; never in the hover preview (`controls` off), which the pointer never reaches. After the chevron: it is
   // placed over the header (styles.css), and between the danger icons and the chevron it broke `.mdanger+.chev`, the
-  // icons drifting to the middle of a folded card (owner, 2026-12-16)
+  // icons drifting to the middle of a folded card (owner, 2026-12-16). With danger icons it goes inside their group,
+  // placed on its left: over them, it hid the danger of the very row pointed at (UX review, owner, 2026-12-25)
   const detach = controls ? `<button type="button" class="mdetach" data-monster="${m.id}" title="${esc(t("monster.detach"))}" aria-label="${esc(t("monster.detach"))}">${navIcon("popout")}</button>` : "";
-  parts.push(`<div class="mh" role="button" tabindex="0" aria-expanded="${open}">${thumb}<span class="mtitle"><span class="mline"><span class="mname">${esc(m.name)}</span>${count && count > 1 ? `<small class="mcount">×${count}</small>` : ""}${achv}</span>${kind ? `<small class="mkind"${kindTitle}>${esc(kind)}</small>` : ""}</span>${cue}<span class="chev" aria-hidden="true">${navIcon("chevron")}</span>${detach}</div>`);
+  parts.push(`<div class="mh" role="button" tabindex="0" aria-expanded="${open}">${thumb}<span class="mtitle"><span class="mline"><span class="mname">${esc(m.name)}</span>${count && count > 1 ? `<small class="mcount">×${count}</small>` : ""}${achv}</span>${kind ? `<small class="mkind"${kindTitle}>${esc(kind)}</small>` : ""}</span>${cue && detach ? cue.replace(/<\/span>$/, `${detach}</span>`) : cue}<span class="chev" aria-hidden="true">${navIcon("chevron")}</span>${cue ? "" : detach}</div>`);
   if (!open) return `<div class="${cls}" data-monster="${m.id}"${more} data-open="false">${parts.join("")}</div>`;
   const stats = renderStats(m, at, songe, icon, show, summary, controls);
   if (stats) parts.push(stats);

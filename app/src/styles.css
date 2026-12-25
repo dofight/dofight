@@ -366,7 +366,7 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .tag img{width:16px;height:16px}
 .tag .dot{flex:none;width:8px;height:8px;margin:0 4px;border-radius:50%;background:currentColor;opacity:.8}
 /* a folded monster's danger badges, as icons before the arrow */
-.mdanger{margin-left:auto;display:inline-flex;align-items:center;gap:3px;flex:none;color:var(--danger-fg);font-size:11px;font-weight:700}
+.mdanger{position:relative;margin-left:auto;display:inline-flex;align-items:center;gap:3px;flex:none;color:var(--danger-fg);font-size:11px;font-weight:700}
 .mdanger+.chev{margin-left:2px}
 .ic-d{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--danger-bg);box-shadow:inset 0 0 0 1px var(--danger-fg)}
 .ic-d img{width:14px;height:14px;background:rgba(255,255,255,.88);border-radius:50%;padding:1px;box-sizing:border-box;object-fit:contain}
@@ -918,7 +918,14 @@ mark.hit{background:var(--gold-soft);color:inherit;border-radius:3px;box-shadow:
 .mh:has(.mkind) .mdetach{top:0;transform:none} /* a kind under the name: level with the name's line */
 .mh:hover .mdetach,.mh.hovered .mdetach,.mdetach:focus-visible{visibility:visible} /* .hovered: the panel's pointer watch, where :hover is not (a Mac, the panel without the focus) */
 .mdetach:hover{color:var(--fg);border-color:var(--muted)}
+.mh .mdanger .mdetach{top:50%;right:calc(100% + 4px);transform:translateY(-50%)} /* left of the danger icons, never over them */
 #peek .mdetach,#preview .mdetach{display:none}
+/* an open card's name stays at the top of the list while the card scrolls under it: whose spells these are, and where to
+   fold it (UX review, owner, 2026-12-25). It takes the card's side padding, so nothing shows beside it */
+#room .mob[data-open="true"]>.mh{position:sticky;top:0;z-index:2;margin:-6px -10px;padding:6px 10px;border-radius:9px 9px 0 0;background:var(--card)}
+#room .mob[data-open="true"]>.mh>.mdetach{right:30px} /* the header's own padding counts now */
+#room .mob[data-open="true"]>.mh:has(.mkind)>.mdetach{top:6px}
+#room .mob .sp{scroll-margin-top:52px} /* reached with the keyboard: not under that name */
 /* its title in its bar, as every sheet's (owner, 2026-12-16): the card's own header is not shown in its window */
 .mob.card-own>.mh{display:none}
 .peek-bar .bar-head .thumb{width:22px;height:22px;align-self:center}

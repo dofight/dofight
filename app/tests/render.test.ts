@@ -213,7 +213,9 @@ describe("renderMonster", () => {
     // right before the chevron, which `.mdanger+.chev` holds beside them: the button to open the card in its own
     // window came between them, and the icons drifted to the middle of the line (owner, 2026-12-16)
     expect(cue.nextElementSibling?.classList.contains("chev")).toBe(true);
-    expect(folded.querySelector(".mh .mdetach")).not.toBeNull();
+    // that button is in their group, placed on its left: over them, it hid the danger of the row pointed at
+    expect(folded.querySelector(".mh .mdanger>.mdetach")).not.toBeNull();
+    expect(folded.querySelectorAll(".mdetach")).toHaveLength(1);
     // the hover preview shows the badges: no native tooltip over it then (the labels stay for screen readers)
     const peeking = dom(renderMonster(m, s.spells, { tags: danger }, { ...ALL, hoverPeek: true }, everyIcon, false, vocab)).querySelector(".mdanger")!;
     expect(peeking.hasAttribute("title")).toBe(false);
