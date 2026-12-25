@@ -591,6 +591,24 @@ let coordsSeen = false;
 /** The player picked a search result: the zone read on screen no longer replaces it (F6), until « back to the zone »,
  * a scan or a zone asked for. */
 let searching = false;
+/** The zone's list as the player left it for a search result: its unfolded cards and how far it was scrolled, put back
+ * by « back to the zone » (UX review, owner, 2026-12-25). Null while the zone's list is shown. */
+let leftList: { title: string; open: Set<number>; top: number } | null = null;
+function leaveList(): void {
+  if (searching || !room || room !== zoneRoom) return; // from one result to the next: the zone's list is already kept
+  // a filter unfolds every card: that is not how the player left them
+  const open = finding.trim() ? null : room.monsters.map((m) => m.id).filter(isOpen);
+  leftList = open && { title: room.title, open: new Set(open), top: $("main-body").scrollTop };
+}
+/** The zone's list is back in `room`: as it was left, or folded when the zone changed meanwhile. */
+function returnToList(): void {
+  const left = leftList?.title === room?.title ? leftList : null;
+  leftList = null;
+  flipped.clear();
+  for (const m of left ? room!.monsters : []) if (isOpen(m.id) !== left!.open.has(m.id)) flipped.add(m.id);
+  showRoom();
+  if (left) $("main-body").scrollTop = left.top;
+}
 /** Kept across a reload of the page (Ctrl+R), so a reload mid-fight does not empty the list. */
 const ZONE_KEY = "dofight.zone";
 function keepZone(r: Room): void {
@@ -686,12 +704,8 @@ function showRoom(): void {
     document.querySelector(`#room .mob[data-monster="${turned}"] .chev`)?.classList.add("turn");
     turned = null;
   }
-  // in Songe mode the list follows the hovered groups: no way back to the zone from there (turning Songe off does it)
-  const away = !settings.songe && !!zoneRoom && room?.title !== zoneRoom.title;
   if (status.shown?.kind === "unplaced") zoneStatus("unplaced", unplacedText()); // the list under it changed
-  $("backzone").hidden = !away;
-  // named as the list header names it: in the interface language (zoneRoom keeps the French title)
-  if (away) $("backzone-name").textContent = shown(zoneRoom!).title;
+  showBackZone();
   // in Songe mode, « Réinitialiser » clears the hovered group in its place
   reset.hidden = !(settings.songe && room !== null && room === songeRoom);
   // an icon like « Partager », just before it: with its word, « Groupe survolé » took two lines (owner, 2026-12-24)
@@ -699,6 +713,19 @@ function showRoom(): void {
   if (!reset.hidden) dj?.insertBefore(reset, dj.querySelector(".share"));
   refreshCards(); // the cards in their own windows follow what the list shows (F7)
   panelWatch?.again(); // the rows drawn anew under a still pointer: the next look tells what is under it
+}
+
+/** « Revenir à ta sous-zone »: after a search, and in Songes mode turned on outside the Songes, where the zone's
+ * monsters had gone with no word on how to get them back (UX review, owner, 2026-12-25). Not inside the Songes: the list
+ * follows the hovered groups there. */
+function showBackZone(): void {
+  const away = !!zoneRoom && (settings.songe ? !wasDreaming : room?.title !== zoneRoom.title);
+  const button = $("backzone");
+  button.hidden = !away;
+  if (!away) return;
+  // named as the list header names it: in the interface language (zoneRoom keeps the French title)
+  $("backzone-name").textContent = shown(zoneRoom!).title;
+  button.title = settings.songe ? "" : t("main.backZoneTitle"); // its hint is about the search
 }
 
 /* ---------- « Filtrer les résultats »: the list keeps the monsters whose card holds the text ---------- */
@@ -2748,6 +2775,7 @@ document.addEventListener("click", async (e) => {
   const res = target.closest<HTMLElement>("#results .res-item");
   if (res && snap) {
     const picked = results[Number(res.dataset.i)];
+    leaveList();
     // a new result: « Filtrer les résultats » starts empty again (the filter was for the list left behind)
     finding = "";
     $<HTMLInputElement>("find-q").value = "";
@@ -2830,7 +2858,10 @@ document.addEventListener("click", async (e) => {
     turned = id;
     showRoom();
     // the row was drawn again: the keyboard stays on it (Space folds it back)
-    document.querySelector<HTMLElement>(`#room .mob[data-monster="${id}"] .mh`)?.focus({ preventScroll: true });
+    const row = document.querySelector<HTMLElement>(`#room .mob[data-monster="${id}"] .mh`);
+    row?.focus({ preventScroll: true });
+    // folded from its name held at the top of the list: the row itself is above, brought back in view
+    if (!opening) row?.closest(".mob")?.scrollIntoView?.({ block: "nearest" });
     return;
   }
 });
@@ -2860,11 +2891,14 @@ $("songe-reset").addEventListener("click", () => {
   $("q").focus(); // the button is gone: the focus goes back to the search field
 });
 $("backzone").addEventListener("click", () => {
+  // Songes mode turned on by hand: the button turns it off, and the zone's monsters come back
+  if (settings.songe) return setSonge(false, "player");
   zoneAsked = false;
   searching = false;
+  finding = ""; // the filter was for the list left behind
+  $<HTMLInputElement>("find-q").value = "";
   room = zoneRoom;
-  flipped.clear();
-  showRoom();
+  returnToList();
 });
 document.addEventListener("keydown", (e) => {
   const head = (e.target as HTMLElement).closest?.("#room .mh");
@@ -3061,6 +3095,7 @@ void listen<{ front: boolean; lines: OcrLine[]; error: string | null; bar: BarSt
     diag("songe", dreaming ? "inside a Songe (Palier / Profondeur in the header)" : "Songe header gone");
     if (!dreaming) leftDream = true;
     wasDreaming = dreaming;
+    showBackZone();
   }
   if (settings.autoSonge && payload.front && payload.lines.length) {
     if (dreaming && !settings.songe) setSonge(true, "dofight");
