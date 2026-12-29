@@ -4,10 +4,10 @@ import { DEFAULTS, loadSettings, saveSettings } from "../src/settings";
 const store = (value: string | null) => ({ getItem: () => value });
 
 describe("settings", () => {
-  it("defaults: level, HP, AP and MP shown, like the resistances", () => {
+  it("defaults: the resistances shown; HP, AP, MP and initiative in the stats sheet only (owner, 2026-12-29)", () => {
     expect(DEFAULTS.spells).toBe(true);
     expect(DEFAULTS.tagsMechanic).toBe(true);
-    expect(DEFAULTS.details).toBe(true);
+    expect(DEFAULTS.details).toBe(false);
     expect(DEFAULTS.resistances).toBe(true);
     expect(DEFAULTS.preview).toBe(true);
     expect(DEFAULTS.expandAll).toBe(false);

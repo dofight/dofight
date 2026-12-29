@@ -67,7 +67,7 @@ export const DEFAULTS: Settings = {
   spells: true,
   spellBadges: true,
   computedDamage: true, // owner, 2026-12-12: on by default
-  details: true,
+  details: false, // HP, AP, MP, initiative: in the stats sheet, one hover away (owner, 2026-12-29)
   showSpecial: false,
   showArch: false,
   showWanted: true,

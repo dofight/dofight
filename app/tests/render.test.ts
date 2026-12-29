@@ -314,7 +314,7 @@ describe("renderMonster", () => {
     const off = { ...ALL, resistances: false, details: false, tagsMechanic: false, spells: false };
     const card = dom(renderMonster(m, s.spells, { tags }, off, everyIcon, true, VOCAB));
     expect(card.querySelector(".resrow")).toBeNull();
-    expect(card.querySelector(".stats")).toBeNull();
+    expect(card.querySelector(".stats [aria-label^='Initiative']")).toBeNull();
     expect(card.querySelector(".spells")).toBeNull();
     expect(card.querySelector(".tag.mechanic")).toBeNull();
   });
@@ -1491,11 +1491,57 @@ describe("the stats sheet's button after the initiative (F18)", () => {
     }
   });
 
-  it("is not in the hover preview, nor with the details off", () => {
+  it("is not in the hover preview", () => {
     expect(dom(renderPeek(m, s.spells, { tags: [] }, ALL, everyIcon, VOCAB)).querySelector(".allstats")).toBeNull();
     expect(dom(renderStats(m, undefined, false, everyIcon, ALL, undefined, false)).querySelector(".allstats")).toBeNull();
-    expect(dom(renderStats(m, undefined, false, everyIcon, { ...ALL, details: false })).querySelector(".allstats")).toBeNull();
     expect(dom(renderMonster(m, s.spells, { tags: [] }, ALL, everyIcon)).querySelector(".allstats")).not.toBeNull();
+  });
+
+  describe("with HP, AP, MP and initiative hidden (owner, 2026-12-29)", () => {
+    const off = { ...ALL, details: false };
+    const phases = { tags: [{ id: "phase", param: "à 50 % PV" }] };
+    const numbers = (el: Element) => [...el.querySelectorAll(".stats img")].map((i) => i.getAttribute("src")!).filter((src) => src.includes("characteristics/"));
+
+    it("keeps the level choice, the phases and the button, on one line", () => {
+      const el = dom(renderStats(m, undefined, false, everyIcon, off, phases));
+      expect(numbers(el)).toEqual([]);
+      expect(el.querySelector('[aria-label^="Initiative"]')).toBeNull();
+      expect([...el.querySelector(".stats.bare")!.children].map((c) => c.classList[0])).toEqual(["lvlrow", "phase", "allstats"]);
+      expect(el.querySelectorAll(".lvlchips input")).toHaveLength(3);
+      expect(el.querySelector(".resrow .allstats")).toBeNull();
+    });
+
+    it("keeps the Songes level field", () => {
+      const el = dom(renderStats(m, { kind: "songe", level: 215 }, true, everyIcon, off));
+      expect(el.querySelector(".stats.bare .songelvl input")).not.toBeNull();
+      expect(el.querySelector(".stats.bare > .allstats")).not.toBeNull();
+    });
+
+    it("puts the button after an Aventure card's resistances: it has no level; alone when they are hidden too", () => {
+      const adventure = { ...m, aventure: true } as Monster;
+      const el = dom(renderStats(adventure, undefined, false, everyIcon, off));
+      expect(el.querySelector(".stats")).toBeNull();
+      expect(el.querySelector(".resrow")!.lastElementChild!.classList.contains("allstats")).toBe(true);
+      const alone = dom(renderStats(adventure, undefined, false, everyIcon, { ...off, resistances: false }));
+      expect(alone.querySelector(".stats.bare > .allstats.named")!.textContent).toBe("Caractéristiques");
+      expect(alone.querySelectorAll(".allstats")).toHaveLength(1);
+      expect(dom(renderStats(adventure, undefined, false, everyIcon, off, phases)).querySelectorAll(".allstats")).toHaveLength(1);
+    });
+
+    it("writes the level in the hover preview, without the button, and no empty line", () => {
+      const el = dom(renderStats(m, undefined, false, everyIcon, off, undefined, false));
+      expect(el.querySelector(".stats")!.textContent).toContain("Niv.");
+      expect(el.querySelector(".allstats")).toBeNull();
+      expect(renderStats({ ...m, aventure: true } as Monster, undefined, false, everyIcon, { ...off, resistances: false }, undefined, false)).toBe("");
+    });
+
+    it("keeps the very button when the level changes", () => {
+      const host = dom(renderStats(m, undefined, false, everyIcon, off));
+      const btn = host.querySelector(".allstats")!;
+      patchStats(host.querySelector<HTMLElement>(".lvlstats")!, renderStats(m, { kind: "grade", index: 1 }, false, everyIcon, off));
+      expect(host.querySelector(".allstats")).toBe(btn);
+      expect(host.querySelector<HTMLInputElement>(".lvlchips input:checked")!.value).toBe("1");
+    });
   });
 
   it("keeps the very button, still expanded, when the level redraws the stats, and the chip keeps the focus", () => {

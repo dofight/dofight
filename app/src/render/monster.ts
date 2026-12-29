@@ -250,21 +250,22 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
     : "";
   const now = cardStats(m, at);
   const parts: string[] = [];
+  // La Source's Aventure card (sheetLevel.ts `shownMonster`): its level is the strongest character's, so no level, grade,
+  // life nor initiative (owner, 2026-12-21); its AP, MP and resistances stay
+  const adv = m.aventure === true;
+  // F18 (owner, 2026-12-17): a document icon opens the stats sheet beside the card, as a spell row does (hover shows it,
+  // a click pins it). Not in the hover preview, which the pointer never reaches. Its tooltip always, the hover preview on
+  // or not (owner, 2026-12-17: the bubble did not show; it says what the small icon opens)
+  const say = esc(t("monster.allStats"));
+  const allStats = controls
+    ? `<button type="button" class="allstats" data-stats="${m.id}" aria-expanded="false" aria-label="${say}" title="${say}">${navIcon("sheet")}</button>`
+    : "";
+  let afterRes = "";
   if (show.details) {
-    // La Source's Aventure card (sheetLevel.ts `shownMonster`): its level is the strongest character's, so no level, grade,
-    // life nor initiative (owner, 2026-12-21); its AP, MP and resistances stay
-    const adv = m.aventure === true;
     const hp = now ? range(now.hp, now.hp) : range(m.hpMin, m.hpMax);
     const init = now ? range(now.init, now.init) : range(m.initMin, m.initMax);
     const initSpan = adv ? "" : `<span aria-label="${esc(t("monster.initiative"))} ${init}">${img(icon, "characteristics/tx_initiative.webp") || `${t("monster.initiative")} `}${init}</span>`;
-    // F18 (owner, 2026-12-17): a document icon right after the initiative opens the stats sheet beside the card, as a
-    // spell row does (hover shows it, a click pins it); with it in one item that does not wrap, so it never starts a
-    // line alone. Not in the hover preview, which the pointer never reaches. Its tooltip always, the hover preview on
-    // or not (owner, 2026-12-17: the bubble did not show; it says what the small icon opens)
-    const say = esc(t("monster.allStats"));
-    const allStats = controls
-      ? `<button type="button" class="allstats" data-stats="${m.id}" aria-expanded="false" aria-label="${say}" title="${say}">${navIcon("sheet")}</button>`
-      : "";
+    // the sheet's icon right after the initiative, in one item that does not wrap, so it never starts a line alone
     parts.push(
       `<div class="lvl stats">${adv ? "" : levelRow(m, at, songe, controls)}` +
         `${adv ? "" : `<span>${img(icon, "characteristics/tx_lifePoints.webp") || `${t("monster.hp")} `}${hp}</span>`}${phaseSpan}` +
@@ -273,6 +274,13 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
         // initiative take the game's characteristic icons, the stats sheet's own (owner, 2026-12-17)
         (allStats ? `<span class="initmore">${initSpan}${allStats}</span>` : initSpan) + `</div>`,
     );
+  } else {
+    // the numbers hidden (the default; owner, 2026-12-29): the level choice, which sets the spells' damage, the phases and
+    // the sheet's icon stay, on one line. An Aventure card has no level: its icon ends the resistances
+    const line = `${adv ? "" : levelRow(m, at, songe, controls)}${phaseSpan}`;
+    if (!line && show.resistances) afterRes = allStats;
+    // with nothing beside it, the icon says its name: alone on its line, it looked lost
+    else if (line || allStats) parts.push(`<div class="lvl stats bare">${line || allStats.replace('class="allstats"', 'class="allstats named"').replace("</button>", `${esc(t("stats.title"))}</button>`)}${line ? allStats : ""}</div>`);
   }
   if (show.resistances) {
     const res = now?.res ?? m.res;
@@ -283,7 +291,7 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
         const label = t(`element.${k}` as Key);
         const ic = img(icon, path) || `${label} `;
         return `<span class="r${v < 0 ? " neg" : v === 0 ? " zero" : ""}" aria-label="${esc(t("monster.resistance", { element: label }))} ${v} %">${ic}${v} %</span>`;
-      }).join("")}</div>`,
+      }).join("")}${afterRes}</div>`,
     );
   }
   return parts.length ? `<div class="lvlstats" data-monster="${m.id}">${parts.join("")}</div>` : "";

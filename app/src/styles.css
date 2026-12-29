@@ -194,6 +194,13 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
    after it, dimmed until hovered (Fable's design, owner 2026-12-12) */
 .stats .lvlrow{flex:1 0 100%;gap:6px;flex-wrap:wrap}
 .stats .lvlchips{gap:0}
+/* HP, AP, MP and initiative hidden (owner, 2026-12-29): the phases and the sheet's icon on the level's line, never under it */
+.stats.bare{flex-wrap:nowrap;align-items:flex-end}
+.stats.bare .allstats.named{width:auto;gap:4px;margin:0;font:inherit}
+.stats.bare:not(:has(.lvlrow)){align-items:center} /* a level written, no chips */
+.stats.bare .lvlrow{flex:0 1 auto;min-width:0}
+.stats.bare .phase{white-space:nowrap}
+.stats.bare .allstats{margin:0 0 -1px -6px} /* centred on the 20 px chips, close to them */
 .lvlchips label{position:relative;display:inline-flex}
 .lvlchips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .lvlchips label>span{min-width:14px;justify-content:center;padding:1px 6px;border:1px solid var(--line);margin-left:-1px;color:var(--muted);line-height:16px}
