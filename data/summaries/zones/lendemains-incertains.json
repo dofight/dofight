@@ -34,8 +34,8 @@
      "source": "spells"
     },
     {
-     "id": "state",
-     "param": "prochain coup reçu doublé"
+     "id": "inflicts",
+     "param": "dommages subis x200 % (1 tour)"
     }
    ],
    "detail": "Le poison de Petit poison se retire en étant soigné."

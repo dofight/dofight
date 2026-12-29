@@ -31,7 +31,7 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PA, PM"
+     "param": "5 PA, PM"
     },
     {
      "id": "glyphs",
@@ -88,8 +88,8 @@
      "source": "spells"
     },
     {
-     "id": "state",
-     "param": "Insoignable à qui le frappe"
+     "id": "inflicts",
+     "param": "Insoignable si frappé à distance"
     },
     {
      "id": "moves",

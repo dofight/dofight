@@ -86,7 +86,6 @@
   "Insoignable": "Unhealable",
   "Insoignable (désenvoûtable)": "Unhealable (dispellable)",
   "Insoignable au CaC": "Unhealable in melee",
-  "Insoignable à qui le frappe": "Unhealable to whoever hits it",
   "Insoignable, Pesanteur": "Unhealable, Gravity",
   "Intacleur": "Unable to Lock",
   "Intacleur, frappe si on entre": "Unable to Lock, hits on entry",
@@ -260,7 +259,6 @@
   "pousse, attire ses alliés": "pushes, pulls its allies",
   "pousse, repousse qui le frappe": "pushes, pushes back attackers",
   "pousse, échange de place": "pushes, swaps places",
-  "prochain coup reçu doublé": "next hit taken doubled",
   "repousse de 3 cases": "pushes back 3 cells",
   "repousse de 5 cases": "pushes back 5 cells",
   "repousse le plus proche en ligne": "pushes the closest one in line",
@@ -7623,7 +7621,8 @@
   "6 PM par piège": "6 MP per trap",
   "15 PM par piège": "15 MP per trap",
   "10 PM en croix de 1 case": "10 MP in a 1-cell cross",
-  "10 PM et PO, à 70 % PV ou plus": "10 MP and Range, at 70%+ HP"
+  "10 PM et PO, à 70 % PV ou plus": "10 MP and Range, at 70%+ HP",
+  "5 PA, PM": "5 AP, MP"
  },
  "token": {
   "il les change en ennemis": "turns them into enemies",

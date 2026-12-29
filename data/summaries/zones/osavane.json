@@ -138,6 +138,10 @@
   "8039": {
    "tags": [
     {
+     "id": "inflicts",
+     "param": "dommages subis x170 %, une fois"
+    },
+    {
      "id": "buffs_allies",
      "param": "Vitalité",
      "source": "spells"
