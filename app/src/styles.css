@@ -5,6 +5,7 @@
   --bg:#3e4650; --card:#21303c; --line:#3a4856; --fg:#e8edf2; --muted:#9aa6b2;
   --gold:#e3b54f; --gold-soft:rgba(227,181,79,.16); --yellow:#f2d54b; --blue:#63adf2;
   --danger-bg:rgba(230,80,70,.18); --danger-fg:#ff9d92;
+  --danger-plate:color-mix(in srgb,#d2392f 46%,var(--card)); --danger-ink:#ffeeeb; /* a danger badge: solid, so it outranks the tinted « Mécanique » ones (owner, 2026-12-29); text at 7.4:1 or more in the 12 themes */
   --mech-bg:rgba(170,130,255,.16); --mech-fg:#c9a7ff; /* « Mécanique » badges: their own violet in every theme */
   --warn-bg:rgba(242,213,75,.14); --warn-fg:#f2d54b; /* warnings: a reading that is blocked, a spell shape to watch */
   --songe-bg:rgba(90,200,190,.14); --songe-fg:#7fd6d0; /* « En Songes » (F15): a teal used nowhere else, in every theme */
@@ -105,7 +106,8 @@ button:not(:disabled),a[href],[role=button],[role=radio],[role=option],select,in
 /* room and monster cards */
 .room{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 /* between the monster searched for and the rest of its zone (owner, 2026-11-22) */
-.room-sep{margin:6px 2px -4px;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.room-sep{margin:6px 2px -4px;color:var(--muted);font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px}
+.room-sep::after{content:"";flex:1;height:1px;background:var(--line)} /* a line to the edge, no spaced capitals (owner, 2026-12-29) */
 /* the title line on one baseline (Fable, owner 2026-11-25): « Succès » and the level at the same 13 px, the cup
    centred on the x-height; a long name wraps, « Succès » and the level stay on its first line, at the right */
 /* the name and its level; under them « Succès » on the left and the way there on the right, or the way there alone on
@@ -238,7 +240,7 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .spellbox{display:contents}
 .tags{display:flex;flex-wrap:wrap;gap:4px}
 .tag{font-size:12.5px;padding:2px 8px;border-radius:10px;font-weight:600}
-.tag.danger{background:var(--danger-bg);color:var(--danger-fg)}
+.tag.danger{background:var(--danger-plate);color:var(--danger-ink)}
 .tag.mechanic{background:var(--mech-bg);color:var(--mech-fg)}
 .detail{font-size:13px;color:var(--muted)}
 .unsure{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:3px;padding:0;border:1px solid currentColor;border-radius:50%;background:none;color:var(--warn-fg);font-weight:700;font-size:10px;line-height:1;cursor:pointer;vertical-align:1px}
@@ -257,7 +259,8 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 
 /* spells */
 .spells{display:flex;gap:5px;flex-wrap:wrap}
-.sp{min-width:40px;padding:3px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--gold);font-size:11px;font-weight:600;cursor:pointer}
+.sp{min-width:40px;padding:3px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;border-radius:8px;background:none;border:1px solid transparent;color:var(--gold);font-size:11px;font-weight:600;cursor:pointer}
+.sp.hit{background:var(--bg)} /* found by the filter: under the hover and the pressed looks, its ring is with the marks below */
 .sp:hover{border-color:var(--muted);background:color-mix(in srgb,var(--bg) 80%,var(--fg))}
 .sp[aria-pressed="true"],.sp:focus-visible{border-color:var(--gold);background:var(--gold-soft)} /* the keyboard keeps the gold focus ring too */
 .sp>img{width:32px;height:32px;border-radius:5px;display:block}
@@ -377,7 +380,7 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 /* a folded monster's danger badges, as icons before the arrow */
 .mdanger{position:relative;margin-left:auto;display:inline-flex;align-items:center;gap:3px;flex:none;color:var(--danger-fg);font-size:11px;font-weight:700}
 .mdanger+.chev{margin-left:2px}
-.ic-d{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--danger-bg);box-shadow:inset 0 0 0 1px var(--danger-fg)}
+.ic-d{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--danger-plate);box-shadow:inset 0 0 0 1px color-mix(in srgb,#d2392f 46%,var(--danger-fg))} /* the danger badge's plate */
 .ic-d img{width:14px;height:14px;background:rgba(255,255,255,.88);border-radius:50%;padding:1px;box-sizing:border-box;object-fit:contain}
 .ic-d .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -755,11 +758,13 @@ mark.hit{background:var(--gold-soft);color:inherit;border-radius:3px;box-shadow:
 .sp.hit{box-shadow:0 0 0 2px var(--gold)}
 /* a monster's spells as a list (render/monster.ts, owner 2026-11-26): icon, name, badges, then the range in a column
    of its own so every range lines up */
-.spells{display:grid;gap:3px;container-type:inline-size} /* its width decides whether the effect badges fit (below) */
+.spells{display:grid;gap:0;container-type:inline-size} /* its width decides whether the effect badges fit (below) */
 /* the row by meaning (Fable's §9, owner 2026-12-15): face, gate, name, effects, range, then the range marks and the
    hourglass. The gate's column and the marks' are the card's (render/monster.ts sets --gate-w and data-mks on
    .spellbox), present only when a row of the card has one, so its gates, names and ranges line up */
-.spells .sp{display:grid;grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) auto 3.3em var(--mks-w,);align-items:center;gap:7px;min-width:0;padding:2px 6px 2px 2px;border-radius:6px;text-align:left;color:var(--fg);font-size:12.5px;font-weight:600}
+.spells .sp{display:grid;grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) auto 3.3em var(--mks-w,);align-items:center;gap:7px;min-width:0;position:relative;padding:3px 6px 3px 2px;border-radius:6px;text-align:left;color:var(--fg);font-size:12.5px;font-weight:600}
+/* one list: a hairline between two spells, not a box around each (owner, 2026-12-29) */
+.spells .sp+.sp::before{content:"";position:absolute;inset:-1px 0 auto;height:1px;background:color-mix(in srgb,var(--line) 70%,transparent);pointer-events:none}
 .spells .sp>img,.spells .sp>.abbr{width:24px;height:24px;border-radius:4px}
 .spells .sp>.abbr{display:grid;place-items:center;font-size:9px;background:var(--line)}
 .spn{display:flex;align-items:center;min-width:0}
