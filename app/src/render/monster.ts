@@ -27,6 +27,9 @@ const ELEMENTS: [Element, string][] = [
  * same as in the search results. */
 const kindTag = (kind: NonNullable<Monster["kind"]>) => kindName(kind);
 
+/** Red or yellow: the badge's own mark first (a loss of 6 MP is a danger, one of 2 is not), else its kind's. */
+export const tagKind = (tag: Tag, vocab: Vocabulary): TagKind | undefined => vocab.tags[tag.id] && (tag.danger ? "danger" : vocab.tags[tag.id].category);
+
 /** A badge's label in the interface language (the French one when an English label is missing). */
 export const tagLabel = (spec: TagSpec): string => (getLang() === "en" && spec.labelEn ? spec.labelEn : spec.label);
 
@@ -429,7 +432,7 @@ function tagIcon(tag: Tag, spec: TagSpec, vocab: Vocabulary): string | null {
  * none or the danger badges are hidden. */
 function dangerCue(summary: MonsterSummary | undefined, vocab: Vocabulary, show: Display, icon: IconUrl): string {
   if (!show.tagsDanger) return "";
-  const danger = (summary?.tags ?? []).filter((tag) => vocab.tags[tag.id]?.category === "danger");
+  const danger = (summary?.tags ?? []).filter((tag) => tagKind(tag, vocab) === "danger");
   if (!danger.length) return "";
   const labels = danger.map((tag) => frenchSpaces(tagLabel(vocab.tags[tag.id])) + (tag.param?.trim() ? ` · ${frenchSpaces(tag.param.trim())}` : ""));
   const icons = danger.slice(0, 3).map((tag) => {
@@ -444,23 +447,24 @@ function dangerCue(summary: MonsterSummary | undefined, vocab: Vocabulary, show:
 
 export function renderTags(list: Tag[], vocab: Vocabulary, show: Display, icon: IconUrl, cls = "tags"): string {
   const known = list.filter((tag) => vocab.tags[tag.id]);
-  const tags = TAG_ORDER.flatMap((k) => (show[TAG_SHOWN[k]] ? known.filter((tag) => vocab.tags[tag.id].category === k) : []));
+  const tags = TAG_ORDER.flatMap((k) => (show[TAG_SHOWN[k]] ? known.filter((tag) => tagKind(tag, vocab) === k) : []));
   if (!tags.length) return "";
   // every badge is shown, however many (owner, 2026-11-24): danger, then mechanic, then tip
   const badge = (tag: Tag) => {
     const spec = vocab.tags[tag.id];
+    const colour = tagKind(tag, vocab)!;
     // no icon (or a missing file): a small dot in the badge's colour keeps the labels aligned
     const path = tagIcon(tag, spec, vocab);
     const ic = (path ? img(icon, path) : "") || '<i class="dot" aria-hidden="true"></i>';
     const param = tag.param?.trim() ? ` · ${escText(frenchSpaces(tag.param.trim()))}` : "";
     // the category is told by colour on screen, and in words to screen readers
-    const kind = `<span class="sr-only">${esc(t(TAG_KIND_LABEL[spec.category]))}, </span>`;
+    const kind = `<span class="sr-only">${esc(t(TAG_KIND_LABEL[colour]))}, </span>`;
     // a phase badge with HP thresholds says just them: « Change de phase · 70 % | 30 % » (owner, 2026-11-19)
     const steps = tag.id === "phase" ? phaseThresholds([tag.param ?? ""]) : [];
     const shown = steps.length ? ` · ${escText(frenchSpaces(steps.map((p) => `${p} %`).join(" | ")))}` : param;
     // the text in one span: the badge is a flexbox, and a raised ordinal (« 4<sup>e</sup> ») split loose text into
     // three columns (« Se rend invisible · … dès son 4 », « e », « tour »; owner, 2026-12-08)
-    return `<span class="tag ${spec.category}">${kind}${ic}<span class="tl">${escText(frenchSpaces(tagLabel(spec)))}${shown}</span></span>`;
+    return `<span class="tag ${colour}">${kind}${ic}<span class="tl">${escText(frenchSpaces(tagLabel(spec)))}${shown}</span></span>`;
   };
   return `<div class="${cls}">${tags.map(badge).join("")}</div>`;
 }

@@ -60,6 +60,10 @@
     {
      "id": "moves",
      "param": "repousse"
+    },
+    {
+     "id": "inflicts",
+     "param": "tour perdu : dommages de poussée"
     }
    ]
   },

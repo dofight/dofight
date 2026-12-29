@@ -27,6 +27,10 @@
     {
      "id": "buffs_allies",
      "param": "Dommages et Tacle"
+    },
+    {
+     "id": "removes",
+     "param": "6 PM si téléfragué"
     }
    ],
    "detail": "Invulnérable : dès son tour 3, pousser une autre entité contre lui (personnage, invocation ou monstre) le lui retire 1 tour. Un personnage qui finit son tour sur un glyphe Peau de pêche prend l'état Peau lisse, qui empêche l'état Pacifiste.",

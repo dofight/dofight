@@ -99,6 +99,10 @@
     {
      "id": "moves",
      "param": "repousse qui le frappe au CaC"
+    },
+    {
+     "id": "inflicts",
+     "param": "dommages subis x150 % (1 tour)"
     }
    ],
    "detail": "Cercle de lumière : pendant 1 tour, les personnages touchés subissent 150 % des dommages. Farce cachée, 1 tour : réduit les dommages qu'il reçoit à distance (désenvoûtable) et repousse de 4 cases qui le frappe au corps à corps."

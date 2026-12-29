@@ -26,7 +26,7 @@
     },
     {
      "id": "removes",
-     "param": "PM si téléfragué"
+     "param": "6 PM si téléfragué"
     },
     {
      "id": "moves",
@@ -106,7 +106,7 @@
     },
     {
      "id": "removes",
-     "param": "PM au CaC, se cumule"
+     "param": "8 PM au CaC, se cumule"
     },
     {
      "id": "steals",
@@ -133,7 +133,7 @@
     },
     {
      "id": "removes",
-     "param": "PM, se cumule"
+     "param": "6 PM, se cumule"
     },
     {
      "id": "inflicts",

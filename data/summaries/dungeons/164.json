@@ -155,7 +155,7 @@
    "tags": [
     {
      "id": "inflicts",
-     "param": "tour perdu si poussé au mur"
+     "param": "tour perdu : dommages de poussée"
     },
     {
      "id": "moves",
@@ -176,7 +176,7 @@
    "tags": [
     {
      "id": "inflicts",
-     "param": "tour perdu si poussé au mur"
+     "param": "tour perdu : dommages de poussée"
     },
     {
      "id": "moves",

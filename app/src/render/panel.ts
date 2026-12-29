@@ -1,11 +1,11 @@
 import { achievementsButton } from "../travel";
-import type { Display, Dungeon, Monster, RoomSummary, Snapshot } from "../types";
+import type { Display, Dungeon, Monster, RoomSummary, Snapshot, Tag } from "../types";
 import { frenchSpaces, t } from "../i18n";
 import { esc, escText, img, guideLink, prose, type IconUrl } from "./html";
 import type { CardLevel } from "../levels";
 import { icon as navIcon } from "./icons";
 import { renderMechanicChips } from "./mechanic";
-import { renderMonster, renderTags, tagLabel } from "./monster";
+import { renderMonster, renderTags, tagKind, tagLabel } from "./monster";
 import { cardIn } from "../outsideDungeon";
 import { shownMonster } from "../sheetLevel";
 import { inMode, isSourceRoom, modeAt, type SourceMode } from "../sourceMode";
@@ -37,10 +37,12 @@ function zoneLines(monsters: Monster[], s: Snapshot): string[] {
   let listed = 0;
   for (const m of monsters) {
     if ((m.kind ?? "normal") !== "normal") continue; // wanted, special, event monsters are not met by chance
-    const tags = (cardIn(s, undefined, monsters, m.id, "aventure")?.tags ?? []).filter((tag) => s.vocabulary.tags[tag.id]?.category === "danger");
+    const tags = (cardIn(s, undefined, monsters, m.id, "aventure")?.tags ?? []).filter((tag) => tagKind(tag, s.vocabulary) === "danger");
     if (!tags.length) continue;
     // « poison PA », not « poison pa »: only the first letter is lowered
-    const what = tags.map((tag) => `${lowerFirst(tagLabel(s.vocabulary.tags[tag.id]))}${tag.param ? ` ${tag.param}` : ""}`).join(", ");
+    // a state or a move says itself: « Pacifiste au CaC », « attire de 4 cases », not « met en état … », « déplace … »
+    const alone = (tag: Tag) => !!tag.danger && !!tag.param && (tag.id === "inflicts" || tag.id === "moves");
+    const what = tags.map((tag) => (alone(tag) ? tag.param : `${lowerFirst(tagLabel(s.vocabulary.tags[tag.id]))}${tag.param ? ` ${tag.param}` : ""}`)).join(", ");
     byWhat.set(what, [...(byWhat.get(what) ?? []), m.name]);
     listed++;
   }

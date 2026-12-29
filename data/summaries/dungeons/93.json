@@ -112,6 +112,10 @@
     {
      "id": "steals",
      "param": "2 PM, se cumule"
+    },
+    {
+     "id": "inflicts",
+     "param": "qui le frappe subit x200 %"
     }
    ],
    "detail": "Qui la frappe gagne 100 % de Critique et subit le double des dommages pendant 1 tour."

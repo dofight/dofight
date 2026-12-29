@@ -45,6 +45,10 @@
     {
      "id": "buffs_allies",
      "param": "PA et Puissance"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste sous Tactique B"
     }
    ],
    "detail": "Cacteau met en état Insoignable ; sous B Pacifiste, sous C Affaibli, sous D Intacleur. Ispores dévoile les invisibles et minimise les effets aléatoires ; il retire sous B du Retrait PA et PM, sous C de la Puissance, sous D des résistances."

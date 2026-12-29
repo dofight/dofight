@@ -121,6 +121,10 @@
     {
      "id": "moves",
      "param": "ramène où son tour a commencé"
+    },
+    {
+     "id": "inflicts",
+     "param": "dommages subis x150 % si Brûlure"
     }
    ],
    "detail": "Fin de tour sans Boule d'eau : +3 PM (2 tours) et +100 % de dommages finaux (4 tours). Lance lumière ramène un personnage qui a l'état Brûlure à sa case de début de tour, lui retire l'état ; celui-ci subit x150 % de dommages 2 tours."

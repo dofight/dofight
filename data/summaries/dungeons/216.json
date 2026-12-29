@@ -23,7 +23,7 @@
     },
     {
      "id": "moves",
-     "param": "pousse, attire, échange de place"
+     "param": "pousse, attire de 3, échange"
     },
     {
      "id": "removes",
@@ -73,7 +73,7 @@
     },
     {
      "id": "moves",
-     "param": "pousse, attire, échange de place"
+     "param": "pousse, attire de 3, échange"
     },
     {
      "id": "removes",
@@ -122,7 +122,7 @@
     },
     {
      "id": "moves",
-     "param": "pousse, attire, échange de place"
+     "param": "pousse, attire de 3, échange"
     },
     {
      "id": "removes",
@@ -171,7 +171,7 @@
     },
     {
      "id": "moves",
-     "param": "pousse, attire, échange de place"
+     "param": "pousse, attire de 3, échange"
     },
     {
      "id": "removes",
@@ -225,7 +225,7 @@
     },
     {
      "id": "moves",
-     "param": "pousse, attire, échange de place"
+     "param": "pousse, attire de 3, échange"
     },
     {
      "id": "inflicts",

@@ -201,6 +201,8 @@ export type TagKind = "danger" | "mechanic";
 export interface Tag {
   id: string;
   param?: string;
+  /** A danger though its kind is not one: a big AP loss, a long pull… Set by `index` (tools/danger.py). */
+  danger?: true;
 }
 
 /** A dungeon's challenge achievement (data/snapshot/achievements.json), its texts as the game writes them. */

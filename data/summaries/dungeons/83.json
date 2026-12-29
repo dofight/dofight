@@ -27,6 +27,10 @@
     {
      "id": "dispels_you",
      "param": "4 tours, en coup critique"
+    },
+    {
+     "id": "inflicts",
+     "param": "dommages subis x150 % à sa mort"
     }
    ],
    "detail": "Mort en Sursis : elle échange de place avec sa cible et la tue 6 tours plus tard ; une Bonbombe désamorcée qui explose lui retire ce sort. Chaque Bonbombe réduit ses dommages subis. À sa mort, tes personnages subissent 150 % des dommages.",

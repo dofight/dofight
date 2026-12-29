@@ -694,6 +694,18 @@ describe("zone summary", () => {
     ]);
     expect(zoneSummary([calm], s)).toBe("Rien de spécial dans cette sous-zone.");
     expect(plain(zoneSummary([calm, mean, wanted], s))).toBe("Dangers : Solfataré (one-shot au CaC).");
+    // a yellow kind marked as a danger by `index` is listed and drawn red; the same kind unmarked is not (F22)
+    const tags = [{ id: "phase", param: "à 50 %" }, { id: "phase", param: "à 20 %", danger: true as const }];
+    s.monsterSummaries = new Map([[1, { tags }]]);
+    expect(plain(zoneSummary([calm], s))).toBe("Dangers : Bouftou (change de phase à 20 %).");
+    const inflicts = { category: "mechanic" as const, label: "Met en état", param: "what", icon: null };
+    const states = { ...s, vocabulary: { tags: { ...VOCAB.tags, inflicts } } };
+    states.monsterSummaries = new Map([[1, { tags: [{ id: "inflicts", param: "Pacifiste au CaC", danger: true as const }] }]]);
+    expect(plain(zoneSummary([calm], states))).toBe("Dangers : Bouftou (Pacifiste au CaC).");
+    const { renderTags } = await import("../src/render/monster");
+    const { DEFAULTS } = await import("../src/settings");
+    const html = renderTags(tags, VOCAB, DEFAULTS, () => null);
+    expect([...html.matchAll(/class="tag (\w+)"/g)].map((m) => m[1])).toEqual(["danger", "mechanic"]);
   });
 });
 

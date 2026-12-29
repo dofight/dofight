@@ -21,6 +21,8 @@ import re
 import sys
 from pathlib import Path
 
+from tools.danger import longest_pull, marked
+
 ROOT = Path(__file__).resolve().parent.parent
 SUMMARIES = ROOT / "data" / "summaries"
 STATUSES = ("draft", "reviewed")
@@ -468,7 +470,23 @@ def with_reflect(tags: list, reflect: int) -> list | None:
     return [stat if i in bare else t for i, t in enumerate(tags)] + ([] if bare else [stat])
 
 
-def build_index(folder: Path, out: Path, reflects: dict | None = None) -> int:
+def pulls_of(snapshot: dict) -> dict:
+    """Monster id → the longest pull of its spells on a character (tools/danger.py), its Aventure spells' too."""
+    spells = {s["id"]: s for s in snapshot["spells"]}
+    return {m["id"]: longest_pull([spells[i] for b in (m, m.get("adventure") or {})
+                                   for i in [*(b.get("spellIds") or []), b.get("startSpellId")] if i in spells])
+            for m in snapshot["monsters"]}
+
+
+def mark_dangers(summary: dict, pulls: dict | None) -> dict:
+    """The dungeon's or zone's cards with their dangers marked (tools/danger.py); the written file keeps none."""
+    for block in (summary, summary.get("adventure") or {}):
+        for mid, entry in (block.get("monsters") or {}).items():
+            block["monsters"][mid] = marked(entry, (pulls or {}).get(int(mid), 0))
+    return summary
+
+
+def build_index(folder: Path, out: Path, reflects: dict | None = None, pulls: dict | None = None) -> int:
     """Merges dungeons/*.json into one file keyed by dungeon id; returns how many dungeons. `reflects` (monster id →
     its reflect stat) fills a bare « reflect » badge, as on the monster's own card (build_monsters)."""
     index = {}
@@ -478,17 +496,17 @@ def build_index(folder: Path, out: Path, reflects: dict | None = None) -> int:
             tags = with_reflect(entry.get("tags") or [], (reflects or {}).get(int(mid), 0))
             if tags is not None and any(t["id"] == "reflect" for t in entry.get("tags") or []):
                 entry["tags"] = tags  # only a bare one is filled here: the room card adds no badge of its own
-        index[str(data["dungeonId"])] = data
+        index[str(data["dungeonId"])] = mark_dangers(data, pulls)
     Path(out).write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(index)
 
 
-def build_zones(folder: Path, out: Path) -> int:
+def build_zones(folder: Path, out: Path, pulls: dict | None = None) -> int:
     """Merges zones/*.json into one file keyed by zone name (the sub-area as the game writes it)."""
     index = {}
     for file in sorted(Path(folder).glob("*.json")):
         data = load_json(file)
-        index[data["zone"]] = data
+        index[data["zone"]] = mark_dangers(data, pulls)
     Path(out).write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(index)
 
@@ -513,7 +531,7 @@ def build_monsters(folder: Path, snapshot: dict, out: Path) -> int:
         if path.exists():
             for mid, entry in (load_json(path).get("monsters") or {}).items():
                 from_dungeons.setdefault(mid, entry)
-    result = {}
+    result, pulls = {}, pulls_of(snapshot)
     for m in snapshot["monsters"]:
         key = str(m["id"])
         if key in from_dungeons:
@@ -533,6 +551,7 @@ def build_monsters(folder: Path, snapshot: dict, out: Path) -> int:
             entry["tags"] = tags
             entry.pop("harmless", None)
             result[key] = entry
+        result[key] = marked(result[key], pulls[m["id"]])
     Path(out).write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(result)
 
@@ -638,8 +657,9 @@ def main(argv=None) -> int:
     if command == "index":
         snapshot = load_snapshot()
         reflects = {m["id"]: m.get("reflect", 0) for m in snapshot["monsters"]}
-        print(f"{build_index(SUMMARIES / 'dungeons', SUMMARIES / 'index.json', reflects)} dungeons indexed")
-        print(f"{build_zones(SUMMARIES / 'zones', SUMMARIES / 'zones.json')} zones indexed")
+        pulls = pulls_of(snapshot)
+        print(f"{build_index(SUMMARIES / 'dungeons', SUMMARIES / 'index.json', reflects, pulls)} dungeons indexed")
+        print(f"{build_zones(SUMMARIES / 'zones', SUMMARIES / 'zones.json', pulls)} zones indexed")
         n = build_monsters(SUMMARIES / "dungeons", snapshot, SUMMARIES / "monsters.json")
         print(f"{n} monsters (dungeon summaries, wanted.json, monsters-written.json, else derived from spells)")
         return 0

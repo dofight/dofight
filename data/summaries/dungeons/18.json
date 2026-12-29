@@ -40,7 +40,7 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PA au CaC, PM à distance"
+     "param": "PA au CaC, 4 à 6 PM à distance"
     }
    ],
    "detail": "Écrasement Handicapant retire 2 PA, jusqu'à deux fois par tour, une fois par cible. Jet de pierre retire 4 à 6 PM jusqu'à 10 PO. Carapace lui donne un bouclier pendant 2 tours (désenvoûtable)."
@@ -49,7 +49,11 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PA autour de soi, PM à distance"
+     "param": "PA autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "4 à 6 PM à distance"
     }
    ],
    "detail": "Frappe Sismique, pendant 4 tours : tes personnages dans un cercle de 5 cases autour de lui quand il la lance perdent 1 PA au début de chacun de leurs tours, et lui et ses alliés dans ce cercle sont soignés."
@@ -58,7 +62,11 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PA autour de soi, PM à distance"
+     "param": "PA autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "1 à 6 PM à distance"
     }
    ],
    "detail": "Frappe Sismique, pendant 4 tours : tes personnages dans un cercle de 5 cases autour de lui quand il la lance perdent 1 PA au début de chacun de leurs tours, et lui et ses alliés dans ce cercle sont soignés."

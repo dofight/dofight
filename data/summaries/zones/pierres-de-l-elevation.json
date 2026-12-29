@@ -86,6 +86,10 @@
      "id": "steals",
      "param": "PM",
      "source": "spells"
+    },
+    {
+     "id": "inflicts",
+     "param": "qui le frappe subit x200 %"
     }
    ]
   }

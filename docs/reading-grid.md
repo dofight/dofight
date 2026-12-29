@@ -42,13 +42,25 @@ well come from the owner in game or a player's report); a monster the guide says
    - `invulnerable`: the monster cannot be damaged until something happens; the parameter says what lifts it.
    - `moves_you` « Te déplace »: a character is moved INTO something that hurts it (a glyph, a melee one-shot, its
      start cell), by a push, a pull, a teleport or a swap; the parameter says into what. A teleport or a swap with
-     nothing dangerous where the character lands stays the yellow `moves` (owner, 2026-11-30). An ordinary push or pull stays the yellow `moves`, and the
+     nothing dangerous where the character lands stays the yellow `moves` (owner, 2026-11-30), as does an ordinary push or a pull under 3 cells, and the
      badges derived from spells never write `moves_you`.
    - `reflect`, `team_damage`, `poison_ap`, `poison_mp`, `swaps_on_hit`.
+   - **A yellow badge that says a big effect is red too** (owner, 2026-12-29), on the card and in a sub-area's
+     « Dangers » list: a lost turn, a loss of 5 AP or MP and more (or all), Pacifiste, Insoignable, damage taken at
+     +50 % and more, a pull of 3 cells and more. Never written by hand: `index` reads the parameter (`tools/danger.py`),
+     so the parameter must say it (a pull with no distance in its badge takes the longest pull of the monster's spells
+     on a character; write the distance when the spells do not give it):
+     - a removal or theft of 5 AP or MP and more gives its number, the whole range when it is one (« 4 à 6 PM à
+       distance »; its top counts; a critical hit or a random draw does not, for a state either: « Insoignable en coup critique »), or « tous les PM » for 100;
+     - damage taken at x150 % and more is `inflicts` « dommages subis x150 % », with its condition;
+     - Pacifiste, Insoignable and a lost turn always get an `inflicts` badge, with their condition, unless they are the
+       place's shared mechanic, said in its room sheet. A turn ended early is not a lost turn;
+     - said once: « Cocon : 0 PA et 0 PM » or a glyph « PM à 0 » needs no second badge;
+     - on the monster itself or its allies, it is none of these.
    - `big_damage` and `area_damage` are not used: a spell's range and area are already on the card (owner,
      2026-11-30); a real placement mechanic (stay within 6 cells of the Globilum) goes in the detail or the strategy.
    - `heals`, `removes`, `steals`, `revives`, `erodes`, `dispels_you`, `inflicts` and the resistance badges are
-     **Mécanique**, written only when they change the fight: PM to 0, an effect that stacks, the whole team, a full
+     **Mécanique** (red when the effect is big, above), written only when they change the fight: PM to 0, an effect that stacks, the whole team, a full
      heal.
 2. **Mécanique** (yellow): how the monster works when it matters to plan the fight: `phase`, `waves` (room only), `summons`,
    `buffs_allies`, `moves`, `glyphs`, `flees`, `state`, and four facts that go against a player's habit, said as

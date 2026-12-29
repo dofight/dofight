@@ -274,7 +274,7 @@ def test_build_monsters_takes_wanted_entries_over_spells(tmp_path):
     snap = {"monsters": [{"id": 11, "spellIds": [5]}],
             "spells": [{"id": 5, "name": "Gel", "rangeMin": 1, "rangeMax": 5, "categories": ["hinder"], "effects": [{"text": "-2 PM (1 tour)", "target": "enemies"}]}]}
     build_monsters(folder, snap, tmp_path / "monsters.json")
-    assert json.loads((tmp_path / "monsters.json").read_text(encoding="utf-8"))["11"] == entry
+    assert json.loads((tmp_path / "monsters.json").read_text(encoding="utf-8"))["11"] == {"tags": [{**entry["tags"][0], "danger": True}]}
 
 
 SHEET = {"title": "Cycle lunaire", "gist": "Une phase par tour.", "points": ["Pleine lune : renvoie 200 dommages."],

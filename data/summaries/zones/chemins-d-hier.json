@@ -83,8 +83,8 @@
      "source": "spells"
     },
     {
-     "id": "state",
-     "param": "sa cible subit 150 % des dégâts"
+     "id": "inflicts",
+     "param": "dommages subis x150 % (1 tour)"
     }
    ]
   },

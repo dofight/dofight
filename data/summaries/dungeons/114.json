@@ -121,6 +121,10 @@
     {
      "id": "glyphs",
      "param": "10 % PV actuels à qui y passe"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable en Cible lunaire"
     }
    ],
    "detail": "Dagyde ensorcelée met sa cible en état Cible lunaire, qui renforce les sorts des monstres. Prison sanguine : au début du tour de sa cible, glyphes autour d'elle ; si elle finit son tour sur sa case, -20 % résistances et état Cible lunaire."
