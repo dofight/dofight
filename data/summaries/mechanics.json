@@ -3818,7 +3818,7 @@
    "Pentagramme : l'état Invulnérable de Qu'Tan est retiré 2 tours, seulement s'il a l'état Pentacle et est en croix de 1 case de celui qui le déclenche.",
    "Tous les 4 tours, Qu'Tan invoque un Diablotin au hasard : Tain (20 %), Tamarre (40 %) ou Beurlaik (40 %). Tain et Beurlaik meurent avec lui.",
    "Mort du Diablotin Tain en croix de 1 case de Qu'Tan : Pentagramme. Sa mort tue les invocations des joueurs et rend Silencieux les personnages à 1 case.",
-   "Le Diablotin Tamarre lance Vacarme sur un personnage. S'il commence et termine son tour au contact de Qu'Tan : Pentagramme.",
+   "Vacarme du Diablotin Tamarre : si le personnage visé est au contact de Qu'Tan à la fin du tour de Qu'Tan, puis au début du sien, Pentagramme.",
    "Sinon, au début du tour de ce personnage, il perd 30 % de résistances et les personnages à 1 case de lui perdent 300 Puissance.",
    "Pousser le Diablotin Beurlaik au contact d'un personnage donne à ce personnage l'état Sync pour 1 tour.",
    "Ce personnage se met au contact de Qu'Tan, puis un autre personnage le frappe avec une arme de corps à corps : Pentagramme.",

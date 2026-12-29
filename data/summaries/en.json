@@ -7624,7 +7624,8 @@
   "Au début de son tour, chaque Bak frappe tous tes personnages, le soigne, lui donne 4 PA et 40 % Critique, puis meurt. Rage Avide tue un personnage dans l'aura d'un Bak. Le Sans Visage se renforce à chaque tour de tes personnages.": "At the start of his turn, each Pursey hits all your characters, heals him, gives him 4 AP and 40% Critical, then dies. Avid Rage kills a character in a Pursey's aura. No-Face grows stronger on each of your characters' turns.",
   "Rage Avide tue un personnage ou une invocation dans l'aura Vénalité d'un Bak. Il peut invoquer un Bak et lancer Rage Avide au même tour.": "Avid Rage kills a character or summon in a Pursey's Venality aura. He can summon a Pursey and cast Avid Rage in the same turn.",
   "Si Rage Avide tue, il gagne 2 tours 400 Puissance, 3 PM, un bouclier, les états Intaclable, Lourd, Inébranlable, Pesanteur, et perd Voyage de Rohichi.": "If Avid Rage kills, he gains for 2 turns 400 Power, 3 MP, a shield, the Unlockable, Heavy, Unshakable, Gravity states, and loses Rohichied Away.",
-  "Le sort a une relance de 4 tours ou plus par personnage : le lancer à chaque tour avec un personnage différent, et le frapper ce tour-là.": "The spell has a cooldown of 4 turns or more per character: cast it every turn with a different character, and hit him that turn."
+  "Le sort a une relance de 4 tours ou plus par personnage : le lancer à chaque tour avec un personnage différent, et le frapper ce tour-là.": "The spell has a cooldown of 4 turns or more per character: cast it every turn with a different character, and hit him that turn.",
+  "Vacarme du Diablotin Tamarre : si le personnage visé est au contact de Qu'Tan à la fin du tour de Qu'Tan, puis au début du sien, Pentagramme.": "Rackimp's Commotion: if the targeted character is next to Qu'Tan at the end of Qu'Tan's turn, then at the start of their own, Pentagram."
  },
  "token": {
   "il les change en ennemis": "turns them into enemies",
