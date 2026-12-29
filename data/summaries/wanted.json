@@ -611,6 +611,10 @@
     {
      "id": "removes",
      "param": "2 PM tout le combat"
+    },
+    {
+     "id": "removes",
+     "param": "10 PM en croix de 1 case"
     }
    ],
    "detail": "Tes personnages perdent 2 PM tout le combat et tous sauf les invocations sont Inébranlables. Quand un de tes personnages échange de place, les monstres perdent 50 % de résistances 2 tours. Va te faire cuire un œuf met en état Pesanteur.",
@@ -1559,6 +1563,10 @@
      "param": "vulnérable 3 tours si frappé"
     },
     {
+     "id": "removes",
+     "param": "6 PM par piège"
+    },
+    {
      "id": "summons",
      "param": "Boule Puante, Boulettes Puantes"
     },
@@ -1586,7 +1594,7 @@
     },
     {
      "id": "removes",
-     "param": "PM et PO, à 70 % PV ou plus"
+     "param": "10 PM et PO, à 70 % PV ou plus"
     },
     {
      "id": "moves",
@@ -1622,6 +1630,10 @@
     {
      "id": "one_shot",
      "param": "pris dans le Piège à Mulou"
+    },
+    {
+     "id": "removes",
+     "param": "15 PM par piège"
     },
     {
      "id": "inflicts",

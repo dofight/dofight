@@ -7,6 +7,8 @@ without moving, summoning, healing, hindering or glyphs, is harmless.
 
 import re
 
+from tools.danger import BIG_LOSS
+
 _MOVES = (("attire", "attire"), ("repousse", "pousse"), ("recule", "pousse"), ("téléporte", "se téléporte"),
           ("téléportation", "se téléporte"), ("échange de positions", "échange de place"), ("avance de", "avance"))
 _SELF_MOVES = {"se téléporte", "avance"}
@@ -76,6 +78,19 @@ def _is_heal(effect: dict) -> bool:
 
 def _sorted_stats(stats: list) -> list:
     return sorted(stats, key=lambda s: (_STAT_ORDER.index(s) if s in _STAT_ORDER else 9, stats.index(s)))
+
+
+def _sized(stats: list, texts: list) -> list:
+    """« PM » → « 6 PM », « 4 à 6 PM » or « tous les PM » when the largest of these losses is a big one: its size is
+    what makes it a danger (tools/danger.py; owner, 2026-12-29). Under it, the bare name."""
+    out = []
+    for st in stats:
+        sizes = [(int(m.group(2) or m.group(1)), int(m.group(1))) for t in texts
+                 if st in ("PA", "PM") and (m := re.match(rf"^(?:-|Vole )(\d+)(?: à -?(\d+))? {st}\b", t))]
+        top, low = max(sizes, default=(0, 0))
+        out.append(st if top < BIG_LOSS else f"tous les {st}" if low >= 100 else f"{top} {st}" if low == top
+                   else f"{low} à {top} {st}")
+    return out
 
 
 def _flat(effects: list) -> list:
@@ -201,7 +216,7 @@ def derive(spells: list, passive: dict | None = None) -> dict:
                 removed.append("Soins reçus")
             removal_pairs.append((s, e))
     if removed:
-        stats = _sorted_stats(removed)
+        stats = _sized(_sorted_stats(removed), [e["text"] for _, e in removal_pairs])
         around = " autour de soi" if all(_around(s, e) for s, e in removal_pairs) else ""
         # as many whole characteristics as fit in 32 characters, most important first (never cut in a word)
         n = len(stats)
@@ -220,7 +235,7 @@ def derive(spells: list, passive: dict | None = None) -> dict:
         if {"Force", "Intelligence", "Chance", "Agilité"} <= set(stolen):  # too long to list in 32 characters
             stolen = [s for s in stolen if s not in ("Force", "Intelligence", "Chance", "Agilité")]
             stolen.append("les 4 caractéristiques")
-        add("steals", ", ".join(_sorted_stats(stolen)))
+        add("steals", ", ".join(_sized(_sorted_stats(stolen), [t for t in texts if t.startswith("Vole ")])))
 
     reflect = next((e["text"] for _, e in pairs if "renvoy" in e["text"].lower() or e["text"].startswith("Renvoie ")),
                    None)

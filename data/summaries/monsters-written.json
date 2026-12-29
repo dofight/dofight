@@ -139,7 +139,7 @@
     },
     {
      "id": "removes",
-     "param": "PA autour de soi"
+     "param": "5 PA autour de soi"
     },
     {
      "id": "dispels_you",
@@ -3411,6 +3411,10 @@
     {
      "id": "removes",
      "param": "2 PM à tous, tout le combat"
+    },
+    {
+     "id": "removes",
+     "param": "10 PM non esquivables"
     },
     {
      "id": "inflicts",

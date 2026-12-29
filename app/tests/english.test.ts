@@ -18,6 +18,7 @@ describe("English summaries", () => {
     expect(translateParam(t, "ses alliés, 1 tour")).toBe("its allies, 1 turn");
     expect(translateParam(t, "PA, PM, Pesanteur")).toBe("AP, MP, Gravity");
     expect(translateParam(t, "PA, 2")).toBe("AP, 2");
+    expect(translateParam(t, "PA, 4 à 6 PM")).toBe("AP, 4 to 6 MP");
     expect(translateParam(t, "lui et ses alliés autour de lui")).toBe("itself and its allies around it");
     expect(translateParam(t, "PA, Intellig").length).toBeLessThanOrEqual(32);
     // one unknown piece: the French parameter, rather than a half-translated one

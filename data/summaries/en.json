@@ -118,7 +118,6 @@
   "PA, Intelligence, Agilité, Force": "AP, Intelligence, Agility, Strength",
   "PA, PM": "AP, MP",
   "PA, PM, PO": "AP, MP, range",
-  "PA, PM, PO, Puissance": "AP, MP, range, Power",
   "PA, Puissance": "AP, Power",
   "PA, Puissance, durée des effets": "AP, Power, effect duration",
   "PA, Résistance": "AP, Resistance",
@@ -5097,7 +5096,6 @@
   "Au début de son tour, il prend l'état Triple oeil (70 % de ses PV ou plus), Double oeil (40 à 70 %) ou Cyclope (sous 40 %). Ses sorts changent avec cet état.": "At the start of his turn, he takes the Triple Eye state (70% of his HP or more), Double Eye (40 to 70%) or Cyclops (below 40%). His spells change with that state.",
   "sous 40 % PV, au CaC": "below 40% HP, in melee",
   "à 70 % et 40 % PV": "at 70% and 40% HP",
-  "PM et PO, à 70 % PV ou plus": "MP and Range, at 70% HP or more",
   "attire ou repousse (Pas-sage)": "pulls or pushes (Unruly)",
   "Au début de chacun de ses tours, il gagne 2 % de dommages finaux pendant 4 tours par personnage de ton équipe, et vole 3 PA pendant 2 tours à tes personnages à 3 cases ou moins de lui.": "At the start of each of his turns, he gains 2% final damage for 4 turns per character in your team, and steals 3 AP for 2 turns from your characters within 3 cells of him.",
   "retiré 2 tours s'il gagne 5 PA": "removed 2 turns if it gains 5 AP",
@@ -7619,7 +7617,13 @@
   "6 PM, ou 6 PA en Infection": "6 MP, or 6 AP in Infection",
   "6 PM, ou 6 PA en état Infection": "6 MP, or 6 AP in Infection state",
   "pousse, attire de 3, échange": "pushes, pulls 3 cells, swaps",
-  "attire de 4 cases vers sa cible": "pulls 4 cells toward its target"
+  "attire de 4 cases vers sa cible": "pulls 4 cells toward its target",
+  "10 PM non esquivables": "10 non-dodgeable MP",
+  "5 PA autour de soi": "5 AP around it",
+  "6 PM par piège": "6 MP per trap",
+  "15 PM par piège": "15 MP per trap",
+  "10 PM en croix de 1 case": "10 MP in a 1-cell cross",
+  "10 PM et PO, à 70 % PV ou plus": "10 MP and Range, at 70%+ HP"
  },
  "token": {
   "il les change en ennemis": "turns them into enemies",
@@ -8149,6 +8153,10 @@
   "les invocations": "summons",
   "soi et les invocations": "itself and summons",
   "les invocations autour de soi": "summons around it",
-  "soi et les invocations autour de soi": "itself and summons around it"
+  "soi et les invocations autour de soi": "itself and summons around it",
+  "tous les PA": "all AP",
+  "tous les PM": "all MP",
+  "tous les PA autour de soi": "all AP around it",
+  "tous les PM autour de soi": "all MP around it"
  }
 }

@@ -110,8 +110,8 @@ export function translateParam(t: Translations, param: string): string {
   const pieces = param.split(", ");
   // a piece is a known token, a number, or a number then a known token (the native reflect's « 100 dommages »)
   const piece = (p: string): string | null => {
-    const n = /^(\d+) (.+)$/.exec(p);
-    return t.token[p] ?? (/^\d+$/.test(p) ? p : n && t.token[n[2]] ? `${n[1]} ${t.token[n[2]]}` : null);
+    const n = /^(\d+)(?: à (\d+))? (.+)$/.exec(p);
+    return t.token[p] ?? (/^\d+$/.test(p) ? p : n && t.token[n[3]] ? `${n[1]}${n[2] ? ` to ${n[2]}` : ""} ${t.token[n[3]]}` : null);
   };
   const done = pieces.map((p) => piece(p.trim()));
   if (done.some((p) => p === null)) return param;

@@ -88,6 +88,18 @@ def test_pichon_kloune_reflects_damage():
     assert {t["id"]: t.get("param") for t in out["tags"]}["reflect"] == "16"
 
 
+def test_a_big_loss_of_ap_or_mp_says_its_size():
+    # from 5 up the size is what makes it a danger (tools/danger.py; owner, 2026-12-29); under it, the bare name
+    def of(*texts, r=5):
+        return tags_of(sp("Entrave", 1, r, [eff(t) for t in texts]))
+    assert of("-6 PM (1 tour)", "-2 PA (1 tour)")["removes"] == "PA, 6 PM"
+    assert of("-100 PA (1 tour)", "-100 PM non esquivables (1 tour)")["removes"] == "tous les PA, tous les PM"
+    assert of("-4 à -6 PM (1 tour)")["removes"] == "4 à 6 PM"
+    assert of("-2 PM (1 tour)", "-10 PM (1 tour)")["removes"] == "10 PM"
+    assert of("-60 PO (1 tour)", "-20 Esquive PM")["removes"] == "PO"
+    assert of("Vole 6 PM", "Vole 2 PA")["steals"] == "PA, 6 PM"
+
+
 def test_pichon_vert_removes_force_and_boosts_allies():
     out = derive([sp("Onde Enrageante", 0, 0, [eff("-50 Force (2 tours)", "enemies", "cercle 2"), eff("50 Puissance (2 tours)", "allies", "cercle 2")])])
     ids = {t["id"]: t.get("param") for t in out["tags"]}
