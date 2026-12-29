@@ -2078,6 +2078,10 @@
   "5086": {
    "tags": [
     {
+     "id": "one_shot",
+     "param": "Rage Avide, dans l'aura d'un Bak"
+    },
+    {
      "id": "team_damage",
      "param": "ses Baks, au début de son tour"
     },
@@ -2098,9 +2102,15 @@
      "param": "attire de 1 case"
     }
    ],
-   "detail": "Au début de son tour, chaque Bak frappe tous tes personnages, le soigne, lui donne 4 PA et 40 % Critique, puis meurt. À la fin du tour de chacun de tes personnages, il gagne Vitalité, Esquive PA et PM et dommages, tout le combat.",
+   "detail": "Au début de son tour, chaque Bak frappe tous tes personnages, le soigne, lui donne 4 PA et 40 % Critique, puis meurt. Rage Avide tue un personnage dans l'aura d'un Bak. Le Sans Visage se renforce à chaque tour de tes personnages.",
    "mechanics": [
     "gen-wh-02-5086"
+   ],
+   "deductions": [
+    {
+     "text": "Il peut invoquer un Bak et lancer Rage Avide au même tour.",
+     "status": "à vérifier"
+    }
    ]
   }
  }

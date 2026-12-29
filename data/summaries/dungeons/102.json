@@ -69,7 +69,7 @@
    "tags": [
     {
      "id": "erodes",
-     "param": "se cumule sans limite"
+     "param": "10 % (2 tours), se cumule"
     },
     {
      "id": "inflicts",
@@ -84,7 +84,7 @@
      "param": "repousse de 1 case"
     }
    ],
-   "detail": "Crachat Amer se cumule sans limite : chaque lancer ajoute à sa cible 10 % d'Érosion et des dommages Eau en fin de tour, pendant 2 tours. Avalement, au corps à corps : vol de vie Feu, état Affaibli, -300 Puissance et repousse de 1 case."
+   "detail": "Chaque Avalement exige un Coups de Langues sur la même cible : vol de vie Feu, état Affaibli, -300 Puissance, repousse de 1 case. Chaque Crachat Amer exige un Avalement : 10 % d'Érosion et dommages Eau en fin de tour de la cible, 2 tours."
   },
   "4729": {
    "tags": [
